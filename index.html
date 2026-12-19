@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LAMBERT · Simulez vos travaux</title>
+<title>Votre entreprise · Simulez vos travaux</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -186,7 +186,7 @@ tr:last-child td{border:0;font-weight:600}
 <div class="app" id="app">
   <div class="left">
     <header class="top">
-      <div class="brand mk"><i class="mono" id="mono">L</i><span><b id="bn">LAMBERT</b><small id="bm">Menuiserie depuis 1998</small></span></div>
+      <div class="brand mk"><i class="mono" id="mono">V</i><span><b id="bn">VOTRE ENTREPRISE</b><small id="bm">Menuiserie et fermetures</small></span></div>
       <button class="pill" id="openPro" type="button">Espace artisan</button>
     </header>
     <div class="stage" id="stage" aria-label="Comparateur avant après. Glissez pour comparer.">
@@ -235,7 +235,7 @@ tr:last-child td{border:0;font-weight:600}
 
 <section class="pro" id="pro" aria-label="Espace artisan">
   <div class="pwrap">
-    <div class="ptop"><div class="brand mk"><i class="mono" id="pmono">L</i><span><b id="pbn">LAMBERT</b><small>Espace artisan</small></span></div><span class="acts2"><button class="pill" id="goPerso" type="button">Personnaliser</button><button class="gbtn" id="closePro" type="button" aria-label="Revenir au simulateur"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
+    <div class="ptop"><div class="brand mk"><i class="mono" id="pmono">V</i><span><b id="pbn">VOTRE ENTREPRISE</b><small>Espace artisan</small></span></div><span class="acts2"><button class="pill" id="goPerso" type="button">Personnaliser</button><button class="gbtn" id="closePro" type="button" aria-label="Revenir au simulateur"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
     <div class="notif"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg></span><div><header><span>Nouvelle demande</span><span>maintenant</span></header><p id="nt"></p></div></div>
     <section class="perso" id="perso" aria-labelledby="ph">
       <div class="phead"><h2 id="ph">Votre simulateur, à votre image</h2><p class="sub">Votre nom, votre métier, vos produits, vos coloris et vos prix. Essayez ici, le simulateur change en direct.</p></div>
@@ -277,34 +277,37 @@ const rng=(a,b)=>Math.round(a).toLocaleString('fr-FR')+' – '+eur(b);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>{const d=t.replace(/\D/g,'');return d.length===10?d.replace(/(\d\d)(?=\d)/g,'$1\u00a0'):t.trim()};
 const cap=s=>s.toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase());
+const DEF='VOTRE ENTREPRISE';let cur;const nm=mid=>cur.n===DEF?(mid?'votre entreprise':'Votre entreprise'):cap(cur.n);
 const A=[
- {n:'LAMBERT',m:'Menuiserie depuis 1998',b:'avant.jpg',a:'apres.jpg',focus:'64%',ib:[['Marc D., 78120','Portail et portillon','Devis envoyé','','apres.jpg','92%'],['Sophie R., 78730','Volets battants, 6 paires','Signé','s','apres.jpg','60%'],['Karim B., 91410','Motorisation de portail','Relancé','','avant.jpg','95%']],msg:['Repérage des ouvertures','Ajout des volets','Ajout du portail'],
+ {n:'VOTRE ENTREPRISE',m:'Menuiserie et fermetures',b:'avant.jpg',a:'apres.jpg',focus:'64%',ib:[['Marc D., 78120','Portail et portillon','Devis envoyé','','apres.jpg','92%'],['Sophie R., 78730','Volets battants, 6 paires','Signé','s','apres.jpg','60%'],['Karim B., 91410','Motorisation de portail','Relancé','','avant.jpg','95%']],msg:['Repérage des ouvertures','Ajout des volets','Ajout du portail'],
   rals:[['Anthracite','7016','#383e42','#fff'],['Blanc pur','9016','#f1f0ea','#1d1f21'],['Vert réséda','6011','#587f4b','#fff'],['Bleu pigeon','5014','#637d96','#fff']],
   L:[{id:'vo',t:'Volets battants aluminium',s:'Panneau isolant, pentures noires',u:['paire','paires'],q:5,lo:900,hi:1400,on:1,c:1},
      {id:'po',t:'Portail aluminium',s:'Lames horizontales, 4 m',q:1,lo:3200,hi:4600,on:1,fix:1,c:1},
      {id:'pt',t:'Portillon assorti',s:'Gâche électrique',q:1,lo:900,hi:1400,on:1,fix:1,c:1},
      {id:'mo',t:'Motorisation du portail',s:'Deux télécommandes',q:1,lo:700,hi:1100,on:0,fix:1}]},
- {n:'MOREAU',m:'Couverture et façades',b:'avant2.jpg',a:'apres2.jpg',focus:'45%',ib:[['Julien P., 28700','Couverture ardoise','Devis envoyé','','',''],['Nadia T., 78660','Ravalement de façade','Signé','s','',''],['Bernard L., 91410','Gouttières zinc','Relancé','','','']],msg:['Repérage de la toiture','Ajout de l’ardoise','Ajout de l’enduit'],
+ {n:'VOTRE ENTREPRISE',m:'Couverture et façades',b:'avant2.jpg',a:'apres2.jpg',focus:'45%',ib:[['Julien P., 28700','Couverture ardoise','Devis envoyé','','',''],['Nadia T., 78660','Ravalement de façade','Signé','s','',''],['Bernard L., 91410','Gouttières zinc','Relancé','','','']],msg:['Repérage de la toiture','Ajout de l’ardoise','Ajout de l’enduit'],
   rals:[['Ardoise','Bleu-noir','#3f4650','#fff'],['Ardoise','Grise','#6b7178','#fff'],['Ardoise','Gris-bleu','#4f5862','#fff']],
   L:[{id:'to',t:'Couverture en ardoise',s:'Dépose, liteaunage et écran sous-toiture',u:['m²','m²'],q:140,lo:130,hi:185,on:1,step:10,c:1},
      {id:'fa',t:'Ravalement de façade',s:'Nettoyage et enduit blanc cassé',u:['m²','m²'],q:160,lo:55,hi:85,on:1,step:10},
      {id:'ch',t:'Réfection des cheminées',s:'Rejointoiement, solins, chapeaux',u:['souche','souches'],q:3,lo:500,hi:850,on:0},
      {id:'go',t:'Gouttières en zinc',s:'Demi-ronde de 25, descentes comprises',u:['m','m'],q:40,lo:40,hi:62,on:0,step:5}]}
 ];
-let cur=A[0],ral=0,shown=false,lead={nom:'Claire Martin',tel:'06\u00a039\u00a098\u00a012\u00a034',cp:'78660',cr:'Demain matin',mail:'claire.martin@exemple.fr'};
+cur=A[0];let ral=0,shown=false,lead={nom:'Claire Martin',tel:'06\u00a039\u00a098\u00a012\u00a034',cp:'78660',cr:'Demain matin',mail:'claire.martin@exemple.fr'};
 const stage=$('stage'),app=$('app'),root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3400)}
 function setCut(v){stage.style.setProperty('--cut',v+'%')}
 function unit(o){return o.u?(o.q>1?o.u[1]:o.u[0]):''}
 function paintRal(){const r=cur.rals[ral];root.style.setProperty('--ral',r[2]);root.style.setProperty('--ral-ink',r[3]);$('chip').textContent=/^\d/.test(r[1])?'RAL '+r[1]:r[1]}
+const fit=e=>{e.style.fontSize=e.style.letterSpacing='';let f=22;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>14){f--;e.style.fontSize=f+'px'}};
+addEventListener('resize',()=>[$('bn'),$('pbn')].forEach(fit));
 function build(){
   $('prods').innerHTML=cur.L.map(o=>`<div class="prod"><label class="tog"><input type="checkbox" id="c-${o.id}" ${o.on?'checked':''}><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ral-ink)"><path d="m5 12 5 5 9-10"/></svg></span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span></label>${o.fix?'<span></span>':`<span class="qty ${o.on?'':'off'}" id="q-${o.id}"><button type="button" data-k="${o.id}" data-d="-1" aria-label="Moins">−</button><output id="o-${o.id}">${o.q}<small>${esc(unit(o))}</small></output><button type="button" data-k="${o.id}" data-d="1" aria-label="Plus">+</button></span>`}</div>`).join('');
   cur.L.forEach(o=>$('c-'+o.id).addEventListener('change',e=>{o.on=e.target.checked?1:0;if(!o.on&&shown)toast('Dans la démo, l\'image reste la même. Le vrai produit la met à jour.');const q=$('q-'+o.id);if(q)q.classList.toggle('off',!o.on);calc()}));
   $('rals').innerHTML=cur.rals.map((r,i)=>`<button type="button" class="sw" data-i="${i}" aria-pressed="${i===ral}"><i style="background:${r[2]}"></i>${esc(r[0])}<br>${/^\d/.test(r[1])?'RAL ':''}${esc(r[1])}</button>`).join('');
-  $('bn').textContent=$('pbn').textContent=cur.n;$('mono').textContent=$('pmono').textContent=cur.n[0];$('bm').textContent=cur.m;
+  $('bn').textContent=$('pbn').textContent=cur.n;[$('bn'),$('pbn')].forEach(fit);$('mono').textContent=$('pmono').textContent=cur.n[0];$('bm').textContent=cur.m;
   ['iB','pB'].forEach(x=>$(x).src=cur.b);['iA','pA'].forEach(x=>$(x).src=cur.a);
-  stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').textContent=`Ma photo et mes coordonnées sont transmises à ${cap(cur.n)}, responsable du traitement, pour me rappeler et établir un devis. Elles sont effacées sous 6 mois sans suite donnée. Pour exercer vos droits, contactez l\'artisan.`;paintRal();calc();
+  stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').textContent=`Ma photo et mes coordonnées sont transmises à ${nm(1)}, responsable du traitement, pour me rappeler et établir un devis. Elles sont effacées sous 6 mois sans suite donnée. Pour exercer vos droits, contactez l\'artisan.`;paintRal();calc();
 }
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
 $('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();art();if(ral)toast('Dans la démo, seul le premier coloris a son rendu. Le vrai produit génère chaque coloris.')});
@@ -324,7 +327,7 @@ $('go').addEventListener('click',()=>{
 });
 $('file').addEventListener('change',e=>{if(e.target.files[0])toast("Dans la démo, on garde la maison d'exemple. Le vrai produit utilise votre photo.")});
 $('f').addEventListener('submit',e=>{e.preventDefault();lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
-  $('ask').classList.add('sent');$('okt').textContent=`${cap(cur.n)} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevrez un SMS récapitulatif.`;art();{const y=document.querySelector('.price').getBoundingClientRect().top+scrollY-(innerWidth<980?$('app').querySelector('.left').offsetHeight+16:0);if(innerWidth<980)scrollTo({top:y,behavior:reduce?'auto':'smooth'});else $('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}});
+  $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevrez un SMS récapitulatif.`;art();{const y=document.querySelector('.price').getBoundingClientRect().top+scrollY-(innerWidth<980?$('app').querySelector('.left').offsetHeight+16:0);if(innerWidth<980)scrollTo({top:y,behavior:reduce?'auto':'smooth'});else $('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}});
 function art(){
   const s=cur.L.filter(o=>o.on),r=cur.rals[ral],mid=o=>Math.round((o.lo+o.hi)/2*o.q/10)*10;
   const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);
@@ -339,11 +342,11 @@ function art(){
 const openPro=()=>{$('pro').classList.add('open');$('pro').scrollTop=0};
 $('openPro').addEventListener('click',openPro);$('seePro').addEventListener('click',openPro);
 $('closePro').addEventListener('click',()=>$('pro').classList.remove('open'));
-$('share').addEventListener('click',async()=>{const t=`Regarde, notre maison avec les travaux qu'on envisage. Simulation faite avec ${cap(cur.n)}.`;try{if(navigator.share){await navigator.share({title:cap(cur.n),text:t});return}}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
+$('share').addEventListener('click',async()=>{const t=`Regarde, notre maison avec les travaux qu'on envisage. Simulation faite avec ${nm(1)}.`;try{if(navigator.share){await navigator.share({title:nm(),text:t});return}}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
 $('call').addEventListener('click',()=>toast('Appel de '+lead.nom+' au '+lead.tel));
 $('dv').addEventListener('click',()=>toast('Visite proposée à '+lead.nom+' (simulation)'));
 function reset(){ral=0;shown=false;stage.classList.remove('on');setCut(100);$('st1').hidden=false;$('st2').hidden=true;$('ask').classList.remove('sent');app.classList.remove('started');build();scrollTo(0,0)}
-function perso(){$('pn').value=cap(cur.n);$('pm').value=cur.m;$('prices').innerHTML=cur.L.map(o=>`<div class="pr"><span style="text-align:left;color:var(--ink)">${esc(o.t)}${o.u?` <small style="color:var(--ink2)">(par ${esc(o.u[0])})</small>`:''}</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="lo" value="${o.lo}" aria-label="${esc(o.t)}, prix bas"><span>à</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="hi" value="${o.hi}" aria-label="${esc(o.t)}, prix haut"></div>`).join('')}
+function perso(){$('pn').value=cur.n===DEF?'':cap(cur.n);$('pn').placeholder='Nom de votre entreprise';$('pm').value=cur.m;$('prices').innerHTML=cur.L.map(o=>`<div class="pr"><span style="text-align:left;color:var(--ink)">${esc(o.t)}${o.u?` <small style="color:var(--ink2)">(par ${esc(o.u[0])})</small>`:''}</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="lo" value="${o.lo}" aria-label="${esc(o.t)}, prix bas"><span>à</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="hi" value="${o.hi}" aria-label="${esc(o.t)}, prix haut"></div>`).join('')}
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x===b));cur=A[+b.dataset.i];reset();perso();toast('Métier : '+b.textContent.toLowerCase())});
 $('pn').addEventListener('input',e=>{const v=e.target.value.trim();cur.n=(v||'Votre entreprise').toUpperCase();build()});
 $('pm').addEventListener('input',e=>{cur.m=e.target.value.trim()||' ';build()});
