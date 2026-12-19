@@ -299,7 +299,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 function setCut(v){stage.style.setProperty('--cut',v+'%')}
 function unit(o){return o.u?(o.q>1?o.u[1]:o.u[0]):''}
 function paintRal(){const r=cur.rals[ral];root.style.setProperty('--ral',r[2]);root.style.setProperty('--ral-ink',r[3]);$('chip').textContent=/^\d/.test(r[1])?'RAL '+r[1]:r[1]}
-const fit=e=>{e.style.fontSize=e.style.letterSpacing='';let f=22;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>14){f--;e.style.fontSize=f+'px'}};
+const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing='';let f=22;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>12){f--;e.style.fontSize=f+'px'}};
 addEventListener('resize',()=>[$('bn'),$('pbn')].forEach(fit));
 function build(){
   $('prods').innerHTML=cur.L.map(o=>`<div class="prod"><label class="tog"><input type="checkbox" id="c-${o.id}" ${o.on?'checked':''}><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ral-ink)"><path d="m5 12 5 5 9-10"/></svg></span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span></label>${o.fix?'<span></span>':`<span class="qty ${o.on?'':'off'}" id="q-${o.id}"><button type="button" data-k="${o.id}" data-d="-1" aria-label="Moins">−</button><output id="o-${o.id}">${o.q}<small>${esc(unit(o))}</small></output><button type="button" data-k="${o.id}" data-d="1" aria-label="Plus">+</button></span>`}</div>`).join('');
@@ -339,7 +339,7 @@ function art(){
   $('tl').innerHTML=[['','SMS récapitulatif au client','Prêt à partir'],['d','Rappel ajouté à votre agenda',lead.cr],['','Relance si le devis n’est pas signé','J+3 après le devis, SMS'],['','Deuxième relance','J+7 après le devis, e-mail'],['','Demande d’avis Google','Fin de chantier']].map(([k,t,d])=>`<li class="${k}">${k?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}<span>${t}</span><small>${esc(d)}</small></li>`).join('');
 }
 
-const openPro=()=>{$('pro').classList.add('open');$('pro').scrollTop=0};
+const openPro=()=>{$('pro').classList.add('open');$('pro').scrollTop=0;requestAnimationFrame(()=>fit($('pbn')))};
 $('openPro').addEventListener('click',openPro);$('seePro').addEventListener('click',openPro);
 $('closePro').addEventListener('click',()=>$('pro').classList.remove('open'));
 $('share').addEventListener('click',async()=>{const t=`Regarde, notre maison avec les travaux qu'on envisage. Simulation faite avec ${nm(1)}.`;try{if(navigator.share){await navigator.share({title:nm(),text:t});return}}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
@@ -352,7 +352,7 @@ $('pn').addEventListener('input',e=>{const v=e.target.value.trim();cur.n=(v||'Vo
 $('pm').addEventListener('input',e=>{cur.m=e.target.value.trim()||' ';build()});
 $('prices').addEventListener('input',e=>{const i=e.target.closest('input');if(!i)return;const o=cur.L.find(x=>x.id===i.dataset.k);const v=Math.max(0,parseInt(i.value,10)||0);o[i.dataset.f]=v;if(o.hi<o.lo&&i.dataset.f==='lo')o.hi=o.lo;calc()});
 $('goPerso').addEventListener('click',()=>$('perso').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
-$('tryit').addEventListener('click',()=>{$('pro').classList.remove('open');reset();toast('Voici votre simulateur, à votre nom et à vos prix')});
+$('tryit').addEventListener('click',()=>{$('pro').classList.remove('open');reset();fit($('bn'));toast('Voici votre simulateur, à votre nom et à vos prix')});
 {const pn=document.querySelector('.panel');pn.addEventListener('scroll',()=>pn.classList.toggle('scrolled',pn.scrollTop>4),{passive:true})}
 build();perso();setCut(100);
 }
