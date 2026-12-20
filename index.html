@@ -92,6 +92,10 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
 .consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--ink);flex:none}
 .done{display:none;padding:8px 0}
 .sent .done{display:block}.sent .formwrap{display:none}
+.sent .ck{animation:pop .55s var(--spring) both}.sent .ck path{stroke-dasharray:24;stroke-dashoffset:24;animation:drawck .45s .25s ease-out forwards}
+.sent .done h2,.sent .done p{animation:rise .5s .3s var(--ease) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes drawck{to{stroke-dashoffset:0}}@keyframes rise{from{transform:translateY(12px);opacity:0}}
+#tot.bump{animation:bump .4s var(--ease);transform-origin:left center}@keyframes bump{40%{transform:scale(1.04)}}
 .done .ck{width:64px;height:64px;border-radius:50%;background:var(--ral);color:var(--ral-ink);display:grid;place-items:center;margin:0 0 12px;width:40px;height:40px}
 .done p{color:var(--ink2);margin:8px auto 0;max-width:22em}
 @media(min-width:980px){
@@ -316,7 +320,11 @@ function build(){
 }
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans la démo, l\'image reste la même. Le vrai produit la redessine en un clic.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
 $('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();art();if(ral)toast('Dans la démo, seul le premier coloris a son rendu. Le vrai produit génère chaque coloris.')});
-function calc(){const s=cur.L.filter(o=>o.on);const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);$('tot').textContent=s.length?rng(lo,hi):'Choisissez un élément';art()}
+let pLo=0,pHi=0,tRaf=0;function calc(){const s=cur.L.filter(o=>o.on);const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);const T=$('tot');cancelAnimationFrame(tRaf);
+ if(!s.length){T.textContent='Choisissez un élément';pLo=pHi=0;art();return}
+ const a0=pLo,b0=pHi;pLo=lo;pHi=hi;
+ if(reduce||!a0){T.textContent=rng(lo,hi)}else{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-(1-k)**3;T.textContent=rng(Math.round((a0+(lo-a0)*e)/10)*10,Math.round((b0+(hi-b0)*e)/10)*10);if(k<1)tRaf=requestAnimationFrame(st);else T.textContent=rng(lo,hi)};tRaf=requestAnimationFrame(st);T.classList.remove('bump');void T.offsetWidth;T.classList.add('bump')}
+ art()}
 let drag=false;const mv=e=>{const r=stage.getBoundingClientRect();setCut(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)))};
 stage.addEventListener('pointerdown',e=>{if(!shown||e.target.closest('button'))return;drag=true;stage.setPointerCapture(e.pointerId);mv(e)});
 stage.addEventListener('pointermove',e=>{if(drag)mv(e)});
