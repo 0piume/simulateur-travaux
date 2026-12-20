@@ -1,0 +1,4 @@
+#!/bin/bash
+cd "$(git rev-parse --show-toplevel)"
+curl -s -o /dev/null http://localhost:8811/ || { setsid python3 -m http.server 8811 >/dev/null 2>&1 & sleep 1; }
+node outils/verifier.js http://localhost:8811/ > /tmp/verif.log; r=$?; grep -v '^OK' /tmp/verif.log; exit $r
