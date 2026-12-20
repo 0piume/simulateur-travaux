@@ -104,6 +104,7 @@ tr.tt td{font:800 20px "Archivo",sans-serif;font-stretch:82%;border-top:2px soli
 .bub.mail b{display:block;margin-bottom:4px}
 .to{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
 .msg.off .bub{opacity:.45}
+.why{font-size:14px;color:var(--ink);margin-top:8px}
 /* chiffres */
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .kpi{background:var(--white);border-radius:16px;padding:16px}
@@ -195,7 +196,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
 
   <section id="auto" hidden>
     <h1>Messages automatiques</h1>
-    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Tout part tout seul, à votre nom.</b> Vous n'avez rien à écrire. Chaque envoi peut être coupé, et on adapte les textes à votre façon de parler.</span></div>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ces messages s'envoient sans vous.</b> Vous n'avez rien à écrire ni à penser. Par exemple, si un client n'a pas répondu à votre devis, il reçoit 3 jours après un SMS signé de votre entreprise qui le lui rappelle. Chaque envoi peut être coupé, et on adapte les textes à votre façon de parler.</span></div>
     <div class="msgs" id="msgs"></div>
   </section>
 
@@ -222,15 +223,15 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
 
   <section id="perso" hidden>
     <h1>Votre simulateur, à votre image</h1>
-    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>On s'occupe de tout.</b> Vous nous envoyez votre logo et vos tarifs, ou on les reprend sur votre site. Vos clients ne voient que votre marque.</span></div>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>On s'occupe de tout.</b> Vous n'avez rien à régler vous-même. Vous nous envoyez votre logo, vos couleurs et vos tarifs, ou on les reprend sur votre site. Vos clients ne voient que votre marque.</span></div>
     <div class="grid2">
       <div class="panel">
-        <h2>Votre logo et vos couleurs</h2>
-        <p class="sub" style="margin-top:6px">Trois exemples de la même page, habillée pour trois entreprises.</p>
+        <h2>Votre logo, vos couleurs, votre police</h2>
+        <p class="sub" style="margin-top:6px">La même page, habillée pour trois entreprises : chacune a son logo, ses couleurs et sa police d'écriture, comme sur son site.</p>
         <div class="looks" aria-hidden="true">
-          <div class="look"><div class="h"><i class="m" style="background:#23483d">D</i><b>DUVAL</b></div><div class="p"></div><div class="c" style="background:#23483d">Être rappelé</div></div>
+          <div class="look"><div class="h"><i class="m" style="background:#23483d;font-family:Georgia,serif">D</i><b style="font-family:Georgia,serif;letter-spacing:.06em">DUVAL</b></div><div class="p"></div><div class="c" style="background:#23483d;font-family:Georgia,serif">Être rappelé</div></div>
           <div class="look"><div class="h"><i class="m" style="background:#7a2e22">M</i><b>MARTIN</b></div><div class="p"></div><div class="c" style="background:#7a2e22">Être rappelé</div></div>
-          <div class="look"><div class="h"><i class="m" style="background:#2c4a6e">L</i><b>LEROY</b></div><div class="p"></div><div class="c" style="background:#2c4a6e">Être rappelé</div></div>
+          <div class="look"><div class="h"><i class="m" style="background:#2c4a6e;font-family:'Instrument Sans';font-weight:600">L</i><b style="font-family:'Instrument Sans';font-weight:600;font-stretch:100%;letter-spacing:0">Leroy</b></div><div class="p"></div><div class="c" style="background:#2c4a6e;border-radius:20px">Être rappelé</div></div>
         </div>
         <ul class="feat" style="margin-top:12px">
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><span><b>Vos produits et vos coloris</b><small>Volets, portails, fenêtres, toitures… avec vos gammes et vos teintes RAL.</small></span></li>
@@ -239,13 +240,14 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
         </ul>
       </div>
       <div class="panel">
-        <h2>Essayez avec votre nom</h2>
-        <p class="sub" style="margin-top:6px">Tapez le nom de votre entreprise et ajustez quelques prix. Le simulateur côté client se met à jour.</p>
-        <div class="try">
-          <label class="f">Nom de l'entreprise<input id="pn" maxlength="24" autocomplete="organization" placeholder="Nom de votre entreprise"></label>
-        </div>
-        <div class="prices" id="prices"></div>
-        <a class="btn dark" href="../" id="seeMine" style="margin-top:14px;text-decoration:none">Voir mon simulateur</a>
+        <h2>Ce que vous nous envoyez</h2>
+        <p class="sub" style="margin-top:6px">Par simple mail, ou le lien de votre site : on reprend tout ce qui y est déjà.</p>
+        <ul class="feat" style="margin-top:8px">
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><span><b>Votre logo</b><small>Une photo ou un fichier suffit.</small></span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg><span><b>Vos couleurs et votre police</b><small>Celles de votre site ou de votre camion. On les reprend à l'identique.</small></span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span><b>Vos produits et vos prix</b><small>Une liste, un catalogue ou un ancien devis.</small></span></li>
+        </ul>
+        <p class="sub" style="margin-top:12px"><b style="color:var(--ink)">Votre simulateur est prêt en 48 heures.</b> Ensuite, un nouveau produit, un prix qui change, une couleur à revoir : vous nous écrivez, c'est fait sous 24 heures, sans frais en plus.</p>
       </div>
     </div>
   </section>
@@ -326,8 +328,8 @@ function hist(l){const N=nm();const steps=[
   [`SMS récapitulatif à ${l.nom.split(' ')[0]}`,l.when],
   ['Rappel dans votre agenda (invitation par e-mail)',l.cr],
   ['Devis envoyé en PDF',l.stage>=2?'Lundi':'Quand vous l’envoyez'],
-  ['Relance si le devis n’est pas signé','3 jours après le devis, SMS'],
-  ['Deuxième relance','7 jours après le devis, e-mail'],
+  ['Relance : SMS au client pour lui rappeler le devis','3 jours après, s’il n’a pas signé'],
+  ['Deuxième rappel du devis, par e-mail','7 jours après, s’il n’a pas signé'],
   ['Demande d’avis Google','À la fin du chantier']];
   return steps.map((s,k)=>{const done=k<2||(k===2)||(k===3&&l.stage>=2)||(k===4&&l.stage>=3)||(l.stage>=4&&k<6);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(s[1])}</small></li>`}).join('')}
 function open(i){const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;$('sSt').className='st '+l.st[0];$('sSt').textContent=l.st[1];
@@ -344,23 +346,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');i
  ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))}
 // messages automatiques
 function msgs(){const l=L[0],f=l.nom.split(' ')[0],N=nm(),n1=nm(1);const M=[
- ['Alerte nouvelle demande','À vous, par SMS, tout de suite','me',`Nouvelle demande : ${l.nom}, ${l.cp}. ${what(l).replace(/^./,c=>c.toUpperCase())}. ${rng(l)}. Rappel ${l.cr.toLowerCase()}. Voir la demande : lien`],
- ['Récapitulatif au client','Au client, par SMS, tout de suite','sms',`Bonjour ${f}, votre projet est bien transmis à ${n1}, qui vous rappelle ${l.cr.toLowerCase()}. Revoir votre simulation : lien`],
- ['Première relance','Au client, par SMS, 3 jours après le devis s’il n’est pas signé','sms',`Bonjour ${f}, avez-vous pu regarder le devis de ${n1} ? Une question ? Répondez simplement à ce message.`],
- ['Deuxième relance','Au client, par e-mail, 7 jours après le devis','mail',`Bonjour ${f}, votre devis est toujours valable. Si vous voulez ajuster un élément ou un coloris, ${n1} peut repasser vous voir. Votre simulation est en pièce jointe.`,'Votre projet de volets et portail'],
- ['Demande d’avis Google','Au client, par SMS, à la fin du chantier','sms',`Bonjour ${f}, merci pour votre confiance. Si vous êtes satisfait, un avis Google aide beaucoup ${n1} : lien. Bonne journée !`]];
- $('msgs').innerHTML=M.map((m,i)=>`<article class="msg" data-i="${i}"><header><h3>${esc(m[0])}</h3><small>${esc(m[1])}</small><button class="sw" type="button" role="switch" aria-checked="true" aria-label="${esc(m[0])}, activé"></button></header><div class="to"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${m[2]!=='mail'?'<rect x="6" y="2" width="12" height="20" rx="3"/>':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'}</svg>${m[2]==='me'?'SMS reçu sur votre portable':m[2]==='sms'?'SMS envoyé à votre nom':'E-mail envoyé à votre nom'}</div><p class="bub ${m[2]}">${m[4]?'<b>'+esc(m[4])+'</b>':''}${esc(m[3])}</p></article>`).join('')}
+ ['Alerte nouvelle demande','À vous, par SMS, tout de suite','me','Pour rappeler le client tant qu’il est motivé.',`Nouvelle demande : ${l.nom}, ${l.cp}. ${what(l).replace(/^./,c=>c.toUpperCase())}. ${rng(l)}. Rappel ${l.cr.toLowerCase()}. Voir la demande : lien`],
+ ['Récapitulatif au client','Au client, par SMS, tout de suite','sms','Le client sait que sa demande est bien reçue, et par qui il sera appelé.',`Bonjour ${f}, votre projet est bien transmis à ${n1}, qui vous rappelle ${l.cr.toLowerCase()}. Revoir votre simulation : lien`],
+ ['Rappel du devis (relance)','Au client, par SMS, 3 jours après le devis s’il ne l’a pas signé','sms','Beaucoup de devis restent sans réponse par simple oubli. Ce SMS le remet sous les yeux du client.',`Bonjour ${f}, avez-vous pu regarder le devis de ${n1} ? Une question ? Répondez simplement à ce message.`],
+ ['Deuxième rappel du devis','Au client, par e-mail, 7 jours après le devis s’il ne l’a toujours pas signé','mail','Un dernier rappel, poli, avec sa simulation en pièce jointe.',`Bonjour ${f}, votre devis est toujours valable. Si vous voulez ajuster un élément ou un coloris, ${n1} peut repasser vous voir. Votre simulation est en pièce jointe.`,'Votre projet de volets et portail'],
+ ['Demande d’avis Google','Au client, par SMS, à la fin du chantier','sms','Plus vous avez d’avis Google, plus de nouveaux clients vous trouvent.',`Bonjour ${f}, merci pour votre confiance. Si vous êtes satisfait, un avis Google aide beaucoup ${n1} : lien. Bonne journée !`]];
+ $('msgs').innerHTML=M.map((m,i)=>`<article class="msg" data-i="${i}"><header><h3>${esc(m[0])}</h3><small>${esc(m[1])}</small><button class="sw" type="button" role="switch" aria-checked="true" aria-label="${esc(m[0])}, activé"></button></header><div class="to"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${m[2]!=='mail'?'<rect x="6" y="2" width="12" height="20" rx="3"/>':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'}</svg>${m[2]==='me'?'SMS reçu sur votre portable':m[2]==='sms'?'SMS envoyé à votre nom':'E-mail envoyé à votre nom'}</div><p class="bub ${m[2]}">${m[5]?'<b>'+esc(m[5])+'</b>':''}${esc(m[4])}</p><p class="why"><b>Pourquoi :</b> ${esc(m[3])}</p></article>`).join('')}
 $('msgs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.closest('.msg').classList.toggle('off',!on);toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')});
 // personnalisation
-function prices(){$('prices').innerHTML=`<div style="color:var(--ink2);font-size:13px">Vos prix posés TTC, par unité</div>`+P.map(o=>{const v=pr(o.id);return `<div class="pr"><span>${esc(o.t)}${o.u?` <small>(par ${o.u})</small>`:''}</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="lo" value="${v.lo}" aria-label="${esc(o.t)}, prix bas"><span>à</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="hi" value="${v.hi}" aria-label="${esc(o.t)}, prix haut"></div>`}).join('')}
-$('pn').value=name()===DEF?'':cap(name());
-$('pn').addEventListener('input',e=>{const v=e.target.value.trim();S.n=v?v.toUpperCase():DEF;save();head();msgs()});
-$('prices').addEventListener('input',e=>{const i=e.target.closest('input');if(!i)return;S.prices=S.prices||{};const o=S.prices[i.dataset.k]=S.prices[i.dataset.k]||{lo:pr(i.dataset.k).lo,hi:pr(i.dataset.k).hi};o[i.dataset.f]=Math.max(0,parseInt(i.value,10)||0);save();leads()});
 // onglets
 const tabs=[...document.querySelectorAll('.tabs button')];
 function go(t,push){$('toast').classList.remove('on');tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(push)history.replaceState(null,'','#'+t);scrollTo({top:0})}
 tabs.forEach(b=>b.addEventListener('click',()=>{go(b.dataset.t,1);b.scrollIntoView({inline:'nearest',block:'nearest'})}));
-head();leads();msgs();prices();
+head();leads();msgs();
 const h=location.hash.slice(1);if(tabs.some(b=>b.dataset.t===h))go(h);
 if(new URLSearchParams(location.search).has('d'))setTimeout(()=>open(0),400);
 }
