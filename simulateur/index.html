@@ -64,7 +64,7 @@ h2{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;f
 .tog input{position:absolute;opacity:0;pointer-events:none}
 .box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(19,41,75,.35);display:grid;place-items:center;transition:background .25s,border-color .25s}
 .box svg{opacity:0;transition:opacity .2s}
-.tog input:checked+.box{background:var(--ral);border-color:var(--ral)}
+.tog input:checked+.box{background:var(--ral);border-color:var(--ral)}.tog input:checked+.box,.cta.ral,.chip,.mono,.done .ck,.notif .ic{box-shadow:inset 0 0 0 1.5px rgba(19,41,75,.28)}.prod::before{box-shadow:0 0 0 1px rgba(19,41,75,.25)}
 .tog input:checked+.box svg{opacity:1}
 .tog input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}
 .tog b{display:block;font-weight:500}
@@ -288,7 +288,7 @@ const fmt=t=>{const d=t.replace(/\D/g,'');return d.length===10?d.replace(/(\d\d)
 const cap=s=>s.toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase());
 const DEF='VOTRE ENTREPRISE';let cur;const nm=mid=>cur.n===DEF?(mid?'votre entreprise':'Votre entreprise'):cap(cur.n);
 const A=[
- {n:'VOTRE ENTREPRISE',m:'Menuiserie et fermetures',b:'avant.jpg',a:'apres.jpg',focus:'64%',ib:[['Marc D., 78120','Portail et portillon','Devis envoyé','','apres.jpg','92%'],['Sophie R., 78730','Volets battants, 6 paires','Signé','s','apres.jpg','60%'],['Karim B., 91410','Motorisation de portail','Relancé','','avant.jpg','95%']],msg:['Repérage des ouvertures','Ajout des volets','Ajout du portail'],
+ {n:'VOTRE ENTREPRISE',m:'Menuiserie et fermetures',b:'avant.jpg',a:'apres.jpg',ar:{'#383e42':'apres.jpg','#f1f0ea':'apres-r1.jpg','#587f4b':'apres-r2.jpg','#637d96':'apres-r3.jpg'},focus:'64%',ib:[['Marc D., 78120','Portail et portillon','Devis envoyé','','apres.jpg','92%'],['Sophie R., 78730','Volets battants, 6 paires','Signé','s','apres.jpg','60%'],['Karim B., 91410','Motorisation de portail','Relancé','','avant.jpg','95%']],msg:['Repérage des ouvertures','Ajout des volets','Ajout du portail'],
   rals:[['Anthracite','7016','#383e42','#fff'],['Blanc pur','9016','#f1f0ea','#13294b'],['Vert réséda','6011','#587f4b','#fff'],['Bleu pigeon','5014','#637d96','#fff']],
   L:[{id:'vo',t:'Volets battants aluminium',s:'Panneau isolant, pentures noires',u:['paire','paires'],q:5,lo:900,hi:1400,on:1,c:1},
      {id:'po',t:'Portail aluminium',s:'Lames horizontales, 4 m',q:1,lo:3200,hi:4600,on:1,fix:1,c:1},
@@ -319,7 +319,7 @@ function build(){
   stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').textContent=`Ma photo et mes coordonnées sont transmises à ${nm(1)}, responsable du traitement, pour me rappeler et établir un devis. Elles sont effacées sous 6 mois sans suite donnée. Pour exercer vos droits, contactez l\'artisan.`;paintRal();calc();
 }
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans la démo, l\'image reste la même. Le vrai produit la redessine en un clic.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
-$('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();art();if(ral)toast('Dans la démo, seul le premier coloris a son rendu. Le vrai produit génère chaque coloris.')});
+$('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();const im=cur.ar&&cur.ar[cur.rals[ral][2]];['iA','pA'].forEach(x=>$(x).src=im||cur.a);art();if(ral&&!im)toast('Dans la démo, seul le premier coloris a son rendu. Le vrai produit génère chaque coloris.')});
 let pLo=0,pHi=0,tRaf=0;function calc(){const s=cur.L.filter(o=>o.on);const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);const T=$('tot');cancelAnimationFrame(tRaf);
  if(!s.length){T.textContent='Choisissez un élément';pLo=pHi=0;art();return}
  const a0=pLo,b0=pHi;pLo=lo;pHi=hi;

@@ -22,8 +22,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 h1{font:800 clamp(40px,8vw,76px)/.98 "Archivo",system-ui,sans-serif;font-stretch:80%;letter-spacing:-.015em;margin:0;max-width:14ch}
 .lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink2);max-width:38ch;margin:0}
 .card{background:var(--white);border-radius:22px;overflow:hidden;display:grid}
-.ba{position:relative;aspect-ratio:3/2;background:#ccc}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba{position:relative;aspect-ratio:1/1;background:#ccc}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%}
 .ba .af{clip-path:inset(0 0 0 50%)}
 .ba::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff}
 .tag{position:absolute;top:12px;padding:5px 10px;border-radius:99px;background:rgba(19,41,75,.6);color:#fff;font-size:13px;font-weight:600}
@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <h2 id="s1">Le simulateur avant/après</h2>
     <p>Vos clients prennent leur façade en photo, choisissent vos produits et vos coloris, et voient le résultat avec une fourchette de prix calculée sur vos tarifs.</p>
     <p>Vous recevez leur demande par SMS, avec la photo et un brouillon de devis. Les relances et la demande d'avis partent toutes seules, signées de votre entreprise.</p>
-    <p class="price"><b>Premier mois offert</b>, puis 69 € HT par mois, sans engagement. Ou 690 € HT pour un an, soit 2 mois gagnés.</p>
+    <p class="price"><b>Premier mois offert.</b> Ensuite, si vous continuez, 69 € HT par mois sans engagement, ou 690 € HT pour un an (2 mois gagnés). Sinon, tout s'arrête et vous ne payez rien.</p>
     <div class="btns">
       <a class="btn dark" href="simulateur/">Essayer la démo</a>
       <a class="btn" href="simulateur/tableau-de-bord/">Voir le tableau de bord</a>
@@ -86,8 +86,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 
 <section class="why" aria-label="Comment je travaille">
   <div><h3>À votre nom</h3><p>Votre logo, vos couleurs, vos produits et vos prix. Vos clients ne voient que votre entreprise.</p></div>
-  <div><h3>Prêt en 48 heures</h3><p>Je prépare tout. Il vous reste à coller un lien sur votre fiche Google, en 10 minutes, avec un guide pas à pas.</p></div>
-  <div><h3>Sans engagement</h3><p>Vous arrêtez quand vous voulez, par simple mail. Le premier mois est offert : rien à payer pour essayer.</p></div>
+  <div><h3>Prêt sous 48 heures</h3><p>Je prépare tout en 48 heures ouvrées après votre réponse. Il vous reste à coller un lien sur votre fiche Google, en 10 minutes, avec un guide pas à pas.</p></div>
+  <div><h3>Sans engagement</h3><p>Vous arrêtez quand vous voulez, par simple mail. Rien à payer pour essayer : à la fin du mois offert, c'est vous qui choisissez de continuer.</p></div>
 </section>
 
 <section class="next">

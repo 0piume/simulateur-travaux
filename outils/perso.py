@@ -23,7 +23,7 @@ def style(logo_url,pol=None):
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(f'{root}/{slug}/tableau-de-bord',exist_ok=True)
 c=open(f'{root}/simulateur/index.html',encoding='utf-8').read()
-for img in ['avant.jpg','apres.jpg','avant2.jpg','apres2.jpg']:
+for img in ['avant.jpg','apres.jpg','apres-r1.jpg','apres-r2.jpg','apres-r3.jpg','avant2.jpg','apres2.jpg']:
     c=re.sub(r"(['\"(])"+re.escape(img),r"\1../simulateur/"+img,c)
 c=re.sub(r"\{n:'VOTRE ENTREPRISE',m:'[^']*'",lambda m_:f"{{n:{nom!r},m:{acc!r}",c)
 c=c.replace('<b id="bn">VOTRE ENTREPRISE</b>',f'<b id="bn">{nom}</b>').replace('<small id="bm">Menuiserie et fermetures</small>',f'<small id="bm">{acc}</small>')
