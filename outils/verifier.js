@@ -11,7 +11,7 @@ const INTERDIT=[/claude\.ai/i,/un mois offert/i,/5 entreprises/i,/lorem/i,/undef
 let ko=0;const ok=(c,m)=>{console.log((c?'OK   ':'ÉCHEC ')+m);if(!c)ko++};
 
 async function page(b,w,url,fn,nomAttendu=true){
-  const c=await b.newContext({viewport:{width:w,height:800},hasTouch:true,permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();
+  const pc=w>=1000;const c=await b.newContext({viewport:{width:w,height:pc?768:800},hasTouch:!pc,permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();
   const err=[];p.on('pageerror',e=>err.push('JS: '+e.message));p.on('dialog',d=>{err.push('fenêtre: '+d.message());d.dismiss()});
   p.on('request',r=>{const u=new URL(r.url());if(/^https?:/.test(u.protocol)&&u.host!==host)err.push('appel extérieur: '+u.host)});
   p.on('response',r=>{if(r.status()>=400)err.push(r.status()+' '+r.url())});
@@ -31,7 +31,7 @@ async function visible(p,sel,nom,minH=40){const e=await p.$(sel);const r=e&&awai
   ok(!!r&&r.height>=minH&&r.y>=0,`${nom} visible et assez grand (${r?Math.round(r.height):0}px)`)}
 
 (async()=>{const b=await chromium.launch();
-for(const w of [360,390]){
+for(const w of [360,390,1366]){ // téléphone et ordinateur
   // 1. Simulateur client
   await page(b,w,base,async p=>{
     await p.click('#go');await p.waitForTimeout(4300);

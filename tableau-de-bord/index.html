@@ -169,7 +169,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
   .msgs{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
-</style>
+.pc{display:none}@media (hover:hover) and (pointer:fine){.mob{display:none}.pc{display:inline}p.pc,div.pc{display:block}}</style>
 </head>
 <body>
 <header class="top">
@@ -191,7 +191,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
   <p class="free"><b>Gratuit jusqu'à votre première demande.</b> Une demande, c'est un particulier qui laisse son nom et son numéro dans votre simulateur pour être rappelé. Ensuite 69 € HT par mois, sans engagement, et la première facture arrive un mois après cette demande.</p>
   <section id="demandes">
     <h1>Vos demandes</h1>
-    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ceci est un exemple de votre tableau de bord</b>, avec des demandes fictives. Chaque client qui utilise votre simulateur arrive ici, et vous recevez aussi un SMS. Touchez une demande pour l'ouvrir.</span></div>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ceci est un exemple de votre tableau de bord</b>, avec des demandes fictives. Chaque client qui utilise votre simulateur arrive ici, et vous recevez aussi un SMS. <span class="mob">Touchez</span><span class="pc">Cliquez sur</span> une demande pour l'ouvrir.</span></div>
     <ul class="leads" id="leads"></ul>
     <p class="foot">Vous changez le statut d'une demande d'un geste : devis envoyé, signé, chantier fini. Le rappel de devis et la demande d'avis partent selon ce statut, jamais sans vous.</p>
   </section>

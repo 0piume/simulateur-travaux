@@ -36,7 +36,7 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;bord
 .help{margin-top:20px;background:var(--ink);color:#fff;border-radius:20px;padding:20px 18px}
 .help h2{color:#fff}
 .preview{margin-top:12px;border:1px dashed rgba(29,31,33,.3);border-radius:12px;padding:16px;text-align:center}
-</style>
+.pc{display:none}@media (hover:hover) and (pointer:fine){.mob{display:none}.pc{display:inline}p.pc,div.pc{display:block}}</style>
 </head>
 <body>
 <main>
@@ -48,12 +48,13 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;bord
 <section class="step">
 <p style="margin:0 0 6px">Votre lien, à copier. C'est l'adresse de votre simulateur, celle que vos clients ouvriront :</p>
 <div class="copy"><code id="lien">{{LIEN}}</code><button type="button" data-c="lien">Copier</button></div>
-<p style="margin:10px 0 0;font-size:15px">Les boutons « Copier » de cette page mettent le texte en mémoire. Il suffit ensuite d'appuyer longuement dans une case et de choisir <span class="ui">Coller</span>.</p>
+<p style="margin:10px 0 0;font-size:15px">Les boutons « Copier » de cette page mettent le texte en mémoire. Il suffit ensuite <span class="mob">d'appuyer longuement dans une case et de choisir <span class="ui">Coller</span></span><span class="pc">de cliquer dans une case, puis clic droit et <span class="ui">Coller</span> (ou les touches Ctrl et V)</span>.</p>
 </section>
 
 <section class="step" id="google">
 <div class="head"><span class="num">1</span><div><h2>Votre fiche Google</h2><span class="dur">3 minutes</span></div></div>
 <p style="margin:6px 0 0">C'est l'étape la plus utile : vos clients vous cherchent sur Google. Un bouton apparaîtra sur votre fiche, et ils feront leur simulation directement depuis Google.</p>
+<p class="note pc"><b>Vous êtes sur ordinateur ?</b> Connecté au compte Google qui gère votre fiche, cherchez le nom de votre entreprise sur Google. Cliquez sur <span class="ui">Modifier le profil</span>, puis dans l'onglet <span class="ui">Infos</span>, descendez jusqu'à <span class="ui">Liens de rendez-vous</span>, cliquez sur le crayon, collez votre lien et <span class="ui">Appliquer</span>. Sinon, faites-le depuis votre téléphone :</p>
 <ol class="do">
 <li><span>Sur votre téléphone, ouvrez l'application <b>Google Maps</b>, connecté au compte Google qui gère votre fiche d'entreprise.</span></li>
 <li><span>Touchez votre photo de profil en haut à droite, puis <span class="ui">Votre fiche d'établissement</span> (ou cherchez simplement le nom de votre entreprise).</span></li>
