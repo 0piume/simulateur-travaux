@@ -260,7 +260,7 @@ tr:last-child td{border:0;font-weight:600}
       </div>
       <div class="lab" style="margin-top:18px">Vos prix posés TTC, par unité</div>
       <div class="prices" id="prices"></div>
-      <div class="pfoot"><p class="sub">Ensuite, un lien à mettre sur votre site et votre fiche Google, et un QR code sur vos devis et votre camion.</p><button class="cta ral" id="tryit" type="button">Voir mon simulateur</button></div>
+      <div class="pfoot"><p class="sub">Ensuite, 3 réglages une seule fois : vos appels manqués et vos mails envoient votre lien tout seuls, et un QR code va sur vos devis et votre camion.</p><button class="cta ral" id="tryit" type="button">Voir mon simulateur</button></div>
     </section>
     <div class="pgrid">
       <div>
@@ -355,7 +355,7 @@ function art(){
   $('aN').textContent=lead.nom;
   $('aD').innerHTML=[['Téléphone',lead.tel],['Chantier',lead.cp],['Rappel',lead.cr.replace(/^./,c=>c.toUpperCase())],['E-mail',lead.mail||'Non donné'],['Coloris',r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase())],['Estimation',s.length?rng(lo,hi):'–']].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   {const lh=o=>Math.round(mid(o)/1.1/10)*10,ht=s.reduce((a,o)=>a+lh(o),0),tv=Math.round(ht*.1),tt=ht+tv;$('aT').innerHTML=s.map(o=>`<tr><td>${esc(o.t)}${o.fix?'':`<span style="white-space:nowrap"> × ${o.q} ${esc(unit(o))}</span>`}${o.c?`<br><small style="color:var(--ink2)">${esc(r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase()))}</small>`:''}</td><td>${eur(lh(o))}</td></tr>`).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr><td>Total TTC</td><td>${eur(tt)}</td></tr>`;}
-  $('tl').innerHTML=[['','SMS récapitulatif au client','Prêt à partir'],['d','Rappel ajouté à votre agenda',lead.cr],['','Relance si le devis n’est pas signé','J+3 après le devis, SMS'],['','Deuxième relance','J+7 après le devis, e-mail'],['','Demande d’avis Google','Fin de chantier']].map(([k,t,d])=>`<li class="${k}">${k?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}<span>${t}</span><small>${esc(d)}</small></li>`).join('');
+  $('tl').innerHTML=[['','SMS récapitulatif au client','Prêt à partir'],['d','Rappel ajouté à votre agenda',lead.cr],['','Relance du projet au client','10 jours après, SMS'],['','Deuxième relance','J+7 après le devis, e-mail'],['','Demande d’avis Google','Fin de chantier']].map(([k,t,d])=>`<li class="${k}">${k?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}<span>${t}</span><small>${esc(d)}</small></li>`).join('');
 }
 
 const openPro=()=>{$('pro').classList.add('open');$('pro').scrollTop=0;requestAnimationFrame(()=>fit($('pbn')))};
