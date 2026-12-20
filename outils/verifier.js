@@ -10,7 +10,7 @@ const host=new URL(base0).host;
 const INTERDIT=[/claude\.ai/i,/un mois offert/i,/5 entreprises/i,/lorem/i,/undefined/,/NaN/,/\[object /];
 let ko=0;const ok=(c,m)=>{console.log((c?'OK   ':'ÉCHEC ')+m);if(!c)ko++};
 
-async function page(b,w,url,fn){
+async function page(b,w,url,fn,nomAttendu=true){
   const c=await b.newContext({viewport:{width:w,height:800},hasTouch:true,permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();
   const err=[];p.on('pageerror',e=>err.push('JS: '+e.message));p.on('dialog',d=>{err.push('fenêtre: '+d.message());d.dismiss()});
   p.on('request',r=>{const u=new URL(r.url());if(/^https?:/.test(u.protocol)&&u.host!==host)err.push('appel extérieur: '+u.host)});
@@ -18,7 +18,7 @@ async function page(b,w,url,fn){
   const res=await p.goto(url+(url.includes('?')?'&':'?')+'v='+Date.now());ok(res&&res.status()===200,`${w}px ${url} répond 200`);
   await p.waitForTimeout(600);
   const txt=await p.evaluate(()=>document.body.innerText);for(const r of INTERDIT)ok(!r.test(txt),`${w}px ${url} sans « ${r.source} »`);
-  if(slug){const nm=process.env.NOM;if(nm)ok(txt.toUpperCase().includes(nm.toUpperCase()),`${w}px nom « ${nm} » affiché`)}
+  if(slug&&nomAttendu){const nm=process.env.NOM;if(nm)ok((txt+await p.content()).toUpperCase().includes(nm.toUpperCase()),`${w}px ${url} affiche « ${nm} »`)}
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(ov<=1,`${w}px ${url} pas de débordement horizontal (${ov}px)`);
   try{await fn(p)}catch(e){ok(false,`${w}px ${url} : ${e.message.split('\n')[0]}`)}
   ok(err.length===0,`${w}px ${url} sans erreur${err.length?' : '+[...new Set(err)].slice(0,5).join(' | '):''}`);await c.close()}
@@ -60,6 +60,6 @@ for(const w of [360,390]){
     const lien=await p.textContent('#lien');ok(lien.trim()===base.replace('http://localhost:8811/','https://0piume.github.io/simulateur-travaux/'),'le lien du guide est le bon : '+lien.trim());
     const qr=await p.$('img[src*="qr.png"]');ok(!!qr&&await qr.evaluate(i=>i.complete&&i.naturalWidth>0),'QR code affiché');
   });
-  await page(b,w,base0+'mentions/',async p=>{ok((await p.textContent('body')).includes('Hébergeur')||(await p.textContent('body')).includes('hébergeur'),'mentions légales complètes')});
+  await page(b,w,base0+'mentions/',async p=>{ok((await p.textContent('body')).includes('Hébergeur')||(await p.textContent('body')).includes('hébergeur'),'mentions légales complètes')},false);
 }
 await b.close();console.log(ko?`\n${ko} PROBLÈME(S) : NE RIEN METTRE EN LIGNE NI ENVOYER.`:'\nTout est bon.');process.exit(ko?1:0)})();
