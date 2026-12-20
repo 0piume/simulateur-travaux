@@ -18,14 +18,14 @@ def style(logo_url):
     if A.police:
         fam=A.police.strip();head+=f'<link href="https://fonts.googleapis.com/css2?family={fam.replace(" ","+")}:wght@400;600;700&display=swap" rel="stylesheet">'
         css.append(f'h1,h2,h3,.brand b,.mono,.price strong,.num{{font-family:"{fam}",system-ui,sans-serif!important;font-stretch:100%!important}}')
-    if logo_url:css.append(f'.mono{{background:#fff url({logo_url}) center/82% no-repeat!important;color:transparent!important;border:1px solid rgba(29,31,33,.12)}}')
+    if logo_url:css.append(f'.mono{{background:#fff url({logo_url}) center/contain no-repeat!important;color:transparent!important}}')
     return head+(f'<style>{"".join(css)}</style>' if css else '')
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(f'{root}/{slug}/tableau-de-bord',exist_ok=True)
 c=open(f'{root}/index.html',encoding='utf-8').read()
 for img in ['avant.jpg','apres.jpg','avant2.jpg','apres2.jpg']:
     c=re.sub(r"(['\"(])"+re.escape(img),r"\1../"+img,c)
-c=c.replace("{n:'VOTRE ENTREPRISE',m:'Menuiserie et fermetures'",f"{{n:{nom!r},m:{acc!r}")
+c=re.sub(r"\{n:'VOTRE ENTREPRISE',m:'[^']*'",lambda m_:f"{{n:{nom!r},m:{acc!r}",c)
 c=c.replace('<b id="bn">VOTRE ENTREPRISE</b>',f'<b id="bn">{nom}</b>').replace('<small id="bm">Menuiserie et fermetures</small>',f'<small id="bm">{acc}</small>')
 c=c.replace('<i class="mono" id="mono">V</i>',f'<i class="mono" id="mono">{nom[0]}</i>').replace('<title>Votre entreprise ·',f'<title>{nom.title()} ·')
 logo=None
