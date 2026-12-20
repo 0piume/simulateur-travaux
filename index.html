@@ -128,7 +128,8 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
 .pfoot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:18px}
 .pfoot .sub{max-width:34em;margin:0}
 .pfoot .cta{width:auto;padding:0 22px;min-height:50px;font-size:16px}
-.ptop .gbtn{background:transparent;border:1px solid rgba(29,31,33,.2);color:var(--ink);width:40px;height:40px}
+.ptop{position:sticky;top:0;z-index:5;background:var(--stone);margin:0 -20px;padding:10px 20px}
+.ptop .gbtn.close{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(29,31,33,.25)}
 .ptop .brand small{color:var(--ink2);opacity:1}
 .notif{margin-top:22px;background:var(--white);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;box-shadow:0 12px 32px rgba(29,31,33,.1)}
 .pro.open .notif{animation:drop .7s .25s var(--spring) both}
@@ -149,9 +150,11 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
 .ba{position:relative;aspect-ratio:1248/831;border-radius:8px;overflow:hidden;margin-top:14px}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.62) sepia(.08) contrast(1.06)}
 .ba span{position:absolute;top:10px;z-index:2;padding:4px 9px;border-radius:99px;background:rgba(20,20,20,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:500}
-.ba .after{clip-path:inset(0 0 0 50%)}
-.ba::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.8);z-index:1}
-.ba .knob{z-index:2;pointer-events:none}
+.ba{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ba img{pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 var(--c,50%))}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--c,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.8);z-index:1}
+.ba .knob{z-index:2;pointer-events:none;left:var(--c,50%)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:16px 0 0;font-size:15px}
 dt{color:var(--ink2)}dd{margin:0;font-weight:500}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
@@ -178,7 +181,7 @@ tr:last-child td{border:0;font-weight:600}
 .toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:20;background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;font-size:15px;transition:transform .45s var(--spring);width:max-content;max-width:calc(100% - 32px)}
 .toast{opacity:0;visibility:hidden}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-@media(min-width:980px){.pwrap{max-width:none;margin:0;padding:22px 44px 40px 28px}.ptop{padding-right:0}}
+@media(min-width:980px){.pwrap{max-width:none;margin:0;padding:22px 44px 40px 28px}.ptop{margin:0 -44px 0 -28px;padding:12px 44px 12px 28px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style>
 </head>
@@ -237,7 +240,7 @@ tr:last-child td{border:0;font-weight:600}
 
 <section class="pro" id="pro" aria-label="Espace artisan">
   <div class="pwrap">
-    <div class="ptop"><div class="brand mk"><i class="mono" id="pmono">V</i><span><b id="pbn">VOTRE ENTREPRISE</b><small>Espace artisan</small></span></div><span class="acts2"><button class="pill" id="goPerso" type="button">Personnaliser</button><button class="gbtn" id="closePro" type="button" aria-label="Revenir au simulateur"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
+    <div class="ptop"><div class="brand mk"><i class="mono" id="pmono">V</i><span><b id="pbn">VOTRE ENTREPRISE</b><small>Espace artisan</small></span></div><span class="acts2"><button class="pill" id="goPerso" type="button">Personnaliser</button><button class="gbtn close" id="closePro" type="button" aria-label="Fermer l'espace artisan et revenir au simulateur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
     <div class="notif"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg></span><div><header><span>Nouvelle demande</span><span>maintenant</span></header><p id="nt"></p></div></div>
     <section class="perso" id="perso" aria-labelledby="ph">
       <div class="phead"><h2 id="ph">Votre simulateur, à votre image</h2><p class="sub">Votre nom, votre métier, vos produits, vos coloris et vos prix. Essayez ici, le simulateur change en direct.</p></div>
@@ -346,6 +349,8 @@ const store=f=>{try{const S=JSON.parse(localStorage.getItem('simu')||'{}');f(S);
 $('openPro').addEventListener('click',()=>{location.href='tableau-de-bord/'});
 $('seePro').addEventListener('click',()=>{const r=cur.rals[ral];store(S=>{S.lead={nom:cap(lead.nom),cp:lead.cp,tel:lead.tel.replace(/\u00a0/g,' '),mail:lead.mail,cr:lead.cr,items:cur.L.filter(o=>o.on).map(o=>[o.id,o.q]),col:r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase())}});location.href='tableau-de-bord/?d=1'});
 $('closePro').addEventListener('click',()=>$('pro').classList.remove('open'));
+document.querySelectorAll('.pro .ba').forEach(ba=>{let d=false;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--c',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
+ ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))});
 $('share').addEventListener('click',async()=>{const t=`Regarde, notre maison avec les travaux qu'on envisage, simulation faite avec ${nm(1)} : ${location.href.split(/[?#]/)[0]}`;try{if(navigator.share){await navigator.share({title:nm(),text:t});return}}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
 $('call').addEventListener('click',()=>toast('Appel de '+lead.nom+' au '+lead.tel));
 $('dv').addEventListener('click',()=>toast('Visite proposée à '+lead.nom+' (simulation)'));
