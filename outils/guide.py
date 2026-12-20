@@ -8,7 +8,7 @@ slug,prod,nom=sys.argv[1],sys.argv[2],sys.argv[3]
 try: import segno
 except ImportError:
     subprocess.run([sys.executable,'-m','pip','install','-q','segno'],check=True);import segno
-base='https://pratikia.pages.dev/'+(slug or 'simulateur')+'/'
+base='https://pratikia.fr/'+(slug or 'simulateur')+'/'
 d=f'{root}/{slug or "simulateur"}'
 segno.make(base,error='m').save(f'{d}/qr.png',scale=24,border=2,dark='#1d1f21')
 t=open(f'{root}/outils/modele-guide.html',encoding='utf-8').read()
