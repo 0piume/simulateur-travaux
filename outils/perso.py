@@ -9,7 +9,7 @@ Les produits, coloris et prix se modifient ensuite à la main dans <dossier>/ind
 et <dossier>/tableau-de-bord/index.html (tableau P)."""
 import html as _h,sys,os,re,shutil,argparse
 ap=argparse.ArgumentParser();ap.add_argument('slug');ap.add_argument('nom');ap.add_argument('acc')
-ap.add_argument('--couleur');ap.add_argument('--police');ap.add_argument('--logo')
+ap.add_argument('--couleur');ap.add_argument('--produits',default='fenêtres, volets et portails',help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--logo')
 A=ap.parse_args();slug,nom,acc=A.slug,' '.join(A.nom.split()),A.acc  # nom gardé tel que l'artisan l'écrit
 if A.couleur and not re.fullmatch(r'#[0-9a-fA-F]{6}',A.couleur):sys.exit('couleur au format #rrggbb')
 def style(logo_url,pol=None):
@@ -51,4 +51,4 @@ d=d.replace('<head>','<head>'+'<meta name="robots" content="noindex">',1)
 open(f'{root}/{slug}/tableau-de-bord/index.html','w',encoding='utf-8').write(d)
 print(f'ok : /{slug}/ et /{slug}/tableau-de-bord/')
 import subprocess as _sp
-_sp.run([sys.executable,os.path.join(root,'outils','guide.py'),slug,acc.lower(),nom],check=True)
+_sp.run([sys.executable,os.path.join(root,'outils','guide.py'),slug,A.produits,nom],check=True)

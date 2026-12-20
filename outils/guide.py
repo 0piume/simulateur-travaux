@@ -15,4 +15,7 @@ t=open(f'{root}/outils/modele-guide.html',encoding='utf-8').read()
 up='../../'
 t=t.replace('href="../polices/',f'href="{up}polices/').replace('{{LIEN}}',base).replace('{{QR}}','../qr.png').replace('{{PRODUITS}}',prod).replace('{{NOM}}',nom)
 os.makedirs(f'{d}/guide',exist_ok=True);open(f'{d}/guide/index.html','w',encoding='utf-8').write(t)
+import html as _h
+af=open(f'{root}/outils/modele-affiche.html',encoding='utf-8').read().replace('{{NOM}}',_h.escape(nom)).replace('{{PRODUITS}}',_h.escape(prod))
+os.makedirs(f'{d}/affiche',exist_ok=True);open(f'{d}/affiche/index.html','w',encoding='utf-8').write(af)
 print('ok :',base+'guide/')
