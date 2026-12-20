@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Votre tableau de bord · Démo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#e9e5de;--ink:#1d1f21;--ink2:#68665f;--white:#fbfaf8;--line:rgba(29,31,33,.12);--ral:#383e42;--ok:#1d5a35;--warn:#8a5a12;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--stone);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif;min-height:100svh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.num{font-family:"Archivo",system-ui,sans-serif;font-stretch:82%;letter-spacing:-.005em}
+h1{font-size:30px;line-height:1.05;font-weight:800}
+h2{font-size:22px;line-height:1.1;font-weight:700}
+h3{font-size:17px;font-weight:700}
+small,.sub{color:var(--ink2)}
+.sub{font-size:15px}
+/* barre du haut */
+.top{position:sticky;top:0;z-index:20;background:rgba(233,229,222,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 10px}
+.mono{width:36px;height:36px;border-radius:8px;background:var(--ral);color:#fff;display:grid;place-items:center;font:700 20px/1 "Archivo",sans-serif;font-stretch:82%;flex:none}
+.brand{min-width:0;flex:1;line-height:1.1}
+.brand b{display:block;font:700 19px "Archivo",sans-serif;font-stretch:82%;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:12px}
+.pill{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(29,31,33,.2);background:transparent;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 16px 10px;scroll-padding:0 16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;padding:8px 12px;border-radius:99px;font-size:15px;font-weight:500;color:var(--ink2)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--ral);color:#fff;font-size:12px}
+.tabs button[aria-selected=true] .n{background:#fff;color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+section[hidden]{display:none}
+/* encart explicatif */
+.tip{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:12px;background:rgba(29,31,33,.06);font-size:15px;margin:14px 0 18px}
+.tip svg{margin-top:2px}
+.tip b{font-weight:600}
+.panel{background:var(--white);border-radius:16px;padding:18px;box-shadow:0 1px 0 rgba(29,31,33,.04)}
+.panel+.panel{margin-top:14px}
+/* demandes */
+.leads{list-style:none;padding:0;background:var(--white);border-radius:16px;overflow:hidden}
+.leads li+li{border-top:1px solid var(--line)}
+.lead{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;padding:14px 16px;border:0;background:transparent;text-align:left}
+.lead:hover{background:rgba(29,31,33,.03)}
+.av{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(29,31,33,.08);font-weight:600;font-size:15px;color:var(--ink2)}
+.lead.new .av{background:var(--ral);color:#fff}
+.lead b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead small{grid-column:2;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .r{grid-column:3;grid-row:1/span 2;text-align:right;display:grid;gap:4px;justify-items:end}
+.st{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(29,31,33,.08);white-space:nowrap}
+.st.new{background:var(--ral);color:#fff}
+.st.ok{background:var(--ok);color:#fff}
+.st.warn{background:#f1e4cc;color:var(--warn)}
+.price{font:700 15px "Archivo",sans-serif;font-stretch:82%;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* fiche demande */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--stone);overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.sheet.open{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+.sheet .bar{position:sticky;top:0;background:rgba(233,229,222,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid rgba(29,31,33,.2);background:transparent;display:grid;place-items:center;flex:none}
+.sheet .in{max-width:980px;margin:0 auto;padding:16px 16px 60px;display:grid;gap:14px}
+.ba{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#cfc9bf;touch-action:none;user-select:none;--cut:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.62) sepia(.08) contrast(1.06);pointer-events:none}
+.ba .af{clip-path:inset(0 0 0 var(--cut))}
+.ba .bl{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:#fbfaf8}
+.ba .kn{position:absolute;top:50%;left:var(--cut);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fbfaf8;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ba .tg{position:absolute;top:10px;padding:5px 11px;border-radius:99px;background:rgba(29,31,33,.45);color:#fff;font-size:13px;backdrop-filter:blur(6px)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px}
+dt{color:var(--ink2)}
+dd{text-align:right;font-weight:500;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{min-height:50px;border-radius:12px;border:1px solid rgba(29,31,33,.22);background:transparent;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sm td{color:var(--ink2);font-size:14px}
+tr.tt td{font:800 20px "Archivo",sans-serif;font-stretch:82%;border-top:2px solid var(--ink)}
+.hist{list-style:none;padding:0}
+.hist li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start;font-size:15px}
+.hist li:first-child{border-top:0}
+.hist small{white-space:nowrap;font-size:13px}
+.hist .dot{width:10px;height:10px;border-radius:50%;margin:6px 0 0 4px;background:var(--ink2)}
+.hist .dot.done{background:var(--ok)}
+.hist .dot.next{background:transparent;box-shadow:inset 0 0 0 2px var(--ink2)}
+/* messages automatiques */
+.msgs{display:grid;gap:14px}
+.msg{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px}
+.msg header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.msg h3{font-size:17px}
+.msg header small{grid-column:1;font-size:14px}
+.sw{grid-row:1/span 2;grid-column:2;width:50px;height:30px;border-radius:99px;border:0;background:rgba(29,31,33,.2);position:relative;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.sw[aria-checked=true]{background:var(--ok)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.bub{max-width:420px;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#e4e1da;font-size:15px;line-height:1.4}
+.bub.me{background:#dfe6ef}
+.bub.mail{border-radius:12px;background:#f2efe9;border:1px solid var(--line)}
+.bub.mail b{display:block;margin-bottom:4px}
+.to{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
+.msg.off .bub{opacity:.45}
+/* chiffres */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--white);border-radius:16px;padding:16px}
+.kpi .num{font-size:36px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin-top:6px;display:block}
+.kpi small{font-size:14px}
+.fun{list-style:none;padding:0;display:grid;gap:12px;margin-top:12px}
+.fun li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:15px}
+.fun .tr{grid-column:1/-1;height:12px;border-radius:4px;background:rgba(29,31,33,.07)}
+.fun .tr i{display:block;height:100%;border-radius:4px;background:var(--ral)}
+.fun b{font-variant-numeric:tabular-nums}
+/* personnalisation */
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.look{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);font-size:12px}
+.look .h{display:flex;align-items:center;gap:6px;padding:8px}
+.look .m{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font:700 13px "Archivo";font-stretch:82%;flex:none}
+.look .h b{font:700 12px "Archivo";font-stretch:82%;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.look .p{aspect-ratio:4/3;background:url(../apres.jpg) 64% 50%/cover;filter:saturate(.62) sepia(.08) contrast(1.06)}
+.look .c{margin:8px;padding:7px;border-radius:7px;color:#fff;text-align:center;font-weight:600}
+.feat{list-style:none;padding:0;display:grid;gap:0}
+.feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.feat li:first-child{border-top:0}
+.feat svg{margin-top:2px}
+.feat b{display:block}
+.feat small{font-size:15px}
+.try{display:grid;gap:10px;margin-top:6px}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+input{font:inherit;font-size:16px;color:var(--ink);min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(29,31,33,.2);background:#fff;width:100%}
+.prices{display:grid;gap:8px;margin-top:10px}
+.prices .pr{display:grid;grid-template-columns:minmax(0,1fr) 84px auto 84px;gap:8px;align-items:center;font-size:14px}
+.prices input{min-height:42px;padding:0 10px;text-align:right}
+/* mise en place */
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px}
+.steps li{background:var(--white);border-radius:16px;padding:16px 16px 16px 64px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 17px "Archivo";font-stretch:82%}
+.steps b{display:block;font-size:17px}
+.steps .dur{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(29,31,33,.07)}
+details{background:var(--white);border-radius:14px;padding:14px 16px}
+details+details{margin-top:10px}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;color:var(--ink2)}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--ink2);font-size:15px}
+.end{margin-top:22px;padding:20px;border-radius:16px;background:var(--ink);color:#fff}
+.end h2{color:#fff}
+.end p{margin-top:8px;color:rgba(255,255,255,.78)}
+.foot{margin-top:28px;font-size:13px;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,12px);max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;opacity:0;visibility:hidden;transition:.3s var(--ease);z-index:60}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dm{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:rgba(29,31,33,.1);color:var(--ink);font-size:11px;font-weight:600;vertical-align:1px}
+.grid2{display:grid;gap:14px}
+@media(min-width:860px){
+  .bar{padding:14px 28px;max-width:980px;margin:0 auto}
+  .tabs{padding:0 22px 12px;max-width:980px;margin:0 auto}
+  .sheet .bar{max-width:none;padding-left:max(28px,calc((100% - 980px)/2 + 28px));padding-right:max(28px,calc((100% - 980px)/2 + 28px))}
+  main{padding:28px 28px 80px}
+  h1{font-size:38px}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+  .sheet .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;padding:24px 28px 80px}
+  .msgs{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <i class="mono" id="mono">V</i>
+    <span class="brand"><b id="bn">VOTRE ENTREPRISE</b><small>Votre tableau de bord<span class="dm">Démo</span></small></span>
+    <a class="pill" href="../" id="toClient">Voir côté client</a>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-t="demandes">Demandes<span class="n" id="nNew">1</span></button>
+    <button role="tab" aria-selected="false" data-t="auto">Messages automatiques</button>
+    <button role="tab" aria-selected="false" data-t="chiffres">Vos chiffres</button>
+    <button role="tab" aria-selected="false" data-t="perso">Personnalisation</button>
+    <button role="tab" aria-selected="false" data-t="install">Mise en place</button>
+  </nav>
+</header>
+
+<main>
+  <section id="demandes">
+    <h1>Vos demandes</h1>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ceci est un exemple de votre tableau de bord</b>, avec des demandes fictives. Chaque client qui utilise votre simulateur arrive ici, et vous recevez aussi un SMS. Touchez une demande pour l'ouvrir.</span></div>
+    <ul class="leads" id="leads"></ul>
+    <p class="foot">Les statuts se mettent à jour tout seuls : devis envoyé, relancé, signé. Vous pouvez aussi les changer à la main.</p>
+  </section>
+
+  <section id="auto" hidden>
+    <h1>Messages automatiques</h1>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Tout part tout seul, à votre nom.</b> Vous n'avez rien à écrire. Chaque envoi peut être coupé, et on adapte les textes à votre façon de parler.</span></div>
+    <div class="msgs" id="msgs"></div>
+  </section>
+
+  <section id="chiffres" hidden>
+    <h1>Vos chiffres du mois</h1>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Chiffres d'exemple.</b> Dans votre version, vous voyez combien de personnes ont essayé le simulateur, combien vous ont demandé un rappel, et combien ont signé.</span></div>
+    <div class="kpis">
+      <div class="kpi"><small>Simulations</small><span class="num">148</span></div>
+      <div class="kpi"><small>Demandes de rappel</small><span class="num">23</span></div>
+      <div class="kpi"><small>Devis envoyés</small><span class="num">17</span></div>
+      <div class="kpi"><small>Devis signés</small><span class="num">6</span></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>Du simulateur au chantier signé</h2>
+      <ul class="fun" aria-label="Parcours des clients ce mois-ci">
+        <li title="148 simulations"><span>Ont essayé le simulateur</span><b>148</b><span class="tr"><i style="width:100%"></i></span></li>
+        <li title="23 demandes, soit 16 % des simulations"><span>Ont demandé à être rappelés</span><b>23</b><span class="tr"><i style="width:15.5%"></i></span></li>
+        <li title="17 devis, 74 % des demandes"><span>Ont reçu un devis</span><b>17</b><span class="tr"><i style="width:11.5%"></i></span></li>
+        <li title="6 signés, 35 % des devis"><span>Ont signé</span><b>6</b><span class="tr"><i style="width:4%"></i></span></li>
+      </ul>
+      <p class="sub" style="margin-top:14px">Montant signé ce mois-ci : <b class="price" style="font-size:17px;color:var(--ink)">58 400 €</b> TTC.</p>
+    </div>
+  </section>
+
+  <section id="perso" hidden>
+    <h1>Votre simulateur, à votre image</h1>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>On s'occupe de tout.</b> Vous nous envoyez votre logo et vos tarifs, ou on les reprend sur votre site. Vos clients ne voient que votre marque.</span></div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>Votre logo et vos couleurs</h2>
+        <p class="sub" style="margin-top:6px">Trois exemples de la même page, habillée pour trois entreprises.</p>
+        <div class="looks" aria-hidden="true">
+          <div class="look"><div class="h"><i class="m" style="background:#23483d">D</i><b>DUVAL</b></div><div class="p"></div><div class="c" style="background:#23483d">Être rappelé</div></div>
+          <div class="look"><div class="h"><i class="m" style="background:#7a2e22">M</i><b>MARTIN</b></div><div class="p"></div><div class="c" style="background:#7a2e22">Être rappelé</div></div>
+          <div class="look"><div class="h"><i class="m" style="background:#2c4a6e">L</i><b>LEROY</b></div><div class="p"></div><div class="c" style="background:#2c4a6e">Être rappelé</div></div>
+        </div>
+        <ul class="feat" style="margin-top:12px">
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><span><b>Vos produits et vos coloris</b><small>Volets, portails, fenêtres, toitures… avec vos gammes et vos teintes RAL.</small></span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span><b>Vos textes</b><small>Votre accroche, vos garanties, votre zone d'intervention.</small></span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span><b>Votre lien et votre QR code</b><small>Un lien à votre nom pour votre site et votre fiche Google, un QR code pour vos devis et votre camion.</small></span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Essayez avec votre nom</h2>
+        <p class="sub" style="margin-top:6px">Tapez le nom de votre entreprise et ajustez quelques prix. Le simulateur côté client se met à jour.</p>
+        <div class="try">
+          <label class="f">Nom de l'entreprise<input id="pn" maxlength="24" autocomplete="organization" placeholder="Nom de votre entreprise"></label>
+        </div>
+        <div class="prices" id="prices"></div>
+        <a class="btn dark" href="../" id="seeMine" style="margin-top:14px;text-decoration:none">Voir mon simulateur</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" hidden>
+    <h1>Mise en place</h1>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Vous n'installez rien.</b> Pas de logiciel, pas d'application à télécharger. Les demandes arrivent par SMS et dans ce tableau de bord.</span></div>
+    <ol class="steps">
+      <li><b>Vous répondez à mon mail</b><span class="sub">Avec votre logo et vos prix, ou simplement « oui » : je reprends vos produits sur votre site.</span><br><span class="dur">5 minutes</span></li>
+      <li><b>Je prépare votre simulateur</b><span class="sub">À votre nom, avec vos produits, vos coloris et vos prix. Vous le testez et me dites ce qu'il faut changer.</span><br><span class="dur">48 heures</span></li>
+      <li><b>On le met en ligne ensemble</b><span class="sub">Le lien sur votre fiche Google, votre site et votre Facebook, le QR code sur vos devis. Je m'en occupe avec vous.</span><br><span class="dur">10 minutes</span></li>
+    </ol>
+    <h2 style="margin:26px 0 12px">Vos questions</h2>
+    <details><summary>Et si mon client n'a pas de photo sous la main ?</summary><p>Il peut essayer sur une maison d'exemple, puis prendre sa façade en photo quand il est devant.</p></details>
+    <details><summary>L'image est-elle fidèle au résultat ?</summary><p>C'est une image générée par IA, présentée comme telle au client. Elle donne une idée du rendu. Le devis et la visite restent les vôtres.</p></details>
+    <details><summary>Les prix affichés m'engagent-ils ?</summary><p>Non. Le client voit une fourchette calculée sur vos tarifs, marquée « indicative, confirmée à la visite ».</p></details>
+    <details><summary>Qui garde les données de mes clients ?</summary><p>Vous. Les coordonnées vous sont transmises, et elles sont effacées après 6 mois sans suite. Le client donne son accord avant d'envoyer sa demande.</p></details>
+    <div class="end"><h2>Gratuit jusqu'à votre première demande</h2><p>Ensuite 69 € HT par mois, sans engagement : vous arrêtez quand vous voulez. Pour commencer, répondez simplement à mon mail.</p></div>
+    <p class="foot">Démo. Entreprises, clients, messages et chiffres fictifs. Images « après » générées par IA. Photos d'origine : Lionel Allorge, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>, modifiées.</p>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sN">
+  <div class="bar"><button class="back" id="close" type="button" aria-label="Revenir aux demandes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="brand"><b id="sN" style="letter-spacing:0;text-transform:none"></b><small id="sS"></small></span><span class="st" id="sSt"></span></div>
+  <div class="in">
+    <div>
+      <div class="ba" id="ba"><img src="../avant.jpg" alt="Photo envoyée par le client"><img class="af" src="../apres.jpg" alt="Projet choisi par le client, image IA"><span class="bl"></span><span class="kn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1f21" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span><span class="tg" style="left:10px">Sa photo</span><span class="tg" style="right:10px">Son projet, image IA</span></div>
+      <div class="tip" style="margin-bottom:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Vous voyez <b>la photo du client et son projet</b> avant même de l'appeler. Glissez pour comparer.</span></div>
+      <div class="panel" style="margin-top:14px"><h2>Ce qu'il a choisi</h2><dl id="sD" style="margin-top:12px"></dl>
+        <div class="two"><button class="btn" type="button" data-toast="Dans votre version, ce bouton appelle le client.">Appeler</button><button class="btn dark" type="button" data-toast="Dans votre version, le client reçoit un SMS avec le créneau proposé.">Proposer une visite</button></div></div>
+    </div>
+    <div>
+      <div class="panel"><h2>Brouillon de devis</h2><p class="sub" style="margin-top:4px">Prérempli avec ses choix et vos tarifs. Montants HT, pose comprise.</p><table id="sT" style="margin-top:10px"></table>
+        <div class="two"><button class="btn" type="button" data-toast="Dans votre version, vous modifiez chaque ligne avant d'envoyer.">Modifier</button><button class="btn dark" type="button" data-toast="Dans votre version, le devis part en PDF à votre nom, et les relances se programment.">Envoyer le devis</button></div></div>
+      <div class="panel"><h2>Ce qui se passe tout seul</h2><ul class="hist" id="sH" style="margin-top:10px"></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const DEF='VOTRE ENTREPRISE';
+let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('simu',JSON.stringify(S))}catch(e){}};
+const name=()=>S.n&&S.n!==DEF?S.n:DEF;
+const cap=s=>s.toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase());
+const nm=mid=>name()===DEF?(mid?'votre entreprise':'Votre entreprise'):cap(name());
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
+// produits du menuisier (mêmes prix que la démo client, modifiables)
+const P=[{id:'vo',t:'Volets battants aluminium',u:'paire',lo:900,hi:1400,c:1},{id:'po',t:'Portail aluminium',u:'',lo:3200,hi:4600,c:1},{id:'pt',t:'Portillon assorti',u:'',lo:900,hi:1400,c:1},{id:'mo',t:'Motorisation du portail',u:'',lo:700,hi:1100}];
+const pr=id=>{const o=P.find(x=>x.id===id),q=(S.prices||{})[id];return q?{...o,...q}:o};
+const mid=(id,q)=>{const o=pr(id);return (o.lo+o.hi)/2*q};
+// demandes d'exemple ; la première peut venir de la démo client
+const nl=S.lead;
+const L=[
+ {nom:nl?.nom||'Claire Martin',cp:nl?.cp||'78660',tel:nl?.tel||'06 39 98 12 34',mail:nl?.mail||'claire.martin@exemple.fr',cr:nl?.cr||'Demain matin',
+  items:nl?.items||[['vo',7],['po',1],['pt',1]],col:nl?.col||'Anthracite RAL 7016',st:['new','Nouvelle'],when:'À l’instant',stage:0},
+ {nom:'Marc Dubois',cp:'78120',tel:'06 12 45 78 90',mail:'marc.d@exemple.fr',cr:'Demain après-midi',items:[['po',1],['pt',1]],col:'Gris 7016',st:['warn','À rappeler'],when:'Hier, 18 h 12',stage:0},
+ {nom:'Sophie Renard',cp:'78730',tel:'06 22 31 47 58',mail:'sophie.r@exemple.fr',cr:'En soirée',items:[['vo',6]],col:'Blanc pur RAL 9016',st:['','Devis envoyé'],when:'Lundi',stage:2},
+ {nom:'Karim Benali',cp:'91410',tel:'06 41 52 63 74',mail:'k.benali@exemple.fr',cr:'Demain matin',items:[['mo',1]],col:'Anthracite RAL 7016',st:['','Relancé'],when:'12 déc.',stage:3},
+ {nom:'Julie Lefèvre',cp:'78490',tel:'06 55 66 77 88',mail:'julie.l@exemple.fr',cr:'Demain matin',items:[['vo',4],['po',1]],col:'Vert réséda RAL 6011',st:['ok','Signé'],when:'8 déc.',stage:4}];
+const what=l=>l.items.map(([id,q])=>{const o=pr(id);return o.u?`${o.t.toLowerCase()} × ${q} ${q>1?o.u+'s':o.u}`:o.t.toLowerCase()}).join(', ');
+const rng=l=>{const lo=l.items.reduce((a,[id,q])=>a+pr(id).lo*q,0),hi=l.items.reduce((a,[id,q])=>a+pr(id).hi*q,0);return Math.round(lo).toLocaleString('fr-FR')+' – '+eur(hi)};
+const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
+const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing='';let f=19;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>13){f--;e.style.fontSize=f+'px'}};
+addEventListener('resize',()=>fit($('bn')));document.fonts&&document.fonts.ready.then(()=>fit($('bn')));
+function head(){$('bn').textContent=name();fit($('bn'));$('mono').textContent=name()[0];document.title=cap(name())+' · Tableau de bord (démo)'}
+function leads(){$('leads').innerHTML=L.map((l,i)=>`<li><button class="lead ${i?'':'new'}" type="button" data-i="${i}"><i class="av">${esc(ini(l.nom))}</i><b>${esc(l.nom)}, ${esc(l.cp)}</b><small>${esc(what(l).replace(/^./,c=>c.toUpperCase()))}</small><span class="r"><span class="st ${l.st[0]}">${l.st[1]}</span><span class="price">${rng(l)}</span></span></button></li>`).join('')}
+// fiche
+let cur=null;
+function hist(l){const N=nm();const steps=[
+  ['SMS à vous : nouvelle demande',l.when],
+  [`SMS récapitulatif à ${l.nom.split(' ')[0]}`,l.when],
+  ['Rappel dans votre agenda (invitation par e-mail)',l.cr],
+  ['Devis envoyé en PDF',l.stage>=2?'Lundi':'Quand vous l’envoyez'],
+  ['Relance si le devis n’est pas signé','3 jours après le devis, SMS'],
+  ['Deuxième relance','7 jours après le devis, e-mail'],
+  ['Demande d’avis Google','À la fin du chantier']];
+  return steps.map((s,k)=>{const done=k<2||(k===2)||(k===3&&l.stage>=2)||(k===4&&l.stage>=3)||(l.stage>=4&&k<6);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(s[1])}</small></li>`}).join('')}
+function open(i){const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;$('sSt').className='st '+l.st[0];$('sSt').textContent=l.st[1];
+  $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],['Coloris',l.col],['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail],['Rappel souhaité',l.cr]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
+  $('sT').innerHTML=l.items.map(([id,q])=>{const o=pr(id);return `<tr><td>${esc(o.t)}${o.u?` × ${q} ${q>1?o.u+'s':o.u}`:''}${o.c?`<br><small>${esc(l.col)}</small>`:''}</td><td>${eur(lh(id,q))}</td></tr>`}).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr class="tt"><td>Total TTC</td><td>${eur(ht+tv)}</td></tr>`;
+  $('sH').innerHTML=hist(l);$('ba').style.setProperty('--cut','50%');
+  $('sheet').classList.add('open');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus({preventScroll:true,focusVisible:false}),50)}
+function close(){$('sheet').classList.remove('open');document.body.style.overflow=''}
+$('leads').addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(+b.dataset.i)});
+$('close').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
+{const ba=$('ba');let d=false;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--cut',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
+ ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))}
+// messages automatiques
+function msgs(){const l=L[0],f=l.nom.split(' ')[0],N=nm(),n1=nm(1);const M=[
+ ['Alerte nouvelle demande','À vous, par SMS, tout de suite','me',`Nouvelle demande : ${l.nom}, ${l.cp}. ${what(l).replace(/^./,c=>c.toUpperCase())}. ${rng(l)}. Rappel ${l.cr.toLowerCase()}. Voir la demande : lien`],
+ ['Récapitulatif au client','Au client, par SMS, tout de suite','sms',`Bonjour ${f}, votre projet est bien transmis à ${n1}, qui vous rappelle ${l.cr.toLowerCase()}. Revoir votre simulation : lien`],
+ ['Première relance','Au client, par SMS, 3 jours après le devis s’il n’est pas signé','sms',`Bonjour ${f}, avez-vous pu regarder le devis de ${n1} ? Une question ? Répondez simplement à ce message.`],
+ ['Deuxième relance','Au client, par e-mail, 7 jours après le devis','mail',`Bonjour ${f}, votre devis est toujours valable. Si vous voulez ajuster un élément ou un coloris, ${n1} peut repasser vous voir. Votre simulation est en pièce jointe.`,'Votre projet de volets et portail'],
+ ['Demande d’avis Google','Au client, par SMS, à la fin du chantier','sms',`Bonjour ${f}, merci pour votre confiance. Si vous êtes satisfait, un avis Google aide beaucoup ${n1} : lien. Bonne journée !`]];
+ $('msgs').innerHTML=M.map((m,i)=>`<article class="msg" data-i="${i}"><header><h3>${esc(m[0])}</h3><small>${esc(m[1])}</small><button class="sw" type="button" role="switch" aria-checked="true" aria-label="${esc(m[0])}, activé"></button></header><div class="to"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${m[2]!=='mail'?'<rect x="6" y="2" width="12" height="20" rx="3"/>':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'}</svg>${m[2]==='me'?'SMS reçu sur votre portable':m[2]==='sms'?'SMS envoyé à votre nom':'E-mail envoyé à votre nom'}</div><p class="bub ${m[2]}">${m[4]?'<b>'+esc(m[4])+'</b>':''}${esc(m[3])}</p></article>`).join('')}
+$('msgs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.closest('.msg').classList.toggle('off',!on);toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')});
+// personnalisation
+function prices(){$('prices').innerHTML=`<div style="color:var(--ink2);font-size:13px">Vos prix posés TTC, par unité</div>`+P.map(o=>{const v=pr(o.id);return `<div class="pr"><span>${esc(o.t)}${o.u?` <small>(par ${o.u})</small>`:''}</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="lo" value="${v.lo}" aria-label="${esc(o.t)}, prix bas"><span>à</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="hi" value="${v.hi}" aria-label="${esc(o.t)}, prix haut"></div>`}).join('')}
+$('pn').value=name()===DEF?'':cap(name());
+$('pn').addEventListener('input',e=>{const v=e.target.value.trim();S.n=v?v.toUpperCase():DEF;save();head();msgs()});
+$('prices').addEventListener('input',e=>{const i=e.target.closest('input');if(!i)return;S.prices=S.prices||{};const o=S.prices[i.dataset.k]=S.prices[i.dataset.k]||{lo:pr(i.dataset.k).lo,hi:pr(i.dataset.k).hi};o[i.dataset.f]=Math.max(0,parseInt(i.value,10)||0);save();leads()});
+// onglets
+const tabs=[...document.querySelectorAll('.tabs button')];
+function go(t,push){$('toast').classList.remove('on');tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(push)history.replaceState(null,'','#'+t);scrollTo({top:0})}
+tabs.forEach(b=>b.addEventListener('click',()=>{go(b.dataset.t,1);b.scrollIntoView({inline:'nearest',block:'nearest'})}));
+head();leads();msgs();prices();
+const h=location.hash.slice(1);if(tabs.some(b=>b.dataset.t===h))go(h);
+if(new URLSearchParams(location.search).has('d'))setTimeout(()=>open(0),400);
+}
+</script>
+</body>
+</html>
