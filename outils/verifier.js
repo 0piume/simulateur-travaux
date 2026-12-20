@@ -1,7 +1,7 @@
 // Contrôle automatique de tout le parcours. OBLIGATOIRE avant chaque mise en ligne et chaque envoi.
 // Usage : node outils/verifier.js <url de base> [nom-court]
 //   ex.  node outils/verifier.js http://localhost:8811/
-//        node outils/verifier.js https://0piume.github.io/simulateur-travaux/ duval
+//        node outils/verifier.js https://simulateur-travaux.pages.dev/ duval
 // Sortie : liste des contrôles, code 1 au moindre problème (ne rien envoyer dans ce cas).
 const {chromium}=require('playwright');
 const base0=(process.argv[2]||'http://localhost:8811/').replace(/\/?$/,'/');
@@ -57,7 +57,7 @@ for(const w of [360,390,1366]){ // téléphone et ordinateur
   await page(b,w,base+'guide/',async p=>{
     const bt=await p.$$('[data-c]');ok(bt.length>=3,`guide : ${bt.length} boutons Copier`);
     if(bt[0]){await bt[0].click();await p.waitForTimeout(200);const c=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));ok(c.startsWith('http'),'Copier copie bien le lien')}
-    const lien=await p.textContent('#lien');ok(lien.trim()===base.replace('http://localhost:8811/','https://0piume.github.io/simulateur-travaux/'),'le lien du guide est le bon : '+lien.trim());
+    const lien=await p.textContent('#lien');ok(lien.trim()===base.replace('http://localhost:8811/','https://simulateur-travaux.pages.dev/'),'le lien du guide est le bon : '+lien.trim());
     const qr=await p.$('img[src*="qr.png"]');ok(!!qr&&await qr.evaluate(i=>i.complete&&i.naturalWidth>0),'QR code affiché');
   });
   await page(b,w,base0+'mentions/',async p=>{ok((await p.textContent('body')).includes('Hébergeur')||(await p.textContent('body')).includes('hébergeur'),'mentions légales complètes')},false);
