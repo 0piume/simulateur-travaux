@@ -7,10 +7,10 @@ python3 outils/perso.py <dossier> "NOM ENTREPRISE" "Accroche" [--couleur #23483d
 Copie la démo client et le tableau de bord dans /<dossier>/, chemins d'images corrigés.
 Les produits, coloris et prix se modifient ensuite à la main dans <dossier>/index.html (tableau A)
 et <dossier>/tableau-de-bord/index.html (tableau P)."""
-import sys,os,re,shutil,argparse
+import html as _h,sys,os,re,shutil,argparse
 ap=argparse.ArgumentParser();ap.add_argument('slug');ap.add_argument('nom');ap.add_argument('acc')
 ap.add_argument('--couleur');ap.add_argument('--police');ap.add_argument('--logo')
-A=ap.parse_args();slug,nom,acc=A.slug,A.nom.upper(),A.acc
+A=ap.parse_args();slug,nom,acc=A.slug,' '.join(A.nom.split()),A.acc  # nom gardé tel que l'artisan l'écrit
 if A.couleur and not re.fullmatch(r'#[0-9a-fA-F]{6}',A.couleur):sys.exit('couleur au format #rrggbb')
 def style(logo_url,pol=None):
     css=[];head=''
@@ -26,8 +26,8 @@ c=open(f'{root}/simulateur/index.html',encoding='utf-8').read()
 for img in ['avant.jpg','apres.jpg','apres-r1.jpg','apres-r2.jpg','apres-r3.jpg','avant2.jpg','apres2.jpg']:
     c=re.sub(r"(['\"(])"+re.escape(img),r"\1../simulateur/"+img,c)
 c=re.sub(r"\{n:'VOTRE ENTREPRISE',m:'[^']*'",lambda m_:f"{{n:{nom!r},m:{acc!r}",c)
-c=c.replace('<b id="bn">VOTRE ENTREPRISE</b>',f'<b id="bn">{nom}</b>').replace('<small id="bm">Menuiserie et fermetures</small>',f'<small id="bm">{acc}</small>')
-c=c.replace('<i class="mono" id="mono">V</i>',f'<i class="mono" id="mono">{nom[0]}</i>').replace('<title>Votre entreprise ·',f'<title>{nom.title()} ·')
+c=c.replace('<b id="bn">VOTRE ENTREPRISE</b>',f'<b id="bn">{_h.escape(nom)}</b>').replace('<small id="bm">Menuiserie et fermetures</small>',f'<small id="bm">{acc}</small>')
+c=c.replace('<i class="mono" id="mono">V</i>',f'<i class="mono" id="mono">{nom[0].upper()}</i>').replace('<title>Votre entreprise ·',f'<title>{_h.escape(nom)} ·').replace('<meta property="og:title" content="Votre entreprise ·',f'<meta property="og:title" content="{_h.escape(nom)} ·')
 logo=None
 if A.logo:
     ext=os.path.splitext(A.logo)[1].lower() or '.png';logo='logo'+ext;shutil.copy(A.logo,f'{root}/{slug}/{logo}')

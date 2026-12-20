@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Votre tableau de bord · Pratikia · Démo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313294b'/%3E%3Cpath d='M14 32 32 16l18 16v18H14z' fill='%2385ced1'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../polices/polices.css">
 <style>
 :root{--stone:#e6f3f3;--ink:#13294b;--ink2:#4a5a70;--white:#ffffff;--line:rgba(19,41,75,.12);--ral:#383e42;--ok:#0e6f74;--warn:#8a5a12;--ease:cubic-bezier(.22,1,.36,1)}
@@ -188,23 +189,23 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
 </header>
 
 <main>
-  <p class="free"><b>Premier mois offert.</b> Il commence le jour où votre simulateur est en ligne. Ensuite, si vous continuez : 69 € HT par mois sans engagement, facturé à la fin de chaque mois écoulé, ou 690 € HT pour un an (2 mois gagnés). Sans choix de votre part, le simulateur se met en pause et rien n'est facturé.</p>
+  <p class="free"><b>Premier mois offert.</b> Il commence le jour où votre simulateur est en ligne, à la date que vous choisissez, et vous ne donnez aucun moyen de paiement. Ensuite, si vous continuez : 69 € HT par mois sans engagement, facturé à la fin de chaque mois écoulé, ou 690 € HT pour un an (2 mois gagnés). Sans choix de votre part, le simulateur se met en pause et rien n'est facturé.</p>
   <section id="demandes">
     <h1>Vos demandes</h1>
     <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ceci est un exemple de votre tableau de bord</b>, avec des demandes fictives. Chaque client qui utilise votre simulateur arrive ici, et vous recevez aussi un SMS. <span class="mob">Touchez</span><span class="pc">Cliquez sur</span> une demande pour l'ouvrir.</span></div>
     <ul class="leads" id="leads"></ul>
-    <p class="foot">Vous changez le statut d'une demande d'un geste : devis envoyé, signé, chantier fini. Le rappel de devis et la demande d'avis partent selon ce statut, jamais sans vous.</p>
+    <p class="foot">Vous changez le statut d'une demande d'un geste : devis envoyé, signé, chantier fini. Le rappel du devis et la demande d'avis partent ensuite tout seuls, au bon moment.</p>
   </section>
 
   <section id="auto" hidden>
     <h1>Messages automatiques</h1>
-    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ces messages s'envoient sans vous.</b> Vous n'avez rien à écrire ni à penser. Par exemple, si un client n'a pas répondu à votre devis, il reçoit 3 jours après un SMS signé de votre entreprise qui le lui rappelle. Chaque envoi peut être coupé, et j'adapte les textes à votre façon de parler.</span></div>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ces messages partent tout seuls.</b> Vous n'avez rien à écrire ni à penser. Par exemple, si un client n'a pas répondu à votre devis, il reçoit 3 jours après un SMS signé de votre entreprise qui le lui rappelle. Chaque envoi peut être coupé, et j'adapte les textes à votre façon de parler.</span></div>
     <div class="msgs" id="msgs"></div>
   </section>
 
   <section id="chiffres" hidden>
     <h1>Vos chiffres du mois</h1>
-    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Chiffres d'exemple.</b> Dans votre version, vous voyez combien de personnes ont essayé le simulateur, combien vous ont demandé un rappel, et combien ont signé.</span></div>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Chiffres d'exemple, pas une promesse.</b> Dans votre version, vous voyez combien de personnes ont essayé le simulateur, combien vous ont demandé un rappel, et combien ont signé.</span></div>
     <div class="kpis">
       <div class="kpi"><small>Simulations</small><span class="num">148</span></div>
       <div class="kpi"><small>Demandes de rappel</small><span class="num">23</span></div>
@@ -219,7 +220,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
         <li title="17 devis, 74 % des demandes"><span>Ont reçu un devis</span><b>17</b><span class="tr"><i style="width:11.5%"></i></span></li>
         <li title="6 signés, 35 % des devis"><span>Ont signé</span><b>6</b><span class="tr"><i style="width:4%"></i></span></li>
       </ul>
-      <p class="sub" style="margin-top:14px">Montant signé ce mois-ci : <b class="price" style="font-size:17px;color:var(--ink)">58 400 €</b> TTC.</p>
+      
     </div>
   </section>
 
@@ -229,7 +230,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
     <div class="grid2">
       <div class="panel">
         <h2>Votre logo, vos couleurs, votre police</h2>
-        <p class="sub" style="margin-top:6px">La même page, habillée pour trois entreprises : chacune a son logo, ses couleurs et sa police d'écriture, comme sur son site.</p>
+        <p class="sub" style="margin-top:6px">La même page, habillée pour trois entreprises : chacune a son logo, ses couleurs et sa police d'écriture, comme sur son site.</p>
         <div class="looks" aria-hidden="true">
           <div class="look"><div class="h"><i class="m" style="background:#23483d;font-family:Georgia,serif">D</i><b style="font-family:Georgia,serif;letter-spacing:.06em">DUVAL</b></div><div class="p"></div><div class="c" style="background:#23483d;font-family:Georgia,serif">Être rappelé</div></div>
           <div class="look"><div class="h"><i class="m" style="background:#7a2e22">M</i><b>MARTIN</b></div><div class="p"></div><div class="c" style="background:#7a2e22">Être rappelé</div></div>
@@ -243,13 +244,13 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
       </div>
       <div class="panel">
         <h2>Ce que vous m'envoyez</h2>
-        <p class="sub" style="margin-top:6px">Par simple mail, ou le lien de votre site : je reprends tout ce qui y est déjà.</p>
+        <p class="sub" style="margin-top:6px">Par simple mail, ou le lien de votre site : je reprends tout ce qui y est déjà.</p>
         <ul class="feat" style="margin-top:8px">
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><span><b>Votre logo</b><small>Une photo ou un fichier suffit.</small></span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg><span><b>Vos couleurs et votre police</b><small>Celles de votre site ou de votre camion. On les reprend à l'identique.</small></span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg><span><b>Vos couleurs et votre police</b><small>Celles de votre site ou de votre camion. Je les reprends à l'identique.</small></span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span><b>Vos produits et vos prix</b><small>Une liste, un catalogue ou un ancien devis.</small></span></li>
         </ul>
-        <p class="sub" style="margin-top:12px"><b style="color:var(--ink)">Votre simulateur est prêt sous 48 heures ouvrées.</b> Ensuite, un nouveau produit, un prix qui change, une couleur à revoir : vous m'écrivez, c'est fait sous 24 heures, sans frais en plus.</p>
+        <p class="sub" style="margin-top:12px"><b style="color:var(--ink)">Votre simulateur est prêt sous 48 heures ouvrées.</b> Ensuite, un nouveau produit, un prix qui change, une couleur à revoir : vous m'écrivez, c'est fait sous 24 heures, sans frais en plus.</p>
       </div>
     </div>
   </section>
@@ -258,22 +259,23 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
     <h1>Mise en place</h1>
     <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Vous n'installez rien.</b> Pas de logiciel, pas d'application à télécharger. Les demandes arrivent par SMS et dans ce tableau de bord.</span></div>
     <ol class="steps">
-      <li><b>Vous répondez à mon mail</b><span class="sub">Avec votre logo et vos prix, ou simplement « oui » : je reprends vos produits sur votre site. Ce « oui » ne vous engage à rien.</span><br><span class="dur">5 minutes</span></li>
-      <li><b>Je prépare votre simulateur</b><span class="sub">À votre nom, avec vos produits, vos coloris et vos prix. Vous le testez et me dites ce qu'il faut changer. Avant la mise en ligne, je vous envoie les conditions à accepter par mail.</span><br><span class="dur">48 heures ouvrées</span></li>
-      <li><b>Vous le mettez en ligne</b><span class="sub">Je vous envoie votre lien, votre QR code prêt à imprimer pour vos devis et votre camion, et un <a href="../guide/">guide pas à pas</a> pour l'ajouter à votre fiche Google, votre site et votre Facebook.</span><br><span class="dur">10 minutes</span></li>
+      <li><b>Vous répondez à mon mail</b><span class="sub">Avec votre logo et vos prix, ou simplement « oui » : je reprends vos produits sur votre site. Ce « oui » ne vous engage à rien.</span><br><span class="dur">5 minutes</span></li>
+      <li><b>Je prépare votre simulateur</b><span class="sub">À votre nom, avec vos produits, vos coloris et vos prix. Vous le testez et me dites ce qu'il faut changer. Avant la mise en ligne, je vous envoie les conditions à accepter par mail.</span><br><span class="dur">48 heures ouvrées</span></li>
+      <li><b>Vous le mettez en ligne</b><span class="sub">Je vous envoie votre lien, votre QR code prêt à imprimer pour vos devis et votre camion, et un <a href="../guide/">guide pas à pas</a> pour l'ajouter à votre fiche Google, votre site et votre Facebook.</span><br><span class="dur">10 minutes</span></li>
     </ol>
     <div class="panel" style="margin-top:14px"><h2>Pendant vos visites</h2><p class="sub" style="margin-top:6px">Ouvrez votre simulateur sur votre téléphone, prenez la façade en photo devant le client, et montrez-lui le résultat avec vos produits tout de suite. C'est le même lien, il n'y a rien à installer. Le client voit son projet fini au moment où il hésite à signer.</p></div>
-    <div class="panel" style="margin-top:14px"><h2>30 % de réduction par confrère recommandé</h2><p class="sub" style="margin-top:6px">Vous avez un lien de parrainage à votre nom. Quand un confrère s'inscrit avec ce lien et continue après son mois offert, vous avez 30 % de réduction sur votre mois suivant. Lui aussi a son premier mois offert.</p></div>
+    <div class="panel" style="margin-top:14px"><h2>30 % de réduction par confrère recommandé</h2><p class="sub" style="margin-top:6px">Vous avez un lien de parrainage à votre nom. Quand un confrère s'inscrit avec ce lien et continue après son mois offert, vous avez 30 % de réduction sur votre mois suivant. Lui aussi a son premier mois offert.</p></div>
     <h2 style="margin:26px 0 12px">Vos questions</h2>
-    <details><summary>Et si mon client n'a pas de photo sous la main ?</summary><p>Il peut essayer sur une maison d'exemple, puis prendre sa façade en photo quand il est devant.</p></details>
-    <details><summary>L'image est-elle fidèle au résultat ?</summary><p>C'est une image générée par IA, présentée comme telle au client. Elle donne une idée du rendu. Le devis et la visite restent les vôtres.</p></details>
-    <details><summary>Les prix affichés m'engagent-ils ?</summary><p>Non. Le client voit une fourchette calculée sur vos tarifs, marquée « indicative, confirmée à la visite ».</p></details>
-    <details><summary>Qu'est-ce qu'une « demande » ?</summary><p>Un particulier qui remplit le formulaire de votre simulateur avec son nom et son numéro ou son mail, pour être rappelé. Le prix reste le même, quel que soit le nombre de demandes.</p></details>
-    <details><summary>Et si je veux arrêter ?</summary><p>Vous arrêtez quand vous voulez, par simple mail (ou en un clic depuis le lien reçu avec chaque facture). Pendant le mois offert, vous ne devez rien. Ensuite, seul le mois en cours est dû. Avec la formule à l'année, l'année payée va jusqu'à son terme. Les SMS sont compris dans les 69 €, sans supplément.</p></details>
-    <details><summary>Comment se passe le paiement ?</summary><p>Le premier mois est offert. Il commence le jour où votre simulateur est en ligne, et vous n'avez rien à payer pour l'essayer. À sa fin, je vous demande si vous continuez ; sans réponse, il se met en pause et rien n'est prélevé. Si vous continuez, c'est 69 € HT par mois, par prélèvement ou carte bancaire, avec la facture par mail. Chaque mois est facturé à sa fin : vous payez toujours un mois déjà écoulé, jamais à l'avance. Si vous préférez, la formule à l'année coûte 690 € HT, payés en une fois à la fin du mois offert, soit 2 mois gagnés.</p></details>
-    <details><summary>Qui garde les données de mes clients ?</summary><p>Vous en êtes responsable, et je les héberge pour vous. Vous pouvez les exporter à tout moment. Elles sont effacées 6 mois après la dernière demande restée sans suite, ou à l'arrêt de votre abonnement. Le client donne son accord avant d'envoyer sa demande.</p></details>
-    <div class="end"><h2>Premier mois offert</h2><p>Ensuite, si vous continuez, 69 € HT par mois sans engagement. Sinon, tout s'arrête et vous ne payez rien. Pour commencer, répondez simplement à mon mail : cela ne vous engage à rien.</p></div>
-    <p class="foot">Démo. Entreprises, clients, messages et chiffres fictifs. Images « après » générées par IA. Photos d'origine : Lionel Allorge, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>, modifiées.</p>
+    <details><summary>Et si mon client n'a pas de photo sous la main ?</summary><p>Il peut essayer sur une maison d'exemple, puis prendre sa façade en photo quand il est devant.</p></details>
+    <details><summary>L'image est-elle fidèle au résultat ?</summary><p>C'est une image générée par IA, présentée comme telle au client. Elle donne une idée du rendu. Le devis et la visite restent les vôtres.</p></details>
+    <details><summary>Les prix affichés m'engagent-ils ?</summary><p>Non. Le client voit une fourchette calculée sur vos tarifs, avec cette mention : « Tarifs de l'artisan, confirmés gratuitement à la visite. Simulation indicative et non contractuelle. »</p></details>
+    <details><summary>Qu'est-ce qu'une « demande » ?</summary><p>Un particulier qui remplit le formulaire de votre simulateur avec son nom et son numéro (et son e-mail s'il le souhaite), pour être rappelé. Le prix reste le même, quel que soit le nombre de demandes.</p></details>
+    <details><summary>Et si je veux arrêter ?</summary><p>Vous arrêtez quand vous voulez, par simple mail (ou en un clic depuis le lien reçu avec chaque facture). Pendant le mois offert, vous ne devez rien. Ensuite, seul le mois en cours est dû. Avec la formule à l'année, l'année payée va jusqu'à son terme. Les SMS sont compris dans les 69 € HT, sans supplément.</p></details>
+    <details><summary>Comment se passe le paiement ?</summary><p>Le premier mois est offert. Il commence le jour où votre simulateur est en ligne, et vous n'avez rien à payer pour l'essayer. À sa fin, je vous demande si vous continuez ; sans réponse, il se met en pause et rien n'est prélevé. Si vous continuez, c'est 69 € HT par mois, par prélèvement ou carte bancaire, avec la facture par mail. Chaque mois est facturé à sa fin : vous payez toujours un mois déjà écoulé, jamais à l'avance. Si vous préférez, la formule à l'année coûte 690 € HT, payés en une fois à la fin du mois offert, soit 2 mois gagnés.</p></details>
+    <details><summary>Qui garde les données de mes clients ?</summary><p>Vous en êtes responsable, et je les héberge pour vous. Vous pouvez les exporter à tout moment. Elles sont effacées 6 mois après la dernière demande restée sans suite, ou à l'arrêt de votre abonnement. Le client donne son accord avant d'envoyer sa demande.</p></details>
+    <details><summary>Et si vous arrêtez le service ?</summary><p>Je vous préviens au moins un mois avant, vous ne payez plus rien à partir de l'arrêt, et je vous envoie toutes vos demandes et leurs photos pour que vous les gardiez.</p></details>
+    <div class="end"><h2>Premier mois offert</h2><p>Ensuite, si vous continuez, 69 € HT par mois sans engagement. Sinon, tout s'arrête et vous ne payez rien. Pour commencer, répondez simplement à mon mail : cela ne vous engage à rien.</p></div>
+    <p class="foot">Démo. Entreprises, clients, messages et chiffres fictifs. Images « après » générées par IA. Photos d'origine : Lionel Allorge, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>, modifiées.</p>
     <p class="foot">Un service <a href="../../">Pratikia</a> · <a href="../../mentions/">Mentions légales et données personnelles</a></p>
   </section>
 </main>
@@ -307,7 +309,7 @@ let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('simu',JSON.stringify(S))}catch(e){}};
 const name=()=>S.n&&S.n!==DEF?S.n:DEF;
 const cap=s=>s.toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase());
-const nm=mid=>name()===DEF?(mid?'votre entreprise':'Votre entreprise'):cap(name());
+const nm=mid=>name()===DEF?(mid?'votre entreprise':'Votre entreprise'):name();
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 // produits du menuisier (mêmes prix que la démo client, modifiables)
 const P=[{id:'vo',t:'Volets battants aluminium',u:'paire',lo:900,hi:1400,c:1},{id:'po',t:'Portail aluminium',u:'',lo:3200,hi:4600,c:1},{id:'pt',t:'Portillon assorti',u:'',lo:900,hi:1400,c:1},{id:'mo',t:'Motorisation du portail',u:'',lo:700,hi:1100}];
@@ -315,19 +317,24 @@ const pr=id=>{const o=P.find(x=>x.id===id),q=(S.prices||{})[id];return q?{...o,.
 const mid=(id,q)=>{const o=pr(id);return (o.lo+o.hi)/2*q};
 // demandes d'exemple ; la première peut venir de la démo client
 const nl=S.lead;
+const JJ=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MM=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d},fer=d=>['1/1','5/1','5/8','7/14','8/15','11/1','11/11','12/25'].includes((d.getMonth()+1)+'/'+d.getDate());
+const nextOk=d=>{const x=new Date(d);do x.setDate(x.getDate()+1);while(x.getDay()===0||fer(x));return x},full=d=>`${JJ[d.getDay()]} ${d.getDate()===1?'1er':d.getDate()} ${MM[d.getMonth()]}`,sh=d=>full(d).replace(/^./,c=>c.toUpperCase());
+const slot=(d,h)=>`${full(d)} entre ${h} h et ${h+2} h`,cl0=(()=>{const n=new Date();let d=n,h=[8,10,12,14,16,18].find(h=>h*60>=n.getHours()*60+n.getMinutes()+60);if(n.getDay()===0||fer(n)||h===undefined){d=nextOk(n);h=8}return slot(d,h)})();
+const dK=ago(9),dJ=ago(16),dS=ago(6),rS=nextOk(dS),dvS=nextOk(nextOk(rS));
 const L=[
- {nom:nl?.nom||'Claire Martin',cp:nl?.cp||'78660',tel:nl?.tel||'06 39 98 12 34',mail:nl?.mail||'claire.martin@exemple.fr',cr:nl?.cr||'Demain entre 8 h et 10 h',
+ {nom:nl?.nom||'Claire Martin',cp:nl?.cp||'78660',tel:nl?.tel||'06 39 98 12 34',mail:nl?nl.mail:'claire.martin@exemple.fr',cr:nl?.cr||cl0,
   items:nl?.items||[['vo',5],['po',1],['pt',1]],col:nl?.col||'Anthracite RAL 7016',st:['new','Nouvelle'],when:'À l’instant',stage:0},
- {nom:'Marc Dubois',cp:'78120',tel:'06 12 45 78 90',mail:'marc.d@exemple.fr',cr:'Demain entre 14 h et 16 h',items:[['po',1],['pt',1]],col:'Gris 7016',st:['warn','À rappeler'],when:'Hier, 18 h 12',stage:0},
- {nom:'Sophie Renard',cp:'78730',tel:'06 22 31 47 58',mail:'sophie.r@exemple.fr',cr:'Lundi entre 18 h et 20 h',items:[['vo',6]],col:'Blanc pur RAL 9016',st:['','Devis envoyé'],when:'Lundi',stage:2},
- {nom:'Karim Benali',cp:'91410',tel:'06 41 52 63 74',mail:'k.benali@exemple.fr',cr:'Mardi entre 10 h et 12 h',items:[['mo',1]],col:'Anthracite RAL 7016',st:['','Relancé'],when:'12 déc.',stage:3},
- {nom:'Julie Lefèvre',cp:'78490',tel:'06 55 66 77 88',mail:'julie.l@exemple.fr',cr:'Samedi entre 8 h et 10 h',items:[['vo',4],['po',1]],col:'Vert réséda RAL 6011',st:['ok','Signé'],when:'8 déc.',stage:4}];
+ {nom:'Marc Dubois',cp:'78120',tel:'06 12 45 78 90',mail:'marc.d@exemple.fr',cr:slot(nextOk(ago(1)),14),items:[['po',1],['pt',1]],col:'Anthracite RAL 7016',st:['warn','À rappeler'],when:'Hier, 18 h 12',stage:0},
+ {nom:'Sophie Renard',cp:'78730',tel:'06 22 31 47 58',mail:'sophie.r@exemple.fr',cr:slot(rS,18),items:[['vo',6]],col:'Gris quartz RAL 7039',st:['','Devis envoyé'],when:sh(dS),dv:sh(dvS),stage:2},
+ {nom:'Karim Benali',cp:'91410',tel:'06 41 52 63 74',mail:'k.benali@exemple.fr',cr:slot(nextOk(dK),10),items:[['mo',1]],col:'Anthracite RAL 7016',st:['','Relancé'],when:sh(dK),dv:sh(nextOk(nextOk(dK))),stage:3},
+ {nom:'Julie Lefèvre',cp:'78490',tel:'06 55 66 77 88',mail:'julie.l@exemple.fr',cr:slot(nextOk(dJ),8),items:[['vo',4],['po',1]],col:'Vert réséda RAL 6011',st:['ok','Signé'],when:sh(dJ),dv:sh(nextOk(nextOk(dJ))),stage:4}];
 const what=l=>l.items.map(([id,q])=>{const o=pr(id);return o.u?`${o.t.toLowerCase()} × ${q} ${q>1?o.u+'s':o.u}`:o.t.toLowerCase()}).join(', ');
 const rng=l=>{const lo=l.items.reduce((a,[id,q])=>a+pr(id).lo*q,0),hi=l.items.reduce((a,[id,q])=>a+pr(id).hi*q,0);return Math.round(lo).toLocaleString('fr-FR')+' – '+eur(hi)};
 const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
 const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing='';let f=19;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>13){f--;e.style.fontSize=f+'px'}};
 addEventListener('resize',()=>fit($('bn')));document.fonts&&document.fonts.ready.then(()=>fit($('bn')));
-function head(){$('bn').textContent=name();fit($('bn'));$('mono').textContent=name()[0];document.title=cap(name())+' · Tableau de bord (démo)'}
+function head(){$('bn').textContent=name();fit($('bn'));$('mono').textContent=name()[0];document.title=nm()+' · Tableau de bord (démo)'}
 function leads(){$('leads').innerHTML=L.map((l,i)=>`<li><button class="lead ${i?'':'new'}" type="button" data-i="${i}"><i class="av">${esc(ini(l.nom))}</i><b>${esc(l.nom)}, ${esc(l.cp)}</b><small>${esc(what(l).replace(/^./,c=>c.toUpperCase()))}</small><span class="r"><span class="st ${l.st[0]}">${l.st[1]}</span><span class="price">${rng(l)}</span></span></button></li>`).join('')}
 // fiche
 let cur=null;
@@ -335,13 +342,13 @@ function hist(l){const N=nm();const steps=[
   ['SMS à vous : nouvelle demande',l.when],
   [`SMS récapitulatif à ${l.nom.split(' ')[0]}`,l.when],
   ['Rappel dans votre agenda (invitation par e-mail)',l.cr],
-  ['Devis envoyé en PDF',l.stage>=2?'Lundi':'Quand vous l’envoyez'],
+  ['Devis envoyé en PDF',l.stage>=2?l.dv:'Quand vous l’envoyez'],
   ['Relance : SMS au client pour lui rappeler le devis','3 jours après, s’il n’a pas signé'],
   ['Deuxième rappel du devis, par e-mail','7 jours après, s’il n’a pas signé'],
   ['Demande d’avis Google','À la fin du chantier']];
   return steps.map((s,k)=>{const done=k<2||(k===2)||(k===3&&l.stage>=2)||(k===4&&l.stage>=3)||(l.stage>=4&&k<6);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(s[1])}</small></li>`}).join('')}
 function open(i){const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;$('sSt').className='st '+l.st[0];$('sSt').textContent=l.st[1];
-  $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],['Coloris',l.col],['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail],['Rappel souhaité',l.cr]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],['Coloris',l.col],['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail||'Non donné'],['Rappel souhaité',l.cr]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
   $('sT').innerHTML=l.items.map(([id,q])=>{const o=pr(id);return `<tr><td>${esc(o.t)}${o.u?` × ${q} ${q>1?o.u+'s':o.u}`:''}${o.c?`<br><small>${esc(l.col)}</small>`:''}</td><td>${eur(lh(id,q))}</td></tr>`}).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr class="tt"><td>Total TTC</td><td>${eur(ht+tv)}</td></tr>`;
   $('sH').innerHTML=hist(l);$('ba').style.setProperty('--cut','50%');
@@ -354,12 +361,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');i
  ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))}
 // messages automatiques
 function msgs(){const l=L[0],f=l.nom.split(' ')[0],N=nm(),n1=nm(1);const M=[
- ['Alerte nouvelle demande','À vous, par SMS, tout de suite','me','Pour rappeler le client tant qu’il est motivé.',`Nouvelle demande : ${l.nom}, ${l.cp}. ${what(l).replace(/^./,c=>c.toUpperCase())}. ${rng(l)}. Rappel ${l.cr.toLowerCase()}. Voir la demande : lien`],
+ ['Alerte nouvelle demande','À vous, par SMS, tout de suite','me','Pour rappeler le client tant qu’il est motivé.',`Nouvelle demande : ${l.nom}, ${l.cp}. ${what(l).replace(/^./,c=>c.toUpperCase())}. ${rng(l)} TTC. Rappel ${l.cr.toLowerCase()}. Voir la demande : lien`],
  ['Récapitulatif au client','Au client, par SMS, tout de suite','sms','Le client sait que sa demande est bien reçue, et par qui il sera appelé.',`Bonjour ${f}, votre projet est bien transmis à ${n1}, qui vous rappelle ${l.cr.toLowerCase()}. Revoir votre simulation : lien`],
  ['Rappel du devis (relance)','Au client, par SMS, 3 jours après le devis s’il ne l’a pas signé','sms','Beaucoup de devis restent sans réponse par simple oubli. Ce SMS le remet sous les yeux du client.',`Bonjour ${f}, avez-vous pu regarder le devis de ${n1} ? Une question ? Répondez simplement à ce message.`],
- ['Deuxième rappel du devis','Au client, par e-mail, 7 jours après le devis s’il ne l’a toujours pas signé','mail','Un dernier rappel, poli, avec sa simulation en pièce jointe.',`Bonjour ${f}, votre devis est toujours valable. Si vous voulez ajuster un élément ou un coloris, ${n1} peut repasser vous voir. Votre simulation est en pièce jointe.`,'Votre projet de volets et portail'],
- ['Demande d’avis Google','Au client, par SMS, à la fin du chantier','sms','Plus vous avez d’avis Google, plus de nouveaux clients vous trouvent.',`Bonjour ${f}, merci pour votre confiance. Si vous êtes satisfait, un avis Google aide beaucoup ${n1} : lien. Bonne journée !`]];
- $('msgs').innerHTML=M.map((m,i)=>`<article class="msg" data-i="${i}"><header><h3>${esc(m[0])}</h3><small>${esc(m[1])}</small><button class="sw" type="button" role="switch" aria-checked="true" aria-label="${esc(m[0])}, activé"></button></header><div class="to"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${m[2]!=='mail'?'<rect x="6" y="2" width="12" height="20" rx="3"/>':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'}</svg>${m[2]==='me'?'SMS reçu sur votre portable':m[2]==='sms'?'SMS envoyé à votre nom':'E-mail envoyé à votre nom'}</div><p class="bub ${m[2]}">${m[5]?'<b>'+esc(m[5])+'</b>':''}${esc(m[4])}</p><p class="why"><b>Pourquoi :</b> ${esc(m[3])}</p></article>`).join('')}
+ ['Deuxième rappel du devis','Au client, par e-mail, 7 jours après le devis s’il ne l’a toujours pas signé','mail','Un dernier rappel, poli, avec sa simulation en pièce jointe.',`Bonjour ${f}, votre devis est toujours valable. Si vous voulez ajuster un élément ou un coloris, ${n1} peut repasser vous voir. Votre simulation est en pièce jointe.`,`Votre projet avec ${n1}`],
+ ['Demande d’avis Google','Au client, par SMS, à la fin du chantier','sms','Plus vous avez d’avis Google, plus de nouveaux clients vous trouvent.',`Bonjour ${f}, merci pour votre confiance. Votre avis sur Google aide beaucoup ${n1} : lien. Bonne journée !`]];
+ $('msgs').innerHTML=M.map((m,i)=>`<article class="msg" data-i="${i}"><header><h3>${esc(m[0])}</h3><small>${esc(m[1])}</small><button class="sw" type="button" role="switch" aria-checked="true" aria-label="${esc(m[0])}, activé"></button></header><div class="to"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${m[2]!=='mail'?'<rect x="6" y="2" width="12" height="20" rx="3"/>':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'}</svg>${m[2]==='me'?'SMS reçu sur votre portable':m[2]==='sms'?'SMS envoyé à votre nom':'E-mail envoyé à votre nom'}</div><p class="bub ${m[2]}">${m[5]?'<b>'+esc(m[5])+'</b>':''}${esc(m[4])}</p><p class="why"><b>Pourquoi :</b> ${esc(m[3].replace(/^./,c=>c.toLowerCase()))}</p></article>`).join('')}
 $('msgs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.closest('.msg').classList.toggle('off',!on);toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')});
 // personnalisation
 // onglets
