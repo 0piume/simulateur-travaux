@@ -7,10 +7,10 @@
 <meta name="description" content="Pratikia prépare des outils prêts à l'emploi, à votre nom, pour les artisans et les commerçants. Premier service : le simulateur avant/après pour les travaux.">
 <link rel="stylesheet" href="polices/polices.css">
 <style>
-:root{--stone:#e9e5de;--ink:#1d1f21;--ink2:#5c5a55;--white:#fbfaf8;--green:#1d5a35;--line:rgba(29,31,33,.12)}
+:root{--aqua:#85ced1;--stone:#e6f3f3;--ink:#13294b;--ink2:#4a5a70;--white:#ffffff;--green:#0e6f74;--line:rgba(19,41,75,.12)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#c9ebec 0,var(--stone) 520px) no-repeat,var(--stone);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -26,13 +26,13 @@ h1{font:800 clamp(40px,8vw,76px)/.98 "Archivo",system-ui,sans-serif;font-stretch
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba .af{clip-path:inset(0 0 0 50%)}
 .ba::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff}
-.tag{position:absolute;top:12px;padding:5px 10px;border-radius:99px;background:rgba(29,31,33,.6);color:#fff;font-size:13px;font-weight:600}
+.tag{position:absolute;top:12px;padding:5px 10px;border-radius:99px;background:rgba(19,41,75,.6);color:#fff;font-size:13px;font-weight:600}
 .tag.l{left:12px}.tag.r{right:12px}
 .body{padding:22px}
 .num{font:600 14px/1 "Instrument Sans";color:var(--green)}
 h2{font:700 clamp(26px,4vw,34px)/1.05 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:8px 0 10px}
 .body p{margin:0 0 12px;color:var(--ink2)}
-.price{border-top:1px solid var(--line);padding-top:14px;margin-top:6px;font-size:16px}
+.price{background:var(--aqua);border-radius:16px;padding:14px 16px;margin-top:10px;font-size:16px;color:var(--ink)}
 .price b{color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-block;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:14px;border:1.5px solid var(--ink)}

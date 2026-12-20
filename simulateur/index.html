@@ -7,7 +7,7 @@
 <title>Votre entreprise · Simulez vos travaux</title>
 <link rel="stylesheet" href="../polices/polices.css">
 <style>
-:root{color-scheme:light;--stone:#e9e5de;--ink:#1d1f21;--ink2:#68665f;--white:#fbfaf8;--glass:rgba(248,246,242,.82);--line:rgba(29,31,33,.12);--ral:#383e42;--ral-ink:#fff;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.32,.5,1)}
+:root{color-scheme:light;--stone:#e6f3f3;--ink:#13294b;--ink2:#4a5a70;--white:#ffffff;--glass:rgba(242,249,249,.82);--line:rgba(19,41,75,.12);--ral:#383e42;--ral-ink:#fff;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.32,.5,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--stone);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
@@ -21,12 +21,12 @@ button,input,select{font:inherit;color:inherit}
 .brand small{display:block;margin-top:5px;font-size:12px;color:var(--ink2)}
 .mk{display:flex;align-items:center;gap:10px}
 .mono{width:36px;height:36px;border-radius:8px;background:var(--ral);color:var(--ral-ink);display:grid;place-items:center;font:700 20px/1 "Archivo",sans-serif;font-style:normal;font-stretch:82%;transition:background .4s}
-.pill{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(29,31,33,.2);background:transparent;font-size:14px;font-weight:500;cursor:pointer}
-.gbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(29,31,33,.07);display:grid;place-items:center;cursor:pointer}
-.stage{position:relative;overflow:hidden;margin:0 -12px;background:#cfc9bf;user-select:none;touch-action:none;height:42svh;transition:height .7s var(--ease)}
+.pill{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500;cursor:pointer}
+.gbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.07);display:grid;place-items:center;cursor:pointer}
+.stage{position:relative;overflow:hidden;margin:0 -12px;background:#bcd6d8;user-select:none;touch-action:none;height:42svh;transition:height .7s var(--ease)}
 .started .stage{height:35svh}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,62%) 68%;pointer-events:none;filter:saturate(.62) sepia(.08) contrast(1.06)}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(40,30,20,.16),transparent 35%,transparent 68%,rgba(20,18,15,.38))}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,60,.16),transparent 35%,transparent 68%,rgba(20,18,15,.38))}
 .after{clip-path:inset(0 0 0 var(--cut,100%))}
 .blade{position:absolute;top:0;bottom:0;left:var(--cut,100%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.8);opacity:0;transition:opacity .4s}
 .knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.25)}
@@ -40,7 +40,7 @@ button,input,select{font:inherit;color:inherit}
 .busyt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:99px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:15px;font-weight:500;display:none;white-space:nowrap}
 .busy .busyt{display:block}
 .busyt{z-index:2;text-align:center}
-.busyt i{display:block;height:3px;margin:8px 0 0;border-radius:3px;background:rgba(29,31,33,.12);overflow:hidden}
+.busyt i{display:block;height:3px;margin:8px 0 0;border-radius:3px;background:rgba(19,41,75,.12);overflow:hidden}
 .busyt i b{display:block;height:100%;width:var(--p,0%);background:var(--ink);transition:width .8s var(--ease)}
 .panel{padding:6px 20px calc(36px + env(safe-area-inset-bottom))}
 h1{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;font-size:clamp(34px,9.4vw,52px);line-height:1;letter-spacing:-.02em;margin:4px 0 0;max-width:10em}
@@ -48,7 +48,7 @@ h1{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;f
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:500;font-size:17px;cursor:pointer;transition:transform .2s var(--ease),background .4s,color .4s}
 .cta:active{transform:scale(.98)}
 .cta.ral{background:var(--ral);color:var(--ral-ink)}
-.ghost{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:1px solid rgba(29,31,33,.22);border-radius:12px;background:transparent;font-weight:500;cursor:pointer}
+.ghost{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:1px solid rgba(19,41,75,.22);border-radius:12px;background:transparent;font-weight:500;cursor:pointer}
 .acts{display:grid;gap:10px;margin-top:18px}
 .tips{font-size:13px;color:var(--ink2);margin:12px 0 0;text-align:center}
 h2{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;font-size:28px;line-height:1.05;margin:0;letter-spacing:-.01em}
@@ -62,7 +62,7 @@ h2{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;f
 .prod:has(input:checked)::before{transform:none}
 .tog{display:flex;align-items:center;gap:12px;cursor:pointer}
 .tog input{position:absolute;opacity:0;pointer-events:none}
-.box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(29,31,33,.35);display:grid;place-items:center;transition:background .25s,border-color .25s}
+.box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(19,41,75,.35);display:grid;place-items:center;transition:background .25s,border-color .25s}
 .box svg{opacity:0;transition:opacity .2s}
 .tog input:checked+.box{background:var(--ral);border-color:var(--ral)}
 .tog input:checked+.box svg{opacity:1}
@@ -80,7 +80,7 @@ h3{font-size:17px;font-weight:600;margin:0}
 .sw i{display:block;width:46px;height:46px;border-radius:50%;margin:0 auto 6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .3s var(--spring)}
 .sw[aria-pressed=true] i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 3px var(--stone),0 0 0 5px var(--ink);transform:scale(1.06)}
 .sw[aria-pressed=true]{color:var(--ink)}
-.price{margin-top:28px;padding:20px;border-radius:16px;background:color-mix(in srgb,var(--ral) 5%,#f7f4ef);transition:background .4s}
+.price{margin-top:28px;padding:20px;border-radius:16px;background:color-mix(in srgb,var(--ral) 5%,#f2f9f9);transition:background .4s}
 .price .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .chip{font:700 12px/1 "Archivo",sans-serif;font-stretch:82%;letter-spacing:.06em;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:8px;background:var(--ral);color:var(--ral-ink);white-space:nowrap}
 .price span{font-size:14px;color:var(--ink2)}
@@ -133,9 +133,9 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
 .pfoot .sub{max-width:34em;margin:0}
 .pfoot .cta{width:auto;padding:0 22px;min-height:50px;font-size:16px}
 .ptop{position:sticky;top:0;z-index:5;background:var(--stone);margin:0 -20px;padding:10px 20px}
-.ptop .gbtn.close{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(29,31,33,.25)}
+.ptop .gbtn.close{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(19,41,75,.25)}
 .ptop .brand small{color:var(--ink2);opacity:1}
-.notif{margin-top:22px;background:var(--white);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;box-shadow:0 12px 32px rgba(29,31,33,.1)}
+.notif{margin-top:22px;background:var(--white);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;box-shadow:0 12px 32px rgba(19,41,75,.1)}
 .pro.open .notif{animation:drop .7s .25s var(--spring) both}
 @keyframes drop{from{transform:translateY(-30px);opacity:0}}
 .notif .ic{width:40px;height:40px;border-radius:12px;background:var(--ral);color:var(--ral-ink);display:grid;place-items:center}
@@ -169,17 +169,17 @@ td+td{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric
 tr:last-child td{border:0;font-weight:600}
 .tl{list-style:none;margin:14px 0 0;padding:0}
 .tl li{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px}
-.tl svg{color:var(--ink2)}.tl li.d svg{color:#1d5a35}.tl li:first-child{border-top:0}
+.tl svg{color:var(--ink2)}.tl li.d svg{color:#0e6f74}.tl li:first-child{border-top:0}
 .tl small{color:var(--ink2);font-size:13px;text-align:right;white-space:nowrap}
 .inbox div{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
-.inbox .av{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(29,31,33,.08);font:600 15px/1 "Instrument Sans",sans-serif;font-style:normal;color:var(--ink2);filter:saturate(.62) sepia(.08) contrast(1.06)}
+.inbox .av{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(19,41,75,.08);font:600 15px/1 "Instrument Sans",sans-serif;font-style:normal;color:var(--ink2);filter:saturate(.62) sepia(.08) contrast(1.06)}
 .inbox b{grid-column:2}.inbox small{grid-column:2}
 .inbox div:first-child{border-top:0}
 .inbox small{color:var(--ink2);font-size:13px}
-.st{grid-column:3;grid-row:1/span 2;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(29,31,33,.07);color:var(--ink2)}
+.st{grid-column:3;grid-row:1/span 2;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(19,41,75,.07);color:var(--ink2)}
 .st.s{background:var(--ink);color:#fff}
 .demo{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
-.seg{display:inline-flex;margin-top:8px;border-radius:12px;background:rgba(29,31,33,.07);padding:3px}
+.seg{display:inline-flex;margin-top:8px;border-radius:12px;background:rgba(19,41,75,.07);padding:3px}
 .seg button{border:0;background:none;padding:8px 16px;min-height:40px;border-radius:8px;font-weight:500;cursor:pointer;color:var(--ink2)}
 .seg button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:20;background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;font-size:15px;transition:transform .45s var(--spring);width:max-content;max-width:calc(100% - 32px)}
@@ -200,7 +200,7 @@ tr:last-child td{border:0;font-weight:600}
       <img id="iB" src="avant.jpg" alt="La maison aujourd'hui">
       <img id="iA" class="after" src="apres.jpg" alt="La maison avec le projet choisi">
       <div class="sweep"></div>
-      <div class="blade"><div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f21" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
+      <div class="blade"><div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
       <span class="tag tagb">Aujourd'hui</span><span class="tag taga">Votre projet, image IA</span>
       <div class="busyt"><span id="bt">Analyse de la façade</span><i><b id="pg"></b></i></div>
     </div>
@@ -231,7 +231,7 @@ tr:last-child td{border:0;font-weight:600}
             <label for="tel">Téléphone<input id="tel" type="tel" autocomplete="tel" required placeholder="06 39 98 12 34"></label>
             <label for="mail">E-mail, pour recevoir le devis<input id="mail" type="email" autocomplete="email" required placeholder="claire.martin@exemple.fr"></label>
             <label for="cp">Code postal du chantier<input id="cp" inputmode="numeric" required pattern="\d{5}" maxlength="5" placeholder="78660"></label>
-            <label for="cr">Créneau de rappel<select id="cr"><option>Demain matin</option><option>Demain après-midi</option><option>En soirée</option></select></label>
+            <label for="cr">Quand voulez-vous être rappelé ?<select id="cr"><option>Demain entre 8 h et 10 h</option></select></label>
             <label class="consent"><input type="checkbox" id="rg" required><span id="rgt"></span></label>
             <button class="cta ral" type="submit" style="margin-top:18px">Être rappelé</button>
           </form>
@@ -261,7 +261,7 @@ tr:last-child td{border:0;font-weight:600}
       <div>
         <div class="card">
           <h2 id="aN">Claire Martin</h2>
-          <div class="ba"><img id="pB" src="avant.jpg" alt="Photo envoyée par le client"><img id="pA" class="after" src="apres.jpg" alt="Projet choisi par le client"><span style="left:10px">Avant</span><span style="right:10px">Après</span><div class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f21" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
+          <div class="ba"><img id="pB" src="avant.jpg" alt="Photo envoyée par le client"><img id="pA" class="after" src="apres.jpg" alt="Projet choisi par le client"><span style="left:10px">Avant</span><span style="right:10px">Après</span><div class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
           <dl id="aD"></dl>
           <div class="two"><button class="ghost" id="call" type="button">Appeler</button><button class="cta ral" id="dv" type="button" style="min-height:50px;font-size:16px">Planifier la visite</button></div>
         </div>
@@ -289,7 +289,7 @@ const cap=s=>s.toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase());
 const DEF='VOTRE ENTREPRISE';let cur;const nm=mid=>cur.n===DEF?(mid?'votre entreprise':'Votre entreprise'):cap(cur.n);
 const A=[
  {n:'VOTRE ENTREPRISE',m:'Menuiserie et fermetures',b:'avant.jpg',a:'apres.jpg',focus:'64%',ib:[['Marc D., 78120','Portail et portillon','Devis envoyé','','apres.jpg','92%'],['Sophie R., 78730','Volets battants, 6 paires','Signé','s','apres.jpg','60%'],['Karim B., 91410','Motorisation de portail','Relancé','','avant.jpg','95%']],msg:['Repérage des ouvertures','Ajout des volets','Ajout du portail'],
-  rals:[['Anthracite','7016','#383e42','#fff'],['Blanc pur','9016','#f1f0ea','#1d1f21'],['Vert réséda','6011','#587f4b','#fff'],['Bleu pigeon','5014','#637d96','#fff']],
+  rals:[['Anthracite','7016','#383e42','#fff'],['Blanc pur','9016','#f1f0ea','#13294b'],['Vert réséda','6011','#587f4b','#fff'],['Bleu pigeon','5014','#637d96','#fff']],
   L:[{id:'vo',t:'Volets battants aluminium',s:'Panneau isolant, pentures noires',u:['paire','paires'],q:5,lo:900,hi:1400,on:1,c:1},
      {id:'po',t:'Portail aluminium',s:'Lames horizontales, 4 m',q:1,lo:3200,hi:4600,on:1,fix:1,c:1},
      {id:'pt',t:'Portillon assorti',s:'Gâche électrique',q:1,lo:900,hi:1400,on:1,fix:1,c:1},
@@ -301,7 +301,7 @@ const A=[
      {id:'ch',t:'Réfection des cheminées',s:'Rejointoiement, solins, chapeaux',u:['souche','souches'],q:3,lo:500,hi:850,on:0},
      {id:'go',t:'Gouttières en zinc',s:'Demi-ronde de 25, descentes comprises',u:['m','m'],q:40,lo:40,hi:62,on:0,step:5}]}
 ];
-cur=A[0];let ral=0,shown=false,lead={nom:'Claire Martin',tel:'06\u00a039\u00a098\u00a012\u00a034',cp:'78660',cr:'Demain matin',mail:'claire.martin@exemple.fr'};
+cur=A[0];let ral=0,shown=false,lead={nom:'Claire Martin',tel:'06\u00a039\u00a098\u00a012\u00a034',cp:'78660',cr:'Demain entre 8 h et 10 h',mail:'claire.martin@exemple.fr'};
 const stage=$('stage'),app=$('app'),root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3400)}
@@ -374,6 +374,12 @@ $('tryit').addEventListener('click',()=>{$('pro').classList.remove('open');reset
 {let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}if(S.n)A.forEach(a=>a.n=S.n);if(S.prices)A[0].L.forEach(o=>{const q=S.prices[o.id];if(q){o.lo=q.lo;o.hi=Math.max(q.lo,q.hi)}})}
 build();perso();setCut(100);
 }
+
+/* créneaux de rappel de 2 heures : ceux qui restent aujourd'hui (au moins 1 h avant), puis le jour suivant (pas le dimanche) */
+(()=>{const sel=document.getElementById('cr');if(!sel)return;const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],H=[8,10,12,14,16,18],n=new Date(),o=[];
+ if(n.getDay()!==0)H.forEach(h=>{if(h*60>=n.getHours()*60+n.getMinutes()+60)o.push(`Aujourd'hui entre ${h} h et ${h+2} h`)});
+ const d=new Date(n);d.setDate(d.getDate()+1);if(d.getDay()===0)d.setDate(d.getDate()+1);const lab=(d-n<36e5*48&&d.getDate()===new Date(n.getTime()+864e5).getDate())?'Demain':J[d.getDay()].replace(/^./,c=>c.toUpperCase());
+ H.forEach(h=>o.push(`${lab} entre ${h} h et ${h+2} h`));sel.innerHTML=o.map(t=>`<option>${t}</option>`).join('')})();
 </script>
 </body>
 </html>
