@@ -50,3 +50,5 @@ d=d.replace("const DEF='VOTRE ENTREPRISE';",f"const DEF='VOTRE ENTREPRISE';const
 d=d.replace('</head>',style('../'+logo if logo else None,'../polices/police.css')+'</head>',1)
 open(f'{root}/{slug}/tableau-de-bord/index.html','w',encoding='utf-8').write(d)
 print(f'ok : /{slug}/ et /{slug}/tableau-de-bord/')
+import subprocess as _sp
+_sp.run([sys.executable,os.path.join(root,'outils','guide.py'),slug,acc.lower(),nom],check=True)

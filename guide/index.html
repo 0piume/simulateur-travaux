@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mettre votre simulateur en ligne : le guide</title>
+<link rel="stylesheet" href="../polices/polices.css">
+<style>
+:root{--stone:#e9e5de;--ink:#1d1f21;--white:#fbfaf8;--line:rgba(29,31,33,.12);--ok:#1d5a35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 64px}
+h1{font:700 40px/1.02 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:6px 0 12px;letter-spacing:-.01em}
+h2{font:700 26px/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:0}
+.lead{font-size:19px;margin:0 0 6px}
+.time{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.time span{background:var(--white);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.step{background:var(--white);border-radius:20px;padding:20px 18px;margin-top:16px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 22px "Archivo";font-stretch:82%;flex:none}
+.dur{font-size:15px;font-weight:600}
+ol.do{padding:0;margin:14px 0 0;list-style:none;counter-reset:d;display:grid;gap:12px}
+ol.do>li{counter-increment:d;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+ol.do>li::before{content:counter(d);width:28px;height:28px;border-radius:8px;background:var(--stone);display:grid;place-items:center;font-weight:700;font-size:15px}
+.ui{display:inline-block;border:1.5px solid var(--ink);border-radius:8px;padding:1px 9px;font-weight:600;font-size:15px;white-space:nowrap;background:#fff}
+.copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;margin-top:10px}
+.copy code,.copy textarea{font:500 15px/1.4 ui-monospace,Menlo,monospace;background:var(--stone);border-radius:10px;padding:12px;overflow-wrap:anywhere;border:0;color:var(--ink);width:100%}
+.copy textarea{min-height:120px;resize:vertical;font-family:"Instrument Sans",system-ui,sans-serif;font-size:15px}
+button{font:600 16px "Instrument Sans",system-ui,sans-serif;border:0;border-radius:10px;background:var(--ink);color:#fff;padding:0 16px;min-height:48px;cursor:pointer}
+button.done{background:var(--ok)}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--stone);font-size:15px}
+.qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.qr img{width:150px;height:150px;background:#fff;border-radius:12px;padding:6px}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.help{margin-top:20px;background:var(--ink);color:#fff;border-radius:20px;padding:20px 18px}
+.help h2{color:#fff}
+.preview{margin-top:12px;border:1px dashed rgba(29,31,33,.3);border-radius:12px;padding:16px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Votre simulateur en ligne, en 10 minutes</h1>
+<p class="lead">Tout est déjà prêt et hébergé. Il vous reste seulement à coller votre lien à trois endroits. Pas besoin d'être à l'aise avec l'informatique : chaque étape se fait en quelques touches, depuis votre téléphone.</p>
+<div class="time"><span>1. Fiche Google : 3 min</span><span>2. Site internet : 5 min</span><span>3. QR code et Facebook : 2 min</span></div>
+
+<section class="step">
+<p style="margin:0 0 6px">Votre lien, à copier :</p>
+<div class="copy"><code id="lien">https://0piume.github.io/simulateur-travaux/</code><button type="button" data-c="lien">Copier</button></div>
+<p style="margin:10px 0 0;font-size:15px">Les boutons « Copier » de cette page mettent le texte en mémoire. Il suffit ensuite d'appuyer longuement dans une case et de choisir <span class="ui">Coller</span>.</p>
+</section>
+
+<section class="step" id="google">
+<div class="head"><span class="num">1</span><div><h2>Votre fiche Google</h2><span class="dur">3 minutes</span></div></div>
+<p style="margin:6px 0 0">C'est l'étape la plus utile : vos clients vous cherchent sur Google. Un bouton apparaîtra sur votre fiche, et ils feront leur simulation directement depuis Google.</p>
+<ol class="do">
+<li><span>Sur votre téléphone, ouvrez l'application <b>Google Maps</b>, connecté au compte Google qui gère votre fiche d'entreprise.</span></li>
+<li><span>Touchez votre photo de profil en haut à droite, puis <span class="ui">Votre fiche d'établissement</span> (ou cherchez simplement le nom de votre entreprise).</span></li>
+<li><span>Touchez <span class="ui">Modifier le profil</span>.</span></li>
+<li><span>Touchez <span class="ui">Réservations</span> (parfois <span class="ui">Prise de rendez-vous</span>), puis <span class="ui">Ajouter un lien</span>.</span></li>
+<li><span>Collez votre lien et touchez <span class="ui">Enregistrer</span>.</span></li>
+</ol>
+<p class="note">Google vérifie chaque modification : le bouton apparaît en général en quelques heures, parfois en 2 ou 3 jours. Vous n'avez rien d'autre à faire.<br><br><b>Vous ne voyez pas « Réservations » ?</b> Votre catégorie ne le propose pas. Publiez plutôt une actualité : dans votre fiche, touchez <span class="ui">Ajouter une actualité</span>, collez le texte ci-dessous, choisissez le bouton <span class="ui">En savoir plus</span>, collez votre lien, puis <span class="ui">Publier</span>.</p>
+<div class="copy"><textarea id="post" readonly>Votre maison avant même les travaux ! Prenez votre façade en photo et voyez tout de suite le résultat avec nos volets et portails, avec une estimation du prix. Gratuit, en 2 minutes sur votre téléphone. Votre Entreprise</textarea><button type="button" data-c="post">Copier</button></div>
+</section>
+
+<section class="step" id="site">
+<div class="head"><span class="num">2</span><div><h2>Votre site internet</h2><span class="dur">5 minutes</span></div></div>
+<p style="margin:6px 0 0">Choisissez la solution qui vous correspond.</p>
+<p style="margin:14px 0 0"><b>Vous modifiez votre site vous-même</b> (Wix, Jimdo, WordPress, Google Sites…) :</p>
+<ol class="do">
+<li><span>Ouvrez l'éditeur de votre site, sur la page d'accueil.</span></li>
+<li><span>Ajoutez un élément <span class="ui">Bouton</span> (tous les éditeurs en ont un).</span></li>
+<li><span>Écrivez sur le bouton : <b>Voir ma maison avec vos travaux</b>.</span></li>
+<li><span>Dans le lien du bouton, collez votre lien, puis publiez.</span></li>
+</ol>
+<p style="margin:16px 0 0"><b>Quelqu'un s'occupe de votre site :</b> envoyez-lui simplement ce message, il saura quoi faire en 5 minutes.</p>
+<div class="copy"><textarea id="webmaster" readonly>Bonjour,
+Pouvez-vous ajouter sur la page d'accueil de notre site un bouton bien visible « Voir ma maison avec vos travaux », qui ouvre ce lien : https://0piume.github.io/simulateur-travaux/
+Si possible aussi dans le menu. Il n'y a rien d'autre à installer.
+Merci !</textarea><button type="button" data-c="webmaster">Copier</button></div>
+<p class="note">Pas de site ? Aucun problème : la fiche Google et le QR code suffisent pour commencer.</p>
+</section>
+
+<section class="step" id="qr">
+<div class="head"><span class="num">3</span><div><h2>Votre QR code et Facebook</h2><span class="dur">2 minutes</span></div></div>
+<div class="qr"><img src="../qr.png" alt="QR code de votre simulateur"><div><p style="margin:0 0 10px">Imprimez-le en bas de vos devis, sur vos cartes de visite, vos flyers ou votre camion. Le client le scanne avec l'appareil photo de son téléphone.</p><a class="btn" href="../qr.png" download>Télécharger le QR code</a></div></div>
+<p style="margin:18px 0 0"><b>Sur Facebook</b> (ou Instagram), publiez ce message en y collant votre lien, puis épinglez-le en haut de votre page :</p>
+<div class="copy"><textarea id="fb" readonly>Vous hésitez pour vos volets et portails ? Prenez votre façade en photo et voyez tout de suite votre maison avec nos produits, avec une estimation du prix. Gratuit, en 2 minutes : https://0piume.github.io/simulateur-travaux/</textarea><button type="button" data-c="fb">Copier</button></div>
+</section>
+
+<section class="help">
+<h2>C'est fini !</h2>
+<p style="margin:8px 0 0">Dès qu'un client fait une simulation et demande à être rappelé, vous recevez un SMS. Vous n'avez rien d'autre à surveiller.</p>
+<p style="margin:10px 0 0"><b>Bloqué à une étape ?</b> Répondez simplement à mon mail avec une capture d'écran de ce que vous voyez. Je vous réponds sous 24 heures, et je peux aussi préparer le message pour la personne qui gère votre site.</p>
+</section>
+</main>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;const el=document.getElementById(b.dataset.c);const t=el.value||el.textContent;
+ try{await navigator.clipboard.writeText(t)}catch(_){if(el.select){el.select();document.execCommand('copy')}}
+ b.textContent='Copié';b.classList.add('done');setTimeout(()=>{b.textContent='Copier';b.classList.remove('done')},2000)});
+</script>
+</body>
+</html>
