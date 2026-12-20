@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Envoyer mon lien</title>
+<meta name="apple-mobile-web-app-title" content="Mon lien">
+<link rel="apple-touch-icon" href="{{UP}}apple-touch-icon.png">
+<link rel="icon" href="{{UP}}favicon.png">
+<link rel="stylesheet" href="{{UP}}polices/polices.css">
+<style>
+:root{--stone:#e6f3f3;--ink:#13294b;--ok:#0e6f74}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.5 "Instrument Sans",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:22px 18px 48px}
+h1{font:700 34px/1.05 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:4px 0 8px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-top:14px}
+label{display:block;font-weight:600;margin-bottom:8px}
+input{width:100%;font:600 24px "Instrument Sans",system-ui,sans-serif;letter-spacing:.04em;border:2px solid rgba(19,41,75,.2);border-radius:12px;padding:12px 14px;color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #85ced1;outline-offset:2px}
+button,a.b{display:flex;width:100%;justify-content:center;align-items:center;font:600 18px "Instrument Sans",system-ui,sans-serif;border:0;border-radius:12px;background:var(--ink);color:#fff;min-height:56px;margin-top:12px;cursor:pointer;text-decoration:none}
+a.b.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.msg{white-space:pre-wrap;background:var(--stone);border-radius:12px;padding:12px;font-size:15px;margin-top:12px}
+.err{color:#a32020;font-weight:600;margin:8px 0 0;min-height:1.4em}
+small{display:block;margin-top:16px;color:#4a5a70;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Envoyer mon lien</h1>
+<p style="margin:0">Après un appel pour un devis : tapez le numéro du client, le message est déjà écrit.</p>
+<div class="card">
+<label for="n">Numéro du client</label>
+<input id="n" type="tel" inputmode="tel" autocomplete="off" placeholder="06 12 34 56 78">
+<p class="err" id="e" role="alert"></p>
+<button id="sms" type="button">Préparer le SMS</button>
+<a class="b alt" id="mail" href="#">Ou l'envoyer par mail</a>
+<p style="margin:16px 0 0;font-weight:600">Le message envoyé :</p>
+<div class="msg" id="t"></div>
+</div>
+<small>Astuce : mettez cette page sur votre écran d'accueil (iPhone : Partager, puis Sur l'écran d'accueil ; Android : ⋮, puis Ajouter à l'écran d'accueil). Un service Pratikia.</small>
+</main>
+<script>
+const SMS={{SMS}},MAIL={{MAIL}};
+const $=id=>document.getElementById(id);
+$('t').textContent=SMS;
+$('mail').href='mailto:?subject='+encodeURIComponent('Votre projet avec {{NOMJS}}')+'&body='+encodeURIComponent(MAIL);
+$('n').addEventListener('input',()=>{$('e').textContent=''});
+$('sms').addEventListener('click',()=>{
+  const n=$('n').value.replace(/[\s.\-]/g,'').replace(/^0033/,'+33');
+  if(!/^(0[1-9]\d{8}|\+33[1-9]\d{8})$/.test(n)){$('e').textContent='Un numéro à 10 chiffres, par exemple 06 12 34 56 78.';$('n').focus();return}
+  location.href='sms:'+n+'?&body='+encodeURIComponent(SMS);
+});
+</script>
+</body>
+</html>
