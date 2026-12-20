@@ -41,11 +41,13 @@ if A.police:
         u=re.search(r'url\((https://[^)]+)\)',blk).group(1);fn=f'f{k}.woff2';urllib.request.urlretrieve(u,f'{d0}/{fn}');out.append(blk.replace(u,fn))
     open(f'{d0}/police.css','w').write('\n'.join(out))
 c=c.replace('</head>',style(logo,'polices/police.css')+'</head>',1)
+c=c.replace('<head>','<head>'+'<meta name="robots" content="noindex">',1)
 open(f'{root}/{slug}/index.html','w',encoding='utf-8').write(c)
 d=open(f'{root}/simulateur/tableau-de-bord/index.html',encoding='utf-8').read()
 d=d.replace('../avant.jpg','../../simulateur/avant.jpg').replace('../apres.jpg','../../simulateur/apres.jpg')
 d=d.replace("const DEF='VOTRE ENTREPRISE';",f"const DEF='VOTRE ENTREPRISE';const OWN={nom!r};").replace("const name=()=>S.n&&S.n!==DEF?S.n:DEF;","const name=()=>S.n&&S.n!==DEF?S.n:OWN;")
 d=d.replace('</head>',style('../'+logo if logo else None,'../polices/police.css')+'</head>',1)
+d=d.replace('<head>','<head>'+'<meta name="robots" content="noindex">',1)
 open(f'{root}/{slug}/tableau-de-bord/index.html','w',encoding='utf-8').write(d)
 print(f'ok : /{slug}/ et /{slug}/tableau-de-bord/')
 import subprocess as _sp
