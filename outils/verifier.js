@@ -5,7 +5,7 @@
 // Sortie : liste des contrôles, code 1 au moindre problème (ne rien envoyer dans ce cas).
 const {chromium}=require('playwright');
 const base0=(process.argv[2]||'http://localhost:8811/').replace(/\/?$/,'/');
-const slug=process.argv[3]||'';const base=base0+(slug?slug.replace(/\/?$/,'/'):'');
+const slug=process.argv[3]||'simulateur'; /* la démo est dans /simulateur/ */const base=base0+(slug?slug.replace(/\/?$/,'/'):'');
 const host=new URL(base0).host;
 const INTERDIT=[/claude\.ai/i,/un mois offert/i,/5 entreprises/i,/lorem/i,/undefined/,/NaN/,/\[object /];
 let ko=0;const ok=(c,m)=>{console.log((c?'OK   ':'ÉCHEC ')+m);if(!c)ko++};
@@ -57,9 +57,10 @@ for(const w of [360,390,1366]){ // téléphone et ordinateur
   await page(b,w,base+'guide/',async p=>{
     const bt=await p.$$('[data-c]');ok(bt.length>=3,`guide : ${bt.length} boutons Copier`);
     if(bt[0]){await bt[0].click();await p.waitForTimeout(200);const c=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));ok(c.startsWith('http'),'Copier copie bien le lien')}
-    const lien=await p.textContent('#lien');ok(lien.trim()===base.replace('http://localhost:8811/','https://simulateur-travaux.pages.dev/'),'le lien du guide est le bon : '+lien.trim());
+    const lien=await p.textContent('#lien');ok(lien.trim()===base.replace('http://localhost:8811/','https://pratikia.pages.dev/'),'le lien du guide est le bon : '+lien.trim());
     const qr=await p.$('img[src*="qr.png"]');ok(!!qr&&await qr.evaluate(i=>i.complete&&i.naturalWidth>0),'QR code affiché');
   });
+  await page(b,w,base0,async p=>{ok(await p.isVisible('a[href="simulateur/"]'),'accueil Pratikia : lien vers la démo');ok((await p.textContent('body')).includes('Pratikia'),'accueil Pratikia : nom affiché')},false);
   await page(b,w,base0+'mentions/',async p=>{ok((await p.textContent('body')).includes('Hébergeur')||(await p.textContent('body')).includes('hébergeur'),'mentions légales complètes')},false);
 }
 await b.close();console.log(ko?`\n${ko} PROBLÈME(S) : NE RIEN METTRE EN LIGNE NI ENVOYER.`:'\nTout est bon.');process.exit(ko?1:0)})();

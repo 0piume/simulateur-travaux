@@ -8,11 +8,11 @@ slug,prod,nom=sys.argv[1],sys.argv[2],sys.argv[3]
 try: import segno
 except ImportError:
     subprocess.run([sys.executable,'-m','pip','install','-q','segno'],check=True);import segno
-base='https://simulateur-travaux.pages.dev/'+(slug+'/' if slug else '')
-d=f'{root}/{slug}' if slug else root
+base='https://pratikia.pages.dev/'+(slug or 'simulateur')+'/'
+d=f'{root}/{slug or "simulateur"}'
 segno.make(base,error='m').save(f'{d}/qr.png',scale=24,border=2,dark='#1d1f21')
-t=open(f'{root}/guide/modele.html',encoding='utf-8').read()
-up='../../' if slug else '../'
+t=open(f'{root}/simulateur/guide/modele.html',encoding='utf-8').read()
+up='../../'
 t=t.replace('href="../polices/',f'href="{up}polices/').replace('{{LIEN}}',base).replace('{{QR}}','../qr.png').replace('{{PRODUITS}}',prod).replace('{{NOM}}',nom.title())
 os.makedirs(f'{d}/guide',exist_ok=True);open(f'{d}/guide/index.html','w',encoding='utf-8').write(t)
 print('ok :',base+'guide/')
