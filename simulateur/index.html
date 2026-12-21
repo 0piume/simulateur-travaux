@@ -82,8 +82,8 @@ h2{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;f
 .qty output small{display:block;font-size:11px;font-weight:500;color:var(--ink2)}
 .qty.off{opacity:.3;pointer-events:none}
 h3{font-size:17px;font-weight:600;margin:0}
-.ralrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.sw{border:0;background:none;padding:0;cursor:pointer;width:66px;text-align:center;font-size:12px;color:var(--ink2);line-height:1.25}
+.ralrow{display:flex;gap:4px;margin-top:14px;flex-wrap:wrap;justify-content:space-between}
+.sw{border:0;background:none;padding:0;cursor:pointer;width:84px;text-align:center;font-size:12px;color:var(--ink2);line-height:1.25}
 .sw i{display:block;width:46px;height:46px;border-radius:50%;margin:0 auto 6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .3s var(--spring)}
 .sw[aria-pressed=true] i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 3px var(--stone),0 0 0 5px var(--ink);transform:scale(1.06)}
 .sw[aria-pressed=true]{color:var(--ink)}
@@ -180,6 +180,7 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:16px 0 0;font-size:15px}
 dt{color:var(--ink2)}dd{margin:0;font-weight:500}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.two .btn,.two button{white-space:nowrap;font-size:15px}
 .two .ghost{margin:0}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
 td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -211,6 +212,8 @@ tr:last-child td{border:0;font-weight:600}
 html{-webkit-tap-highlight-color:transparent}
 .ba,.ba *,.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ba img,.stage img{-webkit-user-drag:none}
+
+h1,h2,h3,summary{text-wrap:balance}
 </style>
 </head>
 <body>

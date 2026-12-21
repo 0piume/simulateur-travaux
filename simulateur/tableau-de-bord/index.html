@@ -31,9 +31,10 @@ small,.sub{color:var(--ink2)}
 .brand{min-width:0;flex:1;line-height:1.1}
 .brand b{display:block;font:700 19px "Archivo",sans-serif;font-stretch:82%;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{font-size:12px}
+.top .brand small{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}.top .dm{margin-left:0!important}
 .pill{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:0 16px 10px;scroll-padding:0 16px;scrollbar-width:none}
-@media (max-width:859px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+@media (max-width:859px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.tabs.fin{-webkit-mask-image:none;mask-image:none}}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;border:0;background:transparent;padding:8px 12px;border-radius:99px;font-size:15px;font-weight:500;color:var(--ink2)}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
@@ -81,6 +82,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:
 dt{color:var(--ink2)}
 dd{text-align:right;font-weight:500;overflow-wrap:break-word;min-width:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.two .btn{white-space:nowrap;padding:0 10px;font-size:15px}
 .btn{min-height:50px;border-radius:12px;border:1px solid rgba(19,41,75,.22);background:transparent;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
 .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -133,7 +135,7 @@ tr.tt td{font:800 20px "Archivo",sans-serif;font-stretch:82%;border-top:2px soli
 .look .m{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font:700 13px "Archivo";font-stretch:82%;flex:none}
 .look .h b{font:700 12px "Archivo";font-stretch:82%;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .look .p{position:relative;aspect-ratio:4/3;background:url(../apres.webp) 64% 50%/cover}.look .p::after{content:"Simulation IA";position:absolute;right:5px;bottom:5px;padding:2px 5px;border-radius:4px;background:rgba(19,41,75,.62);color:#fff;font-size:10px;font-weight:600}
-.look .c{margin:8px;padding:7px;border-radius:7px;color:#fff;text-align:center;font-weight:600}
+.look .c{margin:8px;padding:7px 4px;border-radius:7px;color:#fff;text-align:center;font-weight:600;white-space:nowrap;font-size:12px}
 .feat{list-style:none;padding:0;display:grid;gap:0}
 .feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .feat li:first-child{border-top:0}
@@ -191,6 +193,8 @@ main{padding-bottom:96px}
 html{-webkit-tap-highlight-color:transparent}
 .ba,.ba *,.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ba img,.stage img{-webkit-user-drag:none}
+
+h1,h2,h3,summary{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -404,7 +408,7 @@ function msgs(){const l=L[0],f=l.nom.split(' ')[0],N=nm(),n1=nm(1);const cre=(l.
  ['Si le client attend encore','À vous, par SMS, 15 minutes après la demande, si vous ne l’avez pas encore ouverte','me','Un client rappelé vite est un client encore motivé. Ce SMS vous évite d’oublier une demande.',`Rappel : ${l.nom} attend votre appel depuis 15 minutes. ${l.tel}. Voir la demande : lien`],
  ['Récapitulatif au client','Au client, par SMS, tout de suite','sms','Le client sait que sa demande est bien reçue, et par qui il sera appelé.',`Bonjour ${f}, votre projet est bien transmis à ${n1}, qui vous rappelle ${l.cr.toLowerCase()}. Revoir votre simulation : lien`],
  ['Vos rappels du jour','À vous, par SMS, à 7 h 30, les jours où un rappel est prévu','me','Vous commencez la journée en sachant qui rappeler, et quand.',`Aujourd’hui : ${l.nom} ${cre} (${l.tel}). Voir la demande : lien`],
- ['Rappel du créneau','Au client, par SMS, le matin du rappel','sms','Le client garde son téléphone près de lui : vous le joignez du premier coup.',`Bonjour ${f}, ${n1} vous appelle aujourd’hui ${cre} au sujet de votre projet. Revoir votre simulation : lien`],
+ ['Rappel du créneau','Au client, par SMS, le matin du rappel','sms','Le client garde son téléphone près de lui\u00a0: vous le joignez du premier coup.',`Bonjour ${f}, ${n1} vous appelle aujourd’hui ${cre} au sujet de votre projet. Revoir votre simulation : lien`],
  ['Le client revient','À vous, par SMS, quand un client revoit sa simulation plusieurs jours après','me','Un client qui revient sur son projet y pense : c’est le bon moment pour l’appeler.',`${l.nom} vient de revoir sa simulation (${what(l)}). C’est le bon moment pour l’appeler : ${l.tel}`],
  ['Relance du projet','Au client, par SMS, 10 jours après sa demande, sauf s’il a signé ou répondu','sms','Beaucoup de projets restent en suspens par simple oubli. Ce SMS le remet sous les yeux du client, sans que vous ayez à y penser.',`Bonjour ${f}, votre projet avec ${n1} avance-t-il ? Une question sur le devis ou un coloris ? Appelez ${n1} : numéro. Revoir votre simulation : lien. Ne plus recevoir de SMS : lien`],
  ['Deuxième relance','Au client, par e-mail, 17 jours après sa demande, sauf s’il a signé ou répondu','mail','Un dernier rappel, poli, avec sa simulation en pièce jointe.',`Bonjour ${f}, votre projet tient toujours ? Si vous voulez ajuster un élément ou un coloris, ${n1} peut repasser vous voir. Votre simulation est jointe à ce message.`,`Votre projet avec ${n1}`],
@@ -416,6 +420,7 @@ $('msgs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)ret
 const tabs=[...document.querySelectorAll('.tabs button')];
 function go(t,push){$('toast').classList.remove('on');tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(push)history.replaceState(null,'','#'+t);scrollTo({top:0})}
 tabs.forEach(b=>b.addEventListener('click',()=>{go(b.dataset.t,1);b.scrollIntoView({inline:'nearest',block:'nearest'})}));
+{const tb=document.querySelector('.tabs'),fin=()=>tb.classList.toggle('fin',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.addEventListener('scroll',fin,{passive:true});addEventListener('resize',fin);fin()}
 head();leads();msgs();
 const h=location.hash.slice(1);if(tabs.some(b=>b.dataset.t===h))go(h);
 if(new URLSearchParams(location.search).has('d'))setTimeout(()=>open(0),400);
