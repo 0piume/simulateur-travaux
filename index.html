@@ -3,114 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pratikia · Vos produits, sur la maison du client</title>
+<title>Pratikia · Vos menuiseries, sur la maison du client</title>
 <meta name="description" content="Vos clients voient leur maison avec vos produits posés, puis vous demandent de les rappeler. Simulateur avant/après à votre nom, préparé pour vous. Premier mois offert.">
 <link rel="stylesheet" href="polices/polices.css">
-<link rel="icon" href="favicon-32-v2.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon-v2.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
+<link rel="icon" href="favicon-32-v3.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon-v3.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v3.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.fr/">
-<meta property="og:title" content="Pratikia · Vos produits, sur la maison du client">
+<meta property="og:title" content="Pratikia · Vos menuiseries, sur la maison du client">
 <meta property="og:description" content="Le simulateur avant/après à votre nom : vos clients voient vos produits sur leur maison et vous demandent d'être rappelés. Premier mois offert.">
-<meta property="og:image" content="https://pratikia.fr/partage-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://pratikia.fr/partage-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--aqua:#85ced1;--stone:#e6f3f3;--ink:#13294b;--ink2:#4a5a70;--white:#ffffff;--green:#0e6f74;--line:rgba(19,41,75,.12)}
+:root{--bg:#ffffff;--card:#f4f1ec;--stone:#b9b0a0;--ink:#13294b;--ink2:#4a5468;--line:#e6e3dc}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:linear-gradient(180deg,#c9ebec 0,var(--stone) 520px) no-repeat,var(--stone);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.logo{display:inline-flex;align-items:center;gap:11px;font:700 25px/1 "Archivo",system-ui,sans-serif;font-stretch:82%;letter-spacing:-.015em;text-decoration:none;color:var(--ink)}.logo .mk{width:38px;height:38px;flex:none}
-.tel{font-weight:600;text-decoration:none;padding:10px 16px;border:1.5px solid var(--ink);border-radius:99px;font-size:15px}
-.hero{display:grid;gap:28px;padding:18px 0 40px}
-h1{font:800 clamp(40px,8vw,76px)/.98 "Archivo",system-ui,sans-serif;font-stretch:80%;letter-spacing:-.015em;margin:0;max-width:14ch}
-.lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink2);max-width:38ch;margin:0}
-.card{background:var(--white);border-radius:22px;overflow:hidden;display:grid}
-.ba{position:relative;aspect-ratio:1/1;background:#ccc}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%}
-.ba .af{clip-path:inset(0 0 0 68%)}
-.ba::after{content:"";position:absolute;top:0;bottom:0;left:68%;width:2px;background:#fff}
-.tag{position:absolute;top:12px;padding:5px 10px;border-radius:99px;background:rgba(19,41,75,.6);color:#fff;font-size:13px;font-weight:600}
-.tag.l{left:12px}.tag.r{right:12px}
-.body{padding:22px}
-.num{font:600 14px/1 "Instrument Sans";color:var(--green)}
-h2{font:700 clamp(26px,4vw,34px)/1.05 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:8px 0 10px}
-.body p{margin:0 0 12px;color:var(--ink2)}
-.price{background:var(--aqua);border-radius:16px;padding:14px 16px;margin-top:10px;font-size:16px;color:var(--ink)}
-.price b{color:var(--ink)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{display:inline-block;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:14px;border:1.5px solid var(--ink)}
-.btn.dark{background:var(--ink);color:var(--white)}
-.why{display:grid;gap:12px;padding:8px 0 40px}
-.why div{background:var(--white);border-radius:18px;padding:18px}
-.why h3{font:700 21px/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:0 0 6px}
-.why p{margin:0;color:var(--ink2);font-size:16px}
-.next{padding:0 0 40px}
-.next p{margin:0;color:var(--ink2);max-width:60ch}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:8px 20px}
-@media (min-width:860px){
- .hero{grid-template-columns:1fr 1fr;align-items:end;padding:40px 0 56px}
- .card{grid-template-columns:1.25fr 1fr}
- .ba{aspect-ratio:auto;min-height:100%}
- .body{padding:34px}
- .why{grid-template-columns:repeat(3,1fr)}
-}
-.body p.price{color:var(--ink)}
-.diff{padding:0 0 40px}
-.diff h2{font:800 30px/1.08 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:0 0 6px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:inline-flex;align-items:center;gap:9px;font:700 22px/1 "Archivo",system-ui,sans-serif;font-stretch:85%;letter-spacing:-.015em;text-decoration:none;color:var(--ink)}.logo .mk{width:28px;height:28px;flex:none}
+.aud{font-size:14px;color:var(--ink2)}
+.hero{display:grid;padding:0 0 64px}
+.ba{position:relative;overflow:hidden;height:200px;margin:0 -20px;background:#cfd6da;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.ba img{position:absolute;width:175%;height:auto;max-width:none;left:-58%;top:-158px;pointer-events:none}
+.ba .af{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff}
+.ba .hd{position:absolute;top:50%;left:var(--x,50%);transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.22);display:grid;place-items:center}
+.tag{position:absolute;bottom:10px;padding:4px 8px;border-radius:6px;background:rgba(19,41,75,.62);color:#fff;font-size:12px;font-weight:600}
+.tag.l{left:10px}.tag.r{right:10px}
+.chips{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:rgba(255,255,255,.92);padding:5px 7px;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.18);z-index:2}
+.chip{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);cursor:pointer;padding:0}
+.chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+h1{font:700 32px/1.12 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.02em;margin:24px 0 16px;max-width:17ch}
+.lead{font-size:18px;line-height:1.5;color:var(--ink2);margin:0;max-width:40ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:600;font-size:17px;padding:0 22px;border-radius:12px;border:1.5px solid var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.hero .btn.dark,.you .btn{width:100%}
+.trust{margin:12px 0 0;font-size:15px;color:var(--ink2)}.trust b{color:var(--ink)}
+.notif{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:28px;max-width:480px}
+.nh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.nh i{width:18px;height:18px;border-radius:5px;background:var(--ink);display:grid;place-items:center}.nh em{margin-left:auto;font-style:normal}
+.notif p{margin:0;font-size:15px;line-height:1.45}
+h2{font:700 26px/1.15 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.015em;margin:0 0 16px}
+.steps,.you,.why,.diff{padding:0 0 64px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:n}
+.steps li{counter-increment:n;background:var(--card);border-radius:16px;padding:20px 20px 20px 64px;position:relative}
+.steps li::before{content:counter(n);position:absolute;left:20px;top:20px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 16px/1 "Archivo",system-ui,sans-serif}
+.steps li b{display:block;font:700 19px/1.2 "Archivo",system-ui,sans-serif;font-stretch:90%;margin-bottom:4px}
+.steps li span{color:var(--ink2)}
+.you p{margin:0 0 14px;max-width:62ch;color:var(--ink2)}.you p b{color:var(--ink)}
+.price{background:var(--card);border-radius:16px;padding:16px 20px;color:var(--ink)!important}
+.more{background:var(--card);border-radius:16px;margin:0 0 64px}
+.more summary{cursor:pointer;padding:16px 20px;font-weight:600;min-height:52px}
+.more .md{padding:0 20px 6px}.more .md p{margin:0 0 14px;color:var(--ink2)}
+.why{display:grid;gap:12px}
+.why div{background:var(--card);border-radius:16px;padding:20px}
+.why h3{font:700 19px/1.2 "Archivo",system-ui,sans-serif;font-stretch:90%;margin:0 0 6px}
+.why p{margin:0;color:var(--ink2)}
 .diff>p{margin:0 0 16px;color:var(--ink2);max-width:62ch}
-.diff ul{list-style:none;margin:0;padding:4px 18px;display:grid;background:var(--white);border-radius:18px}
-.diff li{padding:14px 0;border-top:1px solid var(--line)}.diff li:first-child{border-top:0}
-.diff li b{display:block;font-size:17px;margin-bottom:2px}
-.diff li span{color:var(--ink2);font-size:16px}
-@media (min-width:900px){.diff ul{grid-template-columns:1fr 1fr;column-gap:32px}.diff li:nth-child(2){border-top:0}}
-.hero .btns{margin-top:22px}
-.hero .lead{margin-top:14px}
-.trust{margin:12px 0 0;font-size:15px;color:var(--ink2)}
-.hb{border-radius:22px;overflow:hidden;aspect-ratio:4/3}
-.steps,.you{padding:0 0 36px}
-.steps h2,.you h2{margin:0 0 14px}
-.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:n}
-.steps li{counter-increment:n;background:var(--white);border-radius:18px;padding:16px 18px 16px 64px;position:relative}
-.steps li::before{content:counter(n);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 17px/1 "Archivo",system-ui,sans-serif}
-.steps li b{display:block;font:700 21px/1.15 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:3px}
-.steps li span{color:var(--ink2);font-size:16px}
-.you p{margin:0 0 12px;max-width:60ch;color:var(--ink2)}.you p b{color:var(--ink)}
-.you .price{max-width:60ch}
-.more{background:var(--white);border-radius:18px;margin:0 0 36px;padding:0}
-.more summary{cursor:pointer;padding:16px 18px;font-weight:600}
-.more .md{padding:0 18px 6px}.more .md p{margin:0 0 12px;color:var(--ink2);font-size:16px}
-@media (min-width:860px){.steps ol{grid-template-columns:repeat(3,1fr)}.hb{aspect-ratio:auto;min-height:420px}}
+.diff ul{list-style:none;margin:0;padding:4px 20px;display:grid;background:var(--card);border-radius:16px}
+.diff li{padding:16px 0;border-top:1px solid var(--line)}.diff li:first-child{border-top:0}
+.diff li b{display:block;margin-bottom:2px}
+.diff li span{color:var(--ink2)}
+.next{padding:0 0 48px}.next p{margin:0;color:var(--ink2);max-width:62ch}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:8px 20px}
+@media (min-width:860px){
+ body{font-size:17px}
+ header{height:72px}
+ .hero{grid-template-columns:1fr 1.1fr;gap:20px 56px;align-items:center;padding:32px 0 112px}
+ .hero{grid-template-areas:"t v" "t n"}.hero .txt{grid-area:t}.hero .vis{grid-area:v}.hero .notif{grid-area:n;margin-top:0}
+ .ba{margin:0;height:420px;border-radius:16px}.ba img{width:160%;left:-49%;top:-140px}
+ h1{font-size:52px;line-height:1.08;margin-top:0}
+ .lead{font-size:20px}
+ .hero .btn.dark,.you .btn{width:auto}
+ h2{font-size:40px;margin-bottom:24px}
+ .steps,.you,.why,.diff{padding-bottom:112px}
+ .steps ol{grid-template-columns:repeat(3,1fr)}
+ .why{grid-template-columns:repeat(3,1fr)}
+ .diff ul{grid-template-columns:1fr 1fr;column-gap:32px;padding:4px 32px}.diff li:nth-child(2){border-top:0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <a class="logo" href="./" aria-label="Pratikia, accueil"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#13294b"/><path d="M20 0h10a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H20z" fill="#4fb3b8"/><rect x="17.9" y="0" width="4.2" height="40" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#fff"/><path d="M18.2 17.6v4.8l-3.4-2.4zM21.8 17.6v4.8l3.4-2.4z" fill="#13294b" stroke="#13294b" stroke-width=".8" stroke-linejoin="round"/></svg><span>Pratikia</span></a>
-  <a class="tel" href="simulateur/">Voir la démo</a>
+  <a class="logo" href="./" aria-label="Pratikia, accueil"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#13294b"/><path d="M20 0h10a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H20z" fill="#b9b0a0"/><rect x="17.9" y="0" width="4.2" height="40" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#fff"/><path d="M18.2 17.6v4.8l-3.4-2.4zM21.8 17.6v4.8l3.4-2.4z" fill="#13294b" stroke="#13294b" stroke-width=".8" stroke-linejoin="round"/></svg><span>Pratikia</span></a>
+  <span class="aud">Pour les menuisiers</span>
 </header>
 
 <section class="hero">
-  <div>
-    <h1>Vos clients voient leur maison avec vos produits posés.</h1>
-    <p class="lead">Puis ils vous demandent de les rappeler, en connaissant déjà le projet et le prix. Sans effort de votre part.</p>
-    <div class="btns">
-      <a class="btn dark" href="simulateur/">Voir la démo, 2 minutes</a>
+  <div class="vis">
+  <div class="ba" id="ba" role="img" aria-label="Avant/après : la même maison avec des volets et un portail neufs, simulation créée par IA">
+    <img src="simulateur/avant.jpg" alt="">
+    <img class="af" id="ap" src="simulateur/apres.jpg" alt="">
+    <div class="bar"></div><div class="hd" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#13294b"><path d="M10 7v10l-6-5zM14 7v10l6-5z"/></svg></div>
+    <div class="chips" role="group" aria-label="Couleur des volets">
+      <button class="chip" type="button" style="background:#383e42" data-i="apres.jpg" data-n="gris anthracite RAL 7016" aria-pressed="true" aria-label="Gris anthracite"></button>
+      <button class="chip" type="button" style="background:#6c6960" data-i="apres-r1.jpg" data-n="gris taupe RAL 7006" aria-pressed="false" aria-label="Gris taupe"></button>
+      <button class="chip" type="button" style="background:#587f4b" data-i="apres-r2.jpg" data-n="vert réséda RAL 6011" aria-pressed="false" aria-label="Vert réséda"></button>
+      <button class="chip" type="button" style="background:#637d96" data-i="apres-r3.jpg" data-n="bleu pigeon RAL 5014" aria-pressed="false" aria-label="Bleu pigeon"></button>
     </div>
-    <p class="trust">Premier mois offert, sans engagement. Je m’occupe de tout : vous n’avez rien à installer.</p>
+    <span class="tag l">Aujourd’hui</span><span class="tag r">Simulation IA</span>
   </div>
-  <div class="ba hb">
-    <img src="simulateur/avant.jpg" alt="Une maison avant les travaux">
-    <img class="af" src="simulateur/apres.jpg" alt="La même maison avec volets et portail neufs, image créée par intelligence artificielle">
-    <span class="tag l">Aujourd'hui</span><span class="tag r">Projet, image IA</span>
   </div>
+  <div class="txt">
+    <h1>Vos clients voient vos menuiseries sur leur maison.</h1>
+    <p class="lead">Ils choisissent la couleur, voient le prix et demandent à être rappelés. Vous recevez tout par SMS.</p>
+    <div class="btns"><a class="btn dark" href="simulateur/">Essayer la démo (2&nbsp;min)</a></div>
+    <p class="trust"><b>Premier mois offert.</b> Ensuite 99&nbsp;€&nbsp;HT par mois, sans engagement. Je m’occupe de tout.</p>
+  </div>
+  <div class="notif"><div class="nh"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></i>SMS reçu par le menuisier<em>14&nbsp;h&nbsp;32</em></div>
+  <p><b>Nouvelle demande : M.&nbsp;Dubois, Ablis</b><br>Volets battants alu <span id="ral">gris anthracite RAL&nbsp;7016</span> et portail, <b>8&#8239;600 à 13&#8239;000&nbsp;€</b>. Rappel souhaité demain entre 8&nbsp;h et 10&nbsp;h.</p></div>
 </section>
 
 <section class="steps" aria-labelledby="s1">
   <h2 id="s1">Comment ça marche</h2>
   <ol>
     <li><b>Le client voit sa maison</b><span>Il prend sa façade en photo et voit vos produits posés dessus, avec un ordre de prix calculé sur vos tarifs.</span></li>
-    <li><b>Il demande à être rappelé</b><span>Vous recevez un SMS. Sa photo, son choix et un brouillon de devis vous attendent dans votre tableau de bord.</span></li>
+    <li><b>Il demande à être rappelé</b><span>Vous recevez un SMS. Sa photo, son choix et une estimation détaillée vous attendent dans votre tableau de bord.</span></li>
     <li><b>Vous le rappelez</b><span>Il connaît déjà le projet et le prix. Vous gagnez du temps au téléphone et au devis.</span></li>
   </ol>
 </section>
@@ -151,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <li><b>Le prix avant l'appel</b><span>Le client voit une fourchette calculée sur vos tarifs. Quand il vous appelle, il connaît déjà l'ordre de prix.</span></li>
     <li><b>Prévenu tout de suite</b><span>Un SMS dès la demande, et un deuxième 15 minutes plus tard si vous n'avez pas encore ouvert la demande.</span></li>
     <li><b>Gardez votre logiciel de devis</b><span>Vous recevez la demande déjà remplie : produits, coloris, photo, créneau. Le devis, vous le faites comme d'habitude.</span></li>
-    <li><b>Image IA signalée</b><span>Chaque image est marquée « image IA » et l'estimation est indiquée comme non contractuelle. Vos clients savent ce qu'ils regardent.</span></li>
+    <li><b>Image IA signalée</b><span>Chaque image est marquée « Simulation IA », jusque dans le fichier, et l’estimation est indiquée comme non contractuelle. Vos clients savent ce qu'ils regardent.</span></li>
   </ul>
 </section>
 
@@ -165,5 +175,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
   <a href="mentions/">Mentions légales et données personnelles</a>
 </footer>
 </div>
+<script>
+(()=>{const ba=document.getElementById('ba');const set=e=>{const r=ba.getBoundingClientRect();const x=Math.min(95,Math.max(5,(e.clientX-r.left)/r.width*100));ba.style.setProperty('--x',x+'%')};let d=false;
+ba.addEventListener('pointerdown',e=>{if(e.target.closest('.chips'))return;d=true;set(e)});addEventListener('pointermove',e=>{if(d)set(e)});addEventListener('pointerup',()=>d=false);addEventListener('pointercancel',()=>d=false);
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));document.getElementById('ap').src='simulateur/'+c.dataset.i;document.getElementById('ral').textContent=c.dataset.n.replace(' RAL',' RAL\u00a0')}))})();
+</script>
 </body>
 </html>

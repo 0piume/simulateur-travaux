@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Votre entreprise · Simulez vos travaux</title>
 <meta name="description" content="Prenez votre maison en photo, choisissez vos produits et vos coloris, et voyez le résultat avec une estimation de prix.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313294b'/%3E%3Cpath d='M14 32 32 16l18 16v18H14z' fill='%2385ced1'/%3E%3C/svg%3E"><link rel="icon" href="maison-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="maison-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313294b'/%3E%3Cpath d='M14 32 32 16l18 16v18H14z' fill='%23b9b0a0'/%3E%3C/svg%3E"><link rel="icon" href="maison-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="maison-180.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Votre entreprise · Simulez vos travaux">
 <meta property="og:description" content="Prenez votre maison en photo, choisissez vos produits et vos coloris, et voyez le résultat avec une estimation de prix.">
 <meta property="og:image" content="https://pratikia.fr/simulateur/partage.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../polices/polices.css">
 <style>
-:root{color-scheme:light;--stone:#e6f3f3;--ink:#13294b;--ink2:#4a5a70;--white:#ffffff;--glass:rgba(242,249,249,.82);--line:rgba(19,41,75,.12);--ral:#383e42;--ral-ink:#fff;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.32,.5,1)}
+:root{color-scheme:light;--stone:#f4f1ec;--ink:#13294b;--ink2:#4a5a70;--white:#ffffff;--glass:rgba(242,249,249,.82);--line:rgba(19,41,75,.12);--ral:#383e42;--ral-ink:#fff;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.32,.5,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--stone);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
@@ -174,7 +174,7 @@ td+td{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric
 tr:last-child td{border:0;font-weight:600}
 .tl{list-style:none;margin:14px 0 0;padding:0}
 .tl li{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px}
-.tl svg{color:var(--ink2)}.tl li.d svg{color:#0e6f74}.tl li:first-child{border-top:0}
+.tl svg{color:var(--ink2)}.tl li.d svg{color:#2f6b4f}.tl li:first-child{border-top:0}
 .tl small{color:var(--ink2);font-size:13px;text-align:right;white-space:nowrap}
 .inbox div{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
 .inbox .av{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(19,41,75,.08);font:600 15px/1 "Instrument Sans",sans-serif;font-style:normal;color:var(--ink2);filter:saturate(.62) sepia(.08) contrast(1.06)}
@@ -209,7 +209,7 @@ tr:last-child td{border:0;font-weight:600}
       <img id="iA" class="after" src="apres.jpg" alt="La maison avec le projet choisi">
       <div class="sweep"></div>
       <div class="blade"><div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
-      <span class="tag tagb">Aujourd'hui</span><span class="tag taga">Votre projet, image IA</span>
+      <span class="tag tagb">Aujourd’hui</span><span class="tag taga">Simulation IA</span>
       <div class="busyt"><span id="bt">Analyse de la façade</span><i><b id="pg"></b></i></div>
     </div>
   </div>
@@ -227,7 +227,7 @@ tr:last-child td{border:0;font-weight:600}
     </div>
     <div id="st2" hidden>
       <h2>Vos choix</h2>
-      <p class="sub">Glissez sur la photo pour comparer.</p>
+      <p class="sub">Glissez sur la photo pour comparer. Image créée par IA&nbsp;: les proportions peuvent varier, l’artisan mesure tout à la visite.</p>
       <div id="prods" style="margin-top:12px"></div>
       <div class="block"><h3>Coloris</h3><div class="ralrow" id="rals"></div></div>
       <div class="price"><div class="row"><span>Votre estimation</span><b class="chip" id="chip"></b></div><strong id="tot">–</strong><p>TTC, pose comprise, TVA 10 % (logement de plus de 2 ans). Tarifs de l'artisan, confirmés gratuitement à la visite. Simulation indicative et non contractuelle.</p></div>
@@ -236,7 +236,7 @@ tr:last-child td{border:0;font-weight:600}
           <h2>Être rappelé</h2>
           <form id="f">
             <label for="nom">Nom<input id="nom" autocomplete="name" required minlength="2" pattern=".*\S.*\S.*" title="Votre nom" placeholder="Claire Martin"></label>
-            <label for="tel">Téléphone<input id="tel" type="tel" autocomplete="tel" required pattern="^\s*(0|\+33\s?|0033\s?)[1-9]([\s.\-]?\d{2}){4}\s*$" title="Un numéro à 10 chiffres, par exemple 06 39 98 12 34" placeholder="06 39 98 12 34"></label>
+            <label for="tel">Téléphone, pour être rappelé<input id="tel" type="tel" autocomplete="tel" required pattern="^\s*(0|\+33\s?|0033\s?)[1-9]([\s.\-]?\d{2}){4}\s*$" title="Un numéro à 10 chiffres, par exemple 06 39 98 12 34" placeholder="06 39 98 12 34"></label>
             <label for="mail">E-mail (facultatif), pour recevoir le devis<input id="mail" type="email" autocomplete="email" placeholder="claire.martin@exemple.fr"></label>
             <label for="cp">Code postal du chantier<input id="cp" inputmode="numeric" required pattern="\d{5}" maxlength="5" placeholder="78660"></label>
             <label for="cr">Quand voulez-vous être rappelé ?<select id="cr"><option>Demain entre 8 h et 10 h</option></select></label>
@@ -388,7 +388,7 @@ build();perso();setCut(100);
 (()=>{const sel=document.getElementById('cr');if(!sel)return;const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],H=[8,10,12,14,16,18],n=new Date(),o=[];
  const fer=d=>{const y=d.getFullYear(),k=(d.getMonth()+1)+'/'+d.getDate();if(['1/1','5/1','5/8','7/14','8/15','11/1','11/11','12/25'].includes(k))return true;const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),kk=c%4,l=(32+2*e+2*i-h-kk)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1,P=new Date(y,mo-1,da);return [1,39,50].some(x=>{const q=new Date(P);q.setDate(q.getDate()+x);return q.getMonth()===d.getMonth()&&q.getDate()===d.getDate()})};
  const ok=d=>d.getDay()!==0&&!fer(d),full=d=>`${J[d.getDay()]} ${d.getDate()===1?'1er':d.getDate()} ${M[d.getMonth()]}`,add=(lab,d,h)=>o.push([`${lab} entre ${h} h et ${h+2} h`,`${full(d)} entre ${h} h et ${h+2} h`]);
- if(ok(n))H.forEach(h=>{if(h*60>=n.getHours()*60+n.getMinutes()+60)add("Aujourd'hui",n,h)});
+ if(ok(n))H.forEach(h=>{if(h*60>=n.getHours()*60+n.getMinutes()+60)add("Aujourd’hui",n,h)});
  const d=new Date(n);do d.setDate(d.getDate()+1);while(!ok(d));const t=new Date(n);t.setDate(t.getDate()+1);const lab=d.toDateString()===t.toDateString()?'Demain':full(d).replace(/^./,c=>c.toUpperCase());
  H.forEach(h=>add(lab,d,h));sel.innerHTML=o.map(([t,v])=>`<option value="${v}">${t}</option>`).join('');try{lead.cr=o[0][1]}catch(e){}})();
 </script>

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Votre tableau de bord · Pratikia · Démo</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Votre tableau de bord Pratikia (démo)"><meta property="og:description" content="Chaque demande de vos clients arrive ici : photo, projet, prix et créneau de rappel."><meta property="og:image" content="https://pratikia.fr/partage-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../favicon-32-v2.png" sizes="32x32" type="image/png"><link rel="icon" href="../../favicon-v2.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon-v2.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Votre tableau de bord Pratikia (démo)"><meta property="og:description" content="Chaque demande de vos clients arrive ici : photo, projet, prix et créneau de rappel."><meta property="og:image" content="https://pratikia.fr/partage-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon-32-v3.png" sizes="32x32" type="image/png"><link rel="icon" href="../../favicon-v3.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon-v3.png">
 <link rel="stylesheet" href="../../polices/polices.css">
 <style>
-:root{--stone:#e6f3f3;--ink:#13294b;--ink2:#4a5a70;--white:#ffffff;--line:rgba(19,41,75,.12);--ral:#383e42;--ok:#0e6f74;--warn:#8a5a12;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--stone:#f4f1ec;--ink:#13294b;--ink2:#4a5a70;--white:#ffffff;--line:rgba(19,41,75,.12);--ral:#383e42;--ok:#2f6b4f;--warn:#8a5a12;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--stone);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif;min-height:100svh}
@@ -37,7 +37,8 @@ small,.sub{color:var(--ink2)}
 .tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--ral);color:#fff;font-size:12px}
 .tabs button[aria-selected=true] .n{background:#fff;color:var(--ink)}
 main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
-.free{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:var(--ok);color:#fff;font-size:15px;line-height:1.45}
+.lead em.cr{display:block;white-space:normal;font-style:normal;font-weight:600;color:var(--ink);margin-top:2px}
+.free{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;line-height:1.45}
 .free b{display:block;font:700 19px/1.2 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:2px}
 section[hidden]{display:none}
 /* encart explicatif */
@@ -175,7 +176,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
   .msgs{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
-.pc{display:none}@media (hover:hover) and (pointer:fine){.mob{display:none}.pc{display:inline}p.pc,div.pc{display:block}}.care{border-left:5px solid var(--aqua, #85ced1)}
+.pc{display:none}@media (hover:hover) and (pointer:fine){.mob{display:none}.pc{display:inline}p.pc,div.pc{display:block}}.care{border-left:5px solid var(--aqua, #e8e2d6)}
 </style>
 </head>
 <body>
@@ -195,11 +196,11 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
 </header>
 
 <main>
-  <p class="free"><b>Premier mois offert.</b> Il commence à la première visite d'un de vos clients par votre lien, et au plus tôt à la date que vous choisissez. Aucun moyen de paiement à donner. Ensuite, si vous continuez : 99 € HT par mois sans engagement, facturé à la fin de chaque mois écoulé, ou 990 € HT pour un an (2 mois gagnés). Sans choix de votre part, le simulateur se met en pause et rien n'est facturé.</p>
   <section id="demandes">
     <h1>Vos demandes</h1>
     <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ceci est un exemple de votre tableau de bord</b>, avec des demandes fictives. Chaque client qui utilise votre simulateur arrive ici, et vous recevez aussi un SMS. <span class="mob">Touchez</span><span class="pc">Cliquez sur</span> une demande pour l'ouvrir.</span></div>
     <ul class="leads" id="leads"></ul>
+  <p class="free" style="margin-top:18px"><b>Premier mois offert.</b> Il commence à la première visite d'un de vos clients par votre lien, et au plus tôt à la date que vous choisissez. Aucun moyen de paiement à donner. Ensuite, si vous continuez : 99 € HT par mois sans engagement, facturé à la fin de chaque mois écoulé, ou 990 € HT pour un an (2 mois gagnés). Sans choix de votre part, le simulateur se met en pause et rien n'est facturé.</p>
     <p class="foot">Rien à remplir : la relance du projet part toute seule. Si vous voulez, vous changez le statut d'une demande d'un geste (signé, chantier fini) pour arrêter les relances ou lancer la demande d'avis.</p>
   </section>
 
@@ -304,7 +305,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
   <div class="bar"><button class="back" id="close" type="button" aria-label="Revenir aux demandes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Retour</button><span class="brand"><b id="sN" style="letter-spacing:0;text-transform:none"></b><small id="sS"></small></span><span class="st" id="sSt"></span></div>
   <div class="in">
     <div>
-      <div class="ba" id="ba"><img src="../avant.jpg" alt="Photo envoyée par le client"><img class="af" src="../apres.jpg" alt="Projet choisi par le client, image IA"><span class="bl"></span><span class="kn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span><span class="tg" style="left:10px">Sa photo</span><span class="tg" style="right:10px">Son projet, image IA</span></div>
+      <div class="ba" id="ba"><img src="../avant.jpg" alt="Photo envoyée par le client"><img class="af" src="../apres.jpg" alt="Projet choisi par le client, image IA"><span class="bl"></span><span class="kn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span><span class="tg" style="left:10px">Sa photo</span><span class="tg" style="right:10px">Simulation IA</span></div>
       <div class="tip" style="margin-bottom:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Vous voyez <b>la photo du client et son projet</b> avant même de l'appeler. Glissez pour comparer.</span></div>
       <div class="panel" style="margin-top:14px"><h2>Ce qu'il a choisi</h2><dl id="sD" style="margin-top:12px"></dl>
         <div class="two"><button class="btn" type="button" data-toast="Dans votre version, ce bouton appelle le client.">Appeler</button><button class="btn dark" type="button" data-toast="Dans votre version, le client reçoit un SMS avec le créneau proposé.">Proposer une visite</button></div></div>
@@ -355,7 +356,7 @@ const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
 const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing='';let f=19;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>13){f--;e.style.fontSize=f+'px'}};
 addEventListener('resize',()=>fit($('bn')));document.fonts&&document.fonts.ready.then(()=>fit($('bn')));
 function head(){$('bn').textContent=name();fit($('bn'));$('mono').textContent=name()[0];document.title=nm()+' · Tableau de bord (démo)'}
-function leads(){$('leads').innerHTML=L.map((l,i)=>`<li><button class="lead ${i?'':'new'}" type="button" data-i="${i}"><i class="av">${esc(ini(l.nom))}</i><b>${esc(l.nom)}, ${esc(l.cp)}</b><small>${esc(what(l).replace(/^./,c=>c.toUpperCase()))}</small><span class="r"><span class="st ${l.st[0]}">${l.st[1]}</span><span class="price">${rng(l)}</span></span></button></li>`).join('')}
+function leads(){$('leads').innerHTML=L.map((l,i)=>`<li><button class="lead ${i?'':'new'}" type="button" data-i="${i}"><i class="av">${esc(ini(l.nom))}</i><b>${esc(l.nom)}, ${esc(l.cp)}</b><small>${esc(what(l).replace(/^./,c=>c.toUpperCase()))}${l.stage===0?`<em class="cr">Rappel : ${esc(l.cr)}</em>`:''}</small><span class="r"><span class="st ${l.st[0]}">${l.st[1]}</span><span class="price">${rng(l)}</span></span></button></li>`).join('')}
 // fiche
 let cur=null;
 function hist(l){const N=nm();const steps=[
@@ -382,7 +383,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');i
  ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))}
 // messages automatiques
 function msgs(){const l=L[0],f=l.nom.split(' ')[0],N=nm(),n1=nm(1);const cre=(l.cr.match(/entre .*/)||[''])[0];const M=[
- ['Appel manqué','Au client, par SMS, dès que vous ne pouvez pas décrocher','sms','Le client n’attend pas votre rappel sans rien faire : il voit déjà sa maison avec vos produits.',`Bonjour, ici ${N}. Je suis sur un chantier et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes : lien`],
+ ['Appel manqué','Au client, par SMS, dès que vous ne pouvez pas décrocher','sms','Le client n’attend pas votre rappel sans rien faire : il voit déjà sa maison avec vos produits.',`Bonjour, ici ${N}. Je ne peux pas répondre tout de suite et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes : lien`],
  ['Son message vocal','À vous, par SMS, juste après l’appel manqué','me','Vous savez qui a appelé et pourquoi, sans écouter votre messagerie.',`Appel manqué du ${l.tel}. Il a reçu votre lien. Écouter son message : lien`],
  ['Alerte nouvelle demande','À vous, par SMS, tout de suite','me','Pour rappeler le client tant qu’il est motivé.',`Nouvelle demande : ${l.nom}, ${l.cp}. ${what(l).replace(/^./,c=>c.toUpperCase())}. ${rng(l)} TTC. Rappel ${l.cr.toLowerCase()}. Voir la demande : lien`],
  ['Si le client attend encore','À vous, par SMS, 15 minutes après la demande, si vous ne l’avez pas encore ouverte','me','Un client rappelé vite est un client encore motivé. Ce SMS vous évite d’oublier une demande.',`Rappel : ${l.nom} attend votre appel depuis 15 minutes. ${l.tel}. Voir la demande : lien`],
@@ -390,9 +391,9 @@ function msgs(){const l=L[0],f=l.nom.split(' ')[0],N=nm(),n1=nm(1);const cre=(l.
  ['Vos rappels du jour','À vous, par SMS, à 7 h 30, les jours où un rappel est prévu','me','Vous commencez la journée en sachant qui rappeler, et quand.',`Aujourd’hui : ${l.nom} ${cre} (${l.tel}). Voir la demande : lien`],
  ['Rappel du créneau','Au client, par SMS, le matin du rappel','sms','Le client garde son téléphone près de lui : vous le joignez du premier coup.',`Bonjour ${f}, ${n1} vous appelle aujourd’hui ${cre} au sujet de votre projet. Revoir votre simulation : lien`],
  ['Le client revient','À vous, par SMS, quand un client revoit sa simulation plusieurs jours après','me','Un client qui revient sur son projet y pense : c’est le bon moment pour l’appeler.',`${l.nom} vient de revoir sa simulation (${what(l)}). C’est le bon moment pour l’appeler : ${l.tel}`],
- ['Relance du projet','Au client, par SMS, 10 jours après sa demande, sauf s’il a signé ou répondu','sms','Beaucoup de projets restent en suspens par simple oubli. Ce SMS le remet sous les yeux du client, sans que vous ayez à y penser.',`Bonjour ${f}, votre projet avec ${n1} avance-t-il ? Une question sur le devis ou un coloris ? Répondez simplement à ce message.`],
+ ['Relance du projet','Au client, par SMS, 10 jours après sa demande, sauf s’il a signé ou répondu','sms','Beaucoup de projets restent en suspens par simple oubli. Ce SMS le remet sous les yeux du client, sans que vous ayez à y penser.',`Bonjour ${f}, votre projet avec ${n1} avance-t-il ? Une question sur le devis ou un coloris ? Appelez ${n1} : numéro. Revoir votre simulation : lien. Ne plus recevoir de SMS : lien`],
  ['Deuxième relance','Au client, par e-mail, 17 jours après sa demande, sauf s’il a signé ou répondu','mail','Un dernier rappel, poli, avec sa simulation en pièce jointe.',`Bonjour ${f}, votre projet tient toujours ? Si vous voulez ajuster un élément ou un coloris, ${n1} peut repasser vous voir. Votre simulation est jointe à ce message.`,`Votre projet avec ${n1}`],
- ['Demande d’avis Google','Au client, par SMS, quand vous me dites que le chantier est fini (un mot en réponse à un SMS ou à un mail suffit)','sms','Plus vous avez d’avis Google, plus de nouveaux clients vous trouvent.',`Bonjour ${f}, merci pour votre confiance. Votre avis sur Google aide beaucoup ${n1} : lien. Répondez STOP pour ne plus recevoir de SMS.`]];
+ ['Demande d’avis Google','Au client, par SMS, quand vous indiquez que le chantier est fini (un bouton dans la demande, ou un mot en réponse à un mail)','sms','Plus vous avez d’avis Google, plus de nouveaux clients vous trouvent.',`Bonjour ${f}, merci pour votre confiance. Votre avis sur Google aide beaucoup ${n1} : lien. Ne plus recevoir de SMS : lien`]];
  $('msgs').innerHTML=M.map((m,i)=>`<article class="msg" data-i="${i}"><header><h3>${esc(m[0])}</h3><small>${esc(m[1])}</small><button class="sw" type="button" role="switch" aria-checked="true" aria-label="${esc(m[0])}, activé"></button></header><div class="to"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${m[2]!=='mail'?'<rect x="6" y="2" width="12" height="20" rx="3"/>':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'}</svg>${m[2]==='me'?'SMS reçu sur votre portable':m[2]==='sms'?'SMS envoyé à votre nom':'E-mail envoyé à votre nom'}</div><p class="bub ${m[2]}">${m[5]?'<b>'+esc(m[5])+'</b>':''}${esc(m[4])}</p><p class="why"><b>Pourquoi :</b> ${esc(m[3].replace(/^./,c=>c.toLowerCase()))}</p></article>`).join('')}
 $('msgs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.closest('.msg').classList.toggle('off',!on);toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')});
 // personnalisation

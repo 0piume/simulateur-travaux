@@ -10,11 +10,11 @@
 @page{size:A5 portrait;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:#e6f3f3;font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif;color:#13294b}
+body{background:#f4f1ec;font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif;color:#13294b}
 .bar{max-width:560px;margin:0 auto;padding:16px 16px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar p{margin:0;font-size:15px}
 .bar button{font:600 16px "Instrument Sans",system-ui,sans-serif;border:0;border-radius:99px;background:#13294b;color:#fff;padding:12px 20px;cursor:pointer;min-height:44px}
-.sheet{width:148mm;height:210mm;margin:16px auto 40px;background:#e6f3f3;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(10,30,60,.18)}
+.sheet{width:148mm;height:210mm;margin:16px auto 40px;background:#f4f1ec;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(10,30,60,.18)}
 .top{background:#13294b;color:#fff;padding:5mm 9mm;font:800 13pt/1 "Archivo",system-ui,sans-serif;font-stretch:82%;letter-spacing:.02em}
 .ph{position:relative;height:74mm;display:flex;margin:6mm 9mm 0;border-radius:5mm;overflow:hidden}
 .ph div{flex:1;background-size:cover;background-position:70% 55%}
@@ -25,12 +25,12 @@ h1{font:800 23pt/1.02 "Archivo",system-ui,sans-serif;font-stretch:80%;margin:0 0
 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;counter-reset:n}
 ol li{counter-increment:n;font-size:9.5pt;line-height:1.3}
 ol li::before{content:counter(n);display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;background:#13294b;color:#fff;font:700 9pt/1 "Archivo",system-ui,sans-serif;margin-bottom:1.5mm}
-.qr{display:flex;gap:5mm;align-items:center;margin-top:auto;background:#85ced1;border-radius:5mm;padding:4mm}
+.qr{display:flex;gap:5mm;align-items:center;margin-top:auto;background:#e8e2d6;border-radius:5mm;padding:4mm}
 .qr img{width:34mm;height:34mm;background:#fff;border-radius:2mm;padding:1.5mm}
 .qr b{display:block;font:800 14pt/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:1.5mm}
 .qr p{margin:0;font-size:9.5pt}
 .ft{margin-top:3mm;font-size:7pt;color:#4a5a70}
-@media print{body{background:#e6f3f3;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.sheet{margin:0;box-shadow:none}}
+@media print{body{background:#f4f1ec;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.sheet{margin:0;box-shadow:none}}
 @media (max-width:600px){.sheet{zoom:.62}}
 </style>
 </head>
@@ -38,7 +38,7 @@ ol li::before{content:counter(n);display:grid;place-items:center;width:6mm;heigh
 <div class="bar"><p>Format A5. Imprimez-la en couleur, ou envoyez ce lien à votre imprimeur.</p><button type="button" onclick="print()">Imprimer l'affiche</button></div>
 <div class="sheet">
   <div class="top">{{NOM}}</div>
-  <div class="ph"><div style="background-image:url(../../simulateur/avant.jpg)"></div><div style="background-image:url(../../simulateur/apres.jpg)"></div><i></i><span style="left:3mm">Aujourd'hui</span><span style="right:3mm">Projet, image IA</span></div>
+  <div class="ph"><div style="background-image:url(../../simulateur/avant.jpg)"></div><div style="background-image:url(../../simulateur/apres.jpg)"></div><i></i><span style="left:3mm">Aujourd’hui</span><span style="right:3mm">Simulation IA</span></div>
   <div class="in">
     <h1>Voyez votre maison avec vos nouveaux {{PRODUITS}}, avant les travaux.</h1>
     <ol><li>Prenez votre façade en photo</li><li>Choisissez modèles et coloris, voyez le prix</li><li>Vous êtes rappelé au moment qui vous arrange</li></ol>
