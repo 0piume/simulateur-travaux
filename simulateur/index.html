@@ -192,9 +192,12 @@ tr:last-child td{border:0;font-weight:600}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 @media(min-width:980px){.pwrap{max-width:none;margin:0;padding:22px 44px 40px 28px}.ptop{margin:0 -44px 0 -28px;padding:12px 44px 12px 28px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+.pc{display:none}@media (hover:hover) and (pointer:fine){.mob{display:none}.pc{display:inline}}
+.demob{margin:0;padding:9px 16px;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;text-align:center}
 </style>
 </head>
 <body>
+<p class="demob">Démo : voici ce que voient vos clients. Ils voient leur maison avec vos produits, puis ils vous demandent de les rappeler.</p>
 <div class="app" id="app">
   <div class="left">
     <header class="top">

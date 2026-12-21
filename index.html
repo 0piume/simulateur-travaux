@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pratikia · Des outils simples pour les artisans et les commerçants</title>
-<meta name="description" content="Pratikia prépare des outils prêts à l'emploi, à votre nom, pour les artisans et les commerçants. Premier service : le simulateur avant/après pour les travaux.">
+<title>Pratikia · Vos produits, sur la maison du client</title>
+<meta name="description" content="Vos clients voient leur maison avec vos produits posés, puis vous demandent de les rappeler. Simulateur avant/après à votre nom, préparé pour vous. Premier mois offert.">
 <link rel="stylesheet" href="polices/polices.css">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.pages.dev/">
@@ -65,6 +65,22 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 .diff li b{display:block;font-size:17px;margin-bottom:2px}
 .diff li span{color:var(--ink2);font-size:16px}
 @media (min-width:900px){.diff ul{grid-template-columns:1fr 1fr}}
+.hero .btns{margin-top:22px}
+.hero .lead{margin-top:14px}
+.hb{border-radius:22px;overflow:hidden;aspect-ratio:4/3}
+.steps,.you{padding:0 0 36px}
+.steps h2,.you h2{margin:0 0 14px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:n}
+.steps li{counter-increment:n;background:var(--white);border-radius:18px;padding:16px 18px 16px 64px;position:relative}
+.steps li::before{content:counter(n);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 17px/1 "Archivo",system-ui,sans-serif}
+.steps li b{display:block;font:700 21px/1.15 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:3px}
+.steps li span{color:var(--ink2);font-size:16px}
+.you p{margin:0 0 12px;max-width:60ch;color:var(--ink2)}.you p b{color:var(--ink)}
+.you .price{max-width:60ch}
+.more{background:var(--white);border-radius:18px;margin:0 0 36px;padding:0}
+.more summary{cursor:pointer;padding:16px 18px;font-weight:600}
+.more .md{padding:0 18px 6px}.more .md p{margin:0 0 12px;color:var(--ink2);font-size:16px}
+@media (min-width:860px){.steps ol{grid-template-columns:repeat(3,1fr)}.hb{aspect-ratio:auto;min-height:420px}}
 </style>
 </head>
 <body>
@@ -75,30 +91,48 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 </header>
 
 <section class="hero">
-  <h1>Des outils simples, à votre nom.</h1>
-  <p class="lead">Pratikia prépare pour les artisans et les commerçants des outils prêts à l'emploi, qui les aident à convaincre leurs clients et leur font gagner du temps. Vous n'avez rien à installer.</p>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <div class="ba">
+  <div>
+    <h1>Vos clients voient leur maison avec vos produits posés.</h1>
+    <p class="lead">Puis ils vous demandent de les rappeler, en connaissant déjà le projet et le prix. Sans effort de votre part.</p>
+    <div class="btns">
+      <a class="btn dark" href="simulateur/">Voir la démo, 2 minutes</a>
+    </div>
+  </div>
+  <div class="ba hb">
     <img src="simulateur/avant.jpg" alt="Une maison avant les travaux">
     <img class="af" src="simulateur/apres.jpg" alt="La même maison avec volets et portail neufs, image créée par intelligence artificielle">
     <span class="tag l">Aujourd'hui</span><span class="tag r">Projet, image IA</span>
   </div>
-  <div class="body">
-    <span class="num">Premier service</span>
-    <h2 id="s1">Le simulateur avant/après</h2>
-    <p>Vos clients prennent leur façade en photo, choisissent vos produits et vos coloris, et voient le résultat avec une fourchette de prix calculée sur vos tarifs.</p>
-    <p>Vous êtes prévenu par SMS, et vous retrouvez leur photo et un brouillon de devis dans votre tableau de bord. La relance du projet part toute seule, signée de votre entreprise, et la demande d'avis dès que vous me dites que le chantier est fini. Pendant une visite, vous pouvez aussi prendre la façade en photo et montrer le projet au client, sur place.</p>
-    <p class="price"><b>Premier mois offert</b>, à la date que vous choisissez. Il ne commence qu'à la première visite d'un de vos clients par votre lien : vous faites 3 réglages une seule fois, 5 minutes en tout, et ensuite vos appels manqués et vos mails envoient votre lien tout seuls. Je vous envoie un point au bout d'une semaine et de trois semaines, puis un bilan. Ensuite, si vous continuez, 69 € HT par mois sans engagement, ou 690 € HT pour un an (2 mois gagnés). Sinon, tout s'arrête et vous ne payez rien. Aucun moyen de paiement à donner.</p>
-    <div class="btns">
-      <a class="btn dark" href="simulateur/">Essayer la démo</a>
-      <a class="btn" href="simulateur/tableau-de-bord/">Voir le tableau de bord</a>
-    </div>
+</section>
+
+<section class="steps" aria-labelledby="s1">
+  <h2 id="s1">Comment ça marche</h2>
+  <ol>
+    <li><b>Le client voit sa maison</b><span>Il prend sa façade en photo et voit vos produits posés dessus, avec un ordre de prix calculé sur vos tarifs.</span></li>
+    <li><b>Il demande à être rappelé</b><span>Vous recevez un SMS. Sa photo, son choix et un brouillon de devis vous attendent dans votre tableau de bord.</span></li>
+    <li><b>Vous le rappelez</b><span>Il connaît déjà le projet et le prix. Vous gagnez du temps au téléphone et au devis.</span></li>
+  </ol>
+</section>
+
+<section class="you" aria-labelledby="s3">
+  <h2 id="s3">Et vous, qu'avez-vous à faire ?</h2>
+  <p><b>Presque rien.</b> Je prépare tout à votre nom en 48 heures ouvrées. Vous faites 3 réglages, une seule fois, en 5 minutes. Ensuite, vos appels manqués et vos mails envoient votre lien tout seuls.</p>
+  <p class="price"><b>Premier mois offert.</b> Ensuite 69 € HT par mois, sans engagement. Sinon, tout s'arrête et vous ne payez rien.</p>
+  <div class="btns">
+    <a class="btn dark" href="simulateur/">Essayer la démo</a>
+    <a class="btn" href="simulateur/tableau-de-bord/">Voir le tableau de bord</a>
   </div>
 </section>
 
-<section class="why" aria-label="Comment je travaille">
+<details class="more">
+  <summary>Les détails : prix, garantie, ce qui se passe après</summary>
+  <div class="md">
+    <p>Le mois offert commence à la date que vous choisissez, et seulement à la première visite d'un de vos clients par votre lien. Je vous envoie un point au bout d'une semaine et de trois semaines, puis un bilan. Ensuite, si vous continuez : 69 € HT par mois sans engagement, ou 690 € HT pour un an (2 mois gagnés). Sans réponse de votre part, tout s'arrête. Aucun moyen de paiement à donner pour commencer.</p>
+    <p>Après la demande, tout part seul et signé de votre entreprise : la confirmation au client, la relance du projet si besoin, et la demande d'avis Google dès que vous me dites que le chantier est fini. Pendant une visite, vous pouvez aussi prendre la façade en photo et montrer le projet au client, sur place.</p>
+  </div>
+</details>
+
+<section class="why" aria-label="Mes engagements">
   <div><h3>À votre nom</h3><p>Votre logo, vos couleurs, vos produits et vos prix. Vos clients ne voient que votre entreprise.</p></div>
   <div><h3>Prêt sous 48 heures ouvrées</h3><p>Je prépare tout en 48 heures ouvrées après votre accord. Garanti : si je suis en retard, votre premier mois payant est offert. De votre côté, 3 réglages à faire une seule fois, 5 minutes en tout, avec un guide pas à pas.</p></div>
   <div><h3>Sans engagement</h3><p>Vous arrêtez quand vous voulez, par un simple mail ou un appel. Rien à payer pour essayer : à la fin du mois offert, c'est vous qui choisissez de continuer.</p></div>
