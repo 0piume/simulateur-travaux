@@ -10,6 +10,9 @@ const host=new URL(base0).host;
 const INTERDIT=[/(?<![\d,.])(?<!\d[\s\u00a0\u202f])[68]90?[\s\u00a0\u202f]?€/,/claude\.ai/i,/un mois offert/i,/premier mois offert/i,/premier mois payant/i,/mois offert[\s\u00a0]*(?:\.|<)/i,/5 entreprises/i,/lorem/i,/undefined/,/NaN/,/\[object /];
 let ko=0;const ok=(c,m)=>{console.log((c?'OK   ':'ÉCHEC ')+m);if(!c)ko++};
 
+
+// Voile sombre : un élément positionné, semi-transparent, qui couvre une grande partie de l'écran (bug de l'étiquette étirée du 21/12).
+const voiles=async p=>p.evaluate(()=>{const o=[],vw=innerWidth,vh=innerHeight;for(const e of document.querySelectorAll('body *')){const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0)continue;if(c.position!=='absolute'&&c.position!=='fixed')continue;const m=c.backgroundColor.match(/rgba\(([^)]+)\)/);if(!m)continue;const a=+m[1].split(',')[3];const r=e.getBoundingClientRect();const ar=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));if(a>.04&&a<.97&&ar>vw*vh*.08)o.push(e.tagName+'.'+e.className)}return o});
 async function page(b,w,url,fn,nomAttendu=true){
   const pc=w>=1000;const c=await b.newContext({viewport:{width:w,height:pc?768:800},hasTouch:!pc,permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();
   const err=[];p.on('pageerror',e=>err.push('JS: '+e.message));p.on('dialog',d=>{err.push('fenêtre: '+d.message());d.dismiss()});
@@ -61,6 +64,7 @@ for(const w of [360,390,1366]){ // téléphone et ordinateur
   });
   await page(b,w,base0,async p=>{ok(await p.isVisible('a[href="simulateur/"]'),'accueil Pratikia : lien vers la démo');ok((await p.textContent('body')).includes('Pratikia'),'accueil Pratikia : nom affiché')},false);
   await page(b,w,base0+'guide-google/',async p=>{const t=await p.textContent('body');ok(/Vous ne donnez d.accès à personne/.test(t)&&t.includes('##61#')&&t.includes('*61*')&&!t.includes('004')&&!!(await p.$('#cp'))&&!(await p.$('#cp2')),'guide Google : sans accès, bouton Copier, retour arrière')},false);
+  for(const u of ['', 'simulateur/', 'simulateur/tableau-de-bord/', 'guide-google/'])await page(b,w,base0+u,async p=>{const v=await voiles(p);ok(!v.length,'pas de voile sombre sur '+(u||'l’accueil')+(v.length?' : '+v.join(', '):''))},false);
   await page(b,w,base0,async p=>{const r=await p.$$eval('.ba .tag',t=>t.map(e=>e.getBoundingClientRect().height));ok(r.length===2&&r.every(h=>h>0&&h<50),'accueil : étiquettes de la photo à leur taille (pas de voile sombre)')},false);
   await page(b,w,base0,async p=>{ok(!/acceptez mon accès|Accorder l.accès/i.test(await p.textContent('body')),'accueil : aucune demande d\'accès')},false);
   await page(b,w,base0+'mentions/',async p=>{ok((await p.textContent('body')).includes('Hébergeur')||(await p.textContent('body')).includes('hébergeur'),'mentions légales complètes')},false);
