@@ -60,11 +60,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 .diff{padding:0 0 40px}
 .diff h2{font:800 30px/1.08 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:0 0 6px}
 .diff>p{margin:0 0 16px;color:var(--ink2);max-width:62ch}
-.diff ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.diff li{background:var(--white);border-radius:18px;padding:16px 18px;border-left:5px solid var(--aqua)}
+.diff ul{list-style:none;margin:0;padding:4px 18px;display:grid;background:var(--white);border-radius:18px}
+.diff li{padding:14px 0;border-top:1px solid var(--line)}.diff li:first-child{border-top:0}
 .diff li b{display:block;font-size:17px;margin-bottom:2px}
 .diff li span{color:var(--ink2);font-size:16px}
-@media (min-width:900px){.diff ul{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.diff ul{grid-template-columns:1fr 1fr;column-gap:32px}.diff li:nth-child(2){border-top:0}}
 .hero .btns{margin-top:22px}
 .hero .lead{margin-top:14px}
 .trust{margin:12px 0 0;font-size:15px;color:var(--ink2)}
@@ -148,11 +148,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
   <ul>
     <li><b>Le client reste chez vous</b><span>La demande n'arrive qu'à vous, sous votre nom. Elle n'est ni revendue ni partagée avec d'autres entreprises.</span></li>
     <li><b>0 € par demande</b><span>Le prix reste le même, quel que soit le nombre de demandes reçues. Pas de crédits à racheter.</span></li>
-    <li><b>Pas besoin de site</b><span>Je mets votre lien sur votre fiche Google, vos appels manqués le reçoivent par SMS, et un QR code va sur vos devis.</span></li>
     <li><b>Le prix avant l'appel</b><span>Le client voit une fourchette calculée sur vos tarifs. Quand il vous appelle, il connaît déjà l'ordre de prix.</span></li>
     <li><b>Prévenu tout de suite</b><span>Un SMS dès la demande, et un deuxième 15 minutes plus tard si vous n'avez pas encore ouvert la demande.</span></li>
     <li><b>Gardez votre logiciel de devis</b><span>Vous recevez la demande déjà remplie : produits, coloris, photo, créneau. Le devis, vous le faites comme d'habitude.</span></li>
-    <li><b>Je m'occupe de tout</b><span>Catalogue, prix, couleurs, mise en ligne : je prépare tout. Vous n'avez rien à installer.</span></li>
     <li><b>Image IA signalée</b><span>Chaque image est marquée « image IA » et l'estimation est indiquée comme non contractuelle. Vos clients savent ce qu'ils regardent.</span></li>
   </ul>
 </section>
