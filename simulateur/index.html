@@ -368,7 +368,7 @@ $('go').addEventListener('click',()=>{
     if(reduce){setCut(50)}else{const t0=performance.now();const an=t=>{const p=Math.min(1,(t-t0)/1100),e=1-(1-p)**4;setCut(100-50*e);if(p<1)requestAnimationFrame(an)};requestAnimationFrame(an)}
   },2550);
 });
-$('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans la démo, on continue avec la maison d’exemple. Le vrai produit transforme votre photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
+$('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans la démo, nous continuons avec la maison d’exemple. Le vrai produit transforme votre photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
 $('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
 $('f').addEventListener('submit',e=>{e.preventDefault();if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
   $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevrez un SMS récapitulatif maintenant, et le devis par e-mail après la visite. (Démo : aucun SMS n’est vraiment envoyé.)`;art();requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp()});

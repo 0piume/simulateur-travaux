@@ -36,7 +36,7 @@ small,.sub{color:var(--ink2)}
 .pill{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-@media (max-width:859px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+@media (max-width:859px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.tabs.fin{-webkit-mask-image:none;mask-image:none}}
 .tabs button{flex:none;border:0;background:transparent;padding:8px 12px;border-radius:99px;font-size:15px;font-weight:500;color:var(--ink2)}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
 .tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--ral);color:#fff;font-size:12px}
@@ -89,7 +89,7 @@ textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid rgba(19,
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
 .sw[aria-checked=true]{background:var(--ok)}
 .sw[aria-checked=true]::after{transform:translateX(20px)}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media (min-width:700px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .kpi{background:var(--white);border-radius:16px;padding:14px}
 .kpi .num{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .kpi small{display:block;margin-top:6px;font-size:14px}
@@ -110,6 +110,7 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
     <button type="button" data-t="demandes" aria-selected="true">Demandes<span class="n" id="nn" hidden></span></button>
     <button type="button" data-t="messages" aria-selected="false">Messages automatiques</button>
     <button type="button" data-t="chiffres" aria-selected="false">Vos chiffres</button>
+    <button type="button" data-t="miseenplace" aria-selected="false">Mise en place</button>
   </nav>
 </header>
 <main>
@@ -119,15 +120,24 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
   <section id="demandes" hidden>
     <p class="intro">Chaque client qui demande à être rappelé arrive ici, et vous recevez aussi un SMS. Touchez une demande pour l’ouvrir.</p>
     <ul class="leads" id="list"></ul>
+    <div class="empty" id="vide" hidden><b>Pas encore de demande</b>Dès qu’un client demande à être rappelé depuis votre simulateur, il apparaît ici, et vous recevez un SMS.</div>
   </section>
   <section id="messages" hidden>
-    <p class="intro">Ces messages partent tout seuls, signés de votre entreprise. Vous pouvez couper chacun d’eux. Les SMS aux clients ne partent jamais le dimanche, un jour férié, ni avant 8 h ou après 20 h.</p>
+    <p class="intro">Ces messages partent tout seuls, signés de votre entreprise. Vous pouvez couper chacun d’eux. Les SMS aux clients ne partent jamais le dimanche, un jour férié, ni avant 8 h ou après 20 h, sauf celui qui répond à un appel manqué.</p>
     <div class="msgs" id="msgs"></div>
   </section>
   <section id="chiffres" hidden>
-    <p class="intro">Les vrais chiffres de votre simulateur, depuis sa mise en ligne.</p>
+    <p class="intro">Les vrais chiffres de votre simulateur, depuis sa mise en ligne. « Signés » compte les demandes que vous avez marquées signées.</p>
     <div class="kpis" id="kpis"></div>
     <div class="panel" style="margin-top:14px"><h3>D’où viennent vos visiteurs</h3><table id="src"></table></div>
+  </section>
+  <section id="miseenplace" hidden>
+    <p class="intro">Tout ce qu’il faut pour que vos clients trouvent votre simulateur.</p>
+    <div class="panel"><h3>Votre lien</h3><p class="sub" style="margin:4px 0 10px">À mettre sur votre fiche Google, avec notre guide de 3 minutes.</p><p id="mlien" style="overflow-wrap:anywhere;font-weight:600"></p>
+      <div class="two" style="margin-top:12px"><a class="btn dark" id="mvoir" href="#">Ouvrir mon simulateur</a><a class="btn" href="../guide-google/">Le guide Google</a></div></div>
+    <div class="panel" style="margin-top:14px"><h3>Votre QR code et votre affiche</h3><p class="sub" style="margin:4px 0 10px">Le QR code va sur vos devis et votre camion. L’affiche A5 est prête à imprimer.</p>
+      <img id="mqr" alt="QR code de votre simulateur" width="160" height="160" style="display:block;border-radius:8px;background:#fff">
+      <div class="two" style="margin-top:12px"><a class="btn" id="mqrdl" download>Télécharger le QR code</a><a class="btn" id="maff" href="#">Voir l’affiche</a></div></div>
   </section>
 </main>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sn">
@@ -145,7 +155,7 @@ const unit=o=>o.u?(o.q>1?o.u[1]:o.u[0]):'',what=it=>it.map(o=>o.fix?o.t.toLowerC
 const capi=s=>s.replace(/^./,c=>c.toUpperCase());
 const LAB={nouvelle:'Nouvelle',rappelé:'Rappelé',visite:'Visite prévue',devis:'Devis envoyé',signé:'Signé',fini:'Chantier fini',perdu:'Sans suite'};
 const CLS={nouvelle:'new',signé:'ok',fini:'ok',perdu:'',devis:'warn'};
-const MSGTXT={alerte:'À vous, par SMS, tout de suite',attente:'À vous, par SMS, 15 minutes après la demande, si vous ne l’avez pas encore ouverte',recap:'Au client, par SMS, tout de suite',jour:'À vous, par SMS, à 7 h 30, les jours où un rappel est prévu',creneau:'Au client, par SMS, le matin du rappel',revient:'À vous, par SMS, quand un client revoit sa simulation plusieurs jours après',j10:'Au client, par SMS, 10 jours après sa demande, sauf s’il a signé',j17:'Au client, par e-mail, 17 jours après sa demande, sauf s’il a signé',avis:'Au client, par SMS, quand vous indiquez que le chantier est fini, s’il l’a accepté'};
+const MSGTXT={appel:'Au client, par SMS, juste après un appel que vous n’avez pas pu prendre (même le soir : il vient de vous appeler)',vocal:'À vous, par SMS, juste après l’appel manqué',alerte:'À vous, par SMS, tout de suite',attente:'À vous, par SMS, 15 minutes après la demande, si vous ne l’avez pas encore ouverte',recap:'Au client, par SMS, tout de suite (le lendemain à 8 h si la demande arrive le soir, le dimanche ou un jour férié)',jour:'À vous, par SMS, à 7 h 30, les jours où un rappel est prévu',creneau:'Au client, par SMS, le matin du rappel',revient:'À vous, par SMS, quand un client revoit sa simulation plusieurs jours après',j10:'Au client, par SMS, 10 jours après sa demande, sauf s’il a signé',j17:'Au client, par e-mail, 17 jours après sa demande, sauf s’il a signé',avis:'Au client, par SMS, quand vous indiquez que le chantier est fini, s’il l’a accepté'};
 const SRC={google:'Fiche Google',qr:'QR code',appel:'Appel manqué',tel:'Téléphone',mail:'E-mail',devis:'Devis',visite:'En visite',fb:'Facebook',site:'Votre site',direct:'Lien direct'};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 const q=new URLSearchParams(location.search),A=q.get('a')||'',H=new URLSearchParams(location.hash.slice(1));
@@ -154,15 +164,17 @@ if(H.get('k')){H.delete('k');history.replaceState(null,'',location.pathname+loca
 let D=null;
 async function call(b){const r=await fetch(API+'/espace',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:A,k:K,...b})});const j=await r.json().catch(()=>({error:'réponse illisible'}));if(!r.ok)throw Object.assign(new Error(j.error||'erreur'),{status:r.status});return j}
 function show(t){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.t);b.scrollIntoView({inline:'nearest',block:'nearest'})}});
+{const tb=$('tabs'),fin=()=>tb.classList.toggle('fin',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.addEventListener('scroll',fin,{passive:true});addEventListener('resize',fin);setTimeout(fin,500)}
 const when=iso=>{const d=new Date(iso),n=new Date(),h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':',NB+'h'+NB);if(d.toDateString()===n.toDateString())return h;const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return'Hier';return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
 function list(){const L=D.demandes;const nn=L.filter(x=>x.statut==='nouvelle').length;$('nn').hidden=!nn;$('nn').textContent=nn;
  $('list').innerHTML=L.length?L.map(x=>`<li><button class="lead ${x.statut==='nouvelle'?'new':''}" type="button" data-id="${esc(x.id)}"><i class="av">${esc(x.nom.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</i><b>${esc(x.nom)}, ${esc(x.cp)}</b><small>${esc(capi(what(x.items)))}</small><span class="st ${CLS[x.statut]||''}">${esc(LAB[x.statut]||x.statut)}</span><span class="when">${esc(when(x.ts))}</span></button></li>`).join(''):'';
- if(!L.length)$('list').outerHTML='<div class="empty" id="list"><b>Pas encore de demande</b>Dès qu’un client demande à être rappelé depuis votre simulateur, il apparaît ici, et vous recevez un SMS.</div>'}
+ $('vide').hidden=!!L.length;$('list').hidden=!L.length}
 function msgs(){$('msgs').innerHTML=Object.entries(D.messages).filter(([k])=>k!=='avis'||D.avis).map(([k,[d,t]])=>`<div class="msg"><h3>${esc(t)}</h3><small>${esc(MSGTXT[k]||'')}</small><button class="sw" type="button" role="switch" data-k="${k}" aria-checked="${!D.off[k]}" aria-label="${esc(t)}"></button></div>`).join('')}
 $('msgs').addEventListener('click',async e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);try{const r=await call({op:'couper',type:b.dataset.k,off:!on});D.off=r.off;toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')}catch(err){b.setAttribute('aria-checked',!on);toast('Pas de connexion. Réessayez.')}});
 function chiffres(){const t={visite:0,simulation:0,demande:0},src={};Object.values(D.stats.days||{}).forEach(day=>Object.entries(day).forEach(([e,by])=>Object.entries(by).forEach(([s,n])=>{if(e in t)t[e]+=n;if(e==='visite')src[s]=(src[s]||0)+n})));
- $('kpis').innerHTML=[['visite','Visites'],['simulation','Simulations'],['demande','Demandes de rappel']].map(([k,l])=>`<div class="kpi"><div class="num">${t[k]}</div><small>${l}</small></div>`).join('');
+ t.signe=D.demandes.filter(x=>x.statut==='signé'||x.statut==='fini').length;
+ $('kpis').innerHTML=[['visite','Visites'],['simulation','Simulations'],['demande','Demandes de rappel'],['signe','Signés']].map(([k,l])=>`<div class="kpi"><div class="num">${t[k]}</div><small>${l}</small></div>`).join('');
  const rows=Object.entries(src).sort((a,b)=>b[1]-a[1]);$('src').innerHTML=rows.length?'<tr><th>Source</th><th>Visites</th></tr>'+rows.map(([s,n])=>`<tr><td>${esc(SRC[s]||s)}</td><td>${n}</td></tr>`).join(''):'<tr><td>Pas encore de visite.</td></tr>'}
 async function img(L,w,el){try{const r=await call({op:'photo',id:L.id,w});if(r.data)el.src=`data:${r.mime};base64,${r.data}`;else el.closest('figure').remove()}catch(e){el.closest('figure').remove()}}
 function open(id){const L=D.demandes.find(x=>x.id===id);if(!L)return;$('sn').textContent=L.nom;$('sd').textContent=`${L.cp} · reçue le ${new Date(L.ts).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}`;
@@ -187,7 +199,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)ope
 $('exp').addEventListener('click',async()=>{try{const r=await call({op:'export'});const u=URL.createObjectURL(new Blob([r.csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download=`demandes-${A}-${new Date().toISOString().slice(0,10)}.csv`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Fichier téléchargé (s’ouvre dans Excel).')}catch(e){toast('Export impossible. Réessayez.')}});
 async function load(){if(!A||!K){show('acces');return}
  try{D=await call({op:'liste'})}catch(e){if(e.status===403){try{localStorage.removeItem('pk-'+A)}catch(x){}show('acces')}else{$('acces').querySelector('.empty').innerHTML='<b>Pas de connexion</b>Vos demandes n’ont pas pu être chargées. Vérifiez votre réseau, puis rechargez la page.';show('acces')}return}
- document.title=`Vos demandes · ${D.n}`;$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;$('exp').hidden=false;list();msgs();chiffres();show('demandes');
+ document.title=`Vos demandes · ${D.n}`;{const base=`${location.origin}/${A}/`;$('mlien').textContent=base.replace(/^https?:\/\//,'')+'?s=google';$('mvoir').href=base+'?s=visite';$('mqr').src=base+'qr.png';$('mqrdl').href=base+'qr.png';$('maff').href=base+'affiche/'}$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;$('exp').hidden=false;list();msgs();chiffres();show('demandes');
  const d=new URLSearchParams(location.hash.slice(1)).get('d');if(d)open(d)}
 load();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&!$('sheet').classList.contains('open'))call({op:'liste'}).then(r=>{D=r;list();chiffres()}).catch(()=>{})});
