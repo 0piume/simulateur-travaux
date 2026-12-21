@@ -10,36 +10,39 @@
 @page{size:A5 portrait;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:#d9ebec;font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif;color:#13294b}
+body{background:#e6f3f3;font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif;color:#13294b}
 .bar{max-width:560px;margin:0 auto;padding:16px 16px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar p{margin:0;font-size:15px}
 .bar button{font:600 16px "Instrument Sans",system-ui,sans-serif;border:0;border-radius:99px;background:#13294b;color:#fff;padding:12px 20px;cursor:pointer;min-height:44px}
-.sheet{width:148mm;height:210mm;margin:16px auto 40px;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(10,30,60,.18)}
-.ph{position:relative;height:84mm;display:flex}
+.sheet{width:148mm;height:210mm;margin:16px auto 40px;background:#e6f3f3;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(10,30,60,.18)}
+.top{background:#13294b;color:#fff;padding:5mm 9mm;font:800 13pt/1 "Archivo",system-ui,sans-serif;font-stretch:82%;letter-spacing:.02em}
+.ph{position:relative;height:74mm;display:flex;margin:6mm 9mm 0;border-radius:5mm;overflow:hidden}
 .ph div{flex:1;background-size:cover;background-position:70% 55%}
-.ph span{position:absolute;top:4mm;background:rgba(255,255,255,.92);border-radius:99px;padding:1mm 3mm;font-weight:600;font-size:9pt}
-.in{padding:7mm 9mm 8mm;display:flex;flex-direction:column;flex:1}
-.nm{font:800 13pt/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;letter-spacing:.02em}
-h1{font:800 25pt/1.02 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:3mm 0 3mm}
-.sub{margin:0;font-size:11pt;color:#4a5a70}
-.qr{display:flex;gap:6mm;align-items:center;margin-top:auto}
-.qr img{width:38mm;height:38mm}
-.qr b{display:block;font-size:13pt;margin-bottom:1.5mm}
-.qr p{margin:0;font-size:10pt;color:#4a5a70}
-.ft{margin-top:5mm;font-size:7.5pt;color:#4a5a70}
-@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;box-shadow:none}}
+.ph i{position:absolute;top:0;bottom:0;left:50%;width:.7mm;background:#fff}
+.ph span{position:absolute;top:3mm;background:rgba(19,41,75,.72);color:#fff;border-radius:99px;padding:1mm 3mm;font-weight:600;font-size:8.5pt}
+.in{padding:6mm 9mm 7mm;display:flex;flex-direction:column;flex:1}
+h1{font:800 23pt/1.02 "Archivo",system-ui,sans-serif;font-stretch:80%;margin:0 0 4mm}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;counter-reset:n}
+ol li{counter-increment:n;font-size:9.5pt;line-height:1.3}
+ol li::before{content:counter(n);display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;background:#13294b;color:#fff;font:700 9pt/1 "Archivo",system-ui,sans-serif;margin-bottom:1.5mm}
+.qr{display:flex;gap:5mm;align-items:center;margin-top:auto;background:#85ced1;border-radius:5mm;padding:4mm}
+.qr img{width:34mm;height:34mm;background:#fff;border-radius:2mm;padding:1.5mm}
+.qr b{display:block;font:800 14pt/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:1.5mm}
+.qr p{margin:0;font-size:9.5pt}
+.ft{margin-top:3mm;font-size:7pt;color:#4a5a70}
+@media print{body{background:#e6f3f3;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.sheet{margin:0;box-shadow:none}}
 @media (max-width:600px){.sheet{zoom:.62}}
 </style>
 </head>
 <body>
 <div class="bar"><p>Format A5. Imprimez-la en couleur, ou envoyez ce lien à votre imprimeur.</p><button type="button" onclick="print()">Imprimer l'affiche</button></div>
 <div class="sheet">
-  <div class="ph"><div style="background-image:url(../../simulateur/avant.jpg)"></div><div style="background-image:url(../../simulateur/apres.jpg)"></div><span style="left:4mm">Avant</span><span style="right:4mm">Après, image IA</span></div>
+  <div class="top">{{NOM}}</div>
+  <div class="ph"><div style="background-image:url(../../simulateur/avant.jpg)"></div><div style="background-image:url(../../simulateur/apres.jpg)"></div><i></i><span style="left:3mm">Aujourd'hui</span><span style="right:3mm">Projet, image IA</span></div>
   <div class="in">
-    <span class="nm">{{NOM}}</span>
-    <h1>Voyez vos {{PRODUITS}} sur votre maison, avant de décider.</h1>
-    <p class="sub">Prenez votre façade en photo, choisissez les modèles et les coloris, et voyez le résultat avec une estimation du prix.</p>
-    <div class="qr"><img src="../qr.png" alt="QR code du simulateur"><div><b>Scannez avec l'appareil photo de votre téléphone</b><p>Gratuit, en 2 minutes, sans inscription. Vous êtes rappelé au moment qui vous arrange.</p></div></div>
+    <h1>Voyez votre maison avec vos nouveaux {{PRODUITS}}, avant les travaux.</h1>
+    <ol><li>Prenez votre façade en photo</li><li>Choisissez modèles et coloris, voyez le prix</li><li>Vous êtes rappelé au moment qui vous arrange</li></ol>
+    <div class="qr"><img src="../qr.png" alt="QR code du simulateur"><div><b>Scannez avec l'appareil photo de votre téléphone</b><p>Gratuit, en 2 minutes, sans inscription.</p></div></div>
     <p class="ft">Image d'exemple créée par intelligence artificielle. Estimation indicative, confirmée gratuitement à la visite.</p>
   </div>
 </div>

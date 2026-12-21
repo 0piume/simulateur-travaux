@@ -1,4 +1,8 @@
-/simulateur/envoyer/ /simulateur/guide/ 301
-/simulateur/envoyer /simulateur/guide/ 301
-/:slug/envoyer/ /:slug/guide/ 301
-/:slug/envoyer /:slug/guide/ 301
+/simulateur/envoyer/ /simulateur/tableau-de-bord/#mise-en-place 301
+/simulateur/envoyer /simulateur/tableau-de-bord/#mise-en-place 301
+/:slug/envoyer/ /:slug/tableau-de-bord/#mise-en-place 301
+/:slug/envoyer /:slug/tableau-de-bord/#mise-en-place 301
+/simulateur/guide/ /simulateur/tableau-de-bord/#mise-en-place 301
+/simulateur/guide /simulateur/tableau-de-bord/#mise-en-place 301
+/:slug/guide/ /:slug/tableau-de-bord/#mise-en-place 301
+/:slug/guide /:slug/tableau-de-bord/#mise-en-place 301
