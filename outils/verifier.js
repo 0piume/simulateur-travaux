@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
 const base0=(process.argv[2]||'http://localhost:8811/').replace(/\/?$/,'/');
 const slug=process.argv[3]||'simulateur'; /* la démo est dans /simulateur/ */const base=base0+(slug?slug.replace(/\/?$/,'/'):'');
 const host=new URL(base0).host;
-const INTERDIT=[/claude\.ai/i,/un mois offert/i,/5 entreprises/i,/lorem/i,/undefined/,/NaN/,/\[object /];
+const INTERDIT=[/(?<![\d,.])(?<!\d[\s\u00a0\u202f])690?[\s\u00a0\u202f]?€/,/claude\.ai/i,/un mois offert/i,/5 entreprises/i,/lorem/i,/undefined/,/NaN/,/\[object /];
 let ko=0;const ok=(c,m)=>{console.log((c?'OK   ':'ÉCHEC ')+m);if(!c)ko++};
 
 async function page(b,w,url,fn,nomAttendu=true){
