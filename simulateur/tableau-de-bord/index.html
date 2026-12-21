@@ -56,7 +56,7 @@ section[hidden]{display:none}
 .av{font-style:normal;grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(19,41,75,.08);font-weight:600;font-size:15px;color:var(--ink2)}
 .lead.new .av{font-style:normal;background:var(--ral);color:#fff}
 .lead b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lead small{grid-column:2;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead small{grid-column:2;font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .lead .r{grid-column:3;grid-row:1/span 2;text-align:right;display:grid;gap:4px;justify-items:end}
 .st{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(19,41,75,.08);white-space:nowrap}
 .st.new{background:var(--ral);color:#fff}
@@ -130,7 +130,7 @@ tr.tt td{font:800 20px "Archivo",sans-serif;font-stretch:82%;border-top:2px soli
 .look .h{display:flex;align-items:center;gap:6px;padding:8px}
 .look .m{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font:700 13px "Archivo";font-stretch:82%;flex:none}
 .look .h b{font:700 12px "Archivo";font-stretch:82%;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.look .p{aspect-ratio:4/3;background:url(../apres.jpg) 64% 50%/cover;filter:saturate(.62) sepia(.08) contrast(1.06)}
+.look .p{position:relative;aspect-ratio:4/3;background:url(../apres.jpg) 64% 50%/cover}.look .p::after{content:"Simulation IA";position:absolute;right:5px;bottom:5px;padding:2px 5px;border-radius:4px;background:rgba(19,41,75,.62);color:#fff;font-size:10px;font-weight:600}
 .look .c{margin:8px;padding:7px;border-radius:7px;color:#fff;text-align:center;font-weight:600}
 .feat{list-style:none;padding:0;display:grid;gap:0}
 .feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
@@ -325,7 +325,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+'\u00a0€';
 const DEF='VOTRE ENTREPRISE';
 let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('simu',JSON.stringify(S))}catch(e){}};
@@ -342,8 +342,8 @@ const nl=S.lead;
 const JJ=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MM=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d},fer=d=>['1/1','5/1','5/8','7/14','8/15','11/1','11/11','12/25'].includes((d.getMonth()+1)+'/'+d.getDate());
 const nextOk=d=>{const x=new Date(d);do x.setDate(x.getDate()+1);while(x.getDay()===0||fer(x));return x},full=d=>`${JJ[d.getDay()]} ${d.getDate()===1?'1er':d.getDate()} ${MM[d.getMonth()]}`,sh=d=>full(d).replace(/^./,c=>c.toUpperCase());
-const slot=(d,h)=>`${full(d)} entre ${h} h et ${h+2} h`,cl0=(()=>{const n=new Date();let d=n,h=[8,10,12,14,16,18].find(h=>h*60>=n.getHours()*60+n.getMinutes()+60);if(n.getDay()===0||fer(n)||h===undefined){d=nextOk(n);h=8}return slot(d,h)})();
-const dK=ago(9),dJ=ago(16),dS=ago(6),rS=nextOk(dS),dvS=nextOk(nextOk(rS));
+const slot=(d,h)=>`${full(d)} entre\u00a0${h}\u00a0h et ${h+2}\u00a0h`,cl0=(()=>{const n=new Date();let d=n,h=[8,10,12,14,16,18].find(h=>h*60>=n.getHours()*60+n.getMinutes()+60);if(n.getDay()===0||fer(n)||h===undefined){d=nextOk(n);h=8}return slot(d,h)})();
+const dK=ago(11),dJ=ago(16),dS=ago(6),rS=nextOk(dS),dvS=nextOk(nextOk(rS));
 const L=[
  {nom:nl?.nom||'Claire Martin',cp:nl?.cp||'78660',tel:nl?.tel||'06 39 98 12 34',mail:nl?nl.mail:'claire.martin@exemple.fr',cr:nl?.cr||cl0,
   items:nl?.items||[['vo',5],['po',1],['pt',1]],col:nl?.col||'Gris anthracite RAL 7016',st:['new','Nouvelle'],when:'À l’instant',stage:0},
@@ -352,7 +352,7 @@ const L=[
  {nom:'Karim Benali',cp:'91410',tel:'06 41 52 63 74',mail:'k.benali@exemple.fr',cr:slot(nextOk(dK),10),items:[['mo',1]],col:'Gris anthracite RAL 7016',st:['','Relancé'],when:sh(dK),dv:sh(nextOk(nextOk(dK))),stage:3},
  {nom:'Julie Lefèvre',cp:'78490',tel:'06 55 66 77 88',mail:'julie.l@exemple.fr',cr:slot(nextOk(dJ),8),items:[['vo',4],['po',1]],col:'Vert réséda RAL 6011',st:['ok','Signé'],when:sh(dJ),dv:sh(nextOk(nextOk(dJ))),stage:4}];
 const what=l=>l.items.map(([id,q])=>{const o=pr(id);return o.u?`${o.t.toLowerCase()} × ${q} ${q>1?o.u+'s':o.u}`:o.t.toLowerCase()}).join(', ');
-const rng=l=>{const lo=l.items.reduce((a,[id,q])=>a+pr(id).lo*q,0),hi=l.items.reduce((a,[id,q])=>a+pr(id).hi*q,0);return Math.round(lo).toLocaleString('fr-FR')+' – '+eur(hi)};
+const rng=l=>{const lo=l.items.reduce((a,[id,q])=>a+pr(id).lo*q,0),hi=l.items.reduce((a,[id,q])=>a+pr(id).hi*q,0);return Math.round(lo).toLocaleString('fr-FR')+'\u202f–\u00a0'+eur(hi)};
 const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
 const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing='';let f=19;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>13){f--;e.style.fontSize=f+'px'}};
 addEventListener('resize',()=>fit($('bn')));document.fonts&&document.fonts.ready.then(()=>fit($('bn')));
@@ -369,7 +369,7 @@ function hist(l){const N=nm();const steps=[
   ['Relance : SMS au client sur son projet','10 jours après sa demande, sauf s’il a signé ou répondu'],
   ['Deuxième relance, par e-mail','17 jours après sa demande, sauf s’il a signé ou répondu'],
   ['Demande d’avis Google','Quand vous me dites que le chantier est fini']];
-  return steps.map((s,k)=>{const done=k<3||(k===3&&l.stage>=2)||(k===4&&l.stage>=2)||(k===5&&l.stage>=3)||(l.stage>=4&&k<7);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(s[1])}</small></li>`}).join('')}
+  return steps.map((s,k)=>{const done=k<3||(k===3&&l.stage>=2)||(k===4&&l.stage>=2)||(k===5&&l.stage>=3)||(l.stage>=4&&k<6);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(s[1])}</small></li>`}).join('')}
 function open(i){const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;$('sSt').className='st '+l.st[0];$('sSt').textContent=l.st[1];
   $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],['Coloris',l.col],['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail||'Non donné'],['Rappel souhaité',l.cr]].map(([k,v])=>`<dt>${k}</dt><dd>${k==='E-mail'?esc(v).replace('@','<wbr>@'):esc(v)}</dd>`).join('');
   const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
@@ -384,7 +384,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');i
  ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))}
 // messages automatiques
 function msgs(){const l=L[0],f=l.nom.split(' ')[0],N=nm(),n1=nm(1);const cre=(l.cr.match(/entre .*/)||[''])[0];const M=[
- ['Appel manqué','Au client, par SMS, dès que vous ne pouvez pas décrocher','sms','Le client n’attend pas votre rappel sans rien faire : il voit déjà sa maison avec vos produits.',`Bonjour, ici ${N}. Je ne peux pas répondre tout de suite et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes : lien`],
+ ['Appel manqué','Au client, par SMS, dès que vous ne pouvez pas décrocher','sms','Le client n’attend pas votre rappel sans rien faire. Il voit déjà sa maison avec vos produits.',`Bonjour, ici ${n1}. Je ne peux pas répondre tout de suite et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes : lien`],
  ['Son message vocal','À vous, par SMS, juste après l’appel manqué','me','Vous savez qui a appelé et pourquoi, sans écouter votre messagerie.',`Appel manqué du ${l.tel}. Il a reçu votre lien. Écouter son message : lien`],
  ['Alerte nouvelle demande','À vous, par SMS, tout de suite','me','Pour rappeler le client tant qu’il est motivé.',`Nouvelle demande : ${l.nom}, ${l.cp}. ${what(l).replace(/^./,c=>c.toUpperCase())}. ${rng(l)} TTC. Rappel ${l.cr.toLowerCase()}. Voir la demande : lien`],
  ['Si le client attend encore','À vous, par SMS, 15 minutes après la demande, si vous ne l’avez pas encore ouverte','me','Un client rappelé vite est un client encore motivé. Ce SMS vous évite d’oublier une demande.',`Rappel : ${l.nom} attend votre appel depuis 15 minutes. ${l.tel}. Voir la demande : lien`],

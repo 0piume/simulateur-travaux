@@ -107,7 +107,7 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
  .app{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:100vh}
  .left{position:relative;padding:0 0 24px 24px;display:flex;flex-direction:column;height:100vh}
  .top{padding:22px 4px 18px;position:relative;margin-right:-400px;z-index:6}
- .stage,.started .stage{height:auto;flex:1;margin:0;border-radius:8px}
+ .stage,.started .stage{height:auto;flex:1;margin:0;border-radius:8px;max-height:calc(100vh - 150px)}
  .panel{display:flex;flex-direction:column}
  #st1{margin:auto 0}
  .cta,.ghost{max-width:380px}
@@ -289,8 +289,8 @@ tr:last-child td{border:0;font-weight:600}
 <script>
 {
 const $=i=>document.getElementById(i);
-const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
-const rng=(a,b)=>Math.round(a).toLocaleString('fr-FR')+' – '+eur(b);
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+'\u00a0€';
+const rng=(a,b)=>Math.round(a).toLocaleString('fr-FR')+'\u202f–\u00a0'+eur(b);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>{const d=t.replace(/\D/g,'');return d.length===10?d.replace(/(\d\d)(?=\d)/g,'$1\u00a0'):t.trim()};
 const cap=s=>s.toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase());
@@ -320,13 +320,13 @@ const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing=''
 addEventListener('resize',()=>[$('bn'),$('pbn')].forEach(fit));document.fonts&&document.fonts.ready.then(()=>[$('bn'),$('pbn')].forEach(fit));
 function build(){
   $('prods').innerHTML=cur.L.map(o=>`<div class="prod"><label class="tog"><input type="checkbox" id="c-${o.id}" ${o.on?'checked':''}><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ral-ink)"><path d="m5 12 5 5 9-10"/></svg></span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span></label>${o.fix?'<span></span>':`<span class="qty ${o.on?'':'off'}" id="q-${o.id}"><button type="button" data-k="${o.id}" data-d="-1" aria-label="Moins">−</button><output id="o-${o.id}">${o.q}<small>${esc(unit(o))}</small></output><button type="button" data-k="${o.id}" data-d="1" aria-label="Plus">+</button></span>`}</div>`).join('');
-  cur.L.forEach(o=>$('c-'+o.id).addEventListener('change',e=>{o.on=e.target.checked?1:0;if(!o.on&&shown)toast('Dans la démo, l\'image reste la même. Le vrai produit la met à jour.');const q=$('q-'+o.id);if(q)q.classList.toggle('off',!o.on);calc()}));
+  cur.L.forEach(o=>$('c-'+o.id).addEventListener('change',e=>{o.on=e.target.checked?1:0;if(!o.on&&shown)toast('Dans la démo, l’image reste la même. Le vrai produit la met à jour.');const q=$('q-'+o.id);if(q)q.classList.toggle('off',!o.on);calc()}));
   $('rals').innerHTML=cur.rals.map((r,i)=>`<button type="button" class="sw" data-i="${i}" aria-pressed="${i===ral}"><i style="background:${r[2]}"></i>${esc(r[0])}<br>${/^\d/.test(r[1])?'RAL ':''}${esc(r[1])}</button>`).join('');
   $('bn').textContent=$('pbn').textContent=cur.n;[$('bn'),$('pbn')].forEach(fit);$('mono').textContent=$('pmono').textContent=cur.n[0];$('bm').textContent=cur.m;
   ['iB','pB'].forEach(x=>$(x).src=cur.b);['iA','pA'].forEach(x=>$(x).src=cur.a);
-  stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').textContent=`Ma photo et mes coordonnées sont transmises à ${nm(1)}, responsable du traitement, pour me rappeler et établir un devis. Elles sont effacées 6 mois après ma dernière demande restée sans suite. Pour exercer mes droits, je contacte l\'artisan.`;paintRal();calc();
+  stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').textContent=`Ma photo et mes coordonnées sont transmises à ${nm(1)}, responsable du traitement, pour me rappeler et établir un devis. Elles sont effacées 6 mois après ma dernière demande restée sans suite. Pour exercer mes droits, je contacte l’artisan.`;paintRal();calc();
 }
-$('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans la démo, l\'image reste la même. Le vrai produit la redessine en un clic.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
+$('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans la démo, l’image reste la même. Le vrai produit la redessine en un clic.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
 $('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();const im=cur.ar&&cur.ar[cur.rals[ral][2]];['iA','pA'].forEach(x=>$(x).src=im||cur.a);art();if(ral&&!im)toast('Dans la démo, seul le premier coloris a son rendu. Le vrai produit génère chaque coloris.')});
 let pLo=0,pHi=0,tRaf=0;function calc(){const s=cur.L.filter(o=>o.on);const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);const T=$('tot');cancelAnimationFrame(tRaf);
  if(!s.length){T.textContent='Choisissez un élément';pLo=pHi=0;art();return}
@@ -346,7 +346,7 @@ $('go').addEventListener('click',()=>{
     if(reduce){setCut(50)}else{const t0=performance.now();const an=t=>{const p=Math.min(1,(t-t0)/1100),e=1-(1-p)**4;setCut(100-50*e);if(p<1)requestAnimationFrame(an)};requestAnimationFrame(an)}
   },2550);
 });
-$('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans la démo, on continue avec la maison d'exemple. Le vrai produit transforme votre photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
+$('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans la démo, on continue avec la maison d’exemple. Le vrai produit transforme votre photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
 $('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
 $('f').addEventListener('submit',e=>{e.preventDefault();if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
   $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevrez un SMS récapitulatif maintenant, et le devis par e-mail après la visite.`;art();{const y=document.querySelector('.price').getBoundingClientRect().top+scrollY-(innerWidth<980?$('app').querySelector('.left').offsetHeight+16:0);if(innerWidth<980)scrollTo({top:y,behavior:reduce?'auto':'smooth'});else $('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}});
@@ -368,7 +368,7 @@ $('seePro').addEventListener('click',()=>{const r=cur.rals[ral];store(S=>{S.lead
 $('closePro').addEventListener('click',()=>$('pro').classList.remove('open'));
 document.querySelectorAll('.pro .ba').forEach(ba=>{let d=false;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--c',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
  ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))});
-$('share').addEventListener('click',async()=>{const t=`J'ai simulé nos travaux sur la maison avec ${nm(1)}. Tu peux essayer aussi : ${location.href.split(/[?#]/)[0]}`;try{if(navigator.share){await navigator.share({title:nm(),text:t});return}}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
+$('share').addEventListener('click',async()=>{const t=`J’ai simulé nos travaux sur la maison avec ${nm(1)}. Tu peux essayer aussi : ${location.href.split(/[?#]/)[0]}`;try{if(navigator.share){await navigator.share({title:nm(),text:t});return}}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
 $('call').addEventListener('click',()=>toast('Appel de '+lead.nom+' au '+lead.tel));
 $('dv').addEventListener('click',()=>toast('Visite proposée à '+lead.nom+' (simulation)'));
 function reset(){ral=0;shown=false;stage.classList.remove('on');setCut(100);$('st1').hidden=false;$('st2').hidden=true;$('ask').classList.remove('sent');app.classList.remove('started');build();scrollTo(0,0)}
@@ -387,7 +387,7 @@ build();perso();setCut(100);
 /* créneaux de rappel de 2 heures : ceux qui restent aujourd'hui (au moins 1 h avant), puis le jour ouvré suivant (ni dimanche ni jour férié). Le libellé est relatif, la valeur garde la vraie date pour l'artisan. */
 (()=>{const sel=document.getElementById('cr');if(!sel)return;const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],H=[8,10,12,14,16,18],n=new Date(),o=[];
  const fer=d=>{const y=d.getFullYear(),k=(d.getMonth()+1)+'/'+d.getDate();if(['1/1','5/1','5/8','7/14','8/15','11/1','11/11','12/25'].includes(k))return true;const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),kk=c%4,l=(32+2*e+2*i-h-kk)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1,P=new Date(y,mo-1,da);return [1,39,50].some(x=>{const q=new Date(P);q.setDate(q.getDate()+x);return q.getMonth()===d.getMonth()&&q.getDate()===d.getDate()})};
- const ok=d=>d.getDay()!==0&&!fer(d),full=d=>`${J[d.getDay()]} ${d.getDate()===1?'1er':d.getDate()} ${M[d.getMonth()]}`,add=(lab,d,h)=>o.push([`${lab} entre ${h} h et ${h+2} h`,`${full(d)} entre ${h} h et ${h+2} h`]);
+ const ok=d=>d.getDay()!==0&&!fer(d),full=d=>`${J[d.getDay()]} ${d.getDate()===1?'1er':d.getDate()} ${M[d.getMonth()]}`,add=(lab,d,h)=>o.push([`${lab} entre\u00a0${h}\u00a0h et ${h+2}\u00a0h`,`${full(d)} entre\u00a0${h}\u00a0h et ${h+2}\u00a0h`]);
  if(ok(n))H.forEach(h=>{if(h*60>=n.getHours()*60+n.getMinutes()+60)add("Aujourd’hui",n,h)});
  const d=new Date(n);do d.setDate(d.getDate()+1);while(!ok(d));const t=new Date(n);t.setDate(t.getDate()+1);const lab=d.toDateString()===t.toDateString()?'Demain':full(d).replace(/^./,c=>c.toUpperCase());
  H.forEach(h=>add(lab,d,h));sel.innerHTML=o.map(([t,v])=>`<option value="${v}">${t}</option>`).join('');try{lead.cr=o[0][1]}catch(e){}})();
