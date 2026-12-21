@@ -10,7 +10,9 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Votre entreprise · Simulez vos travaux">
 <meta property="og:description" content="Prenez votre maison en photo, choisissez vos produits et vos coloris, et voyez le résultat avec une estimation de prix.">
 <meta property="og:image" content="https://pratikia.fr/simulateur/partage-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.fr/simulateur/"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../polices/polices.css">
+<link rel="preload" href="../polices/archivo-latin-v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../polices/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices-v2.css">
 <style>
 :root{color-scheme:light;--stone:#ffffff;--ink:#13294b;--ink2:#4a5468;--white:#f4f1ec;--glass:rgba(255,255,255,.88);--line:rgba(19,41,75,.12);--ral:#383e42;--ral-ink:#fff;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.32,.5,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -220,8 +222,8 @@ html{-webkit-tap-highlight-color:transparent}
       <button class="pill" id="openPro" type="button">Espace menuisier</button>
     </header>
     <div class="stage" id="stage" aria-label="Comparateur avant après. Glissez pour comparer.">
-      <img id="iB" src="avant.jpg" alt="La maison aujourd’hui">
-      <img id="iA" class="after" src="apres.jpg" alt="La maison avec le projet choisi">
+      <img id="iB" src="avant.webp" alt="La maison aujourd’hui">
+      <img id="iA" class="after" src="apres.webp" alt="La maison avec le projet choisi">
       <div class="sweep"></div>
       <div class="blade"><div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
       <span class="tag tagb">Aujourd’hui</span><span class="tag taga">Simulation IA</span>
@@ -285,7 +287,7 @@ html{-webkit-tap-highlight-color:transparent}
       <div>
         <div class="card">
           <h2 id="aN">Claire Martin</h2>
-          <div class="ba"><img id="pB" src="avant.jpg" alt="Photo envoyée par le client"><img id="pA" class="after" src="apres.jpg" alt="Projet choisi par le client"><span style="left:10px">Avant</span><span style="right:10px">Simulation IA</span><div class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
+          <div class="ba"><img id="pB" src="avant.webp" alt="Photo envoyée par le client"><img id="pA" class="after" src="apres.webp" alt="Projet choisi par le client"><span style="left:10px">Avant</span><span style="right:10px">Simulation IA</span><div class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
           <dl id="aD"></dl>
           <div class="two"><button class="ghost" id="call" type="button">Appeler</button><button class="cta ral" id="dv" type="button" style="min-height:50px;font-size:16px">Planifier la visite</button></div>
         </div>
@@ -312,7 +314,7 @@ const fmt=t=>{const d=t.replace(/\D/g,'');return d.length===10?d.replace(/(\d\d)
 const cap=s=>s.toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase());
 const DEF='VOTRE ENTREPRISE';let cur;const nm=mid=>cur.n===DEF?(mid?'votre entreprise':'Votre entreprise'):cur.n;
 const A=[
- {n:'VOTRE ENTREPRISE',m:'Menuiserie et fermetures',b:'avant.jpg',a:'apres.jpg',ar:{'#383e42':'apres.jpg','#6c6960':'apres-r1.jpg','#587f4b':'apres-r2.jpg','#637d96':'apres-r3.jpg'},focus:'64%',ib:[['Marc D., 78120','Portail et portillon','Devis envoyé','','apres.jpg','92%'],['Sophie R., 78730','Volets battants, 6 paires','Signé','s','apres.jpg','60%'],['Karim B., 91410','Motorisation de portail','Relancé','','avant.jpg','95%']],msg:['Repérage des ouvertures','Ajout des volets','Ajout du portail'],
+ {n:'VOTRE ENTREPRISE',m:'Menuiserie et fermetures',b:'avant.webp',a:'apres.webp',ar:{'#383e42':'apres.webp','#6c6960':'apres-r1.webp','#587f4b':'apres-r2.webp','#637d96':'apres-r3.webp'},focus:'64%',ib:[['Marc D., 78120','Portail et portillon','Devis envoyé','','apres.webp','92%'],['Sophie R., 78730','Volets battants, 6 paires','Signé','s','apres.webp','60%'],['Karim B., 91410','Motorisation de portail','Relancé','','avant.webp','95%']],msg:['Repérage des ouvertures','Ajout des volets','Ajout du portail'],
   rals:[['Gris anthracite','7016','#383e42','#fff'],['Gris quartz','7039','#6c6960','#fff'],['Vert réséda','6011','#587f4b','#fff'],['Bleu pigeon','5014','#637d96','#fff']],
   L:[{id:'vo',t:'Volets battants aluminium',s:'Panneau isolant, pentures noires',u:['paire','paires'],q:5,lo:900,hi:1400,on:1,c:1},
      {id:'po',t:'Portail aluminium',s:'Lames horizontales, 4 m',q:1,lo:3200,hi:4600,on:1,fix:1,c:1},
