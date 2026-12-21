@@ -1,7 +1,7 @@
 // Contrôle automatique de tout le parcours. OBLIGATOIRE avant chaque mise en ligne et chaque envoi.
 // Usage : node outils/verifier.js <url de base> [nom-court]
 //   ex.  node outils/verifier.js http://localhost:8811/
-//        node outils/verifier.js https://pratikia.pages.dev/ duval
+//        node outils/verifier.js https://pratikia.fr/ duval
 // Sortie : liste des contrôles, code 1 au moindre problème (ne rien envoyer dans ce cas).
 const {chromium}=require('playwright');
 const base0=(process.argv[2]||'http://localhost:8811/').replace(/\/?$/,'/');
