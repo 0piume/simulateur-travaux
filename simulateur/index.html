@@ -261,6 +261,7 @@ h1,h2,h3,summary{text-wrap:balance}
             <label for="cp">Code postal du chantier<input id="cp" inputmode="numeric" autocomplete="postal-code" required pattern="\d{5}" maxlength="5" placeholder="Ex. 78660"></label>
             <label for="cr">Quand voulez-vous être rappelé ?<select id="cr"><option>Demain entre 8 h et 10 h</option></select></label>
             <label class="consent"><input type="checkbox" id="rg" required><span id="rgt"></span></label>
+            <label class="consent"><input type="checkbox" id="rgav"><span id="rgavt"></span></label>
             <button class="cta ral" type="submit" style="margin-top:18px">Être rappelé</button>
           </form>
         </div>
@@ -345,7 +346,7 @@ function build(){
   $('rals').innerHTML=cur.rals.map((r,i)=>`<button type="button" class="sw" data-i="${i}" aria-pressed="${i===ral}"><i style="background:${r[2]}"></i>${esc(r[0])}<br>${/^\d/.test(r[1])?'RAL ':''}${esc(r[1])}</button>`).join('');
   $('bn').textContent=$('pbn').textContent=cur.n;[$('bn'),$('pbn')].forEach(fit);$('mono').textContent=$('pmono').textContent=cur.n[0];$('bm').textContent=cur.m;
   ['iB','pB'].forEach(x=>$(x).src=cur.b);['iA','pA'].forEach(x=>$(x).src=cur.a);
-  stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').textContent=`Ma photo et mes coordonnées sont transmises à ${nm(1)}, responsable du traitement, pour me rappeler et établir un devis. Elles sont effacées 6 mois après ma dernière demande restée sans suite. Pour exercer mes droits, je contacte l’artisan.`;paintRal();calc();
+  stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').textContent=`Ma photo et mes coordonnées sont transmises à ${nm(1)}, responsable du traitement, pour me rappeler, établir un devis et m’envoyer le suivi de mon projet par SMS ou e-mail (je peux l’arrêter à tout moment). Pratikia les héberge pour son compte. Elles sont effacées 6 mois après ma dernière demande restée sans suite. Pour exercer mes droits, je contacte l’artisan, et je peux saisir la CNIL.`;$('rgavt').textContent=`Facultatif : à la fin du chantier, ${nm(1)} peut me demander mon avis sur Google par SMS.`;paintRal();calc();
 }
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans la démo, l’image reste la même. Le vrai produit la redessine en un clic.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
 $('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();const im=cur.ar&&cur.ar[cur.rals[ral][2]];['iA','pA'].forEach(x=>$(x).src=im||cur.a);art();if(ral&&!im)toast('Dans la démo, seul le premier coloris a son rendu. Le vrai produit génère chaque coloris.')});
@@ -413,7 +414,7 @@ if(LIVE){
   const hit=(e)=>{try{fetch(LIVE.api+'/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:LIVE.a,e,s:LIVE.s,t:LIVE.t,l:e==='visite'?lid:''}),keepalive:true}).catch(()=>{})}catch(e){}};
   // tout ce qui ne sert qu'à la démo disparaît
   document.querySelectorAll('.demob,#openPro,#seePro').forEach(e=>e.remove());$('pro').style.display='none';
-  {const t=$('st1').querySelectorAll('.tips');if(t[1])t[1].remove();if(t[2])t[2].querySelector('a').textContent='Mentions légales et données personnelles'}
+  {const t=$('st1').querySelectorAll('.tips');if(t[1])t[1].textContent='Votre photo est transformée par un service d’IA (Google). Elle n’est transmise à l’artisan que si vous demandez à être rappelé.';if(t[2])t[2].querySelector('a').textContent='Mentions légales et données personnelles'}
   // produits, coloris et prix : ceux du serveur font foi
   fetch(LIVE.api+'/a/'+LIVE.a).then(r=>r.ok?r.json():null).then(c=>{if(!c)return;cfgOk=true;const a=A[0];a.n=c.n;a.m=c.m||a.m;a.msg=c.msg||a.msg;a.rals=c.rals;a.L=c.L.map(o=>({...o}));delete a.ar;if(!shown){cur=A[0];ral=0;build()}}).catch(()=>{});
   hit('visite');
@@ -461,7 +462,7 @@ if(LIVE){
   fm2.addEventListener('submit',async e=>{e.preventDefault();if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}
     lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
     const btn=fm2.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
-    try{const r=await fetch(LIVE.api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,before:userImg||'',after:userImg&&renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:''}})});
+    try{const r=await fetch(LIVE.api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,avis:$('rgav').checked,before:userImg||'',after:userImg&&renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:''}})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'envoi');
       if(j.id){lid=j.id;try{localStorage.setItem(LK,lid)}catch(x){}}
       $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevez un SMS récapitulatif${lead.mail?', et votre simulation par e-mail':''}.`;
