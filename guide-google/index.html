@@ -51,14 +51,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font
 <p>C'est l'adresse de votre simulateur, à votre nom.</p>
 <div class="copy"><code id="lien">https://pratikia.fr/simulateur/</code><button type="button" id="cp">Copier</button></div></li>
 <li><h2>Collez-le sur votre fiche Google</h2><p class="dur">1 minute</p>
-<ol><li>Ouvrez l'application Google Maps, puis touchez <b>Entreprise</b> en bas à droite.</li>
+<ol><li>Ouvrez l'application Google Maps. Touchez <b>Entreprise</b> en bas à droite ou, si vous ne l'avez pas, votre photo de profil en haut à droite, puis <b>Votre fiche d'établissement</b>.</li>
 <li>Touchez <b>Modifier le profil</b>.</li>
 <li>Collez le lien dans le champ <b>Liens de réservation</b> ou <b>Prise de rendez-vous</b>. Si vous n'avez pas de site internet, vous pouvez aussi le mettre dans <b>Site Web</b>.</li>
 <li>Touchez <b>Enregistrer</b>. Google vérifie le lien, ce qui peut prendre quelques jours.</li></ol></li>
 <li><h2>Tapez le code sur votre portable</h2><p class="dur">30 secondes</p>
 <p>Quand vous ne pouvez pas décrocher, l'appel passe sur votre numéro Pratikia. Le client reçoit votre lien par SMS, et vous recevez son message vocal. Composez ce code comme un numéro, puis appelez :</p>
-<div class="copy"><code class="code" id="code">*004*0123456789#</code><button type="button" id="cp2">Copier</button></div>
-<p>Le numéro dans le code est celui que je vous envoie par mail (ici, un exemple). Votre portable sonne comme d'habitude : rien ne change quand vous décrochez.</p></li>
+<div class="copy"><code class="code" id="code">*004*<i>votre numéro Pratikia</i>#</code></div>
+<p>Le code exact, avec votre numéro Pratikia, est dans le mail que je vous envoie, avec un bouton pour le copier. Votre portable sonne comme d'habitude : rien ne change quand vous décrochez.</p></li>
 <li><h2>Faites l'appel test</h2><p class="dur">1 minute</p>
 <p>Demandez à un proche de vous appeler, et ne décrochez pas. Il doit recevoir votre lien par SMS, et vous son message vocal. Si ça ne marche pas, répondez à mon mail : je regarde dans la journée.</p></li>
 </ol>
@@ -67,13 +67,13 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font
 <details><summary>Et mon répondeur ?</summary><p>Le code remplace votre répondeur habituel. C'est votre numéro Pratikia qui prend le message, avec une annonce à votre nom, et vous l'envoie aussitôt.</p></details>
 <details><summary>Ça me coûte quelque chose ?</summary><p>Sur un portable, l'appel renvoyé passe dans votre forfait, et il est compris dans les forfaits illimités vers la France. Les SMS envoyés à vos clients sont compris dans l'abonnement.</p></details>
 <details><summary>Le numéro sur ma fiche Google est un fixe ou une box</summary><p>Le code ne marche pas sur un fixe. Chez Free, on tape <b>*61*</b> + le numéro + <b>*20#</b> sur le téléphone fixe, ou on le règle dans l'espace abonné (Téléphonie, puis Transfert sur non réponse). Free facture 0,05 € la minute renvoyée. Pour les autres opérateurs, répondez à mon mail avec le nom de votre box et je vous envoie la marche à suivre.</p></details>
-<details><summary>Je n'ai pas le champ « Liens de réservation »</summary><p>Certaines activités ne l'ont pas. Si vous avez déjà un site internet, gardez-le dans « Site Web » et répondez à mon mail : je vous indique une autre place pour le lien. Le QR code sur vos devis marche dans tous les cas.</p></details>
+<details><summary>Je n'ai pas le champ « Liens de réservation »</summary><p>Certaines activités ne l'ont pas. Si vous avez déjà un site internet, gardez-le dans « Site Web » et répondez à mon mail : je vous indique une autre place pour le lien. Le QR code de votre affiche et de vos devis marche dans tous les cas.</p></details>
 <details><summary>Je bloque à une étape</summary><p>Répondez à mon mail avec une capture de l'écran où vous bloquez. Je vous réponds avec la marche à suivre exacte pour votre téléphone.</p></details>
 </main>
 <footer>Pratikia, nom commercial de Gabriel Roskis, entrepreneur individuel · <a href="mailto:contact@pratikia.fr">contact@pratikia.fr</a> · <a href="../mentions/">Mentions légales</a></footer>
 </div>
 <script>
 function cp(btn,el){btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(el.textContent.trim());btn.textContent='Copié';setTimeout(()=>btn.textContent='Copier',1800)}catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}})}
-cp(document.getElementById('cp'),document.getElementById('lien'));cp(document.getElementById('cp2'),document.getElementById('code'));
+cp(document.getElementById('cp'),document.getElementById('lien'));
 </script>
 </body></html>
