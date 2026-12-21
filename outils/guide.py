@@ -28,10 +28,6 @@ if renvoi:
 t=t.replace('<!--REFUS-->','').replace('<!--/REFUS-->','')
 os.makedirs(f'{d}/guide',exist_ok=True);open(f'{d}/guide/index.html','w',encoding='utf-8').write(t)
 import html as _h, json as _j
-sms=f"Bonjour, ici {nom}, suite à votre appel. Voici votre maison avec nos {prod} et un prix indicatif, en 2 minutes sur votre téléphone : {base}?s=tel"
-ml=f"Bonjour,\n\nSuite à votre demande, vous pouvez voir votre maison avec nos {prod} et un prix indicatif, en 2 minutes sur votre téléphone :\n{base}?s=mail\n\nÀ bientôt,\n{nom}"
-env=open(f'{root}/outils/modele-envoyer.html',encoding='utf-8').read().replace('{{UP}}',up).replace('{{SMS}}',_j.dumps(sms,ensure_ascii=False).replace('</','<\\/')).replace('{{MAIL}}',_j.dumps(ml,ensure_ascii=False).replace('</','<\\/')).replace('{{NOMJS}}',_j.dumps(nom,ensure_ascii=False)[1:-1].replace("'","\\'").replace('</','<\\/'))
-os.makedirs(f'{d}/envoyer',exist_ok=True);open(f'{d}/envoyer/index.html','w',encoding='utf-8').write(env)
 af=open(f'{root}/outils/modele-affiche.html',encoding='utf-8').read().replace('{{NOM}}',_h.escape(nom)).replace('{{PRODUITS}}',_h.escape(prod))
 os.makedirs(f'{d}/affiche',exist_ok=True);open(f'{d}/affiche/index.html','w',encoding='utf-8').write(af)
 print('ok :',base+'guide/')

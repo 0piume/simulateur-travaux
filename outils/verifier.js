@@ -60,17 +60,9 @@ for(const w of [360,390,1366]){ // téléphone et ordinateur
     await p.click('button[data-c=lgoogle]');await p.waitForTimeout(200);const c=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));ok(c===vrai+'?s=google','Copier copie bien le lien Google : '+c);
     const lien=await p.textContent('#lgoogle');ok(lien.trim()===vrai+'?s=google','le lien du guide est le bon : '+lien.trim());
     const tx=await p.evaluate(()=>[...document.querySelectorAll('textarea')].map(t=>t.value).join('\n'));
-    ok(tx.includes(vrai+'?s=tel')&&tx.includes(vrai+'?s=mail')&&!/\{\{|undefined/.test(tx),'messages à copier : liens par canal, rien de vide');
-    ok((await p.$$eval('a[href="../envoyer/"]',a=>a.length))>0,'guide : lien vers « Envoyer mon lien »');
+    ok(tx.includes(vrai+'?s=mail')&&!/\{\{|undefined/.test(tx),'messages à copier : liens par canal, rien de vide');
+    ok((await p.$$eval('a[href*="envoyer"]',a=>a.length))===0&&!(await p.textContent('body')).includes('Envoyer mon lien'),'guide : aucun bouton « Envoyer mon lien » (rien à faire à chaque client)');
     const qr=await p.$('img[src*="qr.png"]');ok(!!qr&&await qr.evaluate(i=>i.complete&&i.naturalWidth>0),'QR code affiché');
-  });
-  await page(b,w,base+'envoyer/',async p=>{
-    const vrai=base.replace('http://localhost:8811/','https://pratikia.pages.dev/');const t=await p.textContent('#t');
-    ok(t.includes(vrai+'?s=tel')&&!/\{\{|undefined/.test(t),'Envoyer mon lien : message avec le bon lien');
-    const nm=process.env.NOM;if(nm)ok(t.toUpperCase().includes(nm.toUpperCase()),'Envoyer mon lien : nom « '+nm+' »');
-    await p.click('#sms');ok((await p.textContent('#e')).includes('10 chiffres'),'Envoyer mon lien : numéro vide refusé');
-    await p.fill('#n','06 12 34 56 78');
-    ok((await p.getAttribute('#mail','href')).includes(encodeURIComponent(vrai+'?s=mail')),'Envoyer mon lien : mail avec le bon lien');
   });
   await page(b,w,base0,async p=>{ok(await p.isVisible('a[href="simulateur/"]'),'accueil Pratikia : lien vers la démo');ok((await p.textContent('body')).includes('Pratikia'),'accueil Pratikia : nom affiché')},false);
   await page(b,w,base0+'mentions/',async p=>{ok((await p.textContent('body')).includes('Hébergeur')||(await p.textContent('body')).includes('hébergeur'),'mentions légales complètes')},false);

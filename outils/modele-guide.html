@@ -50,15 +50,7 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;bord
 <section class="step" id="tel">
 <div class="head"><span class="num">1</span><div><h2>Vos appels manqués</h2><span class="dur">30 secondes, une seule fois</span></div></div>
 <p style="margin:6px 0 0">Quand vous ne pouvez pas décrocher, votre client reçoit tout seul un SMS avec votre lien : il voit sa maison avec vos produits et le prix, et vous recevez son message vocal par SMS. Après ce réglage, vous n'avez plus rien à faire.</p>
-<!--REFUS--><p style="margin:18px 0 0">Votre code de renvoi vous est envoyé à la mise en ligne. En attendant, votre téléphone peut déjà répondre à un appel par un SMS, en un geste. Mettez-y ce message :</p>
-<div class="copy"><textarea id="refus" readonly>Je suis sur un chantier, je vous rappelle. En attendant, voyez votre maison avec nos produits et un prix : {{LIEN}}?s=tel</textarea><button type="button" data-c="refus">Copier</button></div>
-<ol class="do">
-<li><span>iPhone : <span class="ui">Réglages</span>, <span class="ui">Téléphone</span> (sur les iPhone récents : <span class="ui">Réglages</span>, <span class="ui">Apps</span>, <span class="ui">Téléphone</span>), puis <span class="ui">Répondre avec un message</span>. Touchez une des phrases et collez le message.</span></li>
-<li><span>Samsung : application <span class="ui">Téléphone</span>, les <span class="ui">⋮</span>, <span class="ui">Paramètres</span>, puis <span class="ui">Messages de refus d'appel</span>. Ajoutez le message.</span></li>
-<li><span>Autres Android : application <span class="ui">Téléphone</span>, les <span class="ui">⋮</span>, <span class="ui">Paramètres</span>, puis <span class="ui">Réponses rapides</span>.</span></li>
-</ol>
-<p class="note">Quand le téléphone sonne et que vous ne pouvez pas répondre, touchez <span class="ui">Message</span> au lieu de raccrocher, puis ce message. Le client n'attend pas votre rappel sans rien faire.</p>
-<!--/REFUS-->
+<!--REFUS--><p style="margin:18px 0 0">Votre code de renvoi vous est envoyé à la mise en ligne, avec ce réglage en 30 secondes. D’ici là, vous n’avez rien à faire.</p><!--/REFUS-->
 </section>
 
 <section class="step" id="mail">
@@ -93,7 +85,6 @@ En attendant, vous pouvez voir votre maison avec nos {{PRODUITS}} et un prix ind
 <h2>Pour aller plus loin, quand vous voulez</h2>
 <p style="margin:12px 0 0"><b>Sur tous vos devis, une seule fois.</b> Dans votre logiciel de devis, partie <span class="ui">Mentions</span>, <span class="ui">Pied de page</span> ou <span class="ui">Conditions</span>, ajoutez cette ligne. Elle sera ensuite sur chaque devis, sans y penser :</p>
 <div class="copy"><textarea id="devis" readonly>Voyez votre maison avec ces travaux avant de signer, en 2 minutes sur votre téléphone : {{LIEN}}?s=devis</textarea><button type="button" data-c="devis">Copier</button></div>
-<p style="margin:12px 0 0"><b>Si un client vous demande le lien</b> : ce bouton prépare le SMS pour vous, facultatif : <a href="../envoyer/">{{LIEN}}envoyer/</a></p>
 <p style="margin:12px 0 0"><b>En visite chez le client.</b> Ouvrez votre lien, prenez sa façade en photo et montrez-lui sa maison avec vos produits, devant lui. C'est souvent là que l'image aide le plus à signer. Lien pour vos visites :</p>
 <div class="copy"><code id="lvisite">{{LIEN}}?s=visite</code><button type="button" data-c="lvisite">Copier</button></div>
 <div class="qr"><img src="{{QR}}" alt="QR code de votre simulateur"><div><p style="margin:0 0 10px"><b>Le QR code</b>, en bas de vos devis, sur vos cartes ou votre camion. Une affiche A5 à votre nom est prête aussi.</p><a class="btn" href="{{QR}}" download>Télécharger le QR code</a> <a class="btn" href="../affiche/" style="margin-top:8px">Voir l'affiche à imprimer</a></div></div>
