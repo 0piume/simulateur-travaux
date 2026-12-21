@@ -403,6 +403,73 @@ $('tryit').addEventListener('click',()=>{$('pro').classList.remove('open');reset
 {const pn=document.querySelector('.panel');pn.addEventListener('scroll',()=>pn.classList.toggle('scrolled',pn.scrollTop>4),{passive:true})}
 {let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}if(S.n)A.forEach(a=>a.n=S.n);if(S.prices)A[0].L.forEach(o=>{const q=S.prices[o.id];if(q){o.lo=q.lo;o.hi=Math.max(q.lo,q.hi)}})}
 build();perso();setCut(100);
+
+/* ===== Version en service (window.SIMU posé par perso.py --api) : vraie photo, vraie demande, compteurs. Sans SIMU, la page reste une démo. ===== */
+const LIVE=window.SIMU&&window.SIMU.api&&window.SIMU.a?window.SIMU:null;
+if(LIVE){
+  const Q=new URLSearchParams(location.search);LIVE.s=(Q.get('s')||'direct').slice(0,12);LIVE.t=Q.has('test')?1:0;
+  const LK='pratikia-lid-'+LIVE.a;let lid='';try{lid=localStorage.getItem(LK)||''}catch(e){}
+  let userImg='',renderOut=null,essais=0,cfgOk=false;const MAXR=3;
+  const hit=(e)=>{try{fetch(LIVE.api+'/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:LIVE.a,e,s:LIVE.s,t:LIVE.t,l:e==='visite'?lid:''}),keepalive:true}).catch(()=>{})}catch(e){}};
+  // tout ce qui ne sert qu'à la démo disparaît
+  document.querySelectorAll('.demob,#openPro,#seePro').forEach(e=>e.remove());$('pro').style.display='none';
+  {const t=$('st1').querySelectorAll('.tips');if(t[1])t[1].remove();if(t[2])t[2].querySelector('a').textContent='Mentions légales et données personnelles'}
+  // produits, coloris et prix : ceux du serveur font foi
+  fetch(LIVE.api+'/a/'+LIVE.a).then(r=>r.ok?r.json():null).then(c=>{if(!c)return;cfgOk=true;const a=A[0];a.n=c.n;a.m=c.m||a.m;a.msg=c.msg||a.msg;a.rals=c.rals;a.L=c.L.map(o=>({...o}));delete a.ar;if(!shown){cur=A[0];ral=0;build()}}).catch(()=>{});
+  hit('visite');
+  const picked=()=>({a:LIVE.a,s:LIVE.s,t:LIVE.t,ral,items:cur.L.filter(o=>o.on).map(o=>({id:o.id,q:o.q}))});
+  async function shrink(file){const bm=await createImageBitmap(file,{imageOrientation:'from-image'});const k=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
+  function stampIA(im){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+    const t='Image créée par IA, non contractuelle',fs=Math.max(14,Math.round(c.width/48));x.font=`600 ${fs}px system-ui,sans-serif`;const w=x.measureText(t).width,p=Math.round(fs*.6),h=fs+p*2;
+    const x0=Math.round((c.width-w)/2)-p;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(x0,c.height-h-p,w+p*2,h);x.fillStyle='#fff';x.textBaseline='middle';x.fillText(t,x0+p,c.height-p-h/2); /* centré : reste visible quand l’image est recadrée */
+    return c.toDataURL('image/jpeg',.88).split(',')[1]}
+  function busy(){stage.classList.add('busy');stage.classList.remove('on');app.classList.add('started');let k=0;$('bt').textContent=cur.msg[0];$('pg').style.setProperty('--p','8%');requestAnimationFrame(()=>$('pg').style.setProperty('--p','33%'));
+    return setInterval(()=>{k=Math.min(k+1,cur.msg.length-1);$('bt').textContent=cur.msg[k];$('pg').style.setProperty('--p',Math.min(92,(k+1)*30)+'%')},2600)}
+  async function rendre(){
+    if(!cur.L.some(o=>o.on&&o.c!==undefined)){toast('Choisissez au moins un élément visible sur la façade.');return}
+    if(essais>=MAXR){toast(`Vous avez fait ${MAXR} essais. ${nm()} vous montrera les autres choix à la visite.`);return}
+    essais++;const iv=busy();redo.hidden=true;
+    try{const r=await fetch(LIVE.api+'/render',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),img:userImg})});
+      const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'le rendu a échoué');
+      const im0=new Image();im0.src='data:'+j.mime+';base64,'+j.data;await im0.decode();renderOut={mime:'image/jpeg',data:stampIA(im0)};
+      ['iA','pA'].forEach(x=>{const e=$(x);if(e)e.src='data:image/jpeg;base64,'+renderOut.data});
+      clearInterval(iv);stage.classList.remove('busy');stage.classList.add('on');stage.tabIndex=0;shown=true;$('st1').hidden=true;$('st2').hidden=false;
+      if(reduce)setCut(50);else{const t0=performance.now();const an=t=>{const q=Math.min(1,(t-t0)/1100),e=1-(1-q)**4;setCut(100-50*e);if(q<1)requestAnimationFrame(an)};requestAnimationFrame(an)}
+      hit('simulation');
+    }catch(e){clearInterval(iv);stage.classList.remove('busy');if(renderOut)stage.classList.add('on');else{app.classList.remove('started');essais--}
+      toast(/trop|saturé/.test(e.message)?capi(e.message)+'.':'La simulation n’a pas marché. Vérifiez votre connexion et réessayez.')}
+  }
+  const capi=t=>t.replace(/^./,c=>c.toUpperCase());
+  // bouton « Redessiner » sous les choix, quand le client a mis sa propre photo
+  const redo=document.createElement('button');redo.type='button';redo.className='ghost';redo.id='redo';redo.hidden=true;redo.style.cssText='margin-top:12px;width:100%;min-height:48px';redo.textContent='Redessiner ma maison avec ces choix';
+  $('prods').after(redo);redo.addEventListener('click',rendre);
+  const changed=()=>{if(userImg&&shown&&essais<MAXR)redo.hidden=false};
+  $('prods').addEventListener('change',changed,true);$('prods').addEventListener('click',e=>{if(e.target.closest('button[data-k]'))changed()},true);
+  $('rals').addEventListener('click',e=>{if(e.target.closest('.sw'))changed()},true);
+  $('rals').addEventListener('click',()=>{if(userImg&&renderOut)['iA','pA'].forEach(x=>$(x).src='data:image/jpeg;base64,'+renderOut.data)});
+  // les messages « Dans la démo… » ne concernent pas la version en service
+  const toast0=toast;toast=t=>{if(/^Dans la démo/.test(t)){if(!userImg)toast0('Sur la maison d’exemple, l’image reste la même. Prenez votre maison en photo pour voir vos choix dessinés.');return}toast0(t)};
+  // sa photo
+  const f=$('file'),f2=f.cloneNode(true);f.replaceWith(f2);
+  f2.addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+    try{userImg=await shrink(file)}catch(err){toast('Cette photo ne s’ouvre pas. Essayez avec une autre.');return}
+    ['iB','pB'].forEach(x=>{const el=$(x);if(el)el.src='data:image/jpeg;base64,'+userImg});scrollTo({top:0,behavior:reduce?'auto':'smooth'});await rendre()});
+  // la maison d'exemple compte aussi comme une simulation
+  $('go').addEventListener('click',()=>{userImg='';renderOut=null;hit('simulation')});
+  // la vraie demande
+  const fm=$('f'),fm2=fm.cloneNode(true);fm.replaceWith(fm2);
+  fm2.addEventListener('submit',async e=>{e.preventDefault();if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}
+    lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
+    const btn=fm2.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
+    try{const r=await fetch(LIVE.api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,before:userImg||'',after:userImg&&renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:''}})});
+      const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'envoi');
+      if(j.id){lid=j.id;try{localStorage.setItem(LK,lid)}catch(x){}}
+      $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevez un SMS récapitulatif${lead.mail?', et votre simulation par e-mail':''}.`;
+      requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp&&barUp();
+    }catch(err){toast(/incomplet/.test(err.message)?'Vérifiez votre nom, votre téléphone et votre code postal.':'L’envoi n’a pas marché. Vérifiez votre connexion et réessayez.')}
+    finally{btn.disabled=false;btn.textContent='Être rappelé'}});
+  $('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
+}
 }
 
 /* créneaux de rappel de 2 heures : ceux qui restent aujourd'hui (au moins 1 h avant), puis le jour ouvré suivant (ni dimanche ni jour férié). Le libellé est relatif, la valeur garde la vraie date pour l'artisan. */

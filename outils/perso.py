@@ -4,12 +4,14 @@ python3 outils/perso.py <dossier> "NOM ENTREPRISE" "Accroche" [--couleur #23483d
 --couleur : couleur de marque (boutons principaux et pastille du logo).
 --police  : police Google Fonts des titres (nom exact, comme sur fonts.google.com).
 --logo    : image du logo, copiée dans le dossier et affichée à la place de l'initiale.
+--api     : adresse du serveur (ex. https://api.pratikia.fr). La page devient la version en service : vraie photo, vraie demande,
+            bandeau et espace de démo retirés. Les produits viennent alors du serveur (artisans.js).
 Copie la démo client et le tableau de bord dans /<dossier>/, chemins d'images corrigés.
 Les produits, coloris et prix se modifient ensuite à la main dans <dossier>/index.html (tableau A)
 et <dossier>/tableau-de-bord/index.html (tableau P)."""
 import html as _h,sys,os,re,shutil,argparse
 ap=argparse.ArgumentParser();ap.add_argument('slug');ap.add_argument('nom');ap.add_argument('acc')
-ap.add_argument('--couleur');ap.add_argument('--produits',default='fenêtres, volets et portails',help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--logo')
+ap.add_argument('--couleur');ap.add_argument('--produits',default='fenêtres, volets et portails',help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--logo');ap.add_argument('--api',help='adresse du serveur : la page devient la version en service (vraie photo, vraie demande). Sans --api : démo.')
 A=ap.parse_args();slug,nom,acc=A.slug,' '.join(A.nom.split()),A.acc  # nom gardé tel que l'artisan l'écrit
 if A.couleur and not re.fullmatch(r'#[0-9a-fA-F]{6}',A.couleur):sys.exit('couleur au format #rrggbb')
 def style(logo_url,pol=None):
@@ -23,7 +25,7 @@ def style(logo_url,pol=None):
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(f'{root}/{slug}/tableau-de-bord',exist_ok=True)
 c=open(f'{root}/simulateur/index.html',encoding='utf-8').read()
-for img in ['avant.jpg','apres.jpg','apres-r1.jpg','apres-r2.jpg','apres-r3.jpg','avant2.jpg','apres2.jpg']:
+for img in ['avant.webp','apres.webp','apres-r1.webp','apres-r2.webp','apres-r3.webp','avant.jpg','apres.jpg','apres-r1.jpg','apres-r2.jpg','apres-r3.jpg','avant2.jpg','apres2.jpg']:
     c=re.sub(r"(['\"(])"+re.escape(img),r"\1../simulateur/"+img,c)
 c=re.sub(r"\{n:'VOTRE ENTREPRISE',m:'[^']*'",lambda m_:f"{{n:{nom!r},m:{acc!r}",c)
 c=c.replace('<b id="bn">VOTRE ENTREPRISE</b>',f'<b id="bn">{_h.escape(nom)}</b>').replace('<small id="bm">Menuiserie et fermetures</small>',f'<small id="bm">{acc}</small>')
@@ -42,9 +44,15 @@ if A.police:
     open(f'{d0}/police.css','w').write('\n'.join(out))
 c=c.replace('</head>',style(logo,'polices/police.css')+'</head>',1)
 c=c.replace('<head>','<head>'+'<meta name="robots" content="noindex">',1)
+if A.api:
+    if not re.fullmatch(r'https://[a-z0-9.-]+',A.api):sys.exit('--api au format https://serveur')
+    c=c.replace('<script>\n{\nconst $=i=>',f'<script>window.SIMU={{api:{A.api!r},a:{slug!r}}}</script>\n<script>\n{{\nconst $=i=>',1)
+    if 'window.SIMU=' not in c:sys.exit('injection de window.SIMU impossible : la page a changé')
 open(f'{root}/{slug}/index.html','w',encoding='utf-8').write(c)
 d=open(f'{root}/simulateur/tableau-de-bord/index.html',encoding='utf-8').read()
-d=d.replace('../avant.jpg','../../simulateur/avant.jpg').replace('../apres.jpg','../../simulateur/apres.jpg')
+for _i in ['avant.webp','apres.webp','avant.jpg','apres.jpg']:d=d.replace('../'+_i,'../../simulateur/'+_i)
+d=d.replace("src='../'+(cm[","src='../../simulateur/'+(cm[")
+if re.search(r"['\"(]\.\./(avant|apres)[\w-]*\.(webp|jpg)",d):sys.exit('tableau de bord : une image reste en ../ (chemin cassé)')
 d=d.replace("const DEF='VOTRE ENTREPRISE';",f"const DEF='VOTRE ENTREPRISE';const OWN={nom!r};").replace("const name=()=>S.n&&S.n!==DEF?S.n:DEF;","const name=()=>S.n&&S.n!==DEF?S.n:OWN;")
 d=d.replace('</head>',style('../'+logo if logo else None,'../polices/police.css')+'</head>',1)
 d=d.replace('<head>','<head>'+'<meta name="robots" content="noindex">',1)
