@@ -64,6 +64,7 @@ for(const w of [360,390,1366]){ // téléphone et ordinateur
   });
   await page(b,w,base0,async p=>{ok(await p.isVisible('a[href="simulateur/"]'),'accueil Pratikia : lien vers la démo');ok((await p.textContent('body')).includes('Pratikia'),'accueil Pratikia : nom affiché')},false);
   await page(b,w,base0+'guide-google/',async p=>{const t=await p.textContent('body');ok(/Vous ne donnez d.accès à personne/.test(t)&&t.includes('##61#')&&t.includes('*61*')&&!t.includes('004')&&!!(await p.$('#cp'))&&!(await p.$('#cp2')),'guide Google : sans accès, bouton Copier, retour arrière')},false);
+  await page(b,w,base0+'espace/',async p=>{const t=await p.textContent('body');const m=await p.getAttribute('meta[name=robots]','content');ok(t.includes('Ouvrez le lien de votre tableau de bord')&&/noindex/.test(m||'')&&!t.includes('undefined'),'tableau de bord réel : privé sans lien, noindex')},false);
   for(const u of ['', 'simulateur/', 'simulateur/tableau-de-bord/', 'guide-google/'])await page(b,w,base0+u,async p=>{const v=await voiles(p);ok(!v.length,'pas de voile sombre sur '+(u||'l’accueil')+(v.length?' : '+v.join(', '):''))},false);
   await page(b,w,base0,async p=>{const r=await p.$$eval('.ba .tag',t=>t.map(e=>e.getBoundingClientRect().height));ok(r.length===2&&r.every(h=>h>0&&h<50),'accueil : étiquettes de la photo à leur taille (pas de voile sombre)')},false);
   await page(b,w,base0,async p=>{ok(!/acceptez mon accès|Accorder l.accès/i.test(await p.textContent('body')),'accueil : aucune demande d\'accès')},false);
