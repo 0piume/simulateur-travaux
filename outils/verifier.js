@@ -60,7 +60,7 @@ for(const w of [360,390,1366]){ // téléphone et ordinateur
     const qr=await p.$('#install a[href="../qr.png"]');ok(!!qr,'mise en place : QR code téléchargeable');
   });
   await page(b,w,base0,async p=>{ok(await p.isVisible('a[href="simulateur/"]'),'accueil Pratikia : lien vers la démo');ok((await p.textContent('body')).includes('Pratikia'),'accueil Pratikia : nom affiché')},false);
-  await page(b,w,base0+'guide-google/',async p=>{const t=await p.textContent('body');ok(/Vous ne donnez d.accès à personne/.test(t)&&t.includes('##004#')&&!!(await p.$('#cp'))&&!(await p.$('#cp2')),'guide Google : sans accès, bouton Copier, retour arrière')},false);
+  await page(b,w,base0+'guide-google/',async p=>{const t=await p.textContent('body');ok(/Vous ne donnez d.accès à personne/.test(t)&&t.includes('##61#')&&t.includes('*61*')&&!t.includes('004')&&!!(await p.$('#cp'))&&!(await p.$('#cp2')),'guide Google : sans accès, bouton Copier, retour arrière')},false);
   await page(b,w,base0,async p=>{ok(!/acceptez mon accès|Accorder l.accès/i.test(await p.textContent('body')),'accueil : aucune demande d\'accès')},false);
   await page(b,w,base0+'mentions/',async p=>{ok((await p.textContent('body')).includes('Hébergeur')||(await p.textContent('body')).includes('hébergeur'),'mentions légales complètes')},false);
 }

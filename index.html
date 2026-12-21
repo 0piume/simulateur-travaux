@@ -82,6 +82,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
  .steps ol{grid-template-columns:repeat(3,1fr)}
 }
 footer a{display:inline-flex;align-items:center;min-height:32px}
+
+html{-webkit-tap-highlight-color:transparent}
+.ba,.ba *,.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ba img,.stage img{-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -194,7 +198,7 @@ footer a{display:inline-flex;align-items:center;min-height:32px}
 </div>
 <script>
 (()=>{const ba=document.getElementById('ba');let cx=50;const put=x=>{cx=Math.min(95,Math.max(5,x));ba.style.setProperty('--x',cx+'%');ba.setAttribute('aria-valuenow',Math.round(cx))};const set=e=>{const r=ba.getBoundingClientRect();put((e.clientX-r.left)/r.width*100)};ba.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){put(cx-5);e.preventDefault()}if(e.key==='ArrowRight'){put(cx+5);e.preventDefault()}});let d=false;
-ba.addEventListener('pointerdown',e=>{if(e.target.closest('.chips'))return;d=true;set(e)});addEventListener('pointermove',e=>{if(d)set(e)});addEventListener('pointerup',()=>d=false);addEventListener('pointercancel',()=>d=false);
+let sx=0,sy=0,t=false;ba.addEventListener('pointerdown',e=>{if(e.target.closest('.chips'))return;if(e.pointerType==='mouse'){d=true;set(e)}else{t=true;d=false;sx=e.clientX;sy=e.clientY}});addEventListener('pointermove',e=>{if(t&&!d){const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dy>8&&dy>dx){t=false;return}if(dx>8&&dx>dy)d=true}if(d)set(e)});addEventListener('pointerup',e=>{if(t&&!d&&Math.abs(e.clientX-sx)<8&&Math.abs(e.clientY-sy)<8)set(e);d=false;t=false});addEventListener('pointercancel',()=>{d=false;t=false});
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));document.getElementById('ap').src='simulateur/'+c.dataset.i;document.getElementById('ral').textContent=c.dataset.n.replace(' RAL ',' RAL\u00a0')}))})();
 </script>
 </body>
