@@ -292,7 +292,7 @@ h1,h2,h3,summary{text-wrap:balance}
         <h2>Pour préparer votre simulateur</h2>
         <p class="sub" style="margin-top:6px">Envoyez-nous le lien de votre site. Pas de site ? Une photo de votre catalogue ou d’un ancien devis suffit.</p>
         
-        <p class="sub" style="margin-top:12px"><b style="color:var(--ink)">Votre simulateur est prêt en 48 heures ouvrées après votre accord.</b> Un prix ou un produit change ? Vous nous écrivez, c’est fait sous 24 heures ouvrées, sans supplément.</p>
+        <p class="sub" style="margin-top:12px"><b style="color:var(--ink)">Votre simulateur est prêt en 48 heures ouvrées, après votre accord et la réception de vos tarifs.</b> Un prix ou un produit change ? Vous nous écrivez, c’est fait sous 24 heures ouvrées, sans supplément.</p>
       </div>
     </div>
   </section>
@@ -391,6 +391,12 @@ const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing=''
 addEventListener('resize',()=>fit($('bn')));document.fonts&&document.fonts.ready.then(()=>fit($('bn')));
 function head(){$('bn').textContent=name();fit($('bn'));$('mono').textContent=name()[0];document.title=nm()+' · Tableau de bord (démo)'}
 function leads(){$('leads').innerHTML=L.map((l,i)=>`<li><button class="lead ${i?'':'new'}" type="button" data-i="${i}"><i class="av">${esc(ini(l.nom))}</i><b>${esc(l.nom)}, ${esc(l.cp)}</b><small>${esc(what(l).replace(/^./,c=>c.toUpperCase()))}</small>${l.stage===0?`<em class="cr">Rappel : ${esc(l.cr)}</em>`:''}<span class="r"><span class="st ${l.st[0]}">${l.st[1]}</span><span class="price">${rng(l)}</span></span></button></li>`).join('')}
+// la photo ne montre que les produits choisis : zones de chaque maison d'exemple (x1, y1, x2, y2), prises dans l'image du coloris
+const ZONES={facade:{vo:[[205,440,295,700],[432,440,518,700],[518,440,598,640],[736,440,820,640],[880,436,1065,645]],pf:[[295,440,432,700]],fe:[[598,440,736,640]]},pierre:{vo:[[597,340,900,640]],po:[[970,530,1248,831]],pt:[[530,530,592,831]]}};
+const charge=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u}),DEJA={};
+async function photo(avant,apres,ids){const Z=ZONES[/pierre/.test(avant)?'pierre':'facade'],K=Object.keys(Z).filter(k=>ids.includes(k));if(K.length===Object.keys(Z).length)return apres;if(!K.length)return avant;
+ const cle=apres+K;if(DEJA[cle])return DEJA[cle];const [a,b]=await Promise.all([charge(avant),charge(apres)]),c=document.createElement('canvas');c.width=a.naturalWidth;c.height=a.naturalHeight;const x=c.getContext('2d');x.drawImage(a,0,0);
+ K.forEach(k=>Z[k].forEach(([l,t,r,m])=>x.drawImage(b,l,t,r-l,m-t,l,t,r-l,m-t)));const o=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));return DEJA[cle]=URL.createObjectURL(o)}
 // fiche
 let cur=null;
 function hist(l){const N=nm();const steps=[
@@ -401,17 +407,17 @@ function hist(l){const N=nm();const steps=[
   ['Relance : SMS au client sur son projet','10 jours après sa demande, s’il n’a pas signé'],
   ['Deuxième relance, par e-mail','17 jours après sa demande, s’il n’a pas signé'],
   ['Demande d’avis Google','Quand vous touchez « Chantier fini »']];
-  return steps.map((s,k)=>{const arret=(k===4||k===5)&&['Signé','Chantier fini','Sans suite'].includes(l.st[1]);const done=(k===3&&['Devis envoyé','Signé','Chantier fini'].includes(l.st[1]))||(k===6&&l.st[1]==='Chantier fini')||k<2||(k===2&&l.stage>=2)||(k===3&&l.stage>=2)||(k===4&&l.stage>=3)||(l.stage>=4&&k<5);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(arret&&!done?'Arrêtée':k===6&&done?'Envoyée':k===6&&l.st[1]==='Sans suite'?'Pas envoyée':k===3&&done&&!l.dv?'Fait':s[1])}</small></li>`}).join('')}
+  return steps.map((s,k)=>{const arret=(k===4||k===5)&&['Signé','Chantier fini','Sans suite'].includes(l.st[1]);const done=((k===2||k===3)&&l.fait)||(k===6&&l.st[1]==='Chantier fini')||k<2||(k===2&&l.stage>=2)||(k===3&&l.stage>=2)||(k===4&&l.stage>=3)||(l.stage>=4&&k<5);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(arret&&!done?'Arrêtée':k===6&&done?'Envoyée':k===6&&l.st[1]==='Sans suite'?'Pas envoyée':(k===2||k===3)&&l.fait&&l.stage<2?'Fait':(k===2||k===3)&&!done&&l.st[1]==='Sans suite'?'Pas envoyé':s[1])}</small></li>`}).join('')}
 const SUIVI=[['new','Nouvelle'],['','Devis envoyé'],['ok','Signé'],['ok','Chantier fini'],['','Sans suite']];
 function suivi(l){$('sSt').className='st '+l.st[0];$('sSt').textContent=l.st[1];$('seg').innerHTML=SUIVI.slice(1).map(s=>`<button type="button" data-s="${s[1]}" aria-pressed="${s[1]===l.st[1]}">${s[1]}</button>`).join('');$('sH').innerHTML=hist(l)}
 function open(i){const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;
   $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],['Coloris',l.col],['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail||'Non donné'],['Rappel souhaité',l.cr]].map(([k,v])=>`<dt>${k}</dt><dd>${k==='E-mail'?esc(v).replace('@','<wbr>@'):esc(v)}</dd>`).join('');
   const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
   $('sT').innerHTML=l.items.map(([id,q])=>{const o=pr(id);return `<tr><td>${esc(o.t)}${o.u?` × ${q}${o.u==='paire'?' '+(q>1?'paires':'paire'):''}`:''}${o.c?`<br><small>${esc(l.col)}</small>`:''}</td><td>${eur(lh(id,q))}</td></tr>`}).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr class="tt"><td>Total TTC</td><td>${eur(ht+tv)}</td></tr>`;
-  suivi(l);$('ba').style.setProperty('--cut','50%');{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,vo=l.items.some(([k])=>k==='vo'),po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po;$('bB').src='../'+(h?'pierre.webp':'facade.webp');document.querySelector('#ba .af img').src='../'+(!h?`facade-r${n}.webp`:vo?`pierre-r${n}.webp`:n?`pierre-portail-r${n}.webp`:'pierre-portail.webp');$('ba').classList.toggle('pi',!!h)}
+  suivi(l);$('ba').style.setProperty('--cut','50%');{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po,m=h?'pierre':'facade',dir=$('bB').src.replace(/[^\/]*$/,''),im=document.querySelector('#ba .af img'),av=dir+m+'.webp';$('bB').src=av;im.style.visibility='hidden';photo(av,`${dir}${m}-r${n}.webp`,l.items.map(x=>x[0])).catch(()=>`${dir}${m}-r${n}.webp`).then(u=>{if(cur===l){im.src=u;im.style.visibility=''}});$('ba').classList.toggle('pi',!!h)}
   $('sheet').classList.add('open');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus({preventScroll:true,focusVisible:false}),50)}
 function close(){$('sheet').classList.remove('open');document.body.style.overflow='';const b=$('leads').querySelector(`[data-i="${L.indexOf(cur)}"]`);if(b)b.focus({preventScroll:true,focusVisible:false})}
-$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;cur.st=SUIVI.find(x=>x[1]===s);if(s!=='Sans suite'&&!cur.stage)cur.stage=1;suivi(cur);$('seg').querySelector(`[data-s="${s}"]`).focus({preventScroll:true,focusVisible:false});leads();toast({'Devis envoyé':'C’est noté.','Signé':'C’est noté. Les relances s’arrêtent.','Chantier fini':'C’est noté. Avec votre simulateur, la demande d’avis part au client.','Sans suite':'C’est noté. Les relances s’arrêtent.'}[s])});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;cur.st=SUIVI.find(x=>x[1]===s);if(!cur.stage)cur.stage=1;if(s!=='Sans suite')cur.fait=1;suivi(cur);$('seg').querySelector(`[data-s="${s}"]`).focus({preventScroll:true,focusVisible:false});leads();toast({'Devis envoyé':'C’est noté.','Signé':'C’est noté. Les relances s’arrêtent.','Chantier fini':'C’est noté. Avec votre simulateur, la demande d’avis part au client.','Sans suite':'C’est noté. Les relances s’arrêtent.'}[s])});
 $('leads').addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(+b.dataset.i)});
 $('close').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
