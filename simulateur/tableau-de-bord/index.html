@@ -77,7 +77,7 @@ section[hidden]{display:none}
 .sheet .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
 .back{height:44px;padding:0 16px 0 10px;border-radius:99px;border:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:4px;flex:none;font:inherit;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(19,41,75,.22);cursor:pointer}
 .sheet .in{max-width:980px;margin:0 auto;padding:16px 16px 60px;display:grid;gap:14px}
-.ba{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#e8e2d6;touch-action:pan-y;user-select:none;--cut:50%}
+.ba{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#e8e2d6;touch-action:pan-y pinch-zoom;user-select:none;--cut:50%}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba .af,.ba .mv{position:absolute;inset:0;transform:translate3d(var(--cut),0,0);will-change:transform}
 .ba .af{overflow:hidden}.ba .af img{transform:translate3d(calc(var(--cut)*-1),0,0);will-change:transform}.ba .mv{pointer-events:none}
@@ -359,8 +359,9 @@ h1,h2,h3,summary{text-wrap:balance}
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="/avant-apres.js?v=1"></script>
+<script src="/avant-apres.js?v=2"></script>
 <script>
+let glisse=x=>document.getElementById('ba').style.setProperty('--cut',x+'%'); // remplacé par le curseur, plus bas
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -422,7 +423,7 @@ function open(i){if(history.state!=='fiche')history.pushState('fiche','');const 
   $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],['Coloris',l.col],['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail||'Non donné'],['Rappel souhaité',l.cr.replace(/^./,c=>c.toUpperCase())]].map(([k,v])=>`<dt>${k}</dt><dd>${k==='E-mail'?esc(v).replace('@','<wbr>@'):esc(v)}</dd>`).join('');
   const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
   $('sT').innerHTML=l.items.map(([id,q])=>{const o=pr(id);return `<tr><td>${esc(o.t)}${o.u?`\u00a0×\u00a0${q}${o.t.toLowerCase().startsWith(o.u)?'':'\u00a0'+o.u+(q>1?'s':'')}`:''}${o.c?`<br><small>${esc(l.col)}</small>`:''}</td><td>${eur(lh(id,q))}</td></tr>`}).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr class="tt"><td>Total TTC</td><td>${eur(ht+tv)}</td></tr>`;
-  suivi(l);$('ba').style.setProperty('--cut','50%');{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po,m=h?'pierre':'facade',dir=$('bB').src.replace(/[^\/]*$/,''),im=document.querySelector('#ba .af img'),av=dir+m+'.webp';$('bB').src=av;im.style.visibility='hidden';photo(av,`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`,l.items.map(x=>x[0])).catch(()=>`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`).then(u=>{if(cur===l){im.src=u;im.style.visibility=''}});$('ba').classList.toggle('pi',!!h)}
+  suivi(l);glisse(50);{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po,m=h?'pierre':'facade',dir=$('bB').src.replace(/[^\/]*$/,''),im=document.querySelector('#ba .af img'),av=dir+m+'.webp';$('bB').src=av;im.style.visibility='hidden';photo(av,`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`,l.items.map(x=>x[0])).catch(()=>`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`).then(u=>{if(cur===l){im.src=u;im.style.visibility=''}});$('ba').classList.toggle('pi',!!h)}
   $('sheet').classList.add('open');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus({preventScroll:true,focusVisible:false}),50)}
 function close(){if(history.state==='fiche')history.back();else ferme()}
 addEventListener('popstate',()=>{if(history.state!=='fiche'&&$('sheet').classList.contains('open'))ferme()});
@@ -432,11 +433,7 @@ $('leads').addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)o
 $('close').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
 $('pdv').addEventListener('click',async()=>{const b=$('pdv'),l=cur;b.disabled=true;try{const im=document.querySelector('#ba .af img');await im.decode();const f=await pageDevis({n:nm(),nom:l.nom,projet:what(l).replace(/^./,c=>c.toUpperCase()),coloris:l.col.replace(/^./,c=>c.toLowerCase()),avant:$('bB').src,apres:im.src,note:'Démo, client et entreprise fictifs. Image simulée par IA, non contractuelle. Les dimensions, les teintes et le prix sont ceux du devis.'});if(await donnerPage(f)==='telecharge')toast('Page téléchargée. C’est un exemple.')}catch(e){toast('La page n’a pas pu être créée. Réessayez.')}b.disabled=false});
-{const ba=$('ba');let d=false,att=false,px=0,py=0;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--cut',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
- // au doigt : horizontal, on compare ; vertical, la page défile
- ba.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){d=true;ba.setPointerCapture(e.pointerId);mv(e)}else{att=true;px=e.clientX;py=e.clientY}});
- ba.addEventListener('pointermove',e=>{if(att&&!d){const dx=Math.abs(e.clientX-px),dy=Math.abs(e.clientY-py);if(dy>8&&dy>dx){att=false;return}if(dx>6&&dx>dy){d=true;try{ba.setPointerCapture(e.pointerId)}catch(x){}}}if(d)mv(e)});
- ba.addEventListener('pointerup',e=>{if(att&&!d&&Math.abs(e.clientX-px)<8&&Math.abs(e.clientY-py)<8)mv(e);d=att=false});ba.addEventListener('pointercancel',()=>{d=att=false})}
+glisse=window.curseur?curseur($('ba')):glisse;
 // messages automatiques
 function msgs(){const l=L[0],f=l.nom,n1=name()===DEF?'Menuiserie Lambert':name();const cre=(l.cr.match(/entre\s.*/)||[''])[0];const M=[
  ['client','Réponse à un appel manqué','Votre portable sonne et vous ne décrochez pas ? Le client reçoit votre simulateur.',`Bonjour, ici ${n1}. Je ne peux pas répondre tout de suite et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes : lien`],
