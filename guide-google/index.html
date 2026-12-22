@@ -36,7 +36,7 @@ li p{margin:8px 0 0;color:var(--ink2)}li ol{margin:8px 0 0;padding-left:22px;col
 .copy code{flex:1;min-width:0;overflow-wrap:break-word;font:600 16px/1.3 "Instrument Sans";padding:4px 6px}
 button{font:600 16px "Instrument Sans";background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
 .code{font:700 22px/1 "Archivo",sans-serif;letter-spacing:.02em}
-details{background:var(--white);border-radius:16px;padding:14px 18px;margin-top:10px}summary{font-weight:600;cursor:pointer}details p{color:var(--ink2);margin:10px 0 2px}
+details{background:var(--white);border-radius:16px;padding:14px 18px;margin-top:10px}summary{font-weight:600;cursor:pointer;min-height:44px;align-content:center}details p{color:var(--ink2);margin:10px 0 2px}
 h3{font:700 24px/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:34px 0 8px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font-size:14px;color:var(--ink2)}
 footer a{display:inline-flex;align-items:center;min-height:32px}
@@ -52,27 +52,27 @@ h1,h2,h3,summary{text-wrap:balance}
 <p class="lead">Vous collez un lien, vous tapez un code, puis un proche vous appelle pour vérifier. Comptez 3 minutes.</p>
 <p class="safe"><b>Vous ne donnez d’accès à personne.</b> Tout se fait depuis votre téléphone, sur votre propre compte. Nous ne vous demanderons jamais de mot de passe.</p>
 <ol class="steps">
-<li><h2>Copiez votre lien</h2><p class="dur">10 secondes</p>
+<li><h2>Copiez votre lien</h2><p class="dur">10 secondes</p>
 <p>Il est dans notre mail, à votre nom. Gardez le doigt dessus, puis touchez <b>Copier</b>. Il ressemble à ceci :</p>
 <div class="copy"><code>https://<wbr>pratikia.fr/<wbr><i>votre-entreprise</i>/<wbr>?s=google</code></div></li>
-<li><h2>Collez-le sur votre fiche Google</h2><p class="dur">1 minute</p>
+<li><h2>Collez-le sur votre fiche Google</h2><p class="dur">1 minute</p>
 <ol><li>Ouvrez l’application Google Maps. Touchez <b>Entreprise</b>, en bas à droite. Pas ce bouton ? Touchez votre photo, en haut à droite, puis <b>Votre fiche d’établissement</b>.</li>
 <li>Touchez <b>Modifier le profil</b>.</li>
 <li>Collez le lien dans le champ <b>Liens de réservation</b> ou <b>Prise de rendez-vous</b>. Si vous n’avez pas de site internet, vous pouvez aussi le mettre dans <b>Site Web</b>.</li>
 <li>Touchez <b>Enregistrer</b>. Google vérifie le lien, ce qui peut prendre quelques jours.</li></ol>
 <p><b>Pour vérifier, touchez votre lien d’essai</b>, lui aussi dans notre mail. Il ne lance pas votre 1er mois, contrairement au vrai lien.</p></li>
-<li><h2>Tapez le code sur votre portable</h2><p class="dur">30 secondes</p>
+<li><h2>Tapez le code sur votre portable</h2><p class="dur">30 secondes</p>
 <p><b>À quoi il sert :</b> un client vous appelle et vous ne décrochez pas ? Il reçoit aussitôt votre simulateur par SMS, à votre nom.</p>
 <p>Pour cela, vos appels manqués doivent passer par nous. Tapez ce code comme un numéro, puis appelez :</p>
 <div class="copy"><code class="code" id="code">*61*<i>votre numéro Pratikia</i>#</code></div>
 <p>Votre code exact est dans notre mail. Votre portable sonne toujours comme d’habitude, et rien ne change quand vous décrochez. <b>Si vous ne décrochez pas, notre annonce à votre nom remplace votre répondeur.</b> C’est gratuit avec un forfait illimité Orange, SFR, RED ou Bouygues. Free Mobile facture 0,05 € par minute renvoyée. Pour vérifier, tapez <b>*#61#</b> puis appelez.</p></li>
-<li><h2>Faites l’appel test</h2><p class="dur">1 minute</p>
-<p>Un proche vous appelle depuis un portable, et vous ne décrochez pas. Il laisse un message. Il doit recevoir votre lien par SMS, et vous devez recevoir son message. Un souci ? Répondez à notre mail, nous vous répondons sous 24 heures ouvrées. Pour refaire l’essai, prenez un autre portable : chaque numéro reçoit au plus un SMS par semaine.</p></li>
+<li><h2>Faites l’appel test</h2><p class="dur">1 minute</p>
+<p>Un proche vous appelle depuis un portable, et vous ne décrochez pas. Il laisse un message. Il doit recevoir votre lien par SMS, et vous devez recevoir son message. Un souci ? Répondez à notre mail, nous vous répondons sous 24 heures ouvrées. Pour refaire l’essai, prenez un autre portable : chaque numéro reçoit au plus un SMS par semaine.</p></li>
 </ol>
 <h3>Vos questions</h3>
 <details><summary>Comment revenir en arrière ?</summary><p>Tapez <b>##61#</b> puis appelez : vos appels manqués retournent sur votre répondeur. Sur votre fiche Google, vous retirez le lien en deux gestes, comme vous l’avez ajouté.</p></details>
 <details><summary>Et mon répondeur ?</summary><p>Quand vous ne décrochez pas, l’appel passe par nous au lieu d’aller sur votre répondeur. C’est ce qui permet d’envoyer votre lien. Le client entend une annonce à votre nom et peut laisser un message. Vous recevez un SMS pour l’écouter. Si votre portable est éteint ou déjà en ligne, votre répondeur habituel prend l’appel.</p></details>
-<details><summary>Ça me coûte quelque chose ?</summary><p>Rien chez Orange, SFR, RED et Bouygues avec un forfait illimité. Free Mobile facture 0,05 € par minute renvoyée. Les SMS envoyés à vos clients sont compris dans votre abonnement.</p></details>
+<details><summary>Ça me coûte quelque chose ?</summary><p>Rien chez Orange, SFR, RED et Bouygues avec un forfait illimité. Free Mobile facture 0,05 € par minute renvoyée. Les SMS envoyés à vos clients sont compris dans votre abonnement.</p></details>
 <details><summary>Le numéro sur ma fiche Google est un fixe ou une box ?</summary><p>Le code de ce guide est fait pour un portable. Sur une box, le renvoi se règle autrement. Chez Free, vous tapez <b>*61*</b> + le numéro + <b>*20#</b> sur le téléphone fixe, ou vous le réglez dans l’espace abonné (Téléphonie, puis Transfert sur non réponse). Free facture 0,05 € la minute renvoyée. Pour les autres opérateurs, répondez à notre mail avec le nom de votre box et nous vous envoyons la marche à suivre.</p></details>
 <details><summary>Je n’ai pas le champ « Liens de réservation »</summary><p>Certaines fiches ne l’ont pas. Répondez à notre mail, nous vous montrons où mettre le lien. En attendant, votre QR code marche déjà.</p></details>
 <details><summary>Je bloque à une étape</summary><p>Envoyez-nous une capture de l’écran où vous bloquez. Nous vous répondons avec les étapes exactes pour votre téléphone.</p></details>

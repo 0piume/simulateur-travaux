@@ -3,7 +3,7 @@
 //   ex.  node outils/verifier.js http://localhost:8811/
 //        node outils/verifier.js https://pratikia.fr/ duval
 // Sortie : liste des contrôles, code 1 au moindre problème (ne rien envoyer dans ce cas).
-const {chromium}=require('playwright');
+const {chromium}=require('playwright');const _details=require('./details.js'),details=(p,n)=>_details(p,n,ok);
 const base0=(process.argv[2]||'http://localhost:8811/').replace(/\/?$/,'/');
 const slug=process.argv[3]||'simulateur'; /* la démo est dans /simulateur/ */const base=base0+(slug?slug.replace(/\/?$/,'/'):'');
 const host=new URL(base0).host;
@@ -23,6 +23,10 @@ async function page(b,w,url,fn,nomAttendu=true){
   const txt=await p.evaluate(()=>document.body.innerText);for(const r of INTERDIT)ok(!r.test(txt),`${w}px ${url} sans « ${r.source} »`);
   if(slug&&nomAttendu){const nm=process.env.NOM;if(nm)ok((txt+await p.content()).toUpperCase().includes(nm.toUpperCase()),`${w}px ${url} affiche « ${nm} »`)}
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(ov<=1,`${w}px ${url} pas de débordement horizontal (${ov}px)`);
+  await details(p,`${w}px ${url}`);for(const s of await p.$$('details:not([open]) > summary'))if(await s.isVisible())await s.click();await details(p,`${w}px ${url} questions ouvertes`);
+  if(/tableau-de-bord/.test(url))for(const t of await p.$$('[role=tab]')){await t.click();await p.waitForTimeout(150);await p.evaluate(()=>document.querySelectorAll('section:not([hidden]) details').forEach(d=>d.open=true));await details(p,`${w}px onglet ${await t.getAttribute('data-t')}`)}
+  if(/tableau-de-bord/.test(url)){await p.click('[role=tab]');await p.waitForTimeout(150)}
+  await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=false));
   try{await fn(p)}catch(e){ok(false,`${w}px ${url} : ${e.message.split('\n')[0]}`)}
   ok(err.length===0,`${w}px ${url} sans erreur${err.length?' : '+[...new Set(err)].slice(0,5).join(' | '):''}`);await c.close()}
 
@@ -38,7 +42,7 @@ for(const w of (process.env.LARGEURS||'360,390,1366').split(',').map(Number)){ /
   // 1. Simulateur client
   await page(b,w,base,async p=>{
     await p.click('#go');await p.waitForTimeout(4300);
-    await glisser(p,'#stage','--cut');
+    await details(p,`${w}px simulateur après l’image`);await glisser(p,'#stage','--cut');
     const t0=await p.textContent('#tot');const plus=await p.$$('#prods button[data-d="1"]');await plus[0].click();await p.waitForTimeout(700);
     ok(t0!==await p.textContent('#tot'),'le prix change avec les quantités');
     const sw=await p.$$('#rals .sw');if(sw[1]){await sw[1].click();ok(await sw[1].getAttribute('aria-pressed')==='true','choix du coloris')}
@@ -53,7 +57,7 @@ for(const w of (process.env.LARGEURS||'360,390,1366').split(',').map(Number)){ /
       const vis=await p.evaluate(i=>{const e=document.getElementById(i);return !!e&&e.offsetHeight>0},id);ok(sel==='true'&&vis,`onglet « ${n} » s'ouvre`)}
     await p.click('[role=tab][data-t=demandes]');await p.waitForTimeout(250);
     await p.getByText('Claire Martin').first().click();await p.waitForTimeout(800);
-    await visible(p,'#close','bouton Retour de la fiche');await glisser(p,'#ba','--cut');
+    await visible(p,'#close','bouton Retour de la fiche');await details(p,`${w}px fiche`);await glisser(p,'#ba','--cut');
     await p.click('#close');await p.waitForTimeout(700);ok(await p.evaluate(()=>!document.querySelector('.sheet.open')),'Retour ferme la fiche');
   });
   // 3. Mise en place guidée (choix du 21/12 : guidé seul, aucune demande d'accès)

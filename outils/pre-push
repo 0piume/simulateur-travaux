@@ -7,6 +7,7 @@ D=$(mktemp -d); S=$(mktemp -d); cp -r index.html mentions guide-google simulateu
 P=()
 for w in 360 390 1366; do LARGEURS=$w node outils/verifier.js http://localhost:8811/ > "$D/verif-$w" 2>&1 & P+=($!); done
 node outils/service.js "$S" > "$D/service" 2>&1 & P+=($!)
+node outils/dates.js http://localhost:8811/ > "$D/dates" 2>&1 & P+=($!)
 node outils/combinaisons.js http://localhost:8811/ > "$D/combinaisons" 2>&1 & P+=($!)
 r=0; for p in "${P[@]}"; do wait "$p" || r=1; done
 grep -hv '^OK' "$D"/*; exit $r

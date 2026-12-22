@@ -1,4 +1,4 @@
-// Page « avant / après » à joindre au devis : un PDF d'une page A4, fait dans le navigateur (rien n'est envoyé).
+// Page « avant / après » à joindre au devis : un PDF d'une page A4, fait dans le navigateur (rien n'est envoyé).
 // Utilisé par le tableau de bord réel (espace/) et par la démo (simulateur/tableau-de-bord/).
 window.pageDevis=async({n,nom,cp,projet,coloris,avant,apres,note})=>{
   const W=1240,H=1754,M=90,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
