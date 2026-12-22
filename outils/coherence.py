@@ -85,7 +85,7 @@ for s in VISIBLES:
         if m[1] not in ('48', '24'): E.append(f'{s} : délai inconnu « {m[0]} »')
     for m in re.finditer(r"[^.\n]{0,60}mise en ligne[^.\n]{0,40}", S[s]):
         if re.search(r'\d+ jours', m[0]): E.append(f"{s} : écrire « mise en service » → « {m[0].strip()} »")
-ANCIEN = r"(?<!\d)3 minutes|appel test|(?<!\d)(?:69|89|690|890) ?€|parrain(?:age|ez) (?!: rien)|15 minutes après|premier mois offert|crée?r votre site|vous ne perdez plus|claude\.ai|github\.io"
+ANCIEN = r"(?<!\d)3 minutes(?! après)|appel test|(?<!\d)(?:69|89|690|890) ?€|parrain(?:age|ez) (?!: rien)|15 minutes après|premier mois offert|crée?r votre site|vous ne perdez plus|claude\.ai|github\.io"
 for s in VISIBLES:
     for m in re.finditer(ANCIEN, S[s], re.I):
         if s == 'mails prospection' and re.search(r'5 premiers menuisiers ont le $', S[s][:m.start()]): continue

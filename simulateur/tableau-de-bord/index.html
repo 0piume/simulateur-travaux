@@ -279,7 +279,7 @@ h1,h2,h3,summary{text-wrap:balance}
     <div class="atelier">
       <div class="ap" id="ap" data-s="0">
         <div class="ah"><i id="apm">M</i><span><b id="apn">Menuiserie Lambert</b><small>Menuiserie et fermetures</small></span></div>
-        <div class="aph"><img id="apa" src="../facade-r2.webp" alt="Maison d’exemple avec les produits choisis, image simulée par IA" width="1248" height="832"><span>Simulation IA</span></div>
+        <div class="aph"><img id="apa" loading="lazy" src="../facade-r2.webp" alt="Maison d’exemple avec les produits choisis, image simulée par IA" width="1248" height="832"><span>Simulation IA</span></div>
         <div class="apc"><p id="apq"></p><strong id="app"></strong><button type="button" class="apb" data-toast="Ici, c’est un aperçu. Touchez « Voir côté client », en haut, pour essayer.">Être rappelé</button></div>
       </div>
       <div class="ac">
@@ -360,7 +360,7 @@ h1,h2,h3,summary{text-wrap:balance}
     <div>
       <div class="two acts"><button class="btn dark" type="button" data-toast="Avec votre simulateur, ce bouton appelle le client.">Appeler</button><button class="btn" type="button" data-toast="Avec votre simulateur, ce bouton ouvre un SMS pour ce client.">Envoyer un SMS</button></div>
       <div class="panel" style="margin-bottom:14px"><h2>Où en est ce projet ?</h2><p id="etat" style="margin:6px 0 10px"></p><div id="suite"></div><div class="seg" id="seg" style="margin-top:14px"></div><p class="sub" style="margin:12px 0 0">« Signé » et « Sans suite » arrêtent les relances. « Chantier fini » envoie la demande d’avis Google.</p></div>
-      <div class="ba" id="ba"><img id="bB" src="../facade.webp" alt="Photo envoyée par le client"><span class="af"><img src="../facade-r0.webp" alt="Projet choisi par le client, simulation IA"></span><span class="mv"><span class="bl"></span><span class="kn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></span><span class="tg" style="left:10px">Sa photo</span><span class="tg" style="right:10px">Simulation IA</span></div>
+      <div class="ba" id="ba"><img id="bB" loading="lazy" src="../facade.webp" alt="Photo envoyée par le client"><span class="af"><img loading="lazy" src="../facade-r0.webp" alt="Projet choisi par le client, simulation IA"></span><span class="mv"><span class="bl"></span><span class="kn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></span><span class="tg" style="left:10px">Sa photo</span><span class="tg" style="right:10px">Simulation IA</span></div>
       <div class="tip" style="margin-bottom:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Vous connaissez son projet avant de l’appeler.</b> Glissez pour comparer. Ici, une maison d’exemple. En vrai, c’est la photo de votre client.</span></div>
       <div class="panel" style="margin-top:14px"><h2>Ses choix</h2><dl id="sD" style="margin-top:12px"></dl>
         </div>
@@ -506,10 +506,12 @@ function apercu(){const [im,co]=STY[sty],N=name()===DEF?'Menuiserie Lambert':nam
 $('st3').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sty=[...$('st3').children].indexOf(b);S.sty=sty;S.vu=1;save();apercu()}});
 $('monnom').hidden=typeof OWN!=='undefined';$('nom').value=S.n&&S.n!==DEF?S.n:'';
 $('nom').addEventListener('input',e=>{const v=e.target.value.replace(/\s+/g,' ').trim();if(v)S.n=v;else delete S.n;save();head();msgs();apercu()});$('nom').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
-STY.forEach(x=>{new Image().src=x[0]});apercu();
+apercu();
 // onglets
 const tabs=[...document.querySelectorAll('.tabs button')];
-function go(t,push){$('toast').classList.remove('on');tabs.forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(push){const u=location.pathname+location.search+(t==='demandes'?'':'#'+t);history[t!=='demandes'&&history.state!=='onglet'?'pushState':'replaceState'](t==='demandes'?null:'onglet','',u)}{const b=tabs.find(x=>x.dataset.t===t),z=b.parentNode;z.scrollLeft=b.offsetLeft-z.offsetLeft-(z.clientWidth-b.offsetWidth)/2}scrollTo({top:0})}
+let charges=0;
+function go(t,push){if(t==='perso'&&!charges){charges=1;STY.forEach(x=>{new Image().src=x[0]})} // les images des styles ne se chargent que si l'onglet est ouvert
+$('toast').classList.remove('on');tabs.forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(push){const u=location.pathname+location.search+(t==='demandes'?'':'#'+t);history[t!=='demandes'&&history.state!=='onglet'?'pushState':'replaceState'](t==='demandes'?null:'onglet','',u)}{const b=tabs.find(x=>x.dataset.t===t),z=b.parentNode;z.scrollLeft=b.offsetLeft-z.offsetLeft-(z.clientWidth-b.offsetWidth)/2}scrollTo({top:0})}
 tabs.forEach(b=>b.addEventListener('click',()=>{go(b.dataset.t,1)}));
 {const tb=document.querySelector('.tabs'),fin=()=>tb.classList.toggle('fin',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.addEventListener('scroll',fin,{passive:true});addEventListener('resize',fin);fin()}
 head();leads();msgs();
