@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Cohérence de tout ce que voit un menuisier ou son client : pages, tableau de bord, guide, affiche, CGV, mails, SMS, serveur.
+Lancé avant chaque publication (outils/pre-push). Un fait changé à un endroit et pas aux autres bloque la mise en ligne.
+  python3 outils/coherence.py [dossier du projet]     code 1 au moindre écart
+Changer l'offre : modifier FAITS ici EN PREMIER, lancer le script, puis corriger chaque endroit qu'il cite.
+"""
+import html, os, re, sys, glob
+ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files'
+E, A = [], []
+
+
+def lire(f, page=False, ouvert=False):
+    t = open(f, encoding='utf-8').read()
+    if ouvert: t = re.sub(r'<details.*?</details>', ' ', t[t.index('<body'):], flags=re.S)  # ce qui se voit sans rien ouvrir
+    if page:
+        meta = ' '.join(re.findall(r'content="([^"]+)"', t))
+        t = re.sub(r'<style.*?</style>', ' ', t, flags=re.S); t = re.sub(r'</(?:p|li|div|dt|dd|h\d|summary|details)>|<br>', ' \n ', t); t = re.sub(r'<[^>]+>', '', t) + ' ' + meta
+    t = html.unescape(t).replace('\\u00a0', ' ').replace('\\u202f', ' ').replace('\\u2060', '')
+    return re.sub(r'[ \t]+', ' ', re.sub(r'[\u00a0\u202f]', ' ', t).replace('\u2060', '').replace('’', "'"))
+
+
+S = {'accueil': lire(f'{ICI}/index.html', True), 'accueil visible': lire(f'{ICI}/index.html', True, True), 'démo': lire(f'{ICI}/simulateur/index.html', True), 'tableau démo': lire(f'{ICI}/simulateur/tableau-de-bord/index.html', True),
+     'tableau réel': lire(f'{ICI}/espace/index.html', True), 'guide': lire(f'{ICI}/guide-google/index.html', True), 'mentions': lire(f'{ICI}/mentions/index.html', True)}
+PROJET = os.path.isdir(f'{P}/produit/worker')
+if PROJET:
+    S |= {'CGV': lire(f'{P}/legal/cgv-abonnement.md'), 'mails client': lire(f'{P}/a-verifier/mails-premier-client.md'), 'suivi': lire(f'{P}/produit/suivi/suivi.py'), 'réponses': lire(f'{P}/test-menuisiers/modeles-reponses.md'),
+          'mails prospection': lire(f'{P}/test-menuisiers/mails-30.md') if os.path.exists(f'{P}/test-menuisiers/mails-30.md') else '', 'messages': lire(f'{P}/a-verifier/messages-automatiques.md'), 'serveur': lire(f'{P}/produit/worker/worker.js'), 'messages serveur': lire(f'{P}/produit/worker/demandes.js')}
+
+# 1. Les faits de l'offre : où chacun doit être écrit, et sous quelle forme.
+FAITS = [
+    ('1er mois à 49 € HT', r'49 € HT', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
+    ('99 € HT par mois', r'99 € HT par mois|99 € HT', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
+    ('990 € HT par an', r'990 € HT', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
+    ('prêt en 48 heures ouvrées', r'48 heures ouvrées', ['accueil', 'tableau démo', 'CGV', 'réponses']),
+    ('retard : 2e mois offert', r'2e mois (?:de la formule mensuelle )?est offert', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi']),
+    ('5 premiers menuisiers', r'5 premiers', ['accueil', 'tableau démo', 'CGV', 'réponses']),
+    ('début au plus tard 30 jours après la mise en service', r'30 jours après la mise en service', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
+    ('garantie liée à la fiche Google', r'fiche Google', ['accueil', 'tableau démo', 'CGV', 'suivi', 'réponses']),
+    ('sans réponse : pause, rien de prélevé', r'(?i)en pause', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
+    ('changement sous 24 heures ouvrées', r'24 heures ouvrées', ['accueil', 'tableau démo', 'CGV', 'mails client']),
+    ('sans engagement', r'sans engagement', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
+]
+# 2. Ce que le produit fait : chaque atout doit être visible à l'accueil et dans la démo du tableau de bord, et couvert par les CGV.
+ATOUTS = [
+    ('appel manqué : SMS au client', r"(?i)ne décroch|appels? manqué", ['accueil visible', 'tableau démo', 'CGV', 'guide', 'messages']),
+    ('message vocal', r"(?i)laisser un message|message vocal", ['accueil visible', 'tableau démo', 'CGV', 'guide', 'messages']),
+    ('relance du client qui hésite', r"(?i)relanc", ['accueil visible', 'tableau démo', 'CGV', 'mentions', 'messages']),
+    ('avis Google à la fin', r"avis Google", ['accueil visible', 'tableau démo', 'tableau réel', 'mentions', 'messages']),
+    ('avis à la fin (CGV)', r"demande d'avis", ['CGV']),
+    ('usage chez le client', r"(?i)en visite|chez lui|chez un client|pendant une visite", ['accueil visible', 'tableau démo', 'tableau réel', 'CGV', 'mentions']),
+    ('avant / après pour le devis', r"(?i)avant / après", ['accueil', 'tableau démo', 'tableau réel']),
+    ('tableau de bord', r"(?i)tableau de bord", ['accueil visible', 'tableau démo', 'CGV', 'mails client']),
+    ('bouton « En visite »', r'chez un client \?[\s\S]{0,700}En visite', ['accueil', 'tableau démo', 'tableau réel']),
+    ('messages vocaux', r'Messages vocaux', ['tableau démo', 'tableau réel']),
+    ('annuel payé en une fois', r'pay[ée]+s? en une fois|factur[ée]+s? en une fois', ['accueil visible', 'tableau démo', 'réponses', 'CGV']),
+    ('avis bon ou mauvais', r'avis, bon ou mauvais', ['accueil visible', 'tableau démo']),
+]
+for nom, motif, ou in FAITS + ATOUTS:
+    for s in ou:
+        if s in S and not re.search(motif, S[s]): E.append(f'{s} : il manque « {nom} »')
+
+# 3. Aucun autre prix ni délai que ceux de l'offre, nulle part.
+VISIBLES = [s for s in S if s not in ('serveur', 'messages serveur', 'suivi', 'démo')]
+for s in VISIBLES:
+    for m in re.finditer(r'(\d[\d ]*(?:,\d+)?) ?€ HT(?: par (?:mois|an))?', S[s]):
+        n = m[1].replace(' ', '')
+        if n not in {'49', '99', '990', '4000'} and not (s == 'tableau démo' and int(n.split(',')[0]) > 300): E.append(f'{s} : prix inconnu « {m[0].strip()} »')
+    for m in re.finditer(r'(\d+) heures ouvrées', S[s]):
+        if m[1] not in ('48', '24'): E.append(f'{s} : délai inconnu « {m[0]} »')
+    for m in re.finditer(r"[^.\n]{0,60}mise en ligne[^.\n]{0,40}", S[s]):
+        if re.search(r'\d+ jours', m[0]): E.append(f"{s} : écrire « mise en service » → « {m[0].strip()} »")
+ANCIEN = r"(?<!\d)(?:69|89|690|890) ?€|parrain(?:age|ez) (?!: rien)|15 minutes après|premier mois offert|crée?r votre site|vous ne perdez plus|claude\.ai|github\.io"
+for s in VISIBLES:
+    for m in re.finditer(ANCIEN, S[s], re.I):
+        if s == 'mails prospection' and re.search(r'5 premiers menuisiers ont le $', S[s][:m.start()]): continue
+        if s == 'CGV' and m[0].lower().startswith('parrain'): continue
+        E.append(f'{s} : ancien texte « {m[0].strip()} »')
+
+# 4. Les textes disent ce que le code fait vraiment.
+if PROJET:
+    def nombre(s, motif, nom):
+        m = re.search(motif, S[s]); 
+        if not m: E.append(f'{s} : « {nom} » introuvable dans le code, contrôle à revoir')
+        return m and m[1]
+    img = nombre('serveur', r'ARTISAN_CAP \|\| (\d+)', 'images par jour'); dem = nombre('serveur', r"'leads:' \+ body\.a, (\d+)", 'demandes par jour')
+    j1 = nombre('messages serveur', r"t \+ (\d+) \* DAY\), slug, id, 'j10'", '1re relance'); j2 = nombre('messages serveur', r"t \+ (\d+) \* DAY\), slug, id, 'j17'", '2e relance'); cap = nombre('suivi', r'CAP = (\d+)', 'jours avant le début')
+    toml = open(f'{P}/produit/worker/wrangler.toml', encoding='utf-8').read()
+    if f'ARTISAN_CAP = "{img}"' not in toml: E.append('wrangler.toml : limite d’images différente du serveur')
+    for s, m, nom in [('CGV', rf'{img} images', 'images par jour'), ('CGV', rf'{dem} demandes', 'demandes par jour'), ('CGV', rf'{cap} jours après la mise en service', 'début du 1er mois'),
+                      ('tableau démo', rf'{j1} jours après', '1re relance'), ('tableau démo', rf'{j2} jours après', '2e relance'), ('messages', rf'(?i){j1} jours', '1re relance'), ('messages', rf'(?i){j2} jours', '2e relance')]:
+        if not re.search(m, S[s]): E.append(f'{s} : ne correspond pas au code ({nom} : {m})')
+    # Les phrases clés des SMS sont mot pour mot les mêmes dans le serveur, la démo et le document à relire.
+    for ph in ["Je ne peux pas répondre tout de suite et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes", 'Une question, un coloris à changer ?', "Vous ne voulez plus recevoir de message au sujet de ce projet ?"]:
+        for s in ['tableau démo', 'messages', 'messages serveur'] + (['accueil'] if ph.startswith('Je ne') else []):
+            if ph not in S[s] and not (s == 'messages serveur' and ph in S['serveur']): E.append(f'{s} : le SMS a changé ailleurs, pas ici « {ph[:60]}… »')
+
+# 5. Images et vidéos : un programme ne lit pas leur texte. On note l'offre qu'elles montrent ; un changement d'offre les signale.
+OFFRE = '49 / 99 / 990, 5 premiers, 48 h, garantie Google'
+MEDIAS = {'partage-v5.jpg': OFFRE}
+for f, o in MEDIAS.items():
+    if not os.path.exists(f'{ICI}/{f}'): E.append(f'{f} : image absente')
+    elif o != OFFRE: E.append(f'{f} : montre une ancienne offre')
+if PROJET:
+    v = f'{P}/videos/OFFRE.txt'; vu = open(v, encoding='utf-8').read().strip() if os.path.exists(v) else ''
+    if vu != OFFRE: A.append('Vidéos : pas encore refaites avec cette version. Ne pas les envoyer. (Règle de Gabriel : à refaire une fois le produit validé.)')
+
+for a in A: print('À SAVOIR ', a)
+for e in E: print('ÉCART    ', e)
+print(f'Cohérence : {len(FAITS) + len(ATOUTS)} faits comparés dans {len(S)} endroits, ' + ('aucun écart.\nTout est bon.' if not E else f'{len(E)} écart(s). NE RIEN METTRE EN LIGNE.')); sys.exit(bool(E))
