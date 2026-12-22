@@ -32,12 +32,12 @@ FAITS = [
     ('99 € HT par mois', r'99 € HT par mois|99 € HT', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
     ('990 € HT par an', r'990 € HT', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
     ('prêt en 48 heures ouvrées', r'48 heures ouvrées', ['accueil', 'tableau démo', 'CGV', 'réponses']),
-    ('retard : 2e mois offert', r'2e mois (?:de la formule mensuelle )?est offert', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi']),
+    ('retard : 2e mois offert', r'2e mois (?:de la formule mensuelle )?est offert', ['tableau démo', 'CGV', 'mails client', 'suivi']),
     ('5 premiers menuisiers', r'5 premiers', ['accueil', 'tableau démo', 'CGV', 'réponses']),
-    ('début au plus tard 30 jours après la mise en service', r'30 jours après la mise en service', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
+    ('début au plus tard 30 jours après la mise en service', r'30 jours après la mise en service', ['tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
     ('garantie liée à la fiche Google', r'fiche Google', ['accueil', 'tableau démo', 'CGV', 'suivi', 'réponses']),
     ('sans réponse : pause, rien de prélevé', r'(?i)en pause', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
-    ('changement sous 24 heures ouvrées', r'24 heures ouvrées', ['accueil', 'tableau démo', 'CGV', 'mails client']),
+    ('changement sous 24 heures ouvrées', r'24 heures ouvrées', ['tableau démo', 'CGV', 'mails client']),
     ('sans engagement', r'sans engagement', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
 ]
 # 2. Ce que le produit fait : chaque atout doit être visible à l'accueil et dans la démo du tableau de bord, et couvert par les CGV.
@@ -48,9 +48,9 @@ ATOUTS = [
     ('avis Google à la fin', r"avis Google", ['accueil visible', 'tableau démo', 'tableau réel', 'mentions', 'messages']),
     ('avis à la fin (CGV)', r"demande d'avis", ['CGV']),
     ('usage chez le client', r"(?i)en visite|chez lui|chez un client|chez votre client|pendant une visite", ['accueil visible', 'tableau démo', 'tableau réel', 'CGV', 'mentions']),
-    ('avant / après pour le devis', r"(?i)avant / après", ['accueil', 'tableau démo', 'tableau réel']),
+    ('avant / après pour le devis', r"(?i)avant / après", ['tableau démo', 'tableau réel']),
     ('tableau de bord', r"(?i)tableau de bord", ['accueil visible', 'tableau démo', 'CGV', 'mails client']),
-    ('bouton « En visite »', r'(?i)chez un client[\s\S]{0,700}En visite', ['accueil', 'tableau démo', 'tableau réel']),
+    ('bouton « En visite »', r'(?i)chez un client[\s\S]{0,700}En visite', ['tableau démo', 'tableau réel']),
     ('messages vocaux', r'Messages vocaux', ['tableau démo', 'tableau réel']),
     ('annuel payé en une fois', r'pay[ée]+s? en une fois|factur[ée]+s? en une fois', ['accueil visible', 'tableau démo', 'réponses', 'CGV']),
     ('produits pris en charge', r'portes de garage, portails', ['accueil', 'tableau démo']),
@@ -60,15 +60,15 @@ ATOUTS = [
     ('réparation ou autre demande', r'(?i)réparation', ['tableau démo', 'démo', 'messages']),
     ('congés : date de retour', r'(?i)congés', ['tableau démo', 'démo', 'réponses', 'messages']),
     ('proches sans SMS', r'(?i)famille', ['tableau démo', 'guide', 'réponses', 'messages']),
-    ('panne : ##004#', r'##004#', ['tableau démo', 'guide', 'mails client']),
+    ('panne : ##004#', r'##004#', ['guide', 'mails client']),
     ('appel manqué : déjà en ligne ou éteint', r'(?i)téléphonez déjà|en train de téléphoner', ['accueil visible', 'tableau démo', 'tableau réel', 'guide', 'mails client', 'messages']),
     ('annonce personnalisée', r'(?i)votre propre voix|votre annonce', ['accueil visible', 'tableau démo', 'tableau réel', 'guide', 'messages']),
     ('chiffres par mail le 1er mois seulement', r'(?i)le premier mois, nous vous les envoyons aussi par mail', ['tableau démo']),
     ('sans engagement pour le client', r'Cette demande ne vous engage à rien', ['démo']),
     ('arrêt gratuit avant paiement', r'ne vous convient pas, un mail suffit|sans rien payer', ['accueil', 'tableau démo', 'CGV', 'réponses']),
     ('pas d’exclusivité', r'ne réservons pas de secteur|sans exclusivité de secteur', ['tableau démo', 'CGV', 'réponses']),
-    ('garantie : hors zone non comptée', r"un département où vous ne travaillez pas|que vous ne couvrez pas ne compte pas|venue d'ailleurs lui est transmise", ['accueil', 'tableau démo', 'CGV', 'réponses']),
-    ('garantie : faux numéro non compté', r'faux numéro', ['accueil', 'tableau démo', 'tableau réel', 'CGV', 'réponses', 'suivi']),
+    ('garantie : hors zone non comptée', r"un département où vous ne travaillez pas|que vous ne couvrez pas ne compte pas|venue d'ailleurs lui est transmise", ['tableau démo', 'CGV', 'réponses']),
+    ('garantie : faux numéro non compté', r'faux numéro', ['tableau démo', 'tableau réel', 'CGV', 'réponses', 'suivi']),
     ('avis bon ou mauvais', r'avis, bon ou mauvais', ['accueil visible', 'tableau démo']),
 ]
 for nom, motif, ou in FAITS + ATOUTS:
@@ -85,11 +85,11 @@ for s in VISIBLES:
         if m[1] not in ('48', '24'): E.append(f'{s} : délai inconnu « {m[0]} »')
     for m in re.finditer(r"[^.\n]{0,60}mise en ligne[^.\n]{0,40}", S[s]):
         if re.search(r'\d+ jours', m[0]): E.append(f"{s} : écrire « mise en service » → « {m[0].strip()} »")
-ANCIEN = r"(?<!\d)(?:69|89|690|890) ?€|parrain(?:age|ez) (?!: rien)|15 minutes après|premier mois offert|crée?r votre site|vous ne perdez plus|claude\.ai|github\.io"
+ANCIEN = r"(?<!\d)3 minutes|appel test|(?<!\d)(?:69|89|690|890) ?€|parrain(?:age|ez) (?!: rien)|15 minutes après|premier mois offert|crée?r votre site|vous ne perdez plus|claude\.ai|github\.io"
 for s in VISIBLES:
     for m in re.finditer(ANCIEN, S[s], re.I):
         if s == 'mails prospection' and re.search(r'5 premiers menuisiers ont le $', S[s][:m.start()]): continue
-        if s == 'CGV' and m[0].lower().startswith('parrain'): continue
+        if s == 'CGV' and m[0].lower().startswith(('parrain', 'appel test')): continue  # mot des CGV, à changer seulement avec l'accord de Gabriel
         E.append(f'{s} : ancien texte « {m[0].strip()} »')
 
 # 3 bis. Un cas (qui n'arrive pas toujours) porte son « si » et n'est jamais dans la suite d'étapes.
@@ -99,6 +99,19 @@ for s in VISIBLES:
 frise = re.search(r'<ol class="route">.*?</ol>', open(os.path.join(ICI, 'index.html'), encoding='utf-8').read(), re.S)
 if not frise: E.append('accueil : la suite d’étapes est introuvable, contrôle à revoir')
 elif re.search(r"décroch|hésite|chez lui|chez votre client|<b>(?:Si|S’il) ", frise[0]): E.append('accueil : un cas « si » est rangé dans la suite d’étapes')
+
+# 3 ter. Pas de répétition : une phrase entière n'est écrite qu'à un seul endroit (accueil, exemple, tableau de bord, guide).
+# Seules exceptions voulues : le prix, la garantie courte, et les étapes que l'accueil résume.
+PERMIS = r"(?i)sans engagement|sur votre fiche google|un service pratikia|simulation ia|licence|unsplash|google vous demande ensuite|comment (?:se passe|faire)|ça marche pour|rien n'est envoyé|avis, bon ou mauvais|pas de fiche google|et si je veux arrêter|qui est derrière"
+vues = {}
+for s, f in (('accueil', 'index.html'), ('exemple', 'simulateur/index.html'), ('tableau de bord', 'simulateur/tableau-de-bord/index.html'), ('guide', 'guide-google/index.html')):
+    t = open(f'{ICI}/{f}', encoding='utf-8').read(); t = re.sub(r'<(style|script).*?</\1>', ' ', t[t.index('<body'):], flags=re.S); t = re.sub(r'</(?:p|li|div|dt|dd|h\d|summary|small|td|th)>|<br>', '\n', t)
+    t = re.sub(r'[\u00a0\u202f\u2060]', ' ', html.unescape(re.sub(r'<[^>]+>', '', t))).replace('’', "'")
+    for ph in re.split(r'\n|(?<=[.?!])\s', t):
+        k = re.sub(r'\W+', ' ', ph.lower()).strip()
+        if len(k.split()) >= 6 and not re.search(PERMIS, ph): vues.setdefault(k, []).append((s, ph.strip()))
+for v in vues.values():
+    if len(v) > 1: E.append(f"répétition ({', '.join(x[0] for x in v)}) : « {v[0][1][:110]} »")
 
 # 4. Les textes disent ce que le code fait vraiment.
 if PROJET:

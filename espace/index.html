@@ -25,23 +25,23 @@ h1,h2,h3,.num{font-family:"Archivo",system-ui,sans-serif;font-stretch:82%;letter
 h1,h2,h3,summary{text-wrap:balance}
 h1{font-size:28px;line-height:1.1;font-weight:700}
 h2{font-size:22px;line-height:1.1;font-weight:700}
-h3{font-size:17px;font-weight:700}
+h3,h2.t{font-size:17px;font-weight:700}
 small,.sub{color:var(--ink2)}
 .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 10px}
 .mono{width:36px;height:36px;border-radius:8px;background:var(--ral);color:#fff;display:grid;place-items:center;font:700 20px/1 "Archivo",sans-serif;font-stretch:82%;flex:none}
 .brand{min-width:0;flex:1;line-height:1.15}
-.brand b{display:block;font:700 19px "Archivo",sans-serif;font-stretch:82%;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand small{font-size:12px}
+.brand b,.brand h1{display:block;font:700 19px "Archivo",sans-serif;font-stretch:82%;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:14px}
 .pill.dark{background:var(--ink)!important;color:#fff;text-decoration:none}
 .pill{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center}
 .tabs{display:flex;gap:0;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 @media (max-width:859px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.tabs.fin{-webkit-mask-image:none;mask-image:none}}
 .tabs button{flex:none;border:0;background:transparent;padding:8px 10px;min-height:44px;border-radius:99px;font-size:15px;font-weight:500;color:var(--ink2)}
-.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
-.tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--ral);color:#fff;font-size:12px}
-.tabs button[aria-selected=true] .n{background:#fff;color:var(--ink)}
+.tabs button[aria-current]{background:var(--ink);color:#fff}
+.tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--ral);color:#fff;font-size:14px}
+.tabs button[aria-current] .n{background:#fff;color:var(--ink)}
 main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
 section[hidden]{display:none}
 .intro{margin:0 0 16px;font-size:15px;color:var(--ink2)}
@@ -61,15 +61,15 @@ details.pli>summary{cursor:pointer;list-style:none;min-height:44px;align-items:c
 .choix{background:#fff;border-radius:12px;padding:14px;margin-top:12px;display:grid;gap:12px}
 .dt{display:flex;gap:8px;flex-wrap:wrap}.dt input.ch{flex:1 1 0}.choix>*{min-width:0}
 .voir summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px}.voir{grid-column:1/-1;grid-row:3}.voir summary{width:max-content}.bub{background:#fff;border-radius:12px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}
-.msg .et{grid-column:2;grid-row:3;align-self:start;padding-top:12px;font-size:13px;text-align:center;color:var(--ink2)}
+.msg .et{grid-column:2;grid-row:3;align-self:start;padding-top:12px;font-size:14px;text-align:center;color:var(--ink2)}
 .lead:hover{background:rgba(19,41,75,.03)}
 .lead b{font-weight:600;overflow-wrap:anywhere}
-.lead small{grid-column:1;font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lead small{grid-column:1;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .lead .cr{grid-column:1;font-style:normal;font-size:15px;font-weight:600}
 .lead .r{grid-column:2;grid-row:1/span 3;text-align:right;display:grid;gap:4px;justify-items:end}
 .price{font:700 15px "Archivo",sans-serif;font-stretch:82%;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lead .when{font-size:13px;color:var(--ink2)}
-.st{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(19,41,75,.08);white-space:nowrap}
+.lead .when{font-size:14px;color:var(--ink2)}
+.st{font-size:14px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(19,41,75,.08);white-space:nowrap}
 .st.new{background:var(--ral);color:#fff}
 .st.ok{background:var(--ok);color:#fff}
 .st.warn{background:#f1e4cc;color:var(--warn)}
@@ -78,8 +78,8 @@ details.pli>summary{cursor:pointer;list-style:none;min-height:44px;align-items:c
 .sheet .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
 .sheet .brand b{white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
 .sheet .in{max-width:980px;margin:0 auto;padding:16px 16px 60px;display:grid;gap:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:400px){#miseenplace .two{grid-template-columns:1fr}}@media (max-width:389px){#suite .two{grid-template-columns:1fr}}
-.btn{min-height:50px;border-radius:12px;border:1px solid rgba(19,41,75,.22);background:transparent;font-weight:500;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;text-decoration:none;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2em),1fr));gap:10px}@media (max-width:400px){#miseenplace .two{grid-template-columns:1fr}}
+.btn{min-height:50px;border-radius:12px;border:1px solid rgba(19,41,75,.22);background:transparent;font-weight:500;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;text-decoration:none;line-height:1.2;text-align:center}
 .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.danger{color:#8b2a1d;border-color:rgba(139,42,29,.35)}
 .ba{position:relative;width:100%;aspect-ratio:4/3;margin:0 auto;border-radius:12px;overflow:hidden;background:#e8e2d6;touch-action:pan-y pinch-zoom;--cut:50%}
@@ -88,12 +88,12 @@ details.pli>summary{cursor:pointer;list-style:none;min-height:44px;align-items:c
 .ba .af{overflow:hidden}.ba .af img{transform:translate3d(calc(var(--cut)*-1),0,0);will-change:transform}.ba .mv{pointer-events:none}
 .ba .bl{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;background:#ffffff}
 .ba .kn{position:absolute;top:50%;left:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#ffffff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.ba .tg{position:absolute;top:10px;padding:5px 11px;border-radius:99px;background:rgba(19,41,75,.66);color:#fff;font-size:13px}
+.ba .tg{position:absolute;top:10px;padding:5px 11px;border-radius:99px;background:rgba(19,41,75,.66);color:#fff;font-size:14px}
 .ba,.ba *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .photos{display:grid;gap:10px}
 .photos figure{margin:0}
 .photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:rgba(19,41,75,.06);display:block}
-.photos figcaption{font-size:13px;color:var(--ink2);margin-top:4px}
+.photos figcaption{font-size:14px;color:var(--ink2);margin-top:4px}
 dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px}
 dl.kv dt{color:var(--ink2)}
 dl.kv dd{font-weight:500;overflow-wrap:anywhere}
@@ -130,15 +130,16 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
 </head>
 <body>
 <header class="top">
-  <div class="bar"><i class="mono" id="mono" aria-hidden="true">P</i><div class="brand"><b id="bn">Vos demandes</b><small>Tableau de bord Pratikia</small></div><a class="pill dark" id="venv" href="#" hidden>En visite</a></div>
+  <div class="bar"><i class="mono" id="mono" aria-hidden="true">P</i><div class="brand"><h1 id="bn">Vos demandes</h1><small>Tableau de bord Pratikia</small></div><a class="pill dark" id="venv" href="#" hidden>En visite</a></div>
   <nav class="tabs" aria-label="Sections" id="tabs" hidden>
-    <button type="button" data-t="demandes" aria-selected="true">Demandes<span class="n" id="nn" hidden></span></button>
-    <button type="button" data-t="messages" aria-selected="false">Messages</button>
-    <button type="button" data-t="chiffres" aria-selected="false">Chiffres</button>
-    <button type="button" data-t="miseenplace" aria-selected="false">Mise en place</button>
+    <button type="button" data-t="demandes" aria-current="page">Demandes<span class="n" id="nn" hidden></span></button>
+    <button type="button" data-t="messages">Messages</button>
+    <button type="button" data-t="chiffres">Chiffres</button>
+    <button type="button" data-t="miseenplace">Mise en place</button>
   </nav>
 </header>
 <main>
+  <p class="intro" id="charge" role="status" hidden>Chargement de vos demandes…</p>
   <section id="acces" hidden>
     <div class="empty"><b>Ouvrez le lien de votre tableau de bord</b>Il est dans notre mail « Votre simulateur est en service ». Gardez ce mail : il rouvre toujours votre tableau de bord. Vous l’avez perdu ? Écrivez-nous à <a href="mailto:contact@pratikia.fr">contact@pratikia.fr</a>, nous vous en envoyons un nouveau.</div>
   </section>
@@ -149,26 +150,26 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
     <div id="list"></div>
     <div class="panel" id="voc" hidden style="margin-top:14px"><h2 style="font-size:19px">Messages vocaux</h2><ul class="hist" id="vocl"></ul></div>
     <div class="empty" id="vide" hidden><b>Pas encore de demande</b>Dès qu’un client demande à être rappelé, vous recevez un SMS et il apparaît ici.</div>
-    <div class="panel" id="pvis" style="margin-top:20px"><h3>Si vous êtes chez un client</h3><p class="sub" style="margin:4px 0 0">Touchez « En visite », en haut, puis prenez sa façade en photo avec lui. Il voit vos produits sur sa maison, et son projet est enregistré ici.<span id="vdeb" hidden> Si votre 1er mois n’a pas encore commencé, il démarre à la première utilisation. Pour essayer seul, touchez « Ouvrir mon simulateur » dans « Mise en place ».</span></p></div>
+    <div class="panel" id="pvis" style="margin-top:20px"><h2 class="t">Si vous êtes chez un client</h2><p class="sub" style="margin:4px 0 0">Touchez « En visite », en haut, puis prenez sa façade en photo avec lui. Il voit vos produits sur sa maison, et son projet est enregistré ici.<span id="vdeb" hidden> Si votre 1er mois n’a pas encore commencé, il démarre à la première utilisation. Pour essayer seul, touchez « Ouvrir mon simulateur » dans « Mise en place ».</span></p></div>
     <button class="btn" id="exp" type="button" style="width:100%;margin-top:14px" hidden>Télécharger mes demandes (Excel et photos)</button>
   </section>
   <section id="messages" hidden>
-    <p class="intro"><b style="color:var(--ink)">Tout est déjà réglé : vous n’avez rien à faire.</b> Ces messages partent tout seuls. Si une heure ou un message ne vous convient pas, vous le changez ici.</p>
-    <div class="panel" id="hor"></div>
+    <p class="intro"><b style="color:var(--ink)">Ces messages partent tout seuls.</b> Vous pouvez changer une heure ou couper un message ici.</p>
     <div class="msgs" id="msgs"></div>
+    <div class="panel" id="hor" style="margin-top:26px"></div>
     <p class="intro" style="margin-top:16px">Vous préférez une autre phrase pour un SMS à vos clients ? Écrivez-la-nous à <a href="mailto:contact@pratikia.fr?subject=Changer%20un%20SMS">contact@pratikia.fr</a>. Nous la mettons à la place, sans supplément.</p>
   </section>
   <section id="chiffres" hidden>
     <p class="intro">Depuis la mise en service de votre simulateur. Le nombre de devis augmente quand vous marquez une demande « Devis envoyé », « Signé » ou « Chantier fini ».</p>
     <div class="kpis" id="kpis"></div>
-    <div class="panel" style="margin-top:14px"><h3>D’où viennent vos visiteurs</h3><table id="src"></table></div>
+    <div class="panel" style="margin-top:14px"><h2 class="t">D’où viennent vos visiteurs</h2><table id="src"></table></div>
   </section>
   <section id="miseenplace" hidden>
     <p class="intro">Tout ce qu’il faut pour que vos clients trouvent votre simulateur.</p>
-    <div class="panel"><h3>Votre lien</h3><p class="sub" style="margin:4px 0 10px">À mettre sur votre fiche Google, avec notre guide de 3 minutes.</p><p id="mlien" style="overflow-wrap:anywhere;font-weight:600"></p>
+    <div class="panel"><h2 class="t">Votre lien</h2><p class="sub" style="margin:4px 0 10px">À mettre sur votre fiche Google, avec notre guide de 10 minutes.</p><p id="mlien" style="overflow-wrap:anywhere;font-weight:600"></p>
       <div class="two" style="margin-top:12px"><a class="btn dark" id="mvoir" href="#">Ouvrir mon simulateur</a><a class="btn" id="mguide" href="../guide-google/">Le guide Google</a></div></div>
-    <div class="panel" style="margin-top:14px"><h3>Un lien pour chaque endroit</h3><p class="sub" style="margin:4px 0 4px">Tous ces liens ouvrent votre simulateur. Mettez chacun à l’endroit qui porte son nom : « Chiffres » vous dira combien de clients viennent de Google, de votre site ou de vos devis.</p><ul class="liens" id="mliens"></ul></div>
-    <div class="panel" style="margin-top:14px"><h3>Votre QR code et votre affiche</h3><p class="sub" style="margin:4px 0 10px">Le QR code va sur vos devis et votre camion. L’affiche A5 est prête à imprimer.</p>
+    <div class="panel" style="margin-top:14px"><h2 class="t">Un lien pour chaque endroit</h2><p class="sub" style="margin:4px 0 4px">Tous ces liens ouvrent votre simulateur. Mettez chacun à l’endroit qui porte son nom : « Chiffres » vous dira combien de clients viennent de Google, de votre site ou de vos devis.</p><ul class="liens" id="mliens"></ul></div>
+    <div class="panel" style="margin-top:14px"><h2 class="t">Votre QR code et votre affiche</h2><p class="sub" style="margin:4px 0 10px">Le QR code va sur vos devis et votre camion. L’affiche A5 est prête à imprimer.</p>
       <img id="mqr" alt="QR code de votre simulateur" width="160" height="160" style="display:block;border-radius:8px;background:#fff">
       <div class="two" style="margin-top:12px"><a class="btn" id="mqrdl" download>Télécharger le QR code</a><a class="btn" id="maff" href="#">Voir l’affiche</a></div></div>
   </section>
@@ -192,7 +193,7 @@ const lab=x=>x.s==='visite'&&x.statut==='visite'?'Vu en visite':LAB[x.statut]||x
 const CLS={nouvelle:'new',signé:'ok',fini:'ok',perdu:'',devis:'warn'};
 const MSGTXT={appel:'Si vous ne décrochez pas, le client reçoit aussitôt ce SMS avec le lien de votre simulateur. Cela marche aussi si vous téléphonez déjà, ou si votre portable est éteint. Il faut qu’il appelle d’un portable.',recap:'Juste après sa demande. La nuit, le dimanche et les jours fériés, le message attend le prochain matin possible. Aussi par e-mail, s’il l’a donné.',creneau:'Le matin du rappel, à partir de 8 h, sauf si la confirmation part ce jour-là.',j10:'10 jours après sa demande, ou 10 jours après votre devis si vous avez noté « Devis envoyé ». Sauf si vous avez noté « Signé » ou « Sans suite ».',j17:'17 jours après sa demande, ou 17 jours après votre devis. Sauf si vous avez noté « Signé » ou « Sans suite ». Par e-mail, s’il l’a donné.',avis:'Quand vous touchez « Chantier fini ».',alerte:()=>'Dès qu’un client veut être rappelé. '+(D.reglages&&D.reglages.nuit?'':'De 21 h à 7 h, ce SMS attend 7 h. ')+'Vous recevez aussi un e-mail avec sa photo, tout de suite.',jour:()=>`À ${hh(RG().matin)}, les jours où vous avez des rappels ou des visites.`,vocal:'Si vous ne décrochez pas, le client entend votre annonce, à la place de votre répondeur. S’il laisse un message, vous recevez un SMS pour l’écouter. Sinon, vous recevez son numéro. Pour changer votre annonce, écrivez-nous à contact@pratikia.fr.',revient:'Quand il rouvre votre simulateur ou son projet, au moins 2 jours après sa demande. Une seule fois.'};
 const GROUPES={client:['Envoyés à votre client','À votre nom, par SMS. La confirmation part aussi par e-mail. La deuxième relance part seulement par e-mail.'],artisan:['Envoyés à vous','Par SMS, sur votre portable.']};
-const SRC={google:'Fiche Google',qr:'QR code',appel:'Appel manqué',tel:'Téléphone',mail:'E-mail',devis:'Devis et mails',visite:'En visite',fb:'Facebook',site:'Votre site',direct:'Lien direct'};
+const SRC={google:'Fiche Google',qr:'QR code',appel:'Appel manqué',tel:'Téléphone',mail:'E-mail',devis:'Devis et e-mails',visite:'En visite',fb:'Facebook',site:'Votre site',direct:'Lien direct'};
 function toast(t,annuler){const e=$('toast');e.textContent=t;e.classList.toggle('agir',!!annuler);if(annuler){const b=document.createElement('button');b.type='button';b.textContent='Annuler';b.addEventListener('click',()=>{e.classList.remove('on','agir');annuler()});e.append(b)}e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on','agir'),annuler?8000:3200)}
 // réglages de départ, quand l'artisan n'a rien changé
 const RG=()=>({matin:'07:30',nuit:false,appels:{de:8,a:20,samedi:true},...(D&&D.reglages)}),hh=h=>`${+h.slice(0,2)}${NB}h${h.slice(3)==='00'?'':NB+h.slice(3)}`;
@@ -213,8 +214,8 @@ let D=null;
 // une opération à la fois : deux gestes rapides ne s'écrasent jamais
 let file=Promise.resolve();const ecrit=b=>{const p=file.then(()=>call(b));file=p.catch(()=>{});return p};
 async function call(b){const r=await fetch(API+'/espace',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({a:A,k:K,...b})});const j=await r.json().catch(()=>({error:'réponse illisible'}));if(!r.ok)throw Object.assign(new Error(j.error||'erreur'),{status:r.status});return j}
-function show(t){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);scrollTo(0,0);[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.t);b.scrollIntoView({inline:'center',block:'nearest'})}});
+function show(t){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);scrollTo(0,0);[...$('tabs').children].forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const t=b.dataset.t;show(t);b.scrollIntoView({inline:'center',block:'nearest'});history[t!=='demandes'&&history.state!=='onglet'?'pushState':'replaceState'](t==='demandes'?null:'onglet','',location.pathname+location.search)}});
 {const tb=$('tabs'),fin=()=>tb.classList.toggle('fin',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.addEventListener('scroll',fin,{passive:true});addEventListener('resize',fin);setTimeout(fin,500)}
 const when=iso=>{const d=new Date(iso),n=new Date(),h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':',NB+'h'+NB);if(d.toDateString()===n.toDateString())return h;const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return'Hier';return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
 const TELI='<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>';
@@ -226,12 +227,12 @@ function list(){const L=D.demandes,A_=L.filter(quand).sort((x,y)=>cle(quand(x)).
  $('cher').hidden=L.length<6;const m=L.length<6?'':plat($('cher').value).trim(),nu=m.replace(/[\s.]/g,'').replace(/^(\+33|0033)0?/,'0'),R=x=>!m||m.split(/\s+/).every(w=>plat(x.nom).includes(w))||x.cp.startsWith(m)||(/^\d{2,}$/.test(nu)&&x.tel.replace(/[^\d+]/g,'').replace(/^(\+33|0033)0?/,'0').includes(nu));
  const ul=(T,tel)=>`<ul class="leads">${T.map(x=>ligne(x,tel)).join('')}</ul>`,C=L.filter(x=>!quand(x)&&['nouvelle','rappelé','visite','devis'].includes(x.statut)).sort((x,y)=>{const k=z=>z.rdv&&z.statut==='visite'&&z.rdv.date>=iso()?z.rdv.date+z.rdv.h:'~';return k(x).localeCompare(k(y))||y.ts.localeCompare(x.ts)});
  const G=[['À rappeler',A_,1],['En cours',C],['Signés',L.filter(x=>['signé','fini'].includes(x.statut)),0,1],['Sans suite',L.filter(x=>x.statut==='perdu'),0,1]].map(([t,T,tel,pli])=>[t,T.filter(R),tel,pli]).filter(g=>g[1].length);
- $('list').innerHTML=G.map(([t,T,tel,pli])=>pli&&!m?`<details class="pli" data-p="${t}"${plis[t]?' open':''}><summary class="gr">${t} <small>${T.length}</small></summary>${ul(T,tel)}</details>`:`<h2 class="gr">${t} <small>${T.length}</small></h2>${ul(T,tel)}`).join('')||(m?'<p class="empty">Aucune demande ne correspond. Essayez avec le nom seul.</p>':'');
+ $('list').innerHTML=G.map(([t,T,tel,pli])=>pli&&!m?`<details class="pli" data-p="${t}"${plis[t]?' open':''}><summary class="gr">${t} <small>${T.length}</small></summary>${ul(T,tel)}</details>`:`<h2 class="gr">${t} <small>${T.length}</small></h2>${ul(T,tel)}`).join('')+(L.length&&!A_.length&&!C.length&&!m?'<p class="empty" style="margin-top:14px">Aucun client à rappeler pour l’instant.</p>':'')||(m?'<p class="empty">Aucune demande ne correspond. Essayez avec le nom seul.</p>':'');
  const V=D.vocaux||[];$('voc').hidden=!V.length;$('vocl').innerHTML=V.map(v=>`<li><a href="${esc(v.url)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0">Écouter ${esc(v.de||'le message')} (${+v.s} s)</a>, ${esc(when(v.d))}</li>`).join('');
  $('vide').hidden=!!L.length;$('pvis').hidden=!!D.pause;$('exp').hidden=!L.length}
 $('cher').addEventListener('input',()=>list());$('list').addEventListener('toggle',e=>{const p=e.target.dataset.p;if(p)plis[p]=e.target.open},true);
 const sw=(k,on,t)=>`<button class="sw" type="button" role="switch" data-k="${k}" aria-checked="${!!on}" aria-label="${esc(t)}"></button>`;
-function msgs(){horaires();$('msgs').innerHTML=Object.entries(GROUPES).map(([g,[h,s]])=>`<div class="grp"><h2>${h}</h2><p>${s}</p></div>`+Object.entries(D.messages).filter(([k,[d]])=>d===g&&(k!=='avis'||D.avis)).map(([k,[,t]])=>{const x=MSGTXT[k],lu=(D.textes||{})[k];return `<div class="msg"><h3>${esc(t)}</h3><small>${esc((typeof x==='function'?x():x)||'')}</small>${sw(k,!D.off[k],t)}<span class="et" aria-hidden="true">${D.off[k]?'Coupé':'Activé'}</span>${lu?`<details class="voir"><summary>${k==='j17'?'Lire l’e-mail':'Lire le SMS'}</summary><p class="bub">${esc(lu)}</p></details>`:''}</div>`}).join('')).join('')}
+function msgs(){horaires();$('msgs').innerHTML=['artisan','client'].map(g=>[g,GROUPES[g]]).map(([g,[h,s]])=>`<div class="grp"><h2>${h}</h2><p>${s}</p></div>`+Object.entries(D.messages).filter(([k,[d]])=>d===g&&(k!=='avis'||D.avis)).map(([k,[,t]])=>{const x=MSGTXT[k],lu=(D.textes||{})[k];return `<div class="msg"><h3>${esc(t)}</h3><small>${esc((typeof x==='function'?x():x)||'')}</small>${sw(k,!D.off[k],t)}<span class="et" aria-hidden="true">${D.off[k]?'Coupé':'Activé'}</span>${lu?`<details class="voir"><summary>${k==='j17'?'Lire l’e-mail':'Lire le SMS'}</summary><p class="bub">${esc(lu)}</p></details>`:''}</div>`}).join('')).join('')}
 const opt=(T,v,f)=>T.map(x=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${f(x)}</option>`).join('');
 function horaires(){const R=RG(),a=R.appels,P=D.prevenus||{},n=(x,y)=>Array.from({length:y-x+1},(_,i)=>x+i);
  $('hor').innerHTML=`<h2>Vos horaires</h2>
@@ -240,7 +241,7 @@ function horaires(){const R=RG(),a=R.appels,P=D.prevenus||{},n=(x,y)=>Array.from
  <div class="lig"><span><b>Le samedi aussi</b></span>${sw('samedi',a.samedi!==false,'Rappels le samedi')}</div>
  <div class="lig"><span><b>Un SMS même la nuit</b><small>${R.nuit?'Vous recevez chaque nouvelle demande tout de suite, à toute heure.':`De 21${NB}h à 7${NB}h, les nouvelles demandes attendent 7${NB}h. L’e-mail, lui, part tout de suite.`}</small></span>${sw('nuit',R.nuit,'SMS la nuit')}</div>
  ${P.tel||P.mail?`<div class="lig"><span><b>Qui est prévenu</b><small>${P.tel?`SMS au ${esc(P.tel).replace(/ /g,NB)}. `:'Pas de portable : vous ne recevez pas de SMS. '}${P.mail?`E-mail à ${esc(P.mail)}. `:''}Pour changer, écrivez-nous à contact@pratikia.fr.</small></span></div>`:''}`}
-async function regle(b){try{D.reglages=(await ecrit({op:'reglages',...b})).reglages;toast('C’est noté.')}catch(e){panne(e)}msgs()}
+async function regle(b){try{D.reglages=(await ecrit({op:'reglages',...b})).reglages;toast('C’est noté.')}catch(e){panne(e)}const k=document.activeElement?.dataset?.r||document.activeElement?.dataset?.k;msgs();if(k)$('hor').querySelector(`[data-r="${k}"],[data-k="${k}"]`)?.focus({preventScroll:true})}
 $('hor').addEventListener('change',e=>{const k=e.target.dataset.r;if(!k)return;const a=RG().appels;regle(k==='matin'?{matin:e.target.value}:{appels:{...a,[k]:+e.target.value}})});
 $('hor').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);regle(b.dataset.k==='nuit'?{nuit:on}:{appels:{...RG().appels,samedi:on}})});
 $('msgs').addEventListener('click',async e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';const et=t=>{b.nextElementSibling.textContent=t?'Activé':'Coupé'};b.setAttribute('aria-checked',on);et(on);try{const r=await ecrit({op:'couper',type:b.dataset.k,off:!on});D.off=r.off;toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')}catch(err){b.setAttribute('aria-checked',!on);et(!on);panne(err)}});
@@ -265,20 +266,20 @@ const FAUX=L=>L.faux?'Faux numéro signalé. Annuler':'Signaler un faux numéro'
 function open(id){const L=D.demandes.find(x=>x.id===id);if(!L){toast('Cette demande n’existe plus.');return}ouverte=id;$('sn').textContent=L.nom;$('sd').textContent=`${L.cp} · ${L.s==='visite'?'vu':'reçue'} le ${new Date(L.ts).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}`;
  const tel=L.tel.replace(/[^\d+]/g,'');
  $('sin').innerHTML=`<div class="two full"><a class="btn dark" href="tel:${esc(tel)}">Appeler</a><a class="btn" href="sms:${esc(tel)}">Envoyer un SMS</a></div>
- <div class="panel full"><h3>Où en est ce projet ?</h3><p id="etat" style="margin:4px 0 10px"></p><div id="suite"></div><div style="margin-top:14px"><div class="seg" id="seg">${D.statuts.map(s=>`<button type="button" data-s="${s}" aria-pressed="${L.statut===s}">${esc(s==='visite'?lab({s:L.s,statut:s}):LAB[s])}</button>`).join('')}</div></div><p class="sub" style="font-size:14px;margin:12px 0 0">« Signé » et « Sans suite » arrêtent les relances, « Chantier fini » ${D.avis&&!D.pause?'envoie la demande d’avis Google':'aussi'}.</p></div>
+ <div class="panel full"><h2 class="t">Où en est ce projet ?</h2><p id="etat" style="margin:4px 0 10px"></p><div id="suite"></div><div style="margin-top:14px"><div class="seg" id="seg">${D.statuts.map(s=>`<button type="button" data-s="${s}" aria-pressed="${L.statut===s}">${esc(s==='visite'?lab({s:L.s,statut:s}):LAB[s])}</button>`).join('')}</div></div><p class="sub" style="font-size:14px;margin:12px 0 0">« Signé » et « Sans suite » arrêtent les relances, « Chantier fini » ${D.avis&&!D.pause?'envoie la demande d’avis Google':'aussi'}.</p></div>
  <div class="panel"><div class="photos" id="ph">${L.photos.a&&L.photos.b?`<div class="ba" id="ba"><img id="pb" alt="Sa maison aujourd’hui"><span class="af"><img id="pa" alt="Simulation après travaux"></span><span class="mv"><span class="bl"></span><span class="kn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></span><span class="tg" style="left:10px">Sa photo</span><span class="tg" style="right:10px">Simulation IA</span></div>`:L.photos.a?FA():L.photos.b?FB():''}</div>${!L.photos.a&&!L.photos.b?`<small>${L.s==='visite'||L.items.some(o=>o.id==='autre')?'Pas de photo de sa maison.':'Ce client a essayé le simulateur sur la maison d’exemple : pas de photo.'}</small>`:''}
  ${L.photos.a&&L.photos.b?'<button class="btn dark" id="pdv" type="button" style="margin-top:12px;width:100%;white-space:normal" disabled>Avant / après pour mon devis (PDF)</button>':''}
  ${L.montre?`<p style="margin-top:10px"><b>Choix modifiés après l’image.</b> Elle montre&nbsp;: ${esc(L.montre.replace(/RAL (?=\d)/,'RAL'+NB))}. Ses derniers choix sont ci-dessous.</p>`:''}
- <h3 style="margin-top:14px">Son projet</h3><p>${esc(capi(what(L.items)))}.${L.hi?` Coloris ${esc(col(L.coloris))}.</p><p class="est" style="margin-top:8px">${rng(L.lo,L.hi)}<small style="font:400 14px 'Instrument Sans',sans-serif"> TTC, estimation donnée au client</small>`:''}</p>
- ${L.besoin?`<h3 style="margin-top:16px">Ce qu’il précise</h3><p style="overflow-wrap:anywhere">${esc(L.besoin)}</p>`:''}
- ${L.hi?`<h3 style="margin-top:16px">Estimation détaillée</h3><p class="sub" style="font-size:14px;margin:4px 0 0">Pour chaque produit, nous prenons le milieu entre votre prix bas et votre prix haut, pose comprise. Les lignes sont hors taxes, la TVA est ajoutée à la fin. À vérifier avant votre devis : certaines fenêtres sont à 5,5 %.</p><table>${lignes(L).map(([n,p])=>`<tr><td>${esc(n)}</td><td>${eur(p)}</td></tr>`).join('')}${(h=>`<tr><td>Total HT</td><td>${eur(h)}</td></tr><tr><td>TVA 10 %</td><td>${eur(Math.round(h*.1))}</td></tr><tr><td><b>Total TTC</b></td><td><b>${eur(h+Math.round(h*.1))}</b></td></tr>`)(lignes(L).reduce((s,x)=>s+x[1],0))}</table>
+ <h2 class="t" style="margin-top:14px">Son projet</h2><p>${esc(capi(what(L.items)))}.${L.hi?` Coloris ${esc(col(L.coloris))}.</p><p class="est" style="margin-top:8px">${rng(L.lo,L.hi)}<small style="font:400 14px 'Instrument Sans',sans-serif"> TTC, estimation donnée au client</small>`:''}</p>
+ ${L.besoin?`<h2 class="t" style="margin-top:16px">Ce qu’il précise</h2><p style="overflow-wrap:anywhere">${esc(L.besoin)}</p>`:''}
+ ${L.hi?`<h2 class="t" style="margin-top:16px">Estimation détaillée</h2><p class="sub" style="font-size:14px;margin:4px 0 0">Pour chaque produit, nous prenons le milieu entre votre prix bas et votre prix haut, pose comprise. Les lignes sont hors taxes, la TVA est ajoutée à la fin. À vérifier avant votre devis : certaines fenêtres sont à 5,5 %.</p><table>${lignes(L).map(([n,p])=>`<tr><td>${esc(n)}</td><td>${eur(p)}</td></tr>`).join('')}${(h=>`<tr><td>Total HT</td><td>${eur(h)}</td></tr><tr><td>TVA 10 %</td><td>${eur(Math.round(h*.1))}</td></tr><tr><td><b>Total TTC</b></td><td><b>${eur(h+Math.round(h*.1))}</b></td></tr>`)(lignes(L).reduce((s,x)=>s+x[1],0))}</table>
  <button class="btn" id="cop" type="button" style="margin-top:12px;width:100%">Copier l’estimation</button>`:''}</div>
  <div class="panel"><dl class="kv"><dt>Téléphone</dt><dd>${esc(L.tel.replace(/ /g,NB))}</dd>${L.s==='visite'?'':`<dt>Rappel</dt><dd>${esc(capi(L.cr))}</dd>`}<dt>E-mail</dt><dd>${esc(L.mail||'Non donné')}</dd><dt>Chantier</dt><dd>${esc(L.cp)}${L.hors?', hors de votre zone':''}</dd><dt>Arrivé par</dt><dd>${esc(SRC[L.s]||L.s||'Lien direct')}</dd></dl>
- <h3 style="margin-top:16px"><label for="note">Vos notes</label></h3><textarea id="note" maxlength="2000" placeholder="Ex. rappeler après 18 h, portail de 3,50 m">${esc(reprise(L))}</textarea>
- <h3 style="margin-top:16px">Messages envoyés</h3><ul class="hist">${L.envois.length?L.envois.map(e=>`<li>${esc(D.messages[e.t]?.[1]||e.t)}, le ${new Date(e.d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).replace(':',NB+'h'+NB)}</li>`).join(''):'<li>Aucun pour l’instant.</li>'}${L.stop?'<li>Le client a demandé à ne plus recevoir de SMS.</li>':''}</ul>
+ <h2 class="t" style="margin-top:16px"><label for="note">Vos notes</label></h2><textarea id="note" maxlength="2000" placeholder="Ex. rappeler après 18 h, portail de 3,50 m">${esc(reprise(L))}</textarea>
+ <h2 class="t" style="margin-top:16px">Messages envoyés</h2><ul class="hist">${L.envois.length?L.envois.map(e=>`<li>${esc(D.messages[e.t]?.[1]||e.t)}, le ${new Date(e.d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).replace(':',NB+'h'+NB)}</li>`).join(''):'<li>Aucun pour l’instant.</li>'}${L.stop?'<li>Le client a demandé à ne plus recevoir de SMS.</li>':''}</ul>
  ${L.s==='visite'?'':`<button class="btn" id="faux" type="button" style="margin-top:18px;width:100%">${FAUX(L)}</button>`}
  <button class="btn danger" id="del" type="button" style="margin-top:18px;width:100%">Effacer cette demande</button></div>`;
- $('cop')?.addEventListener('click',async()=>{const T=lignes(L);try{await navigator.clipboard.writeText([`${L.nom}, ${L.tel}, ${L.cp}`,`Coloris : ${L.coloris}`,...T.map(([n,p])=>`${n} : ${eur(p)} HT`),`Total : ${eur(T.reduce((s,x)=>s+x[1],0))} HT`].join('\n').replace(/[\u00a0\u202f\u2060]/g,' '));toast('Estimation copiée.')}catch(e){toast('La copie n’a pas marché. Réessayez.')}});
+ $('cop')?.addEventListener('click',async()=>{const T=lignes(L);try{await navigator.clipboard.writeText([`${L.nom}, ${L.tel}, ${L.cp}`,`Coloris : ${L.coloris}`,...T.map(([n,p])=>`${n} : ${eur(p)} HT`),`Total : ${eur(T.reduce((s,x)=>s+x[1],0))} HT`].join('\n').replace(/[\u00a0\u202f\u2060]/g,' '));toast('Estimation copiée.')}catch(e){toast('Votre téléphone refuse la copie. Appuyez longtemps sur l’estimation pour la copier.')}});
  {const pa=$('pa'),pb=$('pb'),ph=$('ph'),ba=$('ba'),b=$('pdv');if(ba&&window.curseur)curseur(ba);
   // le curseur prend la forme de la photo du client ; si une seule image arrive, elle est montrée seule
   if(pa||pb)Promise.all([pa&&img(L,'a',pa),pb&&img(L,'b',pb)]).then(([a,z])=>{if(!ph.isConnected)return;
@@ -287,7 +288,7 @@ function open(id){const L=D.demandes.find(x=>x.id===id);if(!L){toast('Cette dema
    else if(ba){const s=(a?pa:pb).src;ph.innerHTML=a?FA():FB();$(a?'pa':'pb').src=s}});
   if(b)b.addEventListener('click',async()=>{b.disabled=true;try{const f=await pageDevis({n:D.n,nom:L.nom,projet:L.montre?capi(L.montre.replace(/, [^,]*$/,'')):capi(what(L.items)),coloris:col(L.montre?L.montre.split(', ').pop():L.coloris),avant:pb.src,apres:pa.src});if(await donnerPage(f)==='telecharge')toast('Page téléchargée. Joignez-la à votre devis.')}catch(e){toast('La page n’a pas pu être créée. Réessayez.')}b.disabled=false})}
  // la suite : rappel, rendez-vous, devis en attente, montant signé
- const maj=(r,t,annuler)=>{Object.assign(L,{rappel:null,rdv:null,devisLe:null,montant:0},r.L,{chg:Date.now()});if($('seg').isConnected&&ouverte===L.id){[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===L.statut));suite()}list();chiffres();if(t)toast(t,annuler)};
+ const maj=(r,t,annuler)=>{Object.assign(L,{rappel:null,rdv:null,devisLe:null,montant:0},r.L,{chg:Date.now()});if($('seg').isConnected&&ouverte===L.id){[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===L.statut));const dans=$('suite').contains(document.activeElement);suite();if(dans)$('suite').querySelector('button,a,input')?.focus({preventScroll:true})}list();chiffres();if(t)toast(t,annuler)};
  const prevenu=()=>!!(D.prevenus||{}).tel&&!D.off.jour&&!D.pause,annule=async()=>{try{maj(await ecrit({op:'annuler',id:L.id}),'Annulé.')}catch(e){panne(e)}};
  const prenom=()=>/^(m|mr|mme|mlle)\b/i.test(L.nom)?L.nom:L.nom.split(' ')[0];
  const formDate=(id,v,min)=>`<div class="dt"><input class="ch" type="date" id="${id}d" aria-label="Date" min="${iso()}" value="${(v&&v.date)||min}"><input class="ch" type="time" id="${id}h" aria-label="Heure" step="900" value="${(v&&v.h)||''}"></div>`;
@@ -312,7 +313,7 @@ function open(id){const L=D.demandes.find(x=>x.id===id);if(!L){toast('Cette dema
  {let mn=0;const sauver=async()=>{clearTimeout(mn);const v=N.value;if(L.mort)return;if(v===L.note){if(brouillons[L.id]){delete brouillons[L.id];garde()}return}brouillons[L.id]={base:base(L),v};garde();try{const r=await ecrit({op:'note',id:L.id,note:v,statut:recent(L),base:(brouillons[L.id]||{}).base??base(L)});L.note=r.note??v;if(L.note!==v&&N.value===v)N.value=L.note;L.nc=Date.now();if(brouillons[L.id]&&brouillons[L.id].v===v){delete brouillons[L.id];garde()}if(!L.mort)toast('Note enregistrée.')}catch(err){if(!L.mort)err.status===403?panne(err):toast('Note non enregistrée. Elle reste ici : réessayez avec du réseau.')}},N=$('note');if(L.id in brouillons)sauver();window.ononline=()=>{if(N.isConnected)sauver()};N.addEventListener('input',()=>{clearTimeout(mn);mn=setTimeout(sauver,1200)});N.addEventListener('change',sauver);onpagehide=()=>{if(N.isConnected&&!L.mort&&N.value!==L.note)fetch(API+'/espace',{method:'POST',credentials:'include',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({a:A,k:K,op:'note',id:L.id,note:N.value,statut:recent(L),base:base(L)})})}}
  $('faux')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{const r=await ecrit({op:'faux',id:L.id,oui:!L.faux});maj(r);b.innerHTML=FAUX(L);toast(L.faux?'C’est noté. Ce numéro ne reçoit plus rien, et la demande ne compte pas pour votre garantie.':'Annulé. La demande compte de nouveau.')}catch(err){panne(err)}b.disabled=false});
  $('del').addEventListener('click',async e=>{const b=e.currentTarget;if(b.dataset.sure&&Date.now()-b.dataset.sure<800)return;if(!b.dataset.sure){b.dataset.sure=Date.now();b.textContent='Touchez encore pour effacer définitivement';return}L.mort=true;delete brouillons[L.id];garde();try{await ecrit({op:'effacer',id:L.id});D.demandes=D.demandes.filter(x=>x!==L);list();close();toast('Demande effacée, photos comprises.')}catch(err){L.mort=false;panne(err)}});
- $('sheet').classList.add('open');$('sheet').scrollTop=0;if(history.state!=='fiche')history.pushState('fiche','',location.pathname+location.search+'#d='+L.id);$('back').focus();
+ $('sheet').classList.add('open');$('sheet').scrollTop=0;derriere(true);if(history.state!=='fiche')history.pushState('fiche','',location.pathname+location.search+'#d='+L.id);$('back').focus();
  if(!L.vu){L.vu=new Date().toISOString();ecrit({op:'vu',id:L.id}).catch(()=>{})}}
 // rendez-vous à ajouter à l'agenda du téléphone (fichier .ics)
 function agenda(L){const f=x=>x.replace(/[-:]/g,''),ec=t=>String(t).replace(/([\\,;])/g,'\\$1').replace(/\n/g,'\\n'),h=L.rdv.h,d=f(L.rdv.date),fin=h?new Date(new Date(L.rdv.date+'T'+h).getTime()+36e5):null,p=n=>String(n).padStart(2,'0');
@@ -322,11 +323,13 @@ function close(){if(document.activeElement===$('note'))$('note').blur();if(histo
 const relire=()=>call({op:'liste'}).then(r=>{if($('sheet').classList.contains('open'))return;D=r;garder();list();chiffres();if(!$('messages').contains(document.activeElement))msgs()}).catch(e=>{if(e.status===403){oublie();toast(PERDU)}});
 // sans réseau, la dernière liste reste lisible sur ce téléphone, avec les numéros
 const CL='dm-'+A,oublie=()=>{try{localStorage.removeItem(CL)}catch(e){}},garder=()=>{$('vieux').hidden=true;try{localStorage.setItem(CL,JSON.stringify({t:Date.now(),D}))}catch(e){}};
-function ferme(){ouverte='';$('sheet').classList.remove('open');file.then(relire)}
+// au clavier, la page cachée derrière la fiche est hors d'atteinte ; à la fermeture, on revient sur la même demande
+const derriere=x=>document.querySelectorAll('header.top,main').forEach(e=>e.inert=x),surDemande=id=>[...document.querySelectorAll('.lead')].find(b=>b.dataset.id===id)?.focus({preventScroll:true});
+function ferme(){const id=ouverte;ouverte='';derriere(false);$('sheet').classList.remove('open');surDemande(id);file.then(relire).then(()=>{if(!ouverte&&document.activeElement===document.body)surDemande(id)})}
 addEventListener('hashchange',()=>{const d=new URLSearchParams(location.hash.slice(1)).get('d');if(d&&D&&d!==ouverte){history.replaceState(null,'',location.pathname+location.search);voir(d)}});
-addEventListener('popstate',()=>{if(history.state!=='fiche')ferme()});
+addEventListener('popstate',()=>{if(history.state==='fiche')return;if($('sheet').classList.contains('open'))ferme();else if(D&&history.state!=='onglet')show('demandes')});
 $('back').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-copie]');if(b)try{await navigator.clipboard.writeText($(b.dataset.copie).textContent.replace(/\u00a0/g,' '));toast('Copié.')}catch(x){toast('La copie n’a pas marché. Réessayez.')}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copie]');if(b)try{await navigator.clipboard.writeText($(b.dataset.copie).textContent.replace(/\u00a0/g,' '));toast('Copié.')}catch(x){const r=document.createRange(),s=getSelection();r.selectNodeContents($(b.dataset.copie));s.removeAllRanges();s.addRange(r);toast('Le lien est sélectionné : touchez « Copier ».')}});
 document.addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(b.dataset.id)});
 // export : un fichier zip avec la liste (Excel) et les photos avant / après
 const CRC=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n});
@@ -341,13 +344,14 @@ $('exp').addEventListener('click',async()=>{const bt=$('exp');if(bt.disabled)ret
  const Q=D.demandes.flatMap(L=>['b','a'].filter(w=>L.photos&&L.photos[w]).map(w=>[L,w]));
  for(let i=0;i<Q.length;i+=4)F.push(...(await Promise.all(Q.slice(i,i+4).map(async([L,w])=>{const p=await call({op:'photo',id:L.id,w});return p.data?[`photos/${L.ts.slice(0,10)}-${propre(L.nom)}-${L.id}-${w==='b'?'avant':'apres'}.${p.mime==='image/png'?'png':'jpg'}`,octets(p.data)]:null}))).filter(Boolean));
  const u=URL.createObjectURL(zip(F));const l=document.createElement('a');l.href=u;l.download=`demandes-${A}-${new Date().toISOString().slice(0,10)}.zip`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast('Fichier téléchargé, avec vos photos.')}catch(e){e.status===403?panne(e):toast('Export impossible. Réessayez.')}bt.disabled=false});
-async function load(){if(!A){show('acces');return}
+async function load(){if(!A){show('acces');return}$('charge').hidden=false;try{await lire()}finally{$('charge').hidden=true}}
+async function lire(){
  try{try{D=await call({op:'liste'})}catch(e){if(e.status!==403||!K0||K0===K)throw e;K=K0;D=await call({op:'liste'})}try{localStorage.setItem('pk-'+A,K)}catch(x){}garder()}catch(e){let v=null;if(e.status!==403)try{v=JSON.parse(localStorage.getItem(CL)||'null')}catch(x){}
   if(v&&v.D){D=v.D;$('vieux').innerHTML=`<b style="color:var(--ink)">Pas de réseau.</b> Voici votre liste de ${esc(new Date(v.t).toDateString()===new Date().toDateString()?when(new Date(v.t).toISOString()):'la dernière fois, '+when(new Date(v.t).toISOString()))}. Vous pouvez appeler. Elle se met à jour dès que le réseau revient.`;$('vieux').hidden=false}
-  else if(e.status===403){oublie();show('acces');return}else{$('acces').querySelector('.empty').innerHTML='<b>Pas de connexion</b>Vos demandes n’ont pas pu être chargées. Vérifiez votre réseau.<br><button class="btn dark" type="button" style="margin-top:14px;width:100%" id="ree">Réessayer</button>';show('acces');$('ree').addEventListener('click',()=>location.reload());addEventListener('online',()=>location.reload(),{once:true});return}}
+  else if(e.status===403){oublie();show('acces');return}else{$('acces').querySelector('.empty').innerHTML='<b>Pas de connexion</b>Vos demandes n’ont pas pu être chargées. Vérifiez votre réseau.<br><button class="btn dark" type="button" style="margin-top:14px;width:100%" id="ree">Réessayer</button>';show('acces');const encore=()=>{removeEventListener('online',encore);$('acces').hidden=true;load()};$('ree').addEventListener('click',encore);addEventListener('online',encore);return}}
  addEventListener('online',()=>{if(!$('sheet').classList.contains('open'))file.then(relire)});
  document.title=`Vos demandes · ${D.n}`;{const base=`${location.origin}/${A}/`;$('mguide').href='../guide-google/?a='+encodeURIComponent(A);$('mlien').textContent=base.replace(/^https?:\/\//,'')+'?s=google';$('mvoir').href=base+'?test';$('venv').href=base+'?s=visite';$('vdeb').hidden=!!D.stats.first&&Date.now()-new Date(D.stats.first)>35*864e5;
-  $('mliens').innerHTML=[['google','Fiche Google'],['site','Votre site internet'],['fb','Facebook'],['devis','Vos devis et vos mails']].map(([s,t])=>`<li><span>${t}<small id="l-${s}">${esc(base)}?s=${s}</small></span><button class="btn" type="button" data-copie="l-${s}" aria-label="Copier le lien : ${t}">Copier</button></li>`).join('');$('mqr').src=base+'qr.png';$('mqrdl').href=base+'qr.png';$('maff').href=base+'affiche/'}$('pause').hidden=!D.pause;$('venv').hidden=!!D.pause;$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;list();msgs();chiffres();show('demandes');
+  $('mliens').innerHTML=[['google','Fiche Google'],['site','Votre site internet'],['fb','Facebook'],['devis','Vos devis et vos e-mails']].map(([s,t])=>`<li><span>${t}<small id="l-${s}">${esc(base)}?s=${s}</small></span><button class="btn" type="button" data-copie="l-${s}" aria-label="Copier le lien : ${t}">Copier</button></li>`).join('');$('mqr').src=base+'qr.png';$('mqrdl').href=base+'qr.png';$('maff').href=base+'affiche/'}$('pause').hidden=!D.pause;$('venv').hidden=!!D.pause;$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;list();msgs();chiffres();show('demandes');
  const d=new URLSearchParams(location.hash.slice(1)).get('d');if(d){history.replaceState(null,'',location.pathname+location.search);voir(d)}
  setInterval(()=>{if(document.visibilityState==='visible'&&!$('sheet').classList.contains('open'))file.then(relire)},120000)}
 load();

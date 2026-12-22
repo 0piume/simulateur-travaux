@@ -24,8 +24,8 @@ async function page(b,w,url,fn,nomAttendu=true){
   if(slug&&nomAttendu){const nm=process.env.NOM;if(nm)ok((txt+await p.content()).toUpperCase().includes(nm.toUpperCase()),`${w}px ${url} affiche « ${nm} »`)}
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(ov<=1,`${w}px ${url} pas de débordement horizontal (${ov}px)`);
   await details(p,`${w}px ${url}`);for(const s of await p.$$('details:not([open]) > summary'))if(await s.isVisible())await s.click();await details(p,`${w}px ${url} questions ouvertes`);
-  if(/tableau-de-bord/.test(url))for(const t of await p.$$('[role=tab]')){await t.click();await p.waitForTimeout(150);await p.evaluate(()=>document.querySelectorAll('section:not([hidden]) details').forEach(d=>d.open=true));await details(p,`${w}px onglet ${await t.getAttribute('data-t')}`)}
-  if(/tableau-de-bord/.test(url)){await p.click('[role=tab]');await p.waitForTimeout(150)}
+  if(/tableau-de-bord/.test(url))for(const t of await p.$$('.tabs button')){await t.click();await p.waitForTimeout(150);await p.evaluate(()=>document.querySelectorAll('section:not([hidden]) details').forEach(d=>d.open=true));await details(p,`${w}px onglet ${await t.getAttribute('data-t')}`)}
+  if(/tableau-de-bord/.test(url)){await p.click('.tabs button');await p.waitForTimeout(150)}
   await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=false));
   try{await fn(p)}catch(e){ok(false,`${w}px ${url} : ${e.message.split('\n')[0]}`)}
   ok(err.length===0,`${w}px ${url} sans erreur${err.length?' : '+[...new Set(err)].slice(0,5).join(' | '):''}`);await c.close()}
@@ -52,10 +52,10 @@ for(const w of (process.env.LARGEURS||'360,390,1366').split(',').map(Number)){ /
   });
   // 2. Tableau de bord
   await page(b,w,base+'tableau-de-bord/',async p=>{
-    for(const t of await p.$$('[role=tab]')){const n=(await t.innerText()).split('\n')[0];await t.click();await p.waitForTimeout(250);
-      const sel=await t.getAttribute('aria-selected');const id=await t.getAttribute('data-t');
+    for(const t of await p.$$('.tabs button')){const n=(await t.innerText()).split('\n')[0];await t.click();await p.waitForTimeout(250);
+      const sel=String(await t.getAttribute('aria-current')==='page');const id=await t.getAttribute('data-t');
       const vis=await p.evaluate(i=>{const e=document.getElementById(i);return !!e&&e.offsetHeight>0},id);ok(sel==='true'&&vis,`onglet « ${n} » s'ouvre`)}
-    await p.click('[role=tab][data-t=demandes]');await p.waitForTimeout(250);
+    await p.click('.tabs button[data-t=demandes]');await p.waitForTimeout(250);
     await p.getByText('Claire Martin').first().click();await p.waitForTimeout(800);
     const vrais=(require('fs').readFileSync(__dirname+'/../espace/index.html','utf8').match(/const LAB=\{([^}]+)\}/)[1].match(/'([^']+)'/g)||[]).map(x=>x.slice(1,-1));
     const etats=await p.$$eval('#seg button',e=>e.map(x=>x.dataset.s));ok(JSON.stringify(etats)===JSON.stringify(vrais),'fiche : mêmes étapes dans la démo et dans le vrai tableau de bord');
@@ -65,7 +65,7 @@ for(const w of (process.env.LARGEURS||'360,390,1366').split(',').map(Number)){ /
   });
   // 3. Mise en place guidée (choix du 21/12 : guidé seul, aucune demande d'accès)
   await page(b,w,base+'tableau-de-bord/',async p=>{
-    await p.click('[role=tab][data-t=install]');await p.waitForTimeout(300);const t=await p.textContent('#install');
+    await p.click('.tabs button[data-t=install]');await p.waitForTimeout(300);const t=await p.textContent('#install');
     ok(!/Accorder|acceptez mon accès|accès gestionnaire/i.test(t)&&!!(await p.$('#install a[href="../../guide-google/"]')),'mise en place : guide Google, aucune demande d\'accès');
     const qr=await p.$('#install a[href="../qr.png"]');ok(!!qr,'mise en place : QR code téléchargeable');
   });
