@@ -53,8 +53,8 @@ h1,h2,h3,summary{text-wrap:balance}
 <p class="safe"><b>Vous ne donnez d’accès à personne.</b> Tout se fait depuis votre téléphone, sur votre propre compte. Nous ne vous demanderons jamais de mot de passe.</p>
 <ol class="steps">
 <li><h2>Copiez votre lien</h2><p class="dur">10 secondes</p>
-<p>C’est l’adresse de votre simulateur, à votre nom.</p>
-<div class="copy"><code id="lien">https://<wbr>pratikia.fr/<wbr>simulateur/</code><button type="button" id="cp">Copier</button></div></li>
+<p>Il est dans notre mail, à votre nom. Gardez le doigt dessus, puis touchez <b>Copier</b>. Il ressemble à ceci :</p>
+<div class="copy"><code>https://<wbr>pratikia.fr/<wbr><i>votre-entreprise</i>/</code></div></li>
 <li><h2>Collez-le sur votre fiche Google</h2><p class="dur">1 minute</p>
 <ol><li>Ouvrez l’application Google Maps. Touchez <b>Entreprise</b>, en bas à droite. Pas ce bouton ? Touchez votre photo, en haut à droite, puis <b>Votre fiche d’établissement</b>.</li>
 <li>Touchez <b>Modifier le profil</b>.</li>
@@ -78,8 +78,4 @@ h1,h2,h3,summary{text-wrap:balance}
 </main>
 <footer>Pratikia, nom commercial de Gabriel Roskis, entrepreneur individuel · <a href="mailto:contact@pratikia.fr">contact@pratikia.fr</a> · <a href="../mentions/">Mentions légales</a></footer>
 </div>
-<script>
-function cp(btn,el){btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(el.textContent.trim());btn.textContent='Copié';setTimeout(()=>btn.textContent='Copier',1800)}catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}})}
-cp(document.getElementById('cp'),document.getElementById('lien'));
-</script>
 </body></html>
