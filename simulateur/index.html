@@ -33,6 +33,8 @@ button,input,select{font:inherit;color:inherit}
 .stage{position:relative;overflow:hidden;margin:0 -12px;background:#e8e2d6;user-select:none;touch-action:pan-y;height:39svh}
 @media(max-width:979px){.stage.haut{height:54svh}}
 @media(max-width:979px) and (max-height:620px) and (orientation:portrait){.started .stage{height:34svh}}
+/* démo : le bouton se voit sans défiler, même avec les deux vignettes */
+@media(max-width:979px) and (orientation:portrait){.demob+.app:not(.started) .stage{height:32svh}}
 @media(min-width:980px){.stage.haut img{object-fit:contain}}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,62%) 68%;pointer-events:none}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,60,.14),transparent 22%)}
@@ -233,7 +235,7 @@ h1,h2,h3,summary{text-wrap:balance}
 </style>
 </head>
 <body>
-<p class="demob">Démo. Voici ce que voit votre client. À la fin, il vous demande de le rappeler.</p>
+<p class="demob">Démo. Voici ce que voit votre client.</p>
 <div class="app" id="app">
   <div class="left">
     <header class="top">
