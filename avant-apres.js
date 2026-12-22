@@ -1,0 +1,30 @@
+// Page « avant / après » à joindre au devis : un PDF d'une page A4, fait dans le navigateur (rien n'est envoyé).
+// Utilisé par le tableau de bord réel (espace/) et par la démo (simulateur/tableau-de-bord/).
+window.pageDevis=async({n,nom,cp,projet,coloris,avant,apres,note})=>{
+  const W=1240,H=1754,M=90,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const img=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error('image'));i.src=u});
+  const [a,b]=await Promise.all([img(avant),img(apres)]);if(document.fonts)await document.fonts.ready;
+  const T=(t,y,f,col,max=W-2*M,lh=44)=>{x.font=f+' "Instrument Sans",system-ui,sans-serif';while(String(t).split(' ').some(m=>x.measureText(m).width>max)&&parseInt(f.split(' ')[1])>12){f=f.replace(/ (\d+)px/,(z,s)=>` ${s-2}px`);x.font=f+' "Instrument Sans",system-ui,sans-serif'}x.fillStyle=col;let l='';for(const m of String(t).split(' ')){const e=l?l+' '+m:m;if(l&&x.measureText(e).width>max){x.fillText(l,M,y);y+=lh;l=m}else l=e}x.fillText(l,M,y);return y+lh};
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='top';
+  let y=T(n,76,'700 44px','#13294b',W-2*M,54);y=T(`Votre projet, ${nom}`,y+4,'600 34px','#13294b',W-2*M,44);
+  y=T(`${projet}. Coloris ${coloris}.`,y+6,'400 26px','#4a566b',W-2*M,36)+14;
+  // deux photos l'une sous l'autre, entières, dans la place qui reste
+  const bas=H-150,h=(bas-y-2*50)/2;
+  for(const [t,i] of [['Aujourd’hui',a],['Après, image simulée par IA',b]]){T(t,y,'600 26px','#13294b');y+=42;const k=Math.min((W-2*M)/i.naturalWidth,(h-42)/i.naturalHeight),w=i.naturalWidth*k,g=i.naturalHeight*k;x.drawImage(i,M+(W-2*M-w)/2,y,w,g);y+=g+34}
+  T(note||'Image simulée par IA, non contractuelle. Les dimensions, les teintes et le prix sont ceux du devis.',H-110,'400 22px','#4a566b',W-2*M,30);
+  const j=Uint8Array.from(atob(c.toDataURL('image/jpeg',.9).split(',')[1]),s=>s.charCodeAt(0));
+  // PDF minimal : une page, une image
+  const te=new TextEncoder(),P=[],off=[];let len=0;const add=v=>{const u=typeof v==='string'?te.encode(v):v;P.push(u);len+=u.length},obj=(i,...v)=>{off[i]=len;add(`${i} 0 obj\n`);v.forEach(add);add('\nendobj\n')};
+  const s='q 595 0 0 842 0 0 cm /I Do Q';add('%PDF-1.4\n');
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
+  obj(4,`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`,j,'\nendstream');
+  obj(5,`<</Length ${s.length}>>\nstream\n${s}\nendstream`);
+  const d=len;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${d}\n%%EOF`);
+  const nf='avant-apres-'+(nom.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'projet')+'.pdf';
+  return new File(P,nf,{type:'application/pdf'});
+};
+// sur téléphone : feuille de partage (Mail, Fichiers, impression) ; sinon : téléchargement
+window.donnerPage=async f=>{
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return 'partage'}catch(e){if(e.name==='AbortError')return 'annule'}
+  const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return 'telecharge'};

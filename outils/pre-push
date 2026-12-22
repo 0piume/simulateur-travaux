@@ -2,7 +2,7 @@
 # Contrôles obligatoires avant chaque publication, lancés en parallèle (environ 1 min 30).
 cd "$(git rev-parse --show-toplevel)"
 curl -s -o /dev/null http://localhost:8811/ || { setsid python3 -m http.server 8811 >/dev/null 2>&1 & sleep 1; }
-D=$(mktemp -d); S=$(mktemp -d); cp -r index.html mentions guide-google simulateur espace polices outils *.jpg *.png "$S"/ 2>/dev/null
+D=$(mktemp -d); S=$(mktemp -d); cp -r index.html mentions guide-google simulateur espace polices outils *.jpg *.png *.js "$S"/ 2>/dev/null
 (cd "$S" && python3 outils/perso.py lambert LAMBERT Menuiserie --api https://api.pratikia.fr >/dev/null) || { echo "perso.py en échec"; exit 1; }
 P=()
 for w in 360 390 1366; do LARGEURS=$w node outils/verifier.js http://localhost:8811/ > "$D/verif-$w" 2>&1 & P+=($!); done
