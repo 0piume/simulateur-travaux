@@ -1,0 +1,28 @@
+// version en service, cas difficiles. Usage : node live5.js <dossier>
+const{chromium,devices}=require('playwright');const fs=require('fs');const R=process.argv[2];
+const T={html:'text/html',webp:'image/webp',jpg:'image/jpeg',png:'image/png',css:'text/css',woff2:'font/woff2'},H={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
+let ko=0;const ok=(c,m)=>{if(!c)ko++;console.log(c?'OK  ':'KO  ',m)};
+const L=[{id:'vo',t:'Volets battants',s:'x',u:['paire','paires'],q:3,lo:900,hi:1400,on:1,c:1},{id:'po',t:'Portail',s:'x',u:'',fix:1,q:1,lo:3000,hi:4000,on:1,c:1},{id:'mo',t:'Motorisation',s:'x',u:'',fix:1,q:1,lo:700,hi:900,on:0}];
+const CFG={n:'LAMBERT',m:'Menuiserie',msg:['Repérage','Pose','Finitions'],rals:[['Gris anthracite','7016','#383e42','#fff'],['Blanc','9016','#f1f0ea','#222']],L};
+(async()=>{const b=await chromium.launch();
+const ouvre=async(o={})=>{const c=await b.newContext({...devices['iPhone 13'],defaultBrowserType:undefined});const p=await c.newPage();p.setDefaultTimeout(7000);const S={mode:'ok',leads:[],rend:0};p.on('pageerror',e=>ok(false,'erreur page '+e.message));
+ await c.route('https://pratikia.fr/**',r=>{let f=R+new URL(r.request().url()).pathname;if(f.endsWith('/'))f+='index.html';fs.existsSync(f)?r.fulfill({contentType:T[f.split('.').pop()],body:fs.readFileSync(f)}):r.fulfill({status:404})});
+ await c.route('https://api.pratikia.fr/**',async r=>{const u=new URL(r.request().url()).pathname,j=(s,x)=>r.fulfill({status:s,headers:H,contentType:'application/json',body:JSON.stringify(x)});if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers:H});
+  if(u.startsWith('/a/')){if(o.cfg==='panne')return j(503,{});if(o.cfg==='lent')await new Promise(x=>setTimeout(x,3000));return j(200,CFG)}
+  if(u==='/render'){S.rend++;if(S.mode==='ko')return j(502,{error:'le rendu a échoué'});await new Promise(x=>setTimeout(x,300));return j(200,{mime:'image/jpeg',data:JSON.parse(r.request().postData()).img})}
+  if(u==='/lead'){S.leads.push(JSON.parse(r.request().postData()));return j(200,{ok:true,id:'abc'})}return j(200,{ok:true})});
+ await p.goto('https://pratikia.fr/lambert/?s=google');return{p,S,c}};
+const photo=async(p,f)=>{const[x]=await Promise.all([p.waitForEvent('filechooser'),p.click((await p.isVisible('#mamaison'))?'#mamaison':'.acts label')]);await x.setFiles(f);await p.waitForTimeout(1300)};
+const src=(p,i)=>p.$eval('#'+i,e=>e.src.length+':'+e.src.slice(-60));const dim=(p,i)=>p.$eval('#'+i,e=>e.naturalWidth+'x'+e.naturalHeight);
+const F1=R+'/simulateur/facade.jpg',F2=R+'/partage-v5.jpg';
+const envoi=async(p,tel='0639981277')=>{await p.fill('#nom','M.Durand');await p.fill('#tel',tel);await p.fill('#cp','78660');await p.check('#rg');await p.click('#f button[type=submit]');await p.waitForTimeout(500)};
+await Promise.all([
+(async()=>{const{p,S}=await ouvre();await p.waitForTimeout(800);await photo(p,F1);const a1=await src(p,'iA'),b1=await src(p,'iB');S.mode='ko';await photo(p,F2);ok(await src(p,'iB')===b1&&await src(p,'iA')===a1,'2e photo en échec : avant et après restent la 1re maison');
+ ok(await p.isVisible('.toast.on'),'échec annoncé');await envoi(p,'0139981277');const l=S.leads[0].lead;ok(b1.startsWith(String(l.before.length+23)),'la demande part avec la 1re photo');ok(!/SMS/.test(await p.textContent('#okt')),'numéro fixe : pas de SMS promis « '+await p.textContent('#okt')+' »');ok(l.montre==='','pas d’écart signalé');await p.screenshot({path:'/tmp/l5a.png'})})(),
+(async()=>{const{p,S}=await ouvre();await p.waitForTimeout(800);S.mode='ko';await photo(p,F2);ok((await src(p,'iB')).endsWith('pierre.webp')&&(await src(p,'iA')).endsWith('pierre-r0.webp'),'1re photo en échec : maison d’exemple entière');await p.click('#go');await p.waitForTimeout(3200);ok((await src(p,'iB')).endsWith('pierre.webp'),'puis l’exemple : même maison des deux côtés')})(),
+(async()=>{const{p,S}=await ouvre();await p.waitForTimeout(800);await photo(p,F1);ok(!(await p.isVisible('#redo')),'rien à redessiner après le rendu');await p.click('#prods [data-k=vo][data-d="1"]');await p.waitForTimeout(100);ok(!(await p.isVisible('#redo')),'une quantité ne fait pas redessiner');await p.locator('#rals .sw').nth(1).click();await p.waitForTimeout(100);ok(await p.isVisible('#redo')&&/montre encore\s: volets battants, portail, gris anthracite RAL 7016/.test(await p.textContent('#prods ~ p')),'coloris changé : message et bouton');await p.locator('#redo').scrollIntoViewIfNeeded();await p.screenshot({path:'/tmp/l5b.png'});
+ await envoi(p);ok(/anthracite/.test(S.leads[0].lead.montre),'écart transmis au menuisier : '+S.leads[0].lead.montre)
+ ;await p.evaluate(()=>document.getElementById('ask').classList.remove('sent'));await p.click('#redo');await p.waitForTimeout(1200);ok(!(await p.isVisible('#redo')),'redessiné : plus d’écart');await photo(p,F1);const s=await src(p,'iB');await photo(p,F2);ok(S.rend===3&&await src(p,'iB')===s,'4e essai refusé, images intactes')})(),
+(async()=>{const{p}=await ouvre({cfg:'lent'});await p.waitForTimeout(600);ok(await p.isDisabled('#go'),'serveur lent : boutons bloqués');await p.waitForTimeout(3200);ok(!(await p.isDisabled('#go'))&&/Portail/.test(await p.textContent('#prods')),'puis vrais produits');})(),
+(async()=>{const{p}=await ouvre({cfg:'panne'});await p.waitForTimeout(6500);ok(/ne répond pas/.test(await p.textContent('.lead')),'panne annoncée : « '+await p.textContent('#go')+' »');await p.screenshot({path:'/tmp/l5c.png'})})()]);
+await b.close();console.log(ko?ko+' ÉCHEC(S)':'Version en service : tout est bon.');process.exit(ko?1:0)})().catch(e=>{console.log('ECHEC',e.message);process.exit(1)})

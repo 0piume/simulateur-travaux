@@ -71,11 +71,16 @@ h1,h2,h3,summary{text-wrap:balance}
 <h3>Vos questions</h3>
 <details><summary>Comment revenir en arrière ?</summary><p>Tapez <b>##61#</b> puis appelez : vos appels manqués retournent sur votre répondeur. Sur votre fiche Google, vous retirez le lien en deux gestes, comme vous l’avez ajouté.</p></details>
 <details><summary>Et mon répondeur ?</summary><p>Quand vous ne décrochez pas, l’appel passe par nous au lieu d’aller sur votre répondeur. C’est ce qui permet d’envoyer votre lien. Le client entend une annonce à votre nom et peut laisser un message. Vous recevez un SMS pour l’écouter. Si votre portable est éteint ou déjà en ligne, votre répondeur habituel prend l’appel.</p></details>
-<details><summary>Ça me coûte quelque chose ?</summary><p>Rien chez Orange, SFR, RED et Bouygues avec un forfait illimité. Chez Free Mobile, il faut une option à 0,05 € par minute renvoyée. Les SMS envoyés à vos clients sont compris dans votre abonnement.</p></details>
+<details><summary>Ça me coûte quelque chose ?</summary><p>Rien chez Orange, SFR, RED et Bouygues avec un forfait illimité. Free Mobile facture 0,05 € par minute renvoyée. Les SMS envoyés à vos clients sont compris dans votre abonnement.</p></details>
 <details><summary>Le numéro sur ma fiche Google est un fixe ou une box ?</summary><p>Le code de ce guide est fait pour un portable. Sur une box, le renvoi se règle autrement. Chez Free, vous tapez <b>*61*</b> + le numéro + <b>*20#</b> sur le téléphone fixe, ou vous le réglez dans l’espace abonné (Téléphonie, puis Transfert sur non réponse). Free facture 0,05 € la minute renvoyée. Pour les autres opérateurs, répondez à notre mail avec le nom de votre box et nous vous envoyons la marche à suivre.</p></details>
 <details><summary>Je n’ai pas le champ « Liens de réservation »</summary><p>Certaines fiches ne l’ont pas. Répondez à notre mail, nous vous montrons où mettre le lien. En attendant, votre QR code marche déjà.</p></details>
 <details><summary>Je bloque à une étape</summary><p>Envoyez-nous une capture de l’écran où vous bloquez. Nous vous répondons avec les étapes exactes pour votre téléphone.</p></details>
 </main>
 <footer>Pratikia, nom commercial de Gabriel Roskis, entrepreneur individuel · <a href="mailto:contact@pratikia.fr">contact@pratikia.fr</a> · <a href="../mentions/">Mentions légales</a></footer>
 </div>
+<script>
+// ouvert depuis l'espace d'un menuisier (?a=son-nom) : son vrai lien, avec un bouton pour le copier
+{const a=new URLSearchParams(location.search).get('a')||'';if(/^[a-z0-9-]{2,40}$/.test(a)){const c=document.querySelector('.copy code'),u=`https://pratikia.fr/${a}/?s=google`,b=document.createElement('button');c.textContent=u;b.type='button';b.textContent='Copier';c.after(b);c.closest('li').querySelector('p:not(.dur)').textContent='Votre lien, à votre nom :';document.querySelectorAll('.demo,.dm,.badge').forEach(e=>e.remove());document.title='Brancher votre simulateur sur Google · Pratikia';
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);b.textContent='Copié'}catch(e){const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r)}setTimeout(()=>b.textContent='Copier',1800)})}}
+</script>
 </body></html>

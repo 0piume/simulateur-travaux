@@ -129,14 +129,14 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
     <div class="msgs" id="msgs"></div>
   </section>
   <section id="chiffres" hidden>
-    <p class="intro">Depuis la mise en ligne de votre simulateur. « Signés » compte les demandes que vous avez marquées « Signé ».</p>
+    <p class="intro">Depuis la mise en ligne de votre simulateur. Les devis comptent les demandes que vous avez marquées « Devis envoyé » ou « Signé ».</p>
     <div class="kpis" id="kpis"></div>
     <div class="panel" style="margin-top:14px"><h3>D’où viennent vos visiteurs</h3><table id="src"></table></div>
   </section>
   <section id="miseenplace" hidden>
     <p class="intro">Tout ce qu’il faut pour que vos clients trouvent votre simulateur.</p>
     <div class="panel"><h3>Votre lien</h3><p class="sub" style="margin:4px 0 10px">À mettre sur votre fiche Google, avec notre guide de 3 minutes.</p><p id="mlien" style="overflow-wrap:anywhere;font-weight:600"></p>
-      <div class="two" style="margin-top:12px;grid-template-columns:auto auto"><a class="btn dark" id="mvoir" href="#">Ouvrir mon simulateur</a><a class="btn" href="../guide-google/">Le guide Google</a></div></div>
+      <div class="two" style="margin-top:12px;grid-template-columns:auto auto"><a class="btn dark" id="mvoir" href="#">Ouvrir mon simulateur</a><a class="btn" id="mguide" href="../guide-google/">Le guide Google</a></div></div>
     <div class="panel" style="margin-top:14px"><h3>Votre QR code et votre affiche</h3><p class="sub" style="margin:4px 0 10px">Le QR code va sur vos devis et votre camion. L’affiche A5 est prête à imprimer.</p>
       <img id="mqr" alt="QR code de votre simulateur" width="160" height="160" style="display:block;border-radius:8px;background:#fff">
       <div class="two" style="margin-top:12px"><a class="btn" id="mqrdl" download>Télécharger le QR code</a><a class="btn" id="maff" href="#">Voir l’affiche</a></div></div>
@@ -162,7 +162,7 @@ const GROUPES={client:['Envoyés à votre client','À votre nom. Par SMS, sauf l
 const SRC={google:'Fiche Google',qr:'QR code',appel:'Appel manqué',tel:'Téléphone',mail:'E-mail',devis:'Devis',visite:'En visite',fb:'Facebook',site:'Votre site',direct:'Lien direct'};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 const q=new URLSearchParams(location.search),A=q.get('a')||'',H=new URLSearchParams(location.hash.slice(1));
-let K='';try{if(H.get('k'))localStorage.setItem('pk-'+A,H.get('k'));K=localStorage.getItem('pk-'+A)||''}catch(e){K=H.get('k')||''}
+let K='';let K0='';try{K0=localStorage.getItem('pk-'+A)||''}catch(e){}K=H.get('k')||K0; // une clé n'est mémorisée qu'après avoir marché
 if(H.get('k')){H.delete('k');history.replaceState(null,'',location.pathname+location.search+(H.toString()?'#'+H:''))}
 let D=null;
 // une opération à la fois : deux gestes rapides ne s'écrasent jamais
@@ -179,8 +179,8 @@ function list(){const L=D.demandes;const nn=L.filter(x=>x.statut==='nouvelle').l
 function msgs(){$('msgs').innerHTML=Object.entries(GROUPES).map(([g,[h,s]])=>`<div class="grp"><h2>${h}</h2><p>${s}</p></div>`+Object.entries(D.messages).filter(([k,[d]])=>d===g&&(k!=='avis'||D.avis)).map(([k,[,t]])=>`<div class="msg"><h3>${esc(t)}</h3><small>${esc(MSGTXT[k]||'')}</small><button class="sw" type="button" role="switch" data-k="${k}" aria-checked="${!D.off[k]}" aria-label="${esc(t)}"></button></div>`).join('')).join('')}
 $('msgs').addEventListener('click',async e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);try{const r=await call({op:'couper',type:b.dataset.k,off:!on});D.off=r.off;toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')}catch(err){b.setAttribute('aria-checked',!on);toast('Pas de connexion. Réessayez.')}});
 function chiffres(){const t={visite:0,simulation:0,demande:0},src={};Object.values(D.stats.days||{}).forEach(day=>Object.entries(day).forEach(([e,by])=>Object.entries(by).forEach(([s,n])=>{if(e in t)t[e]+=n;if(e==='visite')src[s]=(src[s]||0)+n})));
- t.signe=D.demandes.filter(x=>x.statut==='signé'||x.statut==='fini').length;
- $('kpis').innerHTML=[['visite','Visites'],['simulation','Simulations'],['demande','Demandes de rappel'],['signe','Signés']].map(([k,l])=>`<div class="kpi"><div class="num">${t[k]}</div><small>${l}</small></div>`).join('');
+ t.devis=D.demandes.filter(x=>['devis','signé','fini'].includes(x.statut)).length;t.signe=D.demandes.filter(x=>x.statut==='signé'||x.statut==='fini').length;
+ $('kpis').innerHTML=[['visite','Visites'],['simulation','Simulations'],['demande','Demandes de rappel'],['devis','Devis envoyés'],['signe','Devis signés']].map(([k,l])=>`<div class="kpi"><div class="num">${t[k]}</div><small>${l}</small></div>`).join('');
  const rows=Object.entries(src).sort((a,b)=>b[1]-a[1]);$('src').innerHTML=rows.length?'<tr><th>Source</th><th>Visites</th></tr>'+rows.map(([s,n])=>`<tr><td>${esc(SRC[s]||s)}</td><td>${n}</td></tr>`).join(''):'<tr><td>Pas encore de visite.</td></tr>'}
 async function img(L,w,el){try{const r=await call({op:'photo',id:L.id,w});if(r.data)el.src=`data:${r.mime};base64,${r.data}`;else el.closest('figure').remove()}catch(e){el.closest('figure').remove()}}
 const lignes=L=>L.items.map(o=>[o.t+(o.fix?'':` × ${o.q}${NB}${unit(o)}`),Math.round((o.lo+o.hi)/2*o.q/1.1/10)*10]);
@@ -188,6 +188,7 @@ function open(id){const L=D.demandes.find(x=>x.id===id);if(!L)return;$('sn').tex
  const tel=L.tel.replace(/[^\d+]/g,'');
  $('sin').innerHTML=`<div class="two full"><a class="btn dark" href="tel:${esc(tel)}">Appeler</a><a class="btn" href="sms:${esc(tel)}">Envoyer un SMS</a></div>
  <div class="panel"><div class="photos">${L.photos.a?'<figure><img id="pa" alt="Simulation après travaux"><figcaption>Sa simulation (image simulée par IA)</figcaption></figure>':''}${L.photos.b?'<figure><img id="pb" alt="Sa maison aujourd’hui"><figcaption>Sa maison aujourd’hui</figcaption></figure>':''}</div>${!L.photos.a&&!L.photos.b?'<small>Ce client a essayé le simulateur sur la maison d’exemple : pas de photo.</small>':''}
+ ${L.montre?`<p style="margin-top:10px"><b>Choix modifiés après l’image.</b> Elle montre&nbsp;: ${esc(L.montre)}. Ses derniers choix sont ci-dessous.</p>`:''}
  <h3 style="margin-top:14px">Son projet</h3><p>${esc(capi(what(L.items)))}. Coloris ${esc(L.coloris)}.</p><p class="est" style="margin-top:8px">${rng(L.lo,L.hi)}<small style="font:400 14px 'Instrument Sans',sans-serif"> TTC, estimation donnée au client</small></p>
  <h3 style="margin-top:16px">Estimation détaillée</h3><p class="sub" style="font-size:14px;margin:4px 0 0">Milieu de votre fourchette, pose comprise. À vérifier avant votre devis.</p><table>${lignes(L).map(([n,p])=>`<tr><td>${esc(n)}</td><td>${eur(p)}</td></tr>`).join('')}<tr><td><b>Total HT</b></td><td><b>${eur(lignes(L).reduce((s,x)=>s+x[1],0))}</b></td></tr></table>
  <button class="btn" id="cop" type="button" style="margin-top:12px;width:100%">Copier l’estimation</button></div>
@@ -199,11 +200,13 @@ function open(id){const L=D.demandes.find(x=>x.id===id);if(!L)return;$('sn').tex
  $('cop').addEventListener('click',async()=>{const T=lignes(L);try{await navigator.clipboard.writeText([`${L.nom}, ${L.tel}, ${L.cp}`,`Coloris : ${L.coloris}`,...T.map(([n,p])=>`${n} : ${eur(p)} HT`),`Total : ${eur(T.reduce((s,x)=>s+x[1],0))} HT`].join('\n'));toast('Estimation copiée.')}catch(e){toast('La copie n’a pas marché. Réessayez.')}});
  if(L.photos.a)img(L,'a',$('pa'));if(L.photos.b)img(L,'b',$('pb'));
  $('seg').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{const r=await ecrit({op:'statut',id:L.id,statut:b.dataset.s,note:$('note').value});Object.assign(L,r.L,{note:$('note').value});[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));list();toast(b.dataset.s==='fini'&&D.avis&&!L.stop?'C’est noté. La demande d’avis part au client.':'C’est noté.')}catch(err){toast('Pas de connexion. Réessayez.')}});
- $('note').addEventListener('change',async e=>{try{await ecrit({op:'note',id:L.id,note:e.target.value,statut:L.statut});L.note=e.target.value;toast('Note enregistrée.')}catch(err){toast('Note non enregistrée. Réessayez.')}});
+ {let mn=0;const sauver=async()=>{clearTimeout(mn);const v=N.value;if(v===L.note)return;try{await ecrit({op:'note',id:L.id,note:v,statut:L.statut});L.note=v;toast('Note enregistrée.')}catch(err){toast('Note non enregistrée. Réessayez.')}},N=$('note');N.addEventListener('input',()=>{clearTimeout(mn);mn=setTimeout(sauver,1200)});N.addEventListener('change',sauver)}
  $('del').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Touchez encore pour effacer définitivement';return}try{await call({op:'effacer',id:L.id});D.demandes=D.demandes.filter(x=>x!==L);list();close();toast('Demande effacée, photos comprises.')}catch(err){toast('Pas de connexion. Réessayez.')}});
- $('sheet').classList.add('open');$('sheet').scrollTop=0;history.replaceState(null,'',location.pathname+location.search+'#d='+L.id);$('back').focus();
+ $('sheet').classList.add('open');$('sheet').scrollTop=0;if(history.state!=='fiche')history.pushState('fiche','',location.pathname+location.search+'#d='+L.id);$('back').focus();
  if(!L.vu){L.vu=new Date().toISOString();ecrit({op:'vu',id:L.id}).catch(()=>{})}}
-function close(){$('sheet').classList.remove('open');history.replaceState(null,'',location.pathname+location.search)}
+function close(){if(document.activeElement===$('note'))$('note').blur();if(history.state==='fiche')history.back();else ferme()}
+function ferme(){$('sheet').classList.remove('open')}
+addEventListener('popstate',()=>{if(history.state!=='fiche')ferme()});
 $('back').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(b.dataset.id)});
 // export : un fichier zip avec la liste (Excel) et les photos avant / après
@@ -220,9 +223,9 @@ $('exp').addEventListener('click',async()=>{const bt=$('exp');if(bt.disabled)ret
  for(let i=0;i<Q.length;i+=4)F.push(...(await Promise.all(Q.slice(i,i+4).map(async([L,w])=>{const p=await call({op:'photo',id:L.id,w});return p.data?[`photos/${L.ts.slice(0,10)}-${propre(L.nom)}-${L.id}-${w==='b'?'avant':'apres'}.${p.mime==='image/png'?'png':'jpg'}`,octets(p.data)]:null}))).filter(Boolean));
  const u=URL.createObjectURL(zip(F));const l=document.createElement('a');l.href=u;l.download=`demandes-${A}-${new Date().toISOString().slice(0,10)}.zip`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast('Fichier téléchargé, avec vos photos.')}catch(e){toast('Export impossible. Réessayez.')}bt.disabled=false});
 async function load(){if(!A||!K){show('acces');return}
- try{D=await call({op:'liste'})}catch(e){if(e.status===403){try{localStorage.removeItem('pk-'+A)}catch(x){}show('acces')}else{$('acces').querySelector('.empty').innerHTML='<b>Pas de connexion</b>Vos demandes n’ont pas pu être chargées. Vérifiez votre réseau, puis rechargez la page.';show('acces')}return}
- document.title=`Vos demandes · ${D.n}`;{const base=`${location.origin}/${A}/`;$('mlien').textContent=base.replace(/^https?:\/\//,'')+'?s=google';$('mvoir').href=base+'?test';$('mqr').src=base+'qr.png';$('mqrdl').href=base+'qr.png';$('maff').href=base+'affiche/'}$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;$('exp').hidden=false;list();msgs();chiffres();show('demandes');
- const d=new URLSearchParams(location.hash.slice(1)).get('d');if(d)open(d)}
+ try{try{D=await call({op:'liste'})}catch(e){if(e.status!==403||!K0||K0===K)throw e;K=K0;D=await call({op:'liste'})}try{localStorage.setItem('pk-'+A,K)}catch(x){}}catch(e){if(e.status===403){show('acces')}else{$('acces').querySelector('.empty').innerHTML='<b>Pas de connexion</b>Vos demandes n’ont pas pu être chargées. Vérifiez votre réseau, puis rechargez la page.';show('acces')}return}
+ document.title=`Vos demandes · ${D.n}`;{const base=`${location.origin}/${A}/`;$('mguide').href='../guide-google/?a='+encodeURIComponent(A);$('mlien').textContent=base.replace(/^https?:\/\//,'')+'?s=google';$('mvoir').href=base+'?test';$('mqr').src=base+'qr.png';$('mqrdl').href=base+'qr.png';$('maff').href=base+'affiche/'}$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;$('exp').hidden=false;list();msgs();chiffres();show('demandes');
+ const d=new URLSearchParams(location.hash.slice(1)).get('d');if(d){history.replaceState(null,'',location.pathname+location.search);open(d)}}
 load();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&!$('sheet').classList.contains('open'))call({op:'liste'}).then(r=>{D=r;list();chiffres()}).catch(()=>{})});
 }

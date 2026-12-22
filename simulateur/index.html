@@ -31,6 +31,7 @@ button,input,select{font:inherit;color:inherit}
 .pill{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500;cursor:pointer}
 .gbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.07);display:grid;place-items:center;cursor:pointer}
 .stage{position:relative;overflow:hidden;margin:0 -12px;background:#e8e2d6;user-select:none;touch-action:pan-y;height:39svh}
+@media(max-width:979px){.stage.haut{height:54svh}}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,62%) 68%;pointer-events:none}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,60,.14),transparent 22%)}
 /* avant/après : uniquement des translations, animées par la carte graphique */
@@ -350,7 +351,7 @@ const A=[
 // deux maisons d'exemple : la 2e montre le portail
 const MAISONS=[(({b,a,ar,focus,L,msg})=>({b,a,ar,focus,L,msg}))(A[0]),
  {b:'pierre.webp',a:'pierre-r0.webp',ar:{'#383e42':'pierre-r0.webp','#6c6960':'pierre-r1.webp','#587f4b':'pierre-r2.webp','#637d96':'pierre-r3.webp'},focus:'64%',msg:['Repérage des ouvertures','Pose des volets','Pose du portail'],
-  L:[{id:'vo',t:'Volets battants aluminium',s:'Panneau isolant, pentures noires',u:['paire','paires'],q:5,lo:900,hi:1400,on:1,c:1},
+  L:[{id:'vo',t:'Volets battants aluminium',s:'Semi-persiennés',u:['paire','paires'],q:5,lo:900,hi:1400,on:1,c:1},
      {id:'po',t:'Portail aluminium',s:'Lames horizontales, 4 m',q:1,lo:3200,hi:4600,on:1,fix:1,c:1},
      {id:'pt',t:'Portillon assorti',s:'Gâche électrique',q:1,lo:900,hi:1400,on:1,fix:1,c:1},
      {id:'mo',t:'Motorisation du portail',s:'Deux télécommandes',q:1,lo:700,hi:1100,on:0,fix:1}]}];
@@ -392,7 +393,8 @@ function build(){
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans la démo, la photo ne suit pas les quantités. Le prix, si.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
 $('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();const im=cur.ar&&cur.ar[cur.rals[ral][2]];pret=maj();art();if(ral&&!im)toast('Dans la démo, seule la première couleur est dessinée. Votre simulateur les dessinera toutes.')});
 let pLo=0,pHi=0,tRaf=0;function calc(){const s=cur.L.filter(o=>o.on);const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);const T=$('tot');cancelAnimationFrame(tRaf);
- if(!s.length){T.textContent='Choisissez un élément';pLo=pHi=0;art();return}
+ document.querySelectorAll('.pxl').forEach(e=>e.style.visibility=s.length?'':'hidden');
+ if(!s.length){T.textContent='Choisissez un produit';pLo=pHi=0;art();return}
  const a0=pLo,b0=pHi;pLo=lo;pHi=hi;
  if(reduce||!a0){T.textContent=rng(lo,hi)}else{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-(1-k)**3;T.textContent=rng(Math.round((a0+(lo-a0)*e)/10)*10,Math.round((b0+(hi-b0)*e)/10)*10);if(k<1)tRaf=requestAnimationFrame(st);else T.textContent=rng(lo,hi)};tRaf=requestAnimationFrame(st);T.classList.remove('bump');void T.offsetWidth;T.classList.add('bump')}
  art()}
@@ -413,7 +415,7 @@ $('go').addEventListener('click',()=>{
 $('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans la démo, nous gardons la maison d’exemple. Votre simulateur transformera la vraie photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
 $('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
 $('f').addEventListener('submit',e=>{e.preventDefault();if(!cur.L.some(o=>o.on)){toast('Choisissez au moins un produit.');$('prods').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
-  $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevez un SMS de confirmation${lead.mail?', et votre simulation par e-mail':''}. (Démo : aucun SMS n’est vraiment envoyé.)`;art();requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp()});
+  $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. (Démo : rien n’est envoyé. En vrai, ${/^(\+33|0033|0)\s*[67]/.test(lead.tel)?'vous recevez un SMS de confirmation':'le menuisier vous rappelle, sans SMS sur un fixe'}${lead.mail?', et votre simulation par e-mail':''}.)`;art();requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp()});
 function art(){
   const s=cur.L.filter(o=>o.on),r=cur.rals[ral],mid=o=>Math.round((o.lo+o.hi)/2*o.q/10)*10;
   const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);
@@ -428,7 +430,7 @@ function art(){
 const openPro=()=>{$('pro').classList.add('open');$('pro').scrollTop=0;requestAnimationFrame(()=>fit($('pbn')))};
 const store=f=>{try{const S=JSON.parse(localStorage.getItem('simu')||'{}');f(S);localStorage.setItem('simu',JSON.stringify(S))}catch(e){}};
 $('openPro').addEventListener('click',()=>{location.href='tableau-de-bord/'});
-$('seePro').addEventListener('click',()=>{const r=cur.rals[ral];store(S=>{S.lead={h:maison,nom:cap(lead.nom),cp:lead.cp,tel:lead.tel.replace(/\u00a0/g,' '),mail:lead.mail,cr:lead.cr,items:cur.L.filter(o=>o.on).map(o=>[o.id,o.q]),col:r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase())}});location.href='tableau-de-bord/?d=1'});
+$('seePro').addEventListener('click',()=>{const r=cur.rals[ral];store(S=>{S.lead={h:maison,nom:cap(lead.nom),cp:lead.cp,tel:lead.tel.replace(/\u00a0/g,' '),mail:lead.mail,cr:lead.cr,items:cur.L.filter(o=>o.on).map(o=>[o.id,o.q]),col:r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase())}});try{sessionStorage.setItem('simu-etat',JSON.stringify({maison,ral,L:cur.L.map(o=>[o.id,o.on,o.q])}))}catch(e){}location.href='tableau-de-bord/?d=1'});
 $('closePro').addEventListener('click',()=>$('pro').classList.remove('open'));
 document.querySelectorAll('.pro .ba').forEach(ba=>{let d=false;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--c',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
  ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))});
@@ -447,19 +449,28 @@ $('tryit').addEventListener('click',()=>{$('pro').classList.remove('open');reset
 {const pn=document.querySelector('.panel');pn.addEventListener('scroll',()=>pn.classList.toggle('scrolled',pn.scrollTop>4),{passive:true})}
 {let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}if(S.n)A.forEach(a=>a.n=S.n);if(S.prices)A[0].L.forEach(o=>{const q=S.prices[o.id];if(q){o.lo=q.lo;o.hi=Math.max(q.lo,q.hi)}})}
 build();perso();montrerApercu();
+// retour depuis le tableau de bord : la maison et les choix sont toujours là
+if(!window.SIMU)try{const E=JSON.parse(sessionStorage.getItem('simu-etat')||'null');if(E){maison=E.maison;Object.assign(A[0],MAISONS[maison]);cur=A[0];[...$('ex').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===maison));E.L.forEach(([id,on,q])=>{const o=cur.L.find(x=>x.id===id);if(o){o.on=on;o.q=q}});ral=E.ral;build();perso();shown=true;app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;montrerApercu()}}catch(e){}
 
 /* ===== Version en service (window.SIMU posé par perso.py --api) : vraie photo, vraie demande, compteurs. Sans SIMU, la page reste une démo. ===== */
 const LIVE=window.SIMU&&window.SIMU.api&&window.SIMU.a?window.SIMU:null;
 if(LIVE){
   const Q=new URLSearchParams(location.search);LIVE.s=(Q.get('s')||'direct').slice(0,12);LIVE.t=Q.has('test')?1:0;
   const LK='pratikia-lid-'+LIVE.a;let lid='';try{lid=localStorage.getItem(LK)||''}catch(e){}
-  let userImg='',renderOut=null,essais=0,cfgOk=false;const MAXR=3;
+  // renderOut : dernière image réussie, avec SA photo d'origine et les choix dessinés. Les trois changent ensemble, jamais l'un sans l'autre.
+  let userImg='',renderOut=null,essais=0,occupe=false;const MAXR=3;
+  const delai=ms=>window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(ms)}:{};
   const hit=(e)=>{try{fetch(LIVE.api+'/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:LIVE.a,e,s:LIVE.s,t:LIVE.t,l:e==='visite'?lid:''}),keepalive:true}).catch(()=>{})}catch(e){}};
   // tout ce qui ne sert qu'à la démo disparaît
   document.querySelectorAll('.demob,.demo1,#openPro,#seePro,#ex').forEach(e=>e.remove());$('pro').style.display='none';
-  {const t=$('st1').querySelectorAll('.tips');if(t[1])t[1].textContent='Votre photo est transformée par un service d’IA (Google). Elle n’est transmise à l’artisan que si vous demandez à être rappelé.';if(t[2])t[2].querySelector('a').textContent='Mentions légales et données personnelles'}
+  {const t=$('st1').querySelectorAll('.tips');if(t[1])t[1].textContent='Votre photo est transformée par un service d’IA (Google). Elle n’est transmise à l’artisan que si vous demandez à être rappelé.';if(t[2])t[2].querySelector('a').textContent='Mentions légales et données personnelles';if(t[2])t[2].querySelector('a').href='../mentions/#version-reelle'}
   // produits, coloris et prix : ceux du serveur font foi
-  fetch(LIVE.api+'/a/'+LIVE.a).then(r=>r.ok?r.json():null).then(c=>{if(!c)return;cfgOk=true;const a=A[0];a.n=c.n;a.m=c.m||a.m;a.msg=c.msg||a.msg;a.rals=c.rals;a.L=c.L.map(o=>({...o}));delete a.ar;/* la maison d'exemple suit les produits de l'artisan */if(c.L.some(o=>/portail/i.test(o.t))){const m=MAISONS[1];a.b=m.b;a.a=m.a;a.focus=m.focus}if(!shown){cur=A[0];ral=0;build()}}).catch(()=>{});
+  // rien n'est cliquable avant leur arrivée : le client ne voit jamais les produits ou les prix de la démo
+  const verrou=v=>{occupe=v;['go','file','cbgo','redo'].forEach(i=>{const e=$(i);if(e)e.disabled=v});document.querySelectorAll('label[for=file]').forEach(e=>e.style.opacity=v?.5:'')};
+  const config=async()=>{verrou(true);let c=null;for(const p of [0,1500,4000]){if(p)await new Promise(r=>setTimeout(r,p));try{const r=await fetch(LIVE.api+'/a/'+LIVE.a,delai(9000));if(r.ok){c=await r.json();break}}catch(e){}}
+    if(!c){$('st1').querySelector('.lead').textContent='Le simulateur ne répond pas pour le moment. Vérifiez votre connexion, puis rechargez la page.';$('go').textContent='Recharger la page';$('go').disabled=false;$('go').addEventListener('click',e=>{e.stopImmediatePropagation();location.reload()},true);return}
+    const a=A[0];a.n=c.n;a.m=c.m||a.m;a.msg=c.msg||a.msg;a.rals=c.rals;a.L=c.L.map(o=>({...o}));delete a.ar;/* la maison d'exemple suit les produits de l'artisan */if(c.L.some(o=>/portail/i.test(o.t))){const m=MAISONS[1];a.b=m.b;a.a=m.a;a.focus=m.focus}cur=A[0];ral=0;build();verrou(false)};
+  setTimeout(config,0);
   hit('visite');
   const picked=()=>({a:LIVE.a,s:LIVE.s,t:LIVE.t,ral,items:cur.L.filter(o=>o.on).map(o=>({id:o.id,q:o.q}))});
   async function shrink(file){const bm=await createImageBitmap(file,{imageOrientation:'from-image'});const k=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
@@ -469,46 +480,55 @@ if(LIVE){
     return c.toDataURL('image/jpeg',.88).split(',')[1]}
   function busy(){finApercu();stage.classList.add('busy');app.classList.add('started');let k=0;$('bt').textContent=cur.msg[0];$('pg').style.setProperty('--p','8%');requestAnimationFrame(()=>$('pg').style.setProperty('--p','33%'));
     return setInterval(()=>{k=Math.min(k+1,cur.msg.length-1);$('bt').textContent=cur.msg[k];$('pg').style.setProperty('--p',Math.min(92,(k+1)*30)+'%')},2600)}
-  async function rendre(){
-    if(!cur.L.some(o=>o.on&&o.c!==undefined)){toast('Choisissez au moins un élément visible sur la façade.');return}
-    if(essais>=MAXR){toast(`Vous avez fait ${MAXR} essais. ${nm()} vous montrera les autres choix à la visite.`);return}
-    essais++;const iv=busy();redo.hidden=true;
-    try{const r=await fetch(LIVE.api+'/render',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),img:userImg})});
+  const pose=(ids,u)=>ids.forEach(x=>{const e=$(x);if(e)e.src=u}),jpg=d=>'data:image/jpeg;base64,'+d;
+  // ce que l'image montre : le coloris et les produits visibles (ni les quantités, ni la motorisation)
+  const dessin=()=>JSON.stringify([ral,cur.L.filter(o=>o.on&&o.c!==undefined).map(o=>o.id)]);
+  const enMots=()=>{const r=cur.rals[ral];return cur.L.filter(o=>o.on&&o.c!==undefined).map(o=>o.t.toLowerCase()).join(', ')+', '+r[0].toLowerCase()+(/^\d/.test(r[1])?' RAL '+r[1]:'')};
+  const plein=()=>toast(`Vous avez fait ${MAXR} essais. ${nm()} vous montrera les autres choix à la visite.`);
+  async function rendre(photo){
+    if(occupe)return;if(!cur.L.some(o=>o.on&&o.c!==undefined)){toast('Choisissez au moins un élément visible sur la façade.');return}
+    if(essais>=MAXR){plein();return}
+    const voulu=dessin(),mots=enMots(),demande=picked();verrou(true);redo.hidden=true;ecart.hidden=true;
+    pose(['iB','pB'],jpg(photo));stage.style.setProperty('--focus','50%');const iv=busy();
+    try{const r=await fetch(LIVE.api+'/render',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...demande,img:photo}),...delai(90000)});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'le rendu a échoué');
-      const im0=new Image();im0.src='data:'+j.mime+';base64,'+j.data;await im0.decode();renderOut={mime:'image/jpeg',data:stampIA(im0)};
-      ['iA','pA'].forEach(x=>{const e=$(x);if(e)e.src='data:image/jpeg;base64,'+renderOut.data});
-      clearInterval(iv);stage.classList.remove('busy');stage.classList.add('on');stage.tabIndex=0;shown=true;document.querySelectorAll('.pxl').forEach(e=>e.textContent='Votre estimation');$('mamaison').textContent='Changer de photo';$('st1').hidden=true;$('st2').hidden=false;
-      reveler();
+      const im0=new Image();im0.src='data:'+j.mime+';base64,'+j.data;await im0.decode();
+      renderOut={mime:'image/jpeg',data:stampIA(im0),voulu,mots};userImg=photo;essais++;pose(['iA','pA'],jpg(renderOut.data));
+      stage.classList.toggle('haut',im0.naturalHeight>im0.naturalWidth);
+      shown=true;document.querySelectorAll('.pxl').forEach(e=>e.textContent='Votre estimation');$('mamaison').textContent='Changer de photo';$('st1').hidden=true;$('st2').hidden=false;
       hit('simulation');
-    }catch(e){clearInterval(iv);stage.classList.remove('busy');if(renderOut)stage.classList.add('on');else{app.classList.remove('started');essais--}
+    }catch(e){
+      // échec : retour exact à ce qui était affiché avant
+      if(renderOut)pose(['iB','pB'],jpg(userImg));else{stage.style.setProperty('--focus',cur.focus);pose(['iB','pB'],cur.b);if(!shown)app.classList.remove('started')}
       toast(/trop|saturé/.test(e.message)?capi(e.message)+'.':'La simulation n’a pas marché. Vérifiez votre connexion et réessayez.')}
+    clearInterval(iv);stage.classList.remove('busy');stage.classList.add('on');stage.tabIndex=0;verrou(false);if(!shown)apercu=true;reveler();changed();
   }
   const capi=t=>t.replace(/^./,c=>c.toUpperCase());
   // bouton « Redessiner » sous les choix, quand le client a mis sa propre photo
   const redo=document.createElement('button');redo.type='button';redo.className='ghost';redo.id='redo';redo.hidden=true;redo.style.cssText='margin-top:12px;width:100%;min-height:48px';redo.textContent='Redessiner ma maison avec ces choix';
-  $('prods').after(redo);redo.addEventListener('click',rendre);
-  const changed=()=>{if(userImg&&shown&&essais<MAXR)redo.hidden=false};
-  $('prods').addEventListener('change',changed,true);$('prods').addEventListener('click',e=>{if(e.target.closest('button[data-k]'))changed()},true);
-  $('rals').addEventListener('click',e=>{if(e.target.closest('.sw'))changed()},true);
-  $('rals').addEventListener('click',()=>{if(userImg&&renderOut)['iA','pA'].forEach(x=>$(x).src='data:image/jpeg;base64,'+renderOut.data)});
+  $('prods').after(redo);redo.addEventListener('click',()=>rendre(userImg));
+  const ecart=document.createElement('p');ecart.className='sub';ecart.hidden=true;ecart.style.cssText='margin:12px 0 0;color:var(--ink)';redo.before(ecart);
+  function changed(){if(!renderOut||occupe)return;const d=dessin()!==renderOut.voulu;redo.hidden=!d||essais>=MAXR;ecart.hidden=!d;ecart.textContent=`L’image montre encore\u00a0: ${renderOut.mots}. ${nm()} recevra vos derniers choix.`}
+  $('prods').addEventListener('change',()=>setTimeout(changed,0));
+  $('rals').addEventListener('click',()=>{if(renderOut)pose(['iA','pA'],jpg(renderOut.data));setTimeout(changed,0)});
   // les messages « Dans la démo… » ne concernent pas la version en service
-  const toast0=toast;toast=t=>{if(/^Dans la démo/.test(t)){if(!userImg)toast0('Pour voir ce choix, prenez votre maison en photo.');return}toast0(t)};
+  const toast0=toast;toast=t=>{if(/^Dans la démo/.test(t)){if(!renderOut)toast0('Pour voir ce choix, prenez votre maison en photo.');return}toast0(t)};
   // sa photo
   const f=$('file'),f2=f.cloneNode(true);f.replaceWith(f2);
-  f2.addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
-    try{userImg=await shrink(file)}catch(err){toast('Cette photo ne s’ouvre pas. Essayez avec une autre.');return}
-    ['iB','pB'].forEach(x=>{const el=$(x);if(el)el.src='data:image/jpeg;base64,'+userImg});scrollTo({top:0,behavior:reduce?'auto':'smooth'});await rendre()});
+  f2.addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file||occupe)return;if(essais>=MAXR){plein();return}let photo;
+    try{photo=await shrink(file)}catch(err){toast('Cette photo ne s’ouvre pas. Essayez avec une autre.');return}
+    scrollTo({top:0,behavior:reduce?'auto':'smooth'});await rendre(photo)});
   // la maison d'exemple compte aussi comme une simulation
-  $('go').addEventListener('click',()=>{userImg='';renderOut=null;hit('simulation')});
+  $('go').addEventListener('click',()=>hit('simulation'));
   // la vraie demande
   const fm=$('f'),fm2=fm.cloneNode(true);fm.replaceWith(fm2);
   fm2.addEventListener('submit',async e=>{e.preventDefault();if(!cur.L.some(o=>o.on)){toast('Choisissez au moins un produit.');$('prods').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}
     lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
     const btn=fm2.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
-    try{const r=await fetch(LIVE.api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,before:userImg||'',after:userImg&&renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:''}})});
+    try{const r=await fetch(LIVE.api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,before:renderOut?userImg:'',after:renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:'',montre:renderOut&&dessin()!==renderOut.voulu?renderOut.mots:''}})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'envoi');
       if(j.id){lid=j.id;try{localStorage.setItem(LK,lid)}catch(x){}}
-      $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevez un SMS récapitulatif${lead.mail?', et votre simulation par e-mail':''}.`;
+      $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. ${/^(\+33|0033|0)\s*[67]/.test(lead.tel)?`Vous recevez un SMS récapitulatif${lead.mail?', et un e-mail':''}.`:lead.mail?'Vous recevez un e-mail récapitulatif.':''}`.trim();
       requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp&&barUp();
     }catch(err){toast(/incomplet/.test(err.message)?'Vérifiez votre nom, votre téléphone et votre code postal.':'L’envoi n’a pas marché. Vérifiez votre connexion et réessayez.')}
     finally{btn.disabled=false;btn.textContent='Être rappelé'}});
@@ -516,12 +536,14 @@ if(LIVE){
 }
 }
 
-/* créneaux de rappel de 2 heures : ceux qui restent aujourd'hui (au moins 1 h avant), puis le jour ouvré suivant (ni dimanche ni jour férié). Le libellé est relatif, la valeur garde la vraie date pour l'artisan. */
-(()=>{const sel=document.getElementById('cr');if(!sel)return;const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],H=[8,10,12,14,16,18],n=new Date(),o=[];
+/* recalculés quand la page revient à l'écran, même le lendemain */
+/* créneaux de rappel de 2 heures : ceux qui restent aujourd'hui (au moins 1 h avant), puis le jour ouvré suivant (ni dimanche ni jour férié). Le libellé est relatif, la valeur garde la vraie date pour l'artisan. */
+function creneaux(){const sel=document.getElementById('cr');if(!sel)return;const garde=sel.dataset.pret?sel.value:'';const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],H=[8,10,12,14,16,18],n=new Date(),o=[];
  const fer=d=>{const y=d.getFullYear(),k=(d.getMonth()+1)+'/'+d.getDate();if(['1/1','5/1','5/8','7/14','8/15','11/1','11/11','12/25'].includes(k))return true;const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),kk=c%4,l=(32+2*e+2*i-h-kk)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1,P=new Date(y,mo-1,da);return [1,39,50].some(x=>{const q=new Date(P);q.setDate(q.getDate()+x);return q.getMonth()===d.getMonth()&&q.getDate()===d.getDate()})};
  const ok=d=>d.getDay()!==0&&!fer(d),full=d=>`${J[d.getDay()]} ${d.getDate()===1?'1er':d.getDate()} ${M[d.getMonth()]}`,add=(lab,d,h)=>o.push([`${lab} entre\u00a0${h}\u00a0h et ${h+2}\u00a0h`,`${full(d)} entre\u00a0${h}\u00a0h et ${h+2}\u00a0h`]);
  if(ok(n))H.forEach(h=>{if(h*60>=n.getHours()*60+n.getMinutes()+60)add("Aujourd’hui",n,h)});
- const d=new Date(n),t=new Date(n);t.setDate(t.getDate()+1);for(let k=0;k<2;k++){do d.setDate(d.getDate()+1);while(!ok(d));const lab=d.toDateString()===t.toDateString()?'Demain':full(d).replace(/^./,c=>c.toUpperCase());H.forEach(h=>add(lab,d,h))}sel.innerHTML=o.map(([t,v])=>`<option value="${v}">${t}</option>`).join('');try{lead.cr=o[0][1]}catch(e){}})();
+ const d=new Date(n),t=new Date(n);t.setDate(t.getDate()+1);for(let k=0;k<2;k++){do d.setDate(d.getDate()+1);while(!ok(d));const lab=d.toDateString()===t.toDateString()?'Demain':full(d).replace(/^./,c=>c.toUpperCase());H.forEach(h=>add(lab,d,h))}sel.innerHTML=o.map(([t,v])=>`<option value="${v}">${t}</option>`).join('');sel.dataset.pret=1;if(o.some(x=>x[1]===garde))sel.value=garde;try{lead.cr=sel.value}catch(e){}}
+creneaux();addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')creneaux()});addEventListener('pageshow',creneaux);setInterval(creneaux,6e4);
 
 const g$=i=>document.getElementById(i),gReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let askSeen=false;function barUp(){g$('cbt').textContent=g$('tot').textContent;const on=innerWidth<980&&!document.querySelector('.stage').classList.contains('busy')&&g$('app').classList.contains('started')&&!g$('ask').classList.contains('sent')&&!askSeen&&!g$('pro').classList.contains('open');g$('cbar').classList.toggle('on',on)}

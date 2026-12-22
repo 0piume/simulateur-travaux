@@ -30,6 +30,7 @@ for img in [m+c+x for m in ('facade','pierre') for c in ('','-r0','-r1','-r2','-
 c=re.sub(r"\{n:'VOTRE ENTREPRISE',m:'[^']*'",lambda m_:f"{{n:{nom!r},m:{acc!r}",c)
 c=c.replace('<b id="bn">VOTRE ENTREPRISE</b>',f'<b id="bn">{_h.escape(nom)}</b>').replace('<small id="bm">Menuiserie et fermetures</small>',f'<small id="bm">{acc}</small>')
 c=c.replace('<i class="mono" id="mono">V</i>',f'<i class="mono" id="mono">{nom[0].upper()}</i>').replace('<title>Votre entreprise ·',f'<title>{_h.escape(nom)} ·').replace('<meta property="og:title" content="Votre entreprise ·',f'<meta property="og:title" content="{_h.escape(nom)} ·')
+c=c.replace('content="https://pratikia.fr/simulateur/"',f'content="https://pratikia.fr/{slug}/"')
 logo=None
 if A.logo:
     ext=os.path.splitext(A.logo)[1].lower() or '.png';logo='logo'+ext;shutil.copy(A.logo,f'{root}/{slug}/{logo}')
