@@ -121,6 +121,7 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
   <section id="demandes" hidden>
     <p class="intro">Chaque client qui demande à être rappelé arrive ici, et vous recevez aussi un SMS. Touchez une demande pour l’ouvrir.</p>
     <ul class="leads" id="list"></ul>
+    <div class="panel" id="voc" hidden style="margin-top:14px"><h2 style="font-size:19px">Messages vocaux</h2><ul class="hist" id="vocl"></ul></div>
     <div class="empty" id="vide" hidden><b>Pas encore de demande</b>Dès qu’un client demande à être rappelé, vous recevez un SMS et il apparaît ici.</div>
   </section>
   <section id="messages" hidden>
@@ -164,6 +165,8 @@ const q=new URLSearchParams(location.search),A=q.get('a')||'',H=new URLSearchPar
 let K='';try{if(H.get('k'))localStorage.setItem('pk-'+A,H.get('k'));K=localStorage.getItem('pk-'+A)||''}catch(e){K=H.get('k')||''}
 if(H.get('k')){H.delete('k');history.replaceState(null,'',location.pathname+location.search+(H.toString()?'#'+H:''))}
 let D=null;
+// une opération à la fois : deux gestes rapides ne s'écrasent jamais
+let file=Promise.resolve();const ecrit=b=>{const p=file.then(()=>call(b));file=p.catch(()=>{});return p};
 async function call(b){const r=await fetch(API+'/espace',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:A,k:K,...b})});const j=await r.json().catch(()=>({error:'réponse illisible'}));if(!r.ok)throw Object.assign(new Error(j.error||'erreur'),{status:r.status});return j}
 function show(t){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.t);b.scrollIntoView({inline:'center',block:'nearest'})}});
@@ -171,6 +174,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 const when=iso=>{const d=new Date(iso),n=new Date(),h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':',NB+'h'+NB);if(d.toDateString()===n.toDateString())return h;const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return'Hier';return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
 function list(){const L=D.demandes;const nn=L.filter(x=>x.statut==='nouvelle').length;$('nn').hidden=!nn;$('nn').textContent=nn;
  $('list').innerHTML=L.length?L.map(x=>`<li><button class="lead ${x.statut==='nouvelle'?'new':''}" type="button" data-id="${esc(x.id)}"><i class="av">${esc(x.nom.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</i><b>${esc(x.nom)}, ${esc(x.cp)}</b><small>${esc(capi(what(x.items)))}</small><span class="st ${CLS[x.statut]||''}">${esc(LAB[x.statut]||x.statut)}</span><span class="when">${esc(when(x.ts))}</span></button></li>`).join(''):'';
+ const V=D.vocaux||[];$('voc').hidden=!V.length;$('vocl').innerHTML=V.map(v=>`<li><a href="${esc(v.url)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0">Écouter ${esc(v.de||'le message')} (${+v.s} s)</a>, ${esc(when(v.d))}</li>`).join('');
  $('vide').hidden=!!L.length;$('list').hidden=!L.length}
 function msgs(){$('msgs').innerHTML=Object.entries(GROUPES).map(([g,[h,s]])=>`<div class="grp"><h2>${h}</h2><p>${s}</p></div>`+Object.entries(D.messages).filter(([k,[d]])=>d===g&&(k!=='avis'||D.avis)).map(([k,[,t]])=>`<div class="msg"><h3>${esc(t)}</h3><small>${esc(MSGTXT[k]||'')}</small><button class="sw" type="button" role="switch" data-k="${k}" aria-checked="${!D.off[k]}" aria-label="${esc(t)}"></button></div>`).join('')).join('')}
 $('msgs').addEventListener('click',async e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);try{const r=await call({op:'couper',type:b.dataset.k,off:!on});D.off=r.off;toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')}catch(err){b.setAttribute('aria-checked',!on);toast('Pas de connexion. Réessayez.')}});
@@ -194,11 +198,11 @@ function open(id){const L=D.demandes.find(x=>x.id===id);if(!L)return;$('sn').tex
  <button class="btn danger" id="del" type="button" style="margin-top:18px;width:100%">Effacer cette demande</button></div>`;
  $('cop').addEventListener('click',async()=>{const T=lignes(L);try{await navigator.clipboard.writeText([`${L.nom}, ${L.tel}, ${L.cp}`,`Coloris : ${L.coloris}`,...T.map(([n,p])=>`${n} : ${eur(p)} HT`),`Total : ${eur(T.reduce((s,x)=>s+x[1],0))} HT`].join('\n'));toast('Estimation copiée.')}catch(e){toast('La copie n’a pas marché. Réessayez.')}});
  if(L.photos.a)img(L,'a',$('pa'));if(L.photos.b)img(L,'b',$('pb'));
- $('seg').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{const r=await call({op:'statut',id:L.id,statut:b.dataset.s});Object.assign(L,r.L);[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));list();toast(b.dataset.s==='fini'&&D.avis&&!L.stop?'C’est noté. La demande d’avis part au client.':'C’est noté.')}catch(err){toast('Pas de connexion. Réessayez.')}});
- $('note').addEventListener('change',async e=>{try{await call({op:'note',id:L.id,note:e.target.value});L.note=e.target.value;toast('Note enregistrée.')}catch(err){toast('Note non enregistrée. Réessayez.')}});
+ $('seg').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{const r=await ecrit({op:'statut',id:L.id,statut:b.dataset.s,note:$('note').value});Object.assign(L,r.L,{note:$('note').value});[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));list();toast(b.dataset.s==='fini'&&D.avis&&!L.stop?'C’est noté. La demande d’avis part au client.':'C’est noté.')}catch(err){toast('Pas de connexion. Réessayez.')}});
+ $('note').addEventListener('change',async e=>{try{await ecrit({op:'note',id:L.id,note:e.target.value,statut:L.statut});L.note=e.target.value;toast('Note enregistrée.')}catch(err){toast('Note non enregistrée. Réessayez.')}});
  $('del').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Touchez encore pour effacer définitivement';return}try{await call({op:'effacer',id:L.id});D.demandes=D.demandes.filter(x=>x!==L);list();close();toast('Demande effacée, photos comprises.')}catch(err){toast('Pas de connexion. Réessayez.')}});
  $('sheet').classList.add('open');$('sheet').scrollTop=0;history.replaceState(null,'',location.pathname+location.search+'#d='+L.id);$('back').focus();
- if(!L.vu){L.vu=new Date().toISOString();call({op:'vu',id:L.id}).catch(()=>{})}}
+ if(!L.vu){L.vu=new Date().toISOString();ecrit({op:'vu',id:L.id}).catch(()=>{})}}
 function close(){$('sheet').classList.remove('open');history.replaceState(null,'',location.pathname+location.search)}
 $('back').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(b.dataset.id)});
@@ -217,7 +221,7 @@ $('exp').addEventListener('click',async()=>{const bt=$('exp');if(bt.disabled)ret
  const u=URL.createObjectURL(zip(F));const l=document.createElement('a');l.href=u;l.download=`demandes-${A}-${new Date().toISOString().slice(0,10)}.zip`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast('Fichier téléchargé, avec vos photos.')}catch(e){toast('Export impossible. Réessayez.')}bt.disabled=false});
 async function load(){if(!A||!K){show('acces');return}
  try{D=await call({op:'liste'})}catch(e){if(e.status===403){try{localStorage.removeItem('pk-'+A)}catch(x){}show('acces')}else{$('acces').querySelector('.empty').innerHTML='<b>Pas de connexion</b>Vos demandes n’ont pas pu être chargées. Vérifiez votre réseau, puis rechargez la page.';show('acces')}return}
- document.title=`Vos demandes · ${D.n}`;{const base=`${location.origin}/${A}/`;$('mlien').textContent=base.replace(/^https?:\/\//,'')+'?s=google';$('mvoir').href=base+'?s=visite';$('mqr').src=base+'qr.png';$('mqrdl').href=base+'qr.png';$('maff').href=base+'affiche/'}$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;$('exp').hidden=false;list();msgs();chiffres();show('demandes');
+ document.title=`Vos demandes · ${D.n}`;{const base=`${location.origin}/${A}/`;$('mlien').textContent=base.replace(/^https?:\/\//,'')+'?s=google';$('mvoir').href=base+'?test';$('mqr').src=base+'qr.png';$('mqrdl').href=base+'qr.png';$('maff').href=base+'affiche/'}$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;$('exp').hidden=false;list();msgs();chiffres();show('demandes');
  const d=new URLSearchParams(location.hash.slice(1)).get('d');if(d)open(d)}
 load();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&!$('sheet').classList.contains('open'))call({op:'liste'}).then(r=>{D=r;list();chiffres()}).catch(()=>{})});

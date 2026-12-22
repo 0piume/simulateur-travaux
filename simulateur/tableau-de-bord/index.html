@@ -44,7 +44,7 @@ main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
 .lead em.cr{grid-column:2;display:block;white-space:normal;font-size:13px;font-style:normal;font-weight:600;color:var(--ink);margin-top:2px}
 .free{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;line-height:1.45}
 .free b{display:block;font:700 19px/1.2 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:2px}
-.free dl{display:block;margin:10px 0 0}.free dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.22)}.free dt{margin:0;color:#fff;font-size:15px}.free dd{margin:0;font-weight:600;white-space:nowrap}.free p{margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.22)}.free p+p{border:0}.free strong{font-weight:600}
+.free dl{display:block;margin:10px 0 0}.free dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.22)}.free dt{margin:0;color:#fff;font-size:15px}.free dd{margin:0;font-weight:600;text-align:right}.free p{margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.22)}.free p+p{border:0}.free strong{font-weight:600}
 section[hidden]{display:none}
 /* encart explicatif */
 .tip{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:12px;background:rgba(19,41,75,.06);font-size:15px;margin:14px 0 18px}
@@ -59,7 +59,7 @@ section[hidden]{display:none}
 .lead:hover{background:rgba(19,41,75,.03)}
 .av{font-style:normal;grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(19,41,75,.08);font-weight:600;font-size:15px;color:var(--ink2)}
 .lead.new .av{font-style:normal;background:var(--ral);color:#fff}
-.lead b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead b{font-weight:600;overflow-wrap:anywhere}
 .lead small{grid-column:2;font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .lead .r{grid-column:3;grid-row:1/span 3;text-align:right;display:grid;gap:4px;justify-items:end}
 .st{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(19,41,75,.08);white-space:nowrap}
@@ -73,7 +73,7 @@ section[hidden]{display:none}
 .sheet .bar{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2}
 .back{height:44px;padding:0 16px 0 10px;border-radius:99px;border:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:4px;flex:none;font:inherit;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(19,41,75,.22);cursor:pointer}
 .sheet .in{max-width:980px;margin:0 auto;padding:16px 16px 60px;display:grid;gap:14px}
-.ba{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#e8e2d6;touch-action:none;user-select:none;--cut:50%}
+.ba{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#e8e2d6;touch-action:pan-y;user-select:none;--cut:50%}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.62) sepia(.08) contrast(1.06);pointer-events:none}
 .ba .af{clip-path:inset(0 0 0 var(--cut))}
 .ba .bl{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:#ffffff}
@@ -198,6 +198,8 @@ html{-webkit-tap-highlight-color:transparent}
 .ba img,.stage img{-webkit-user-drag:none}
 
 h1,h2,h3,summary{text-wrap:balance}
+@media (max-width:379px){.looks{grid-template-columns:1fr}.look .p{aspect-ratio:2/1}}
+@media (max-width:359px){.sheet .bar .brand b{white-space:normal;font-size:17px}}
 </style>
 </head>
 <body>
@@ -265,7 +267,7 @@ h1,h2,h3,summary{text-wrap:balance}
 
   <section id="perso" hidden>
     <h1>Votre simulateur, à votre image</h1>
-    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Vos clients ne voient que votre marque.</b> Nous reprenons le logo, les couleurs et les produits de votre site. Pas de site ? Une photo de votre catalogue suffit.</span></div>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Vos clients voient votre marque.</b> Nous reprenons le logo, les couleurs et les produits de votre site. Pas de site ? Une photo de votre catalogue suffit.</span></div>
     <div class="grid2">
       <div class="panel">
         <h2>Votre logo, vos couleurs, votre police</h2>
@@ -373,8 +375,8 @@ const L=[
  {nom:nl?.nom||'Claire Martin',cp:nl?.cp||'78660',tel:nl?.tel||'06 39 98 12 34',mail:nl?nl.mail:'claire.martin@exemple.fr',cr:nl?.cr||cl0,
   h:nl?.h,items:nl?.items||[['vo',3],['fe',1],['pf',1]],col:nl?.col||'Gris anthracite RAL 7016',st:['new','Nouvelle'],when:'À l’instant',stage:0},
  {nom:'Marc Dubois',cp:'78120',tel:'06 12 45 78 90',mail:'marc.d@exemple.fr',cr:slot(nextOk(ago(1)),14),items:[['po',1],['pt',1]],col:'Gris anthracite RAL 7016',st:['warn','À rappeler'],when:'Hier, 18 h 12',stage:0},
- {nom:'Sophie Renard',cp:'78730',tel:'06 22 31 47 58',mail:'sophie.r@exemple.fr',cr:slot(rS,18),items:[['vo',3]],col:'Gris quartz RAL 7039',st:['','Devis envoyé'],when:sh(dS),dv:sh(dvS),stage:2},
- {nom:'Karim Benali',cp:'91410',tel:'06 41 52 63 74',mail:'k.benali@exemple.fr',cr:slot(nextOk(dK),10),items:[['mo',1]],col:'Gris anthracite RAL 7016',st:['','Relancé'],when:sh(dK),dv:sh(nextOk(nextOk(dK))),stage:3},
+ {nom:'Sophie Renard',cp:'78730',tel:'06 22 31 47 58',mail:'sophie.r@exemple.fr',cr:slot(rS,18),items:[['vo',3],['fe',1],['pf',1]],col:'Gris quartz RAL 7039',st:['','Devis envoyé'],when:sh(dS),dv:sh(dvS),stage:2},
+ {nom:'Karim Benali',cp:'91410',tel:'06 41 52 63 74',mail:'k.benali@exemple.fr',cr:slot(nextOk(dK),10),items:[['po',1],['pt',1],['mo',1]],col:'Gris anthracite RAL 7016',st:['','Relancé'],when:sh(dK),dv:sh(nextOk(nextOk(dK))),stage:3},
  {nom:'Julie Lefèvre',cp:'78490',tel:'06 55 66 77 88',mail:'julie.l@exemple.fr',cr:slot(nextOk(dJ),8),items:[['vo',5],['po',1],['pt',1]],col:'Vert réséda RAL 6011',st:['ok','Signé'],when:sh(dJ),dv:sh(nextOk(nextOk(dJ))),stage:4}];
 const what=l=>l.items.map(([id,q])=>{const o=pr(id);return o.u?`${o.t.toLowerCase()} × ${q} ${q>1?o.u+'s':o.u}`:o.t.toLowerCase()}).join(', ');
 const rng=l=>{const lo=l.items.reduce((a,[id,q])=>a+pr(id).lo*q,0),hi=l.items.reduce((a,[id,q])=>a+pr(id).hi*q,0);return Math.round(lo).toLocaleString('fr-FR')+'\u202f–\u00a0'+eur(hi)};
@@ -404,8 +406,11 @@ function close(){$('sheet').classList.remove('open');document.body.style.overflo
 $('leads').addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(+b.dataset.i)});
 $('close').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
-{const ba=$('ba');let d=false;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--cut',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
- ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))}
+{const ba=$('ba');let d=false,att=false,px=0,py=0;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--cut',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
+ // au doigt : horizontal, on compare ; vertical, la page défile
+ ba.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){d=true;ba.setPointerCapture(e.pointerId);mv(e)}else{att=true;px=e.clientX;py=e.clientY}});
+ ba.addEventListener('pointermove',e=>{if(att&&!d){const dx=Math.abs(e.clientX-px),dy=Math.abs(e.clientY-py);if(dy>8&&dy>dx){att=false;return}if(dx>6&&dx>dy){d=true;try{ba.setPointerCapture(e.pointerId)}catch(x){}}}if(d)mv(e)});
+ ba.addEventListener('pointerup',e=>{if(att&&!d&&Math.abs(e.clientX-px)<8&&Math.abs(e.clientY-py)<8)mv(e);d=att=false});ba.addEventListener('pointercancel',()=>{d=att=false})}
 // messages automatiques
 function msgs(){const l=L[0],f=l.nom.split(' ')[0],N=nm(),n1=nm(1);const cre=(l.cr.match(/entre\s.*/)||[''])[0];const M=[
  ['client','Réponse à un appel manqué','Votre portable sonne et vous ne décrochez pas ? Le client reçoit votre simulateur.',`Bonjour, ici ${n1}. Je ne peux pas répondre tout de suite et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes : lien`],

@@ -117,7 +117,7 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
 @keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes drawck{to{stroke-dashoffset:0}}@keyframes rise{from{transform:translateY(12px);opacity:0}}
 #tot.bump{animation:bump .4s var(--ease);transform-origin:left center}@keyframes bump{40%{transform:scale(1.04)}}
 .done .ck{width:64px;height:64px;border-radius:50%;background:var(--ral);color:var(--ral-ink);display:grid;place-items:center;margin:0 0 12px;width:40px;height:40px}
-.done p{color:var(--ink2);margin:8px auto 0;max-width:22em}
+.done p{color:var(--ink2);margin:8px 0 0;max-width:22em}
 @media(min-width:980px){
  .app{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:100vh}
  .left{position:relative;padding:0 0 24px 24px;display:flex;flex-direction:column;height:100vh}
@@ -147,7 +147,8 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
 .pr span{text-align:center;color:var(--ink2)}
 .pill{white-space:nowrap;flex:none}
 .mk{min-width:0}.mk span{min-width:0}
-.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{overflow-wrap:anywhere}
+@media (max-width:359px){.brand b{font-size:17px}}
 .pr input::-webkit-outer-spin-button,.pr input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.pr input{-moz-appearance:textfield}
 .pfoot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:18px}
 .pfoot .sub{max-width:34em;margin:0}
@@ -262,7 +263,7 @@ h1,h2,h3,summary{text-wrap:balance}
         <div class="formwrap">
           <h2>Être rappelé</h2>
           <form id="f">
-            <label for="nom">Nom<input id="nom" autocomplete="name" required minlength="2" pattern=".*\S.*\S.*" title="Votre nom" placeholder="Ex. Claire Martin"></label>
+            <label for="nom">Nom<input id="nom" autocomplete="name" required minlength="2" pattern="(?=.*\S.*\S)[^0-9\/:@&lt;&gt;]+" title="Votre nom, sans chiffre" placeholder="Ex. Claire Martin"></label>
             <label for="tel">Téléphone<input id="tel" type="tel" autocomplete="tel" required pattern="^\s*(0|\+33\s?|0033\s?)[1-9]([\s.\-]?\d{2}){4}\s*$" title="Un numéro à 10 chiffres, par exemple 06 39 98 12 34" placeholder="Ex. 06 39 98 12 34"></label>
             <label for="mail">E-mail (facultatif), pour recevoir votre simulation<input id="mail" type="email" autocomplete="email" placeholder="Ex. claire.martin@exemple.fr"></label>
             <label for="cp">Code postal du chantier<input id="cp" inputmode="numeric" autocomplete="postal-code" required pattern="\d{5}" maxlength="5" placeholder="Ex. 78660"></label>
@@ -272,7 +273,7 @@ h1,h2,h3,summary{text-wrap:balance}
             <button class="cta ral" type="submit" style="margin-top:18px">Être rappelé</button>
           </form>
         </div>
-        <div class="done"><span class="ck"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><h2>C’est noté</h2><p id="okt"></p><button class="cta ral" id="share" type="button" style="margin-top:20px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Montrer mon projet à mes proches</button><button class="ghost" id="seePro" type="button" style="margin-top:10px">Voir ce que reçoit le menuisier</button></div>
+        <div class="done"><span class="ck"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><h2>C’est noté</h2><p id="okt"></p><button class="cta ral" id="share" type="button" style="margin-top:20px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Montrer à mes proches</button><button class="ghost" id="seePro" type="button" style="margin-top:10px">Voir ce que reçoit le menuisier</button></div>
       </div>
     </div>
   </aside>
@@ -388,7 +389,7 @@ $('go').addEventListener('click',()=>{
 });
 $('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans la démo, nous gardons la maison d’exemple. Votre simulateur transformera la vraie photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
 $('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
-$('f').addEventListener('submit',e=>{e.preventDefault();if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!cur.L.some(o=>o.on)){toast('Choisissez au moins un produit.');$('prods').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
   $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. Vous recevez un SMS de confirmation${lead.mail?', et votre simulation par e-mail':''}. (Démo : aucun SMS n’est vraiment envoyé.)`;art();requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp()});
 function art(){
   const s=cur.L.filter(o=>o.on),r=cur.rals[ral],mid=o=>Math.round((o.lo+o.hi)/2*o.q/10)*10;
@@ -435,7 +436,7 @@ if(LIVE){
   document.querySelectorAll('.demob,#openPro,#seePro,#ex').forEach(e=>e.remove());$('pro').style.display='none';
   {const t=$('st1').querySelectorAll('.tips');if(t[1])t[1].textContent='Votre photo est transformée par un service d’IA (Google). Elle n’est transmise à l’artisan que si vous demandez à être rappelé.';if(t[2])t[2].querySelector('a').textContent='Mentions légales et données personnelles'}
   // produits, coloris et prix : ceux du serveur font foi
-  fetch(LIVE.api+'/a/'+LIVE.a).then(r=>r.ok?r.json():null).then(c=>{if(!c)return;cfgOk=true;const a=A[0];a.n=c.n;a.m=c.m||a.m;a.msg=c.msg||a.msg;a.rals=c.rals;a.L=c.L.map(o=>({...o}));delete a.ar;if(!shown){cur=A[0];ral=0;build()}}).catch(()=>{});
+  fetch(LIVE.api+'/a/'+LIVE.a).then(r=>r.ok?r.json():null).then(c=>{if(!c)return;cfgOk=true;const a=A[0];a.n=c.n;a.m=c.m||a.m;a.msg=c.msg||a.msg;a.rals=c.rals;a.L=c.L.map(o=>({...o}));delete a.ar;/* la maison d'exemple suit les produits de l'artisan */if(c.L.some(o=>/portail/i.test(o.t))){const m=MAISONS[1];a.b=m.b;a.a=m.a;a.focus=m.focus}if(!shown){cur=A[0];ral=0;build()}}).catch(()=>{});
   hit('visite');
   const picked=()=>({a:LIVE.a,s:LIVE.s,t:LIVE.t,ral,items:cur.L.filter(o=>o.on).map(o=>({id:o.id,q:o.q}))});
   async function shrink(file){const bm=await createImageBitmap(file,{imageOrientation:'from-image'});const k=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
@@ -478,7 +479,7 @@ if(LIVE){
   $('go').addEventListener('click',()=>{userImg='';renderOut=null;hit('simulation')});
   // la vraie demande
   const fm=$('f'),fm2=fm.cloneNode(true);fm.replaceWith(fm2);
-  fm2.addEventListener('submit',async e=>{e.preventDefault();if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}
+  fm2.addEventListener('submit',async e=>{e.preventDefault();if(!cur.L.some(o=>o.on)){toast('Choisissez au moins un produit.');$('prods').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}
     lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
     const btn=fm2.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
     try{const r=await fetch(LIVE.api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,before:userImg||'',after:userImg&&renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:''}})});
@@ -500,8 +501,9 @@ if(LIVE){
  const d=new Date(n),t=new Date(n);t.setDate(t.getDate()+1);for(let k=0;k<2;k++){do d.setDate(d.getDate()+1);while(!ok(d));const lab=d.toDateString()===t.toDateString()?'Demain':full(d).replace(/^./,c=>c.toUpperCase());H.forEach(h=>add(lab,d,h))}sel.innerHTML=o.map(([t,v])=>`<option value="${v}">${t}</option>`).join('');try{lead.cr=o[0][1]}catch(e){}})();
 
 const g$=i=>document.getElementById(i),gReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let askSeen=false;function barUp(){g$('cbt').textContent=g$('tot').textContent;const on=innerWidth<980&&g$('app').classList.contains('started')&&!g$('ask').classList.contains('sent')&&!askSeen&&!g$('pro').classList.contains('open');g$('cbar').classList.toggle('on',on)}
+let askSeen=false;function barUp(){g$('cbt').textContent=g$('tot').textContent;const on=innerWidth<980&&!document.querySelector('.stage').classList.contains('busy')&&g$('app').classList.contains('started')&&!g$('ask').classList.contains('sent')&&!askSeen&&!g$('pro').classList.contains('open');g$('cbar').classList.toggle('on',on)}
 const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target)});askSeen=seen.size>0;barUp()});io.observe(g$('ask'));io.observe(document.querySelector('.price'));barUp();
+new MutationObserver(barUp).observe(document.querySelector('.stage'),{attributes:true,attributeFilter:['class']});
 new MutationObserver(()=>{g$('cbt').textContent=g$('tot').textContent;barUp()}).observe(g$('tot'),{childList:true,characterData:true,subtree:true});
 new MutationObserver(barUp).observe(g$('app'),{attributes:true,attributeFilter:['class']});
 addEventListener('resize',barUp);
