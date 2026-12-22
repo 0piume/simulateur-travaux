@@ -83,6 +83,7 @@ dl.kv dd{font-weight:500;overflow-wrap:anywhere}
 textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid rgba(19,41,75,.22);padding:12px;font-size:16px;background:#fff;resize:vertical}
 .hist{list-style:none;padding:0;display:grid;gap:6px;font-size:14px;color:var(--ink2)}
 .msgs{display:grid;gap:12px}
+.grp{margin-top:14px}.grp h2{font-size:21px}.grp p{margin:2px 0 0;color:var(--mut,#55606f)}
 .msg{background:var(--white);border-radius:16px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
 .msg small{font-size:14px}
 .sw{grid-row:1/span 2;grid-column:2;width:50px;height:30px;border-radius:99px;border:0;background:rgba(19,41,75,.2);position:relative;transition:background .25s}
@@ -115,19 +116,19 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
 </header>
 <main>
   <section id="acces" hidden>
-    <div class="empty"><b>Ouvrez le lien de votre tableau de bord</b>Ce tableau de bord est privé. Ouvrez-le une première fois avec le lien reçu par mail : votre téléphone s’en souvient ensuite. Vous l’avez perdu ? Écrivez-nous à <a href="mailto:contact@pratikia.fr">contact@pratikia.fr</a>, nous vous en envoyons un nouveau.</div>
+    <div class="empty"><b>Ouvrez le lien de votre tableau de bord</b>Touchez une fois le lien reçu par mail. Votre téléphone s’en souvient ensuite. Vous l’avez perdu ? Écrivez-nous à <a href="mailto:contact@pratikia.fr">contact@pratikia.fr</a>, nous vous en envoyons un nouveau.</div>
   </section>
   <section id="demandes" hidden>
     <p class="intro">Chaque client qui demande à être rappelé arrive ici, et vous recevez aussi un SMS. Touchez une demande pour l’ouvrir.</p>
     <ul class="leads" id="list"></ul>
-    <div class="empty" id="vide" hidden><b>Pas encore de demande</b>Dès qu’un client demande à être rappelé depuis votre simulateur, il apparaît ici, et vous recevez un SMS.</div>
+    <div class="empty" id="vide" hidden><b>Pas encore de demande</b>Dès qu’un client demande à être rappelé, vous recevez un SMS et il apparaît ici.</div>
   </section>
   <section id="messages" hidden>
-    <p class="intro">Ces messages partent tout seuls, signés de votre entreprise. Vous pouvez couper chacun d’eux. Les SMS aux clients ne partent jamais le dimanche, un jour férié, ni avant 8 h ou après 20 h, sauf celui qui répond à un appel manqué.</p>
+    <p class="intro">Ces messages partent tout seuls. Vous pouvez couper chacun d’eux. Vos clients n’en reçoivent ni la nuit, ni le dimanche, ni les jours fériés, sauf la réponse à un appel manqué.</p>
     <div class="msgs" id="msgs"></div>
   </section>
   <section id="chiffres" hidden>
-    <p class="intro">Les vrais chiffres de votre simulateur, depuis sa mise en ligne. « Signés » compte les demandes que vous avez marquées signées.</p>
+    <p class="intro">Depuis la mise en ligne de votre simulateur. « Signés » compte les demandes que vous avez marquées « Signé ».</p>
     <div class="kpis" id="kpis"></div>
     <div class="panel" style="margin-top:14px"><h3>D’où viennent vos visiteurs</h3><table id="src"></table></div>
   </section>
@@ -155,7 +156,8 @@ const unit=o=>o.u?(o.q>1?o.u[1]:o.u[0]):'',what=it=>it.map(o=>o.fix?o.t.toLowerC
 const capi=s=>s.replace(/^./,c=>c.toUpperCase());
 const LAB={nouvelle:'Nouvelle',rappelé:'Rappelé',visite:'Visite prévue',devis:'Devis envoyé',signé:'Signé',fini:'Chantier fini',perdu:'Sans suite'};
 const CLS={nouvelle:'new',signé:'ok',fini:'ok',perdu:'',devis:'warn'};
-const MSGTXT={appel:'Au client, par SMS, juste après un appel que vous n’avez pas pu prendre (même le soir : il vient de vous appeler)',vocal:'À vous, par SMS, juste après l’appel manqué',alerte:'À vous, par SMS, tout de suite',attente:'À vous, par SMS, 15 minutes après la demande, si vous ne l’avez pas encore ouverte',recap:'Au client, par SMS, tout de suite (le lendemain à 8 h si la demande arrive le soir, le dimanche ou un jour férié)',jour:'À vous, par SMS, à 7 h 30, les jours où un rappel est prévu',creneau:'Au client, par SMS, le matin du rappel',revient:'À vous, par SMS, quand un client revoit sa simulation plusieurs jours après',j10:'Au client, par SMS, 10 jours après sa demande, sauf si vous l’avez marqué signé ou sans suite',j17:'Au client, par e-mail, 17 jours après sa demande, sauf si vous l’avez marqué signé ou sans suite',avis:'Au client, par SMS, quand vous indiquez que le chantier est fini, s’il l’a accepté'};
+const MSGTXT={appel:'Quand vous ne décrochez pas.',recap:'Juste après sa demande.',creneau:'Le matin du rappel.',j10:'10 jours après sa demande, s’il n’a pas signé.',j17:'17 jours après sa demande, s’il n’a pas signé. Par e-mail, s’il l’a donné.',avis:'Quand vous touchez « Chantier fini ».',alerte:'Dès qu’un client veut être rappelé.',jour:'À 7 h 30, les jours où vous avez des rappels.',vocal:'Juste après un appel manqué.',revient:'Quand il regarde à nouveau sa simulation. Une seule fois.'};
+const GROUPES={client:['Envoyés à votre client','À votre nom, par SMS.'],artisan:['Envoyés à vous','Par SMS, sur votre portable.']};
 const SRC={google:'Fiche Google',qr:'QR code',appel:'Appel manqué',tel:'Téléphone',mail:'E-mail',devis:'Devis',visite:'En visite',fb:'Facebook',site:'Votre site',direct:'Lien direct'};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 const q=new URLSearchParams(location.search),A=q.get('a')||'',H=new URLSearchParams(location.hash.slice(1));
@@ -170,25 +172,29 @@ const when=iso=>{const d=new Date(iso),n=new Date(),h=d.toLocaleTimeString('fr-F
 function list(){const L=D.demandes;const nn=L.filter(x=>x.statut==='nouvelle').length;$('nn').hidden=!nn;$('nn').textContent=nn;
  $('list').innerHTML=L.length?L.map(x=>`<li><button class="lead ${x.statut==='nouvelle'?'new':''}" type="button" data-id="${esc(x.id)}"><i class="av">${esc(x.nom.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</i><b>${esc(x.nom)}, ${esc(x.cp)}</b><small>${esc(capi(what(x.items)))}</small><span class="st ${CLS[x.statut]||''}">${esc(LAB[x.statut]||x.statut)}</span><span class="when">${esc(when(x.ts))}</span></button></li>`).join(''):'';
  $('vide').hidden=!!L.length;$('list').hidden=!L.length}
-function msgs(){$('msgs').innerHTML=Object.entries(D.messages).filter(([k])=>k!=='avis'||D.avis).map(([k,[d,t]])=>`<div class="msg"><h3>${esc(t)}</h3><small>${esc(MSGTXT[k]||'')}</small><button class="sw" type="button" role="switch" data-k="${k}" aria-checked="${!D.off[k]}" aria-label="${esc(t)}"></button></div>`).join('')}
+function msgs(){$('msgs').innerHTML=Object.entries(GROUPES).map(([g,[h,s]])=>`<div class="grp"><h2>${h}</h2><p>${s}</p></div>`+Object.entries(D.messages).filter(([k,[d]])=>d===g&&(k!=='avis'||D.avis)).map(([k,[,t]])=>`<div class="msg"><h3>${esc(t)}</h3><small>${esc(MSGTXT[k]||'')}</small><button class="sw" type="button" role="switch" data-k="${k}" aria-checked="${!D.off[k]}" aria-label="${esc(t)}"></button></div>`).join('')).join('')}
 $('msgs').addEventListener('click',async e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);try{const r=await call({op:'couper',type:b.dataset.k,off:!on});D.off=r.off;toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')}catch(err){b.setAttribute('aria-checked',!on);toast('Pas de connexion. Réessayez.')}});
 function chiffres(){const t={visite:0,simulation:0,demande:0},src={};Object.values(D.stats.days||{}).forEach(day=>Object.entries(day).forEach(([e,by])=>Object.entries(by).forEach(([s,n])=>{if(e in t)t[e]+=n;if(e==='visite')src[s]=(src[s]||0)+n})));
  t.signe=D.demandes.filter(x=>x.statut==='signé'||x.statut==='fini').length;
  $('kpis').innerHTML=[['visite','Visites'],['simulation','Simulations'],['demande','Demandes de rappel'],['signe','Signés']].map(([k,l])=>`<div class="kpi"><div class="num">${t[k]}</div><small>${l}</small></div>`).join('');
  const rows=Object.entries(src).sort((a,b)=>b[1]-a[1]);$('src').innerHTML=rows.length?'<tr><th>Source</th><th>Visites</th></tr>'+rows.map(([s,n])=>`<tr><td>${esc(SRC[s]||s)}</td><td>${n}</td></tr>`).join(''):'<tr><td>Pas encore de visite.</td></tr>'}
 async function img(L,w,el){try{const r=await call({op:'photo',id:L.id,w});if(r.data)el.src=`data:${r.mime};base64,${r.data}`;else el.closest('figure').remove()}catch(e){el.closest('figure').remove()}}
+const lignes=L=>L.items.map(o=>[o.t+(o.fix?'':` × ${o.q}${NB}${unit(o)}`),Math.round((o.lo+o.hi)/2*o.q/1.1/10)*10]);
 function open(id){const L=D.demandes.find(x=>x.id===id);if(!L)return;$('sn').textContent=L.nom;$('sd').textContent=`${L.cp} · reçue le ${new Date(L.ts).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}`;
  const tel=L.tel.replace(/[^\d+]/g,'');
  $('sin').innerHTML=`<div class="two full"><a class="btn dark" href="tel:${esc(tel)}">Appeler</a><a class="btn" href="sms:${esc(tel)}">Envoyer un SMS</a></div>
- <div class="panel"><div class="photos">${L.photos.a?'<figure><img id="pa" alt="Simulation après travaux"><figcaption>Sa simulation (image créée par IA)</figcaption></figure>':''}${L.photos.b?'<figure><img id="pb" alt="Sa maison aujourd’hui"><figcaption>Sa maison aujourd’hui</figcaption></figure>':''}</div>${!L.photos.a&&!L.photos.b?'<small>Ce client a essayé le simulateur sur la maison d’exemple : pas de photo.</small>':''}
- <h3 style="margin-top:14px">Son projet</h3><p>${esc(capi(what(L.items)))}. Coloris ${esc(L.coloris)}.</p><p class="est" style="margin-top:8px">${rng(L.lo,L.hi)}<small style="font:400 14px 'Instrument Sans',sans-serif"> TTC, estimation donnée au client</small></p></div>
+ <div class="panel"><div class="photos">${L.photos.a?'<figure><img id="pa" alt="Simulation après travaux"><figcaption>Sa simulation (image simulée par IA)</figcaption></figure>':''}${L.photos.b?'<figure><img id="pb" alt="Sa maison aujourd’hui"><figcaption>Sa maison aujourd’hui</figcaption></figure>':''}</div>${!L.photos.a&&!L.photos.b?'<small>Ce client a essayé le simulateur sur la maison d’exemple : pas de photo.</small>':''}
+ <h3 style="margin-top:14px">Son projet</h3><p>${esc(capi(what(L.items)))}. Coloris ${esc(L.coloris)}.</p><p class="est" style="margin-top:8px">${rng(L.lo,L.hi)}<small style="font:400 14px 'Instrument Sans',sans-serif"> TTC, estimation donnée au client</small></p>
+ <h3 style="margin-top:16px">Estimation détaillée</h3><p class="sub" style="font-size:14px;margin:4px 0 0">Milieu de votre fourchette, pose comprise. À vérifier avant votre devis.</p><table>${lignes(L).map(([n,p])=>`<tr><td>${esc(n)}</td><td>${eur(p)}</td></tr>`).join('')}<tr><td><b>Total HT</b></td><td><b>${eur(lignes(L).reduce((s,x)=>s+x[1],0))}</b></td></tr></table>
+ <button class="btn" id="cop" type="button" style="margin-top:12px;width:100%">Copier l’estimation</button></div>
  <div class="panel"><dl class="kv"><dt>Téléphone</dt><dd>${esc(L.tel)}</dd><dt>Rappel</dt><dd>${esc(capi(L.cr))}</dd><dt>E-mail</dt><dd>${esc(L.mail||'Non donné')}</dd><dt>Chantier</dt><dd>${esc(L.cp)}</dd><dt>Arrivé par</dt><dd>${esc(SRC[L.s]||L.s||'Lien direct')}</dd></dl>
- <h3 style="margin-top:16px">Où en est-il ?</h3><p class="sub" style="font-size:14px;margin:4px 0 10px">« Signé » et « Sans suite » arrêtent les relances, « Chantier fini » envoie la demande d’avis Google, si le client l’a acceptée.</p><div class="seg" id="seg">${D.statuts.map(s=>`<button type="button" data-s="${s}" aria-pressed="${L.statut===s}">${esc(LAB[s])}</button>`).join('')}</div>
+ <h3 style="margin-top:16px">Où en est-il ?</h3><p class="sub" style="font-size:14px;margin:4px 0 10px">« Signé » et « Sans suite » arrêtent les relances, « Chantier fini » envoie la demande d’avis Google.</p><div class="seg" id="seg">${D.statuts.map(s=>`<button type="button" data-s="${s}" aria-pressed="${L.statut===s}">${esc(LAB[s])}</button>`).join('')}</div>
  <h3 style="margin-top:16px"><label for="note">Vos notes</label></h3><textarea id="note" placeholder="Ex. rappeler après 18 h, portail de 3,50 m">${esc(L.note)}</textarea>
  <h3 style="margin-top:16px">Messages envoyés</h3><ul class="hist">${L.envois.length?L.envois.map(e=>`<li>${esc(D.messages[e.t]?.[1]||e.t)}, le ${new Date(e.d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</li>`).join(''):'<li>Aucun pour l’instant.</li>'}${L.stop?'<li>Le client a demandé à ne plus recevoir de SMS.</li>':''}</ul>
  <button class="btn danger" id="del" type="button" style="margin-top:18px;width:100%">Effacer cette demande</button></div>`;
+ $('cop').addEventListener('click',async()=>{const T=lignes(L);try{await navigator.clipboard.writeText([`${L.nom}, ${L.tel}, ${L.cp}`,`Coloris : ${L.coloris}`,...T.map(([n,p])=>`${n} : ${eur(p)} HT`),`Total : ${eur(T.reduce((s,x)=>s+x[1],0))} HT`].join('\n'));toast('Estimation copiée.')}catch(e){toast('La copie n’a pas marché. Réessayez.')}});
  if(L.photos.a)img(L,'a',$('pa'));if(L.photos.b)img(L,'b',$('pb'));
- $('seg').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{const r=await call({op:'statut',id:L.id,statut:b.dataset.s});Object.assign(L,r.L);[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));list();toast(b.dataset.s==='fini'&&D.avis&&L.avisOk?'C’est noté. La demande d’avis part au client.':'C’est noté.')}catch(err){toast('Pas de connexion. Réessayez.')}});
+ $('seg').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{const r=await call({op:'statut',id:L.id,statut:b.dataset.s});Object.assign(L,r.L);[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));list();toast(b.dataset.s==='fini'&&D.avis&&!L.stop?'C’est noté. La demande d’avis part au client.':'C’est noté.')}catch(err){toast('Pas de connexion. Réessayez.')}});
  $('note').addEventListener('change',async e=>{try{await call({op:'note',id:L.id,note:e.target.value});L.note=e.target.value;toast('Note enregistrée.')}catch(err){toast('Note non enregistrée. Réessayez.')}});
  $('del').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Touchez encore pour effacer définitivement';return}try{await call({op:'effacer',id:L.id});D.demandes=D.demandes.filter(x=>x!==L);list();close();toast('Demande effacée, photos comprises.')}catch(err){toast('Pas de connexion. Réessayez.')}});
  $('sheet').classList.add('open');$('sheet').scrollTop=0;history.replaceState(null,'',location.pathname+location.search+'#d='+L.id);$('back').focus();

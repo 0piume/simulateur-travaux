@@ -30,10 +30,10 @@ header{display:flex;align-items:center;justify-content:space-between;height:64px
 .ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff}
 .ba .hd{position:absolute;top:50%;left:var(--x,50%);transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.22);display:grid;place-items:center}
-.tag{position:absolute;bottom:10px;padding:4px 8px;border-radius:6px;background:rgba(19,41,75,.62);color:#fff;font-size:12px;font-weight:600}
+.tag{position:absolute;top:10px;padding:4px 8px;border-radius:6px;background:rgba(19,41,75,.62);color:#fff;font-size:12px;font-weight:600}
 .tag.l{left:10px}.tag.r{right:10px}
-.chips{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.92);padding:4px 6px;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.18);z-index:2}
-.chip{position:relative;width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);cursor:pointer;padding:0}.chip::after{content:"";position:absolute;inset:-6px -3px}
+.chips{display:flex;justify-content:center;gap:16px;padding:14px 0 0}
+.chip{position:relative;width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);cursor:pointer;padding:0}.chip::after{content:"";position:absolute;inset:-6px}
 .chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 h1{font:700 32px/1.12 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.02em;margin:24px 0 16px;max-width:17ch}
 .lead{font-size:18px;line-height:1.5;color:var(--ink2);margin:0;max-width:40ch}
@@ -58,14 +58,14 @@ h2{font:700 26px/1.15 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spa
 .offer dt{font-size:14px;color:var(--ink2);margin-bottom:2px}
 .offer dd{margin:0;color:var(--ink2)}.offer dd b{color:var(--ink);font-size:19px}
 .fond{margin:12px 0 0;padding:14px 20px;border:1.5px solid var(--stone);border-radius:16px;color:var(--ink2)}.fond b{color:var(--ink)}
-.roi{margin:14px 0 0;color:var(--ink2);font-size:15px;max-width:62ch}
+.roi{margin:22px 0 0;color:var(--ink2);max-width:62ch}.roi b{display:block;color:var(--ink);font:700 22px/1.2 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:6px}
 .offer .btn{width:100%}
 .faq details{border-top:1px solid var(--line)}.faq details:last-of-type{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;font-weight:600;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font:400 26px/1 system-ui,sans-serif;color:var(--ink2);flex:none}
 .faq details[open] summary::after{content:"−"}
-.faq .md{padding:0 0 8px;max-width:62ch}.faq .md p{margin:0 0 14px;color:var(--ink2)}.faq .md b{color:var(--ink)}
+.faq .md{padding:0 0 8px;max-width:62ch}.faq .md p{margin:0 0 14px;color:var(--ink2)}.faq .md b{color:var(--ink)}.faq .md ol{margin:0 0 14px;padding-left:22px;color:var(--ink2)}.faq .md li{margin:0 0 10px;padding-left:4px}
 .next{padding:0 0 48px}.next p{margin:0;color:var(--ink2);max-width:62ch}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:8px 20px}
 @media (min-width:860px){
@@ -106,24 +106,24 @@ h1,h2,h3,summary{text-wrap:balance}
 
 <section class="hero">
   <div class="vis">
-  <div class="ba" id="ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparer avant et après : la même maison avec des volets et un portail neufs, simulation créée par IA. Flèches gauche et droite pour déplacer.">
+  <div class="ba" id="ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparer avant et après : la même maison avec des volets et un portail neufs, image simulée par IA. Flèches gauche et droite pour déplacer.">
     <img src="simulateur/avant.webp" alt="" fetchpriority="high" width="1248" height="831">
     <div class="after"><img id="ap" src="simulateur/apres.webp" alt="" fetchpriority="high" width="1248" height="831"></div>
     <div class="bar"></div><div class="hd" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#13294b"><path d="M10 7v10l-6-5zM14 7v10l6-5z"/></svg></div>
+    <span class="tag l">Aujourd’hui</span><span class="tag r">Simulation IA</span>
+  </div>
     <div class="chips" role="group" aria-label="Couleur des volets">
       <button class="chip" type="button" style="background:#383e42" data-i="apres.webp" data-n="gris anthracite RAL 7016" aria-pressed="true" aria-label="Gris anthracite"></button>
       <button class="chip" type="button" style="background:#6c6960" data-i="apres-r1.webp" data-n="gris quartz RAL 7039" aria-pressed="false" aria-label="Gris quartz"></button>
       <button class="chip" type="button" style="background:#587f4b" data-i="apres-r2.webp" data-n="vert réséda RAL 6011" aria-pressed="false" aria-label="Vert réséda"></button>
       <button class="chip" type="button" style="background:#637d96" data-i="apres-r3.webp" data-n="bleu pigeon RAL 5014" aria-pressed="false" aria-label="Bleu pigeon"></button>
     </div>
-    <span class="tag l">Aujourd’hui</span><span class="tag r">Simulation IA</span>
-  </div>
   </div>
   <div class="txt">
     <h1>Vos clients voient vos menuiseries sur leur maison.</h1>
-    <p class="lead">Ils choisissent la couleur, voient le prix et demandent à être rappelés. Vous recevez tout par SMS.</p>
+    <p class="lead">Ils choisissent la couleur, voient le prix et demandent à être rappelés. Vous recevez leur demande par SMS.</p>
     <div class="btns"><a class="btn dark" href="simulateur/">Essayer la démo (2 min)</a></div>
-    <p class="trust"><b>1er mois à 49 € HT, remboursé si aucun client ne vous fait de demande.</b> Ensuite 99 € HT par mois, sans engagement.</p>
+    <p class="trust"><b>1er mois à 49 € HT, puis 99 € HT par mois, sans engagement.</b> Aucune demande le 1er mois ? Vous êtes remboursé, si votre lien est sur votre fiche Google.</p>
   </div>
   <div class="notif"><div class="nh"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></i>SMS reçu par le menuisier<em>14 h 32</em></div>
   <p><b>Nouvelle demande : Claire Martin, Ablis</b><br>Volets battants alu <span id="ral">gris anthracite RAL 7016</span>, portail et portillon, <b>8 600 à 13 000 € TTC</b>. Rappel souhaité demain entre 8 h et 10 h.</p></div>
@@ -132,21 +132,21 @@ h1,h2,h3,summary{text-wrap:balance}
 <section class="steps" aria-labelledby="s1">
   <h2 id="s1">Comment ça marche</h2>
   <ol>
-    <li><b>Le client voit sa maison</b><span>Il prend sa façade en photo et voit vos produits posés dessus, avec un ordre de prix calculé sur vos tarifs.</span></li>
-    <li><b>Il demande à être rappelé</b><span>Vous recevez un SMS. Sa photo, son choix et une estimation détaillée vous attendent dans votre tableau de bord.</span></li>
-    <li><b>Vous le rappelez</b><span>Il connaît déjà le projet et le prix. Vous gagnez du temps au téléphone et au devis.</span></li>
+    <li><b>Le client voit sa maison</b><span>Il prend sa façade en photo. Vos produits s’affichent dessus, avec une fourchette de prix calculée sur vos tarifs.</span></li>
+    <li><b>Il demande à être rappelé</b><span>Vous recevez un SMS avec son projet. Sa photo, ses choix et l’estimation détaillée sont dans votre tableau de bord.</span></li>
+    <li><b>Vous le rappelez</b><span>Il a déjà choisi ses produits et vu un prix. Vous parlez tout de suite de son chantier.</span></li>
   </ol>
 </section>
 
 <section class="offer" aria-labelledby="s3">
   <h2 id="s3">Le prix</h2>
   <dl>
-    <div><dt>Mise en place</dt><dd><b>Offerte.</b> Votre simulateur à votre nom, prêt en 48 heures ouvrées après votre accord. Nous nous occupons de tout.</dd></div>
-    <div><dt>1er mois</dt><dd><b>49 € HT.</b> Si aucun client ne vous fait de demande pendant ce mois, nous vous remboursons, ou le mois suivant est offert. Vous choisissez.</dd></div>
-    <div><dt>Ensuite</dt><dd><b>99 € HT par mois</b>, sans engagement. Ou 990 € HT par an. Les SMS et les appels sont compris.</dd></div>
+    <div><dt>Mise en place</dt><dd><b>Offerte.</b> Nous préparons votre simulateur à votre nom, en 48 heures ouvrées après votre accord.</dd></div>
+    <div><dt>1er mois</dt><dd><b>49 € HT.</b> Aucune demande de client, avec votre lien sur Google ? Vous êtes remboursé, ou le mois suivant est offert.</dd></div>
+    <div><dt>Ensuite</dt><dd><b>99 € HT par mois</b>, sans engagement, SMS et appels compris. Ou 990 € HT par an, soit 2 mois gagnés.</dd></div>
   </dl>
   <p class="fond"><b>Les 5 premiers menuisiers ont le 1er mois offert,</b> en échange de leur avis à la fin du mois.</p>
-  <p class="roi">Un seul chantier signé grâce au simulateur paie l’année. Exemple : un chantier de 4 000 € HT à 30 % de marge vous laisse 1 200 €, pour 990 € HT par an.</p>
+  <p class="roi"><b>Un seul chantier en plus peut payer votre année.</b> Sur un chantier de 4 000 € HT avec 30 % de marge, il vous reste 1 200 €. Le simulateur coûte 990 € HT pour l’année entière.</p>
   <div class="btns">
     <a class="btn dark" href="mailto:contact@pratikia.fr?subject=Je%20veux%20mon%20simulateur&amp;body=Bonjour%2C%0A%0AJe%20veux%20mon%20simulateur.%20Mon%20entreprise%20%3A%20%0AMon%20site%20(ou%20une%20photo%20de%20mon%20catalogue)%20%3A%20%0A">Je veux le mien</a>
     <a class="btn" href="simulateur/tableau-de-bord/">Voir le tableau de bord</a>
@@ -156,42 +156,17 @@ h1,h2,h3,summary{text-wrap:balance}
 <section class="faq" aria-labelledby="s4">
   <h2 id="s4">Les détails</h2>
   <details>
-    <summary>Comment se passe la mise en place ?</summary>
-    <div class="md">
-      <p>Vous nous envoyez le lien de votre site, ou une photo de votre catalogue, et vous acceptez les conditions par mail. Dès cet accord, votre simulateur est prêt en 48 heures ouvrées. Sinon, votre 2e mois est offert.</p>
-      <p>Ensuite, un <a href="guide-google/">guide de 3 minutes</a> vous fait coller votre lien sur votre fiche Google et taper un code sur votre portable : si vous ne pouvez pas décrocher, le client reçoit votre lien par SMS. Vous ne donnez d’accès à personne.</p>
-      <p>Nous faisons un essai complet avant la mise en ligne, et vous voyez votre simulateur avant de payer. Les 49 € se paient par carte, avec un lien que nous vous envoyons à ce moment-là.</p>
-    </div>
-  </details>
+    <summary>Comment se passe la mise en place ?</summary><div class="md"><ol><li><b>Vous nous donnez votre accord par mail,</b> avec le lien de votre site ou une photo de votre catalogue.</li><li><b>Nous préparons votre simulateur</b> en 48 heures ouvrées. Si nous sommes en retard, votre 2e mois est offert.</li><li><b>Vous l’essayez.</b> Quand il vous plaît, vous réglez le 1er mois par carte.</li><li><b>Vous mettez votre lien sur votre fiche Google,</b> en 3 minutes, avec <a href="guide-google/">notre guide</a>. Il vous montre aussi comment envoyer ce lien par SMS aux clients dont vous manquez l’appel.</li></ol><p>Vos mots de passe restent chez vous. Nous ne vous en demandons jamais.</p></div></details>
   <details>
-    <summary>Quand commence le 1er mois, et comment marche la garantie ?</summary>
-    <div class="md">
-      <p>Le 1er mois commence à la première ouverture de votre simulateur par votre lien, par un client ou par vous en visite, et au plus tard 30 jours après la mise en ligne. Un SMS vous prévient quand il démarre, puis 7 jours et la veille avant sa fin.</p>
-      <p>Une demande, c’est un client qui remplit le formulaire de votre simulateur avec son nom et son téléphone. S’il n’y en a aucune pendant le 1er mois alors que votre lien est sur votre fiche Google, nous vous proposons nous-mêmes le remboursement ou le mois suivant offert. Vous n’avez rien à réclamer.</p>
-      <p>À la fin du mois, nous vous envoyons un bilan. Si vous continuez, vous payez au début de chaque mois, par prélèvement ou par carte. Sans réponse de votre part, le simulateur se met en pause et rien n’est prélevé.</p>
-    </div>
-  </details>
+    <summary>Comment marche le 1er mois ?</summary><div class="md"><p><b>1er mois : 49 € HT.</b> Vous payez par carte, quand votre simulateur est prêt. C’est offert aux 5 premiers menuisiers, en échange de leur avis.</p><p><b>Il démarre à la première ouverture</b> du simulateur, par un client ou par vous en visite. Sinon, 30 jours après la mise en ligne. Un SMS vous prévient.</p><p><b>Aucune demande ?</b> Si votre lien est sur votre fiche Google, vous choisissez : 49 € remboursés, ou le mois suivant offert. Pour les 5 premiers menuisiers, c’est le mois suivant offert.</p><p><b>Ensuite, vous décidez.</b> 99 € HT par mois sans engagement, ou 990 € HT pour un an (2 mois gagnés). Pas de réponse ? Le simulateur se met en pause et vous ne payez rien.</p></div></details>
   <details>
-    <summary>Que se passe-t-il après une demande ?</summary>
-    <div class="md">
-      <p>Vous recevez un SMS tout de suite, et un deuxième 15 minutes plus tard si vous n’avez pas ouvert la demande. La photo, le choix et l’estimation vous attendent dans votre tableau de bord.</p>
-      <p>Tout part seul et signé de votre entreprise : la confirmation au client, la relance du projet si besoin, et la demande d’avis Google dès que vous nous dites que le chantier est fini. Le devis, vous le faites comme d’habitude, avec votre logiciel.</p>
-    </div>
-  </details>
+    <summary>Que se passe-t-il après une demande ?</summary><div class="md"><p><b>Vous recevez un SMS, un seul par demande.</b> Il vous donne le nom du client, son projet et le moment où il veut être appelé. Le matin du rappel, un SMS vous redonne la liste des clients à appeler.</p><p><b>Votre client est suivi pour vous.</b> Il reçoit une confirmation, puis deux relances s’il hésite. Le chantier est fini ? Il reçoit votre demande d’avis Google. Tout part à votre nom, et vous coupez ce que vous voulez.</p><p>Pour le devis, vous gardez votre logiciel.</p></div></details>
   <details>
-    <summary>Pourquoi ce simulateur plutôt qu’un autre ?</summary>
-    <div class="md">
-      <p><b>Le client reste chez vous.</b> La demande n’arrive qu’à vous, sous votre nom. Elle n’est ni revendue ni partagée avec d’autres entreprises.</p>
-      <p><b>0 € par demande.</b> Le prix reste le même, quel que soit le nombre de demandes. Pas de crédits à racheter.</p>
-      <p><b>Le prix avant l’appel.</b> Le client voit une fourchette calculée sur vos tarifs. Quand il vous appelle, il connaît déjà l’ordre de prix.</p>
-      <p><b>Image IA signalée.</b> Chaque image est signalée « Simulation IA » à l’écran, et marquée « Image créée par IA » dans l’image elle-même, et l’estimation est indiquée comme non contractuelle.</p>
-    </div>
-  </details>
+    <summary>Pourquoi ce simulateur plutôt qu’un autre ?</summary><div class="md"><p><b>Votre client voit ce qu’il achète.</b> Sa maison, vos modèles, sa couleur. L’image est simulée par IA, et vous confirmez tout à la visite.</p><p><b>Il connaît le prix avant de vous parler.</b> Il a déjà vu une fourchette calculée sur vos tarifs.</p><p><b>Vos demandes sont à vous.</b> Elles arrivent chez vous et nulle part ailleurs. Nous ne les revendons jamais.</p><p><b>Le prix est fixe.</b> Peu ou beaucoup de demandes, vous payez pareil.</p></div></details>
   <details>
-    <summary>Et si je veux arrêter ?</summary>
-    <div class="md">
-      <p>Vous arrêtez quand vous voulez, par un simple mail. Le mois en cours, déjà payé, va jusqu’à son terme, et aucun mois suivant n’est prélevé. Une question ou un prix qui change : un mail suffit, c’est fait sous 24 heures ouvrées.</p>
-    </div>
+    <summary>Et si je veux arrêter ?</summary><div class="md"><p>Un mail suffit. Vous profitez du mois déjà payé jusqu’au bout, et plus rien n’est prélevé ensuite.</p></div></details>
+  <details>
+    <summary>Et pour changer un prix ou un produit ?</summary><div class="md"><p>Vous nous écrivez. C’est fait sous 24 heures ouvrées, sans supplément.</p></div>
   </details>
 </section>
 
