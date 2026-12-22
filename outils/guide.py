@@ -11,6 +11,6 @@ except ImportError:
 base='https://pratikia.fr/'+(slug or 'simulateur')+'/'
 d=f'{root}/{slug or "simulateur"}'
 segno.make(base+'?s=qr',error='m').save(f'{d}/qr.png',scale=24,border=2,dark='#13294b')
-af=open(f'{root}/outils/modele-affiche.html',encoding='utf-8').read().replace('{{NOM}}',_h.escape(nom)).replace('{{PRODUITS_MAJ}}',_h.escape(prod[:1].upper()+prod[1:]))
+af=open(f'{root}/outils/modele-affiche.html',encoding='utf-8').read().replace('{{LIEN}}',base.replace('https://','').rstrip('/')).replace('{{NOM}}',_h.escape(nom)).replace('{{PRODUITS_MAJ}}',_h.escape(prod[:1].upper()+prod[1:]))
 os.makedirs(f'{d}/affiche',exist_ok=True);open(f'{d}/affiche/index.html','w',encoding='utf-8').write(af)
 print('ok :',base+'affiche/')
