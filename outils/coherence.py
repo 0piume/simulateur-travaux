@@ -63,7 +63,7 @@ ATOUTS = [
     ('panne : ##004#', r'##004#', ['tableau démo', 'guide', 'mails client']),
     ('appel manqué : déjà en ligne ou éteint', r'(?i)téléphonez déjà|en train de téléphoner', ['accueil visible', 'tableau démo', 'tableau réel', 'guide', 'mails client', 'messages']),
     ('annonce personnalisée', r'(?i)votre propre voix|votre annonce', ['accueil visible', 'tableau démo', 'tableau réel', 'guide', 'messages']),
-    ('bilan chaque mois', r'(?i)vous recevez un bilan par e-mail chaque mois|bilan chaque mois|Votre bilan', ['accueil', 'tableau démo', 'suivi']),
+    ('chiffres par mail le 1er mois seulement', r'(?i)le premier mois, nous vous les envoyons aussi par mail', ['tableau démo']),
     ('sans engagement pour le client', r'Cette demande ne vous engage à rien', ['démo']),
     ('arrêt gratuit avant paiement', r'ne vous convient pas, un mail suffit|sans rien payer', ['accueil', 'tableau démo', 'CGV', 'réponses']),
     ('pas d’exclusivité', r'ne réservons pas de secteur|sans exclusivité de secteur', ['tableau démo', 'CGV', 'réponses']),
