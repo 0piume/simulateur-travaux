@@ -30,25 +30,27 @@ button,input,select{font:inherit;color:inherit}
 .mono{width:36px;height:36px;border-radius:8px;background:var(--ral);color:var(--ral-ink);display:grid;place-items:center;font:700 20px/1 "Archivo",sans-serif;font-style:normal;font-stretch:82%;transition:background .4s}
 .pill{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500;cursor:pointer}
 .gbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.07);display:grid;place-items:center;cursor:pointer}
-.stage{position:relative;overflow:hidden;margin:0 -12px;background:#e8e2d6;user-select:none;touch-action:pan-y;height:42svh;transition:height .7s var(--ease)}
-.started .stage{height:35svh}
+.stage{position:relative;overflow:hidden;margin:0 -12px;background:#e8e2d6;user-select:none;touch-action:pan-y;height:39svh}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,62%) 68%;pointer-events:none}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,60,.14),transparent 22%)}
-.after{clip-path:inset(0 0 0 var(--cut,100%))}
-.blade{position:absolute;top:0;bottom:0;left:var(--cut,100%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.8);opacity:0;transition:opacity .4s}
-.knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+/* avant/après : uniquement des translations, animées par la carte graphique */
+.stage .after{position:absolute;inset:0;overflow:hidden;transform:translate3d(var(--cut,100%),0,0);will-change:transform}
+.stage .after img{transform:translate3d(calc(var(--cut,100%)*-1),0,0);will-change:transform}
+.blade{position:absolute;inset:0;transform:translate3d(var(--cut,100%),0,0);will-change:transform;pointer-events:none;opacity:0;transition:opacity .35s}
+.blade::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff}
+.knob{position:absolute;top:50%;left:0;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .on .blade{opacity:1}
-.tag{position:absolute;top:14px;padding:6px 10px;border-radius:99px;background:rgba(20,20,20,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:500;z-index:2;opacity:0;transition:opacity .4s}
+.tag{position:absolute;top:14px;padding:6px 10px;border-radius:99px;background:rgba(19,41,75,.66);color:#fff;font-size:12px;font-weight:500;z-index:2;opacity:0;transition:opacity .4s}
 .tagb{left:14px}.taga{right:14px}
 .on .tag{opacity:1}
 .sweep{position:absolute;top:0;bottom:0;width:34%;left:-34%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.18) 75%,rgba(255,255,255,.45) 98%);border-right:2px solid #fff;box-shadow:6px 0 22px rgba(255,255,255,.55);display:none;z-index:1}
-.busy .sweep{display:block;animation:sw 1.25s var(--ease) infinite}
-@keyframes sw{to{left:100%}}
-.busyt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:99px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:15px;font-weight:500;display:none;white-space:nowrap}
+.busy .sweep{display:block;animation:sw 1.5s .3s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+@keyframes sw{to{transform:translate3d(394%,0,0)}}
+.busyt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:99px;background:#fff;font-size:15px;font-weight:500;display:none;white-space:nowrap}
 .busy .busyt{display:block}
 .busyt{z-index:2;text-align:center}
 .busyt i{display:block;height:3px;margin:8px 0 0;border-radius:3px;background:rgba(19,41,75,.12);overflow:hidden}
-.busyt i b{display:block;height:100%;width:var(--p,0%);background:var(--ink);transition:width .8s var(--ease)}
+.busyt i b{display:block;height:100%;transform:translateX(calc(var(--p,0%) - 100%));background:var(--ink);transition:transform .9s cubic-bezier(.45,0,.55,1)}
 .panel{padding:6px 20px calc(36px + env(safe-area-inset-bottom))}
 h1{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:90%;font-size:clamp(32px,8.2vw,48px);line-height:1.08;letter-spacing:-.02em;margin:4px 0 0;max-width:10em}
 .lead{margin:12px 0 0;color:var(--ink2);max-width:26em}
@@ -122,7 +124,7 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
  .app{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:100vh}
  .left{position:relative;padding:0 0 24px 24px;display:flex;flex-direction:column;height:100vh}
  .top{padding:22px 4px 18px;position:relative;margin-right:-400px;z-index:6}
- .stage,.started .stage{height:auto;flex:1;margin:0;border-radius:8px;max-height:calc(100vh - 150px)}
+ .stage{height:auto;flex:1;margin:0;border-radius:8px;max-height:calc(100vh - 150px)}
  .panel{display:flex;flex-direction:column}
  #st1{margin:auto 0}
  .cta,.ghost{max-width:380px}
@@ -173,7 +175,7 @@ form input:not([type=checkbox]),form select{display:block;width:100%;margin-top:
 .quote tr:last-child td{font:700 32px/1.1 "Archivo",sans-serif;font-stretch:82%;letter-spacing:-.02em;padding-top:14px}
 .quote tr:last-child td:first-child{font:600 15px/1.4 "Instrument Sans",sans-serif;vertical-align:bottom}
 .ba{position:relative;aspect-ratio:1248/831;border-radius:8px;overflow:hidden;margin-top:14px}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.62) sepia(.08) contrast(1.06)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba span{position:absolute;top:10px;z-index:2;padding:4px 9px;border-radius:99px;background:rgba(20,20,20,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:500}
 .ba{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .ba img{pointer-events:none}
@@ -229,7 +231,7 @@ h1,h2,h3,summary{text-wrap:balance}
     </header>
     <div class="stage" id="stage" aria-label="Comparateur avant après. Glissez pour comparer.">
       <img id="iB" src="facade.webp" alt="La maison aujourd’hui">
-      <img id="iA" class="after" src="facade-r0.webp" alt="La maison avec le projet choisi">
+      <div class="after"><img id="iA" src="facade-r0.webp" alt="La maison avec le projet choisi"></div>
       <div class="sweep"></div>
       <div class="blade"><div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
       <span class="tag tagb">Aujourd’hui</span><span class="tag taga">Simulation IA</span>
@@ -350,10 +352,17 @@ cur=A[0];let ral=0,shown=false,lead={nom:'Claire Martin',tel:'06\u00a039\u00a098
 const stage=$('stage'),app=$('app'),root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3400)}
-function setCut(v){stage.style.setProperty('--cut',v+'%')}
+let gl=[];const lame=stage.querySelector('.blade'),fenetre=stage.querySelector('.after');
+function position(){return new DOMMatrix(getComputedStyle(lame).transform).m41/(stage.clientWidth||1)*100}
+function setCut(v){gl.forEach(a=>a.cancel());gl=[];stage.style.setProperty('--cut',v+'%')}
+// déplacement doux de la séparation : une seule courbe, départ et arrivée ralentis, depuis la position réelle
+function glisser(v,ms,fin){const de=position();setCut(v);if(reduce||!lame.animate)return fin&&fin();
+ gl=[[lame,1],[fenetre,1],[$('iA'),-1]].map(([e,k])=>e.animate([{transform:`translate3d(${k*de}%,0,0)`},{transform:`translate3d(${k*v}%,0,0)`}],{duration:ms,easing:'cubic-bezier(.45,.05,.25,1)'}));if(fin)gl[0].onfinish=fin}
+// l'image doit être décodée et l'écran déjà mis en place avant que ça bouge
+function reveler(pause){const im=$('iA'),go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if((apercu||shown)&&!drag)glisser(50,1500)}));(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>pause?setTimeout(go,pause):go())}
 // avant/après visible dès l’ouverture, avant même de toucher un bouton
-let apercu=false,drag=false;function montrerApercu(){apercu=true;setCut(100);stage.classList.add('on');stage.tabIndex=0;if(reduce){setCut(50);return}const t0=performance.now()+500;const an=t=>{if(!apercu||drag)return;const p=Math.max(0,Math.min(1,(t-t0)/1200)),e=1-(1-p)**4;setCut(100-50*e);if(p<1)requestAnimationFrame(an)};requestAnimationFrame(an)}
-function finApercu(){apercu=false;drag=false;stage.classList.remove('on');setCut(100)}
+let apercu=false,drag=false;function montrerApercu(){apercu=true;setCut(100);stage.classList.add('on');stage.tabIndex=0;reveler(400)}
+function finApercu(){apercu=false;drag=false;stage.classList.remove('on');glisser(100,450)}
 function unit(o){return o.u?(o.q>1?o.u[1]:o.u[0]):''}
 function paintRal(){const r=cur.rals[ral];root.style.setProperty('--ral',r[2]);root.style.setProperty('--ral-ink',r[3]);$('chip').textContent=/^\d/.test(r[1])?'RAL '+r[1]:r[1]}
 const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing='';let f=22;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>12){f--;e.style.fontSize=f+'px'}};
@@ -367,7 +376,7 @@ function build(){
   stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').innerHTML=`J’accepte que ${esc(nm(1))} me contacte pour mon projet, par téléphone, SMS ou e-mail.`;$('rgd').textContent=`${nm()} utilise votre photo et vos coordonnées pour vous rappeler, faire votre devis et suivre votre projet. Vous recevez au plus deux relances, puis une demande d’avis Google à la fin du chantier. Vous arrêtez les messages quand vous voulez. ${nm()} est responsable de vos données. Pratikia les héberge pour son compte. Elles sont effacées 6 mois après votre dernière demande restée sans suite. Pour les consulter, les corriger ou les effacer, contactez l’artisan. Vous pouvez aussi saisir la CNIL.`;paintRal();calc();
 }
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans la démo, l’image ne change pas. Avec votre simulateur, elle suivra ce choix.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
-$('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();const im=cur.ar&&cur.ar[cur.rals[ral][2]];['iA','pA'].forEach(x=>$(x).src=im||cur.a);art();if(ral&&!im)toast('Dans la démo, seule la première couleur est dessinée. Votre simulateur les dessinera toutes.')});
+$('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();const im=cur.ar&&cur.ar[cur.rals[ral][2]];const met=u=>['iA','pA'].forEach(x=>$(x).src=u);if(im){const n=new Image(),k=ral,m=cur;n.src=im;(n.decode?n.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(ral===k&&cur===m)met(im)})}else met(cur.a);art();if(ral&&!im)toast('Dans la démo, seule la première couleur est dessinée. Votre simulateur les dessinera toutes.')});
 let pLo=0,pHi=0,tRaf=0;function calc(){const s=cur.L.filter(o=>o.on);const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);const T=$('tot');cancelAnimationFrame(tRaf);
  if(!s.length){T.textContent='Choisissez un élément';pLo=pHi=0;art();return}
  const a0=pLo,b0=pHi;pLo=lo;pHi=hi;
@@ -377,14 +386,14 @@ const mv=e=>{const r=stage.getBoundingClientRect();setCut(Math.max(0,Math.min(10
 let px=0,py=0,att=false;
 stage.addEventListener('pointerdown',e=>{if(!(shown||apercu)||e.target.closest('button'))return;if(e.pointerType==='mouse'){drag=true;stage.setPointerCapture(e.pointerId);mv(e)}else{att=true;px=e.clientX;py=e.clientY}});
 stage.addEventListener('pointermove',e=>{if(att&&!drag){const dx=Math.abs(e.clientX-px),dy=Math.abs(e.clientY-py);if(dy>8&&dy>dx){att=false;return}if(dx>6&&dx>dy){drag=true;try{stage.setPointerCapture(e.pointerId)}catch(x){}}}if(drag)mv(e)});
-stage.addEventListener('pointerup',e=>{if(att&&!drag&&Math.abs(e.clientX-px)<8&&Math.abs(e.clientY-py)<8){drag=true;mv(e)}drag=att=false});stage.addEventListener('pointercancel',()=>{drag=att=false});
+stage.addEventListener('pointerup',e=>{if(att&&!drag&&Math.abs(e.clientX-px)<8&&Math.abs(e.clientY-py)<8){const r=stage.getBoundingClientRect();glisser(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),280)}drag=att=false});stage.addEventListener('pointercancel',()=>{drag=att=false});
 stage.addEventListener('keydown',e=>{if(!(shown||apercu))return;const v=parseFloat(stage.style.getPropertyValue('--cut'))||50;if(e.key==='ArrowLeft')setCut(Math.max(0,v-5));if(e.key==='ArrowRight')setCut(Math.min(100,v+5))});
 $('go').addEventListener('click',()=>{
   finApercu();stage.classList.add('busy');app.classList.add('started');scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('go').disabled=true;let k=0;$('bt').textContent=cur.msg[0];$('pg').style.setProperty('--p','0%');requestAnimationFrame(()=>$('pg').style.setProperty('--p','33%'));
   const iv=setInterval(()=>{if(++k<cur.msg.length){$('bt').textContent=cur.msg[k];$('pg').style.setProperty('--p',(k+1)*33.4+'%')}},850);
   setTimeout(()=>{clearInterval(iv);stage.classList.remove('busy');stage.classList.add('on');stage.tabIndex=0;shown=true;$('go').disabled=false;
     $('st1').hidden=true;$('st2').hidden=false;
-    if(reduce){setCut(50)}else{const t0=performance.now();const an=t=>{const p=Math.min(1,(t-t0)/1100),e=1-(1-p)**4;setCut(100-50*e);if(p<1)requestAnimationFrame(an)};requestAnimationFrame(an)}
+    reveler();
   },2550);
 });
 $('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans la démo, nous gardons la maison d’exemple. Votre simulateur transformera la vraie photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
@@ -455,7 +464,7 @@ if(LIVE){
       const im0=new Image();im0.src='data:'+j.mime+';base64,'+j.data;await im0.decode();renderOut={mime:'image/jpeg',data:stampIA(im0)};
       ['iA','pA'].forEach(x=>{const e=$(x);if(e)e.src='data:image/jpeg;base64,'+renderOut.data});
       clearInterval(iv);stage.classList.remove('busy');stage.classList.add('on');stage.tabIndex=0;shown=true;document.querySelectorAll('.pxl').forEach(e=>e.textContent='Votre estimation');$('mamaison').textContent='Changer de photo';$('st1').hidden=true;$('st2').hidden=false;
-      if(reduce)setCut(50);else{const t0=performance.now();const an=t=>{const q=Math.min(1,(t-t0)/1100),e=1-(1-q)**4;setCut(100-50*e);if(q<1)requestAnimationFrame(an)};requestAnimationFrame(an)}
+      reveler();
       hit('simulation');
     }catch(e){clearInterval(iv);stage.classList.remove('busy');if(renderOut)stage.classList.add('on');else{app.classList.remove('started');essais--}
       toast(/trop|saturé/.test(e.message)?capi(e.message)+'.':'La simulation n’a pas marché. Vérifiez votre connexion et réessayez.')}
