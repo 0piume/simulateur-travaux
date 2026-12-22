@@ -124,7 +124,7 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
     <div class="empty" id="vide" hidden><b>Pas encore de demande</b>Dès qu’un client demande à être rappelé, vous recevez un SMS et il apparaît ici.</div>
   </section>
   <section id="messages" hidden>
-    <p class="intro">Ces messages partent tout seuls. Vous pouvez couper chacun d’eux. Vos clients n’en reçoivent ni la nuit, ni le dimanche, ni les jours fériés, sauf la réponse à un appel manqué.</p>
+    <p class="intro">Ces messages partent tout seuls. Vous pouvez couper chacun d’eux. Vos clients ne reçoivent aucun SMS la nuit, le dimanche ni les jours fériés, sauf la réponse à un appel manqué.</p>
     <div class="msgs" id="msgs"></div>
   </section>
   <section id="chiffres" hidden>
@@ -156,8 +156,8 @@ const unit=o=>o.u?(o.q>1?o.u[1]:o.u[0]):'',what=it=>it.map(o=>o.fix?o.t.toLowerC
 const capi=s=>s.replace(/^./,c=>c.toUpperCase());
 const LAB={nouvelle:'Nouvelle',rappelé:'Rappelé',visite:'Visite prévue',devis:'Devis envoyé',signé:'Signé',fini:'Chantier fini',perdu:'Sans suite'};
 const CLS={nouvelle:'new',signé:'ok',fini:'ok',perdu:'',devis:'warn'};
-const MSGTXT={appel:'Votre portable sonne et vous ne décrochez pas ? Le client reçoit votre simulateur.',recap:'Juste après sa demande.',creneau:'Le matin du rappel.',j10:'10 jours après sa demande, s’il n’a pas signé.',j17:'17 jours après sa demande, s’il n’a pas signé. Par e-mail, s’il l’a donné.',avis:'Quand vous touchez « Chantier fini ».',alerte:'Dès qu’un client veut être rappelé. Vous recevez aussi un e-mail avec sa photo.',jour:'À 7 h 30, les jours où vous avez des rappels.',vocal:'Notre annonce remplace votre répondeur. Si le client parle, vous recevez un SMS pour écouter son message.',revient:'Quand il regarde à nouveau sa simulation. Une seule fois.'};
-const GROUPES={client:['Envoyés à votre client','À votre nom. Par SMS, sauf la deuxième relance.'],artisan:['Envoyés à vous','Par SMS, sur votre portable.']};
+const MSGTXT={appel:'Votre portable sonne et vous ne décrochez pas ? Le client reçoit votre simulateur.',recap:'Juste après sa demande. Aussi par e-mail, s’il l’a donné.',creneau:'Le matin du rappel.',j10:'10 jours après sa demande, s’il n’a pas signé.',j17:'17 jours après sa demande, s’il n’a pas signé. Par e-mail, s’il l’a donné.',avis:'Quand vous touchez « Chantier fini ».',alerte:'Dès qu’un client veut être rappelé. Vous recevez aussi un e-mail avec sa photo.',jour:'À 7 h 30, les jours où vous avez des rappels.',vocal:'Notre annonce remplace votre répondeur. Si le client parle, vous recevez un SMS pour écouter son message.',revient:'Quand il regarde à nouveau sa simulation. Une seule fois.'};
+const GROUPES={client:['Envoyés à votre client','À votre nom. Par SMS, sauf la deuxième relance, par e-mail.'],artisan:['Envoyés à vous','Par SMS, sur votre portable.']};
 const SRC={google:'Fiche Google',qr:'QR code',appel:'Appel manqué',tel:'Téléphone',mail:'E-mail',devis:'Devis',visite:'En visite',fb:'Facebook',site:'Votre site',direct:'Lien direct'};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 const q=new URLSearchParams(location.search),A=q.get('a')||'',H=new URLSearchParams(location.hash.slice(1));
@@ -202,7 +202,19 @@ function open(id){const L=D.demandes.find(x=>x.id===id);if(!L)return;$('sn').tex
 function close(){$('sheet').classList.remove('open');history.replaceState(null,'',location.pathname+location.search)}
 $('back').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(b.dataset.id)});
-$('exp').addEventListener('click',async()=>{try{const r=await call({op:'export'});const u=URL.createObjectURL(new Blob([r.csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download=`demandes-${A}-${new Date().toISOString().slice(0,10)}.csv`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Fichier téléchargé (s’ouvre dans Excel).')}catch(e){toast('Export impossible. Réessayez.')}});
+// export : un fichier zip avec la liste (Excel) et les photos avant / après
+const CRC=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n});
+function zip(F){const te=new TextEncoder(),P=[],C=[];let o=0;const d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+ for(const [nom,b] of F){let c=~0;for(const x of b)c=CRC[(c^x)&255]^(c>>>8);c=~c>>>0;const n=te.encode(nom);
+  const h=()=>{const D=new DataView(new ArrayBuffer(26));[[0,20,2],[2,0x800,2],[4,0,2],[6,0,2],[8,dt,2],[10,c,4],[14,b.length,4],[18,b.length,4],[22,n.length,2],[24,0,2]].forEach(([p,x,t])=>t===2?D.setUint16(p,x,true):D.setUint32(p,x,true));return new Uint8Array(D.buffer)};
+  P.push(new Uint8Array([80,75,3,4]),h(),n,b);const E=new DataView(new ArrayBuffer(14));E.setUint32(10,o,true);C.push(new Uint8Array([80,75,1,2,20,0]),h(),new Uint8Array(E.buffer),n);o+=30+n.length+b.length}
+ const t=C.reduce((s,x)=>s+x.length,0),Z=new DataView(new ArrayBuffer(22));Z.setUint32(0,0x06054b50,true);Z.setUint16(8,F.length,true);Z.setUint16(10,F.length,true);Z.setUint32(12,t,true);Z.setUint32(16,o,true);
+ return new Blob([...P,...C,Z.buffer],{type:'application/zip'})}
+const octets=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),propre=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('exp').addEventListener('click',async()=>{const bt=$('exp');if(bt.disabled)return;bt.disabled=true;toast('Nous préparons votre fichier…');try{const r=await call({op:'export'}),F=[['demandes.csv',new TextEncoder().encode(r.csv)]];
+ const Q=D.demandes.flatMap(L=>['b','a'].filter(w=>L.photos&&L.photos[w]).map(w=>[L,w]));
+ for(let i=0;i<Q.length;i+=4)F.push(...(await Promise.all(Q.slice(i,i+4).map(async([L,w])=>{const p=await call({op:'photo',id:L.id,w});return p.data?[`photos/${L.ts.slice(0,10)}-${propre(L.nom)}-${L.id}-${w==='b'?'avant':'apres'}.${p.mime==='image/png'?'png':'jpg'}`,octets(p.data)]:null}))).filter(Boolean));
+ const u=URL.createObjectURL(zip(F));const l=document.createElement('a');l.href=u;l.download=`demandes-${A}-${new Date().toISOString().slice(0,10)}.zip`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast('Fichier téléchargé, avec vos photos.')}catch(e){toast('Export impossible. Réessayez.')}bt.disabled=false});
 async function load(){if(!A||!K){show('acces');return}
  try{D=await call({op:'liste'})}catch(e){if(e.status===403){try{localStorage.removeItem('pk-'+A)}catch(x){}show('acces')}else{$('acces').querySelector('.empty').innerHTML='<b>Pas de connexion</b>Vos demandes n’ont pas pu être chargées. Vérifiez votre réseau, puis rechargez la page.';show('acces')}return}
  document.title=`Vos demandes · ${D.n}`;{const base=`${location.origin}/${A}/`;$('mlien').textContent=base.replace(/^https?:\/\//,'')+'?s=google';$('mvoir').href=base+'?s=visite';$('mqr').src=base+'qr.png';$('mqrdl').href=base+'qr.png';$('maff').href=base+'affiche/'}$('bn').textContent=D.n;$('mono').textContent=D.n[0];$('tabs').hidden=false;$('exp').hidden=false;list();msgs();chiffres();show('demandes');
