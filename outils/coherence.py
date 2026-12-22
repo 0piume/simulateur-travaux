@@ -63,6 +63,9 @@ ATOUTS = [
     ('panne : ##61#', r'##61#', ['accueil', 'tableau démo', 'guide']),
     ('bilan chaque mois', r'(?i)vous recevez un bilan par e-mail chaque mois|bilan chaque mois|Votre bilan', ['accueil', 'tableau démo', 'suivi']),
     ('sans engagement pour le client', r'Cette demande ne vous engage à rien', ['démo']),
+    ('arrêt gratuit avant paiement', r'ne vous convient pas, un mail suffit|sans rien payer', ['accueil', 'tableau démo', 'CGV', 'réponses']),
+    ('pas d’exclusivité', r'ne réservons pas de secteur|sans exclusivité de secteur', ['accueil', 'tableau démo', 'CGV', 'réponses']),
+    ('garantie : hors zone non comptée', r"que vous ne couvrez pas ne compte pas|venue d'ailleurs lui est transmise", ['accueil', 'tableau démo', 'CGV', 'réponses']),
     ('avis bon ou mauvais', r'avis, bon ou mauvais', ['accueil visible', 'tableau démo']),
 ]
 for nom, motif, ou in FAITS + ATOUTS:
