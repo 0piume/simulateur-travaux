@@ -252,7 +252,7 @@ h1,h2,h3,summary{text-wrap:balance}
     </div>
     <div class="panel" style="margin-top:14px">
       <h2>Du simulateur au chantier signé</h2>
-      <ul class="fun" aria-label="Parcours des clients ce mois-ci">
+      <ul class="fun" aria-label="Parcours des clients depuis la mise en ligne">
         <li title="148 simulations"><span>Ont essayé le simulateur</span><b>148</b><span class="tr"><i style="width:100%"></i></span></li>
         <li title="23 demandes, soit 16 % des simulations"><span>Ont demandé à être rappelés</span><b>23</b><span class="tr"><i style="width:15.5%"></i></span></li>
         <li title="17 devis, 74 % des demandes"><span>Ont reçu un devis</span><b>17</b><span class="tr"><i style="width:11.5%"></i></span></li>
@@ -371,7 +371,7 @@ const P=[{id:'vo',t:'Volets battants aluminium',u:'paire',lo:900,hi:1400,c:1},{i
 const pr=id=>{const o=P.find(x=>x.id===id),q=(S.prices||{})[id];return q?{...o,...q}:o};
 const mid=(id,q)=>{const o=pr(id);return (o.lo+o.hi)/2*q};
 // demandes d'exemple ; la première peut venir de la démo client
-const nl=S.lead;
+const nl=S.lead&&S.lead.j===new Date().toDateString()?S.lead:null;
 const JJ=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MM=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d},fer=d=>['1/1','5/1','5/8','7/14','8/15','11/1','11/11','12/25'].includes((d.getMonth()+1)+'/'+d.getDate());
 const nextOk=d=>{const x=new Date(d);do x.setDate(x.getDate()+1);while(x.getDay()===0||fer(x));return x},full=d=>`${JJ[d.getDay()]} ${d.getDate()===1?'1er':d.getDate()} ${MM[d.getMonth()]}`,sh=d=>full(d).replace(/^./,c=>c.toUpperCase());
@@ -409,16 +409,18 @@ function hist(l){const N=nm();const steps=[
   ['Deuxième relance, par e-mail','17 jours après sa demande, s’il n’a pas signé'],
   ['Demande d’avis Google','Quand vous touchez « Chantier fini »']];
   const mob=/^(\+33|0033|0)\s*[67]/.test(l.tel),matin=l.rj&&l.rj.toDateString()===new Date().toDateString()&&new Date().getHours()>=8;
-  return steps.map((s,k)=>{const pas=!mob&&[1,2,4,6].includes(k)?(k===1&&l.mail?'':'Pas de SMS sur un fixe'):k===5&&!l.mail?'Pas d’e-mail donné':'';if(pas)return `<li><i class="dot next"></i><span>${esc(s[0])}</span><small>${pas}</small></li>`;if(k===1&&!mob)s=[s[0].replace('SMS','E-mail'),s[1]];if(k===2&&matin&&l.st[1]!=='Sans suite')return `<li><i class="dot done"></i><span>${esc(s[0])}</span><small>Envoyé ce matin</small></li>`;const arret=(k===4||k===5)&&['Signé','Chantier fini','Sans suite'].includes(l.st[1]);const done=((k===2||k===3)&&l.fait)||(k===6&&l.st[1]==='Chantier fini')||k<2||(k===2&&l.stage>=2)||(k===3&&l.stage>=2)||(k===4&&l.stage>=3)||(l.stage>=4&&k<5);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(arret&&!done?'Arrêtée':done&&l.jour&&k===2?'Envoyé le matin':done&&l.jour&&k===4?'Envoyée '+envoi(l.jour):k===6&&done?'Envoyée':k===6&&l.st[1]==='Sans suite'?'Pas envoyée':(k===2||k===3)&&l.fait&&l.stage<2?'Fait':(k===2||k===3)&&!done&&l.st[1]==='Sans suite'?'Pas envoyé':s[1])}</small></li>`}).join('')}
+  return steps.map((s,k)=>{const pas=!mob&&[1,2,4,6].includes(k)?(k===1&&l.mail?'':'Pas de SMS sur un fixe'):k===5&&!l.mail?'Pas d’e-mail donné':'';if(pas)return `<li><i class="dot next"></i><span>${esc(s[0])}</span><small>${pas}</small></li>`;if(k===1&&!mob)s=[s[0].replace('SMS','E-mail'),s[1]];if(k===2&&matin&&l.st[1]!=='Sans suite')return `<li><i class="dot done"></i><span>${esc(s[0])}</span><small>Envoyé ce matin</small></li>`;const arret=(k===4||k===5)&&['Signé','Chantier fini','Sans suite'].includes(l.st[1]);const done=((k===2||k===3)&&l.fait)||(k===6&&l.st[1]==='Chantier fini')||k<2||(k===2&&l.stage>=2)||(k===3&&l.stage>=2)||(k===4&&l.stage>=3)||(l.stage>=4&&k<5);return `<li><i class="dot ${done?'done':'next'}"></i><span>${esc(s[0])}</span><small>${esc(arret&&!done?'Arrêtée':done&&l.jour&&k===2?'Envoyé le matin':done&&l.jour&&k===4?'Envoyée '+envoi(l.jour):k===6&&done?'Envoyée':k===6&&l.st[1]==='Sans suite'?'Pas envoyée':k===2&&l.fait&&l.stage<2?'Inutile, vous l’avez déjà appelé':k===3&&l.fait&&l.stage<2?'Fait':(k===2||k===3)&&!done&&l.st[1]==='Sans suite'?'Pas envoyé':s[1])}</small></li>`}).join('')}
 const SUIVI=[['new','Nouvelle'],['','Devis envoyé'],['ok','Signé'],['ok','Chantier fini'],['','Sans suite']];
 function suivi(l){$('sSt').className='st '+l.st[0];$('sSt').textContent=l.st[1];$('seg').innerHTML=SUIVI.slice(1).map(s=>`<button type="button" data-s="${s[1]}" aria-pressed="${s[1]===l.st[1]}">${s[1]}</button>`).join('');$('sH').innerHTML=hist(l)}
-function open(i){const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;
+function open(i){if(history.state!=='fiche')history.pushState('fiche','');const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;
   $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],['Coloris',l.col],['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail||'Non donné'],['Rappel souhaité',l.cr]].map(([k,v])=>`<dt>${k}</dt><dd>${k==='E-mail'?esc(v).replace('@','<wbr>@'):esc(v)}</dd>`).join('');
   const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
   $('sT').innerHTML=l.items.map(([id,q])=>{const o=pr(id);return `<tr><td>${esc(o.t)}${o.u?` × ${q}${o.u==='paire'?' '+(q>1?'paires':'paire'):''}`:''}${o.c?`<br><small>${esc(l.col)}</small>`:''}</td><td>${eur(lh(id,q))}</td></tr>`}).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr class="tt"><td>Total TTC</td><td>${eur(ht+tv)}</td></tr>`;
-  suivi(l);$('ba').style.setProperty('--cut','50%');{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po,m=h?'pierre':'facade',dir=$('bB').src.replace(/[^\/]*$/,''),im=document.querySelector('#ba .af img'),av=dir+m+'.webp';$('bB').src=av;im.style.visibility='hidden';photo(av,`${dir}${m}-r${n}.webp`,l.items.map(x=>x[0])).catch(()=>`${dir}${m}-r${n}.webp`).then(u=>{if(cur===l){im.src=u;im.style.visibility=''}});$('ba').classList.toggle('pi',!!h)}
+  suivi(l);$('ba').style.setProperty('--cut','50%');{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po,m=h?'pierre':'facade',dir=$('bB').src.replace(/[^\/]*$/,''),im=document.querySelector('#ba .af img'),av=dir+m+'.webp';$('bB').src=av;im.style.visibility='hidden';photo(av,`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`,l.items.map(x=>x[0])).catch(()=>`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`).then(u=>{if(cur===l){im.src=u;im.style.visibility=''}});$('ba').classList.toggle('pi',!!h)}
   $('sheet').classList.add('open');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus({preventScroll:true,focusVisible:false}),50)}
-function close(){$('toast').classList.remove('on');$('sheet').classList.remove('open');document.body.style.overflow='';const b=$('leads').querySelector(`[data-i="${L.indexOf(cur)}"]`);if(b)b.focus({preventScroll:true,focusVisible:false})}
+function close(){if(history.state==='fiche')history.back();else ferme()}
+addEventListener('popstate',()=>{if(history.state!=='fiche'&&$('sheet').classList.contains('open'))ferme()});
+function ferme(){$('toast').classList.remove('on');$('sheet').classList.remove('open');document.body.style.overflow='';const b=$('leads').querySelector(`[data-i="${L.indexOf(cur)}"]`);if(b)b.focus({preventScroll:true,focusVisible:false})}
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;cur.st=SUIVI.find(x=>x[1]===s);if(!cur.stage)cur.stage=1;if(s!=='Sans suite')cur.fait=1;suivi(cur);$('seg').querySelector(`[data-s="${s}"]`).focus({preventScroll:true,focusVisible:false});leads();toast({'Devis envoyé':'C’est noté.','Signé':'C’est noté. Les relances s’arrêtent.','Chantier fini':'C’est noté. Avec votre simulateur, la demande d’avis part au client.','Sans suite':'C’est noté. Les relances s’arrêtent.'}[s])});
 $('leads').addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(+b.dataset.i)});
 $('close').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -460,6 +462,7 @@ if(location.hash==='#mise-en-place'){const b=document.querySelector('[role=tab][
 (()=>{const m=document.getElementById('rMont'),g=document.getElementById('rMarge'),o=document.getElementById('rOut');if(!m)return;
 const f=n=>Math.round(n).toLocaleString('fr-FR');
 const up=()=>{const mont=Math.max(0,+m.value||0),marge=Math.min(100,Math.max(0,+g.value||0)),gain=mont*marge/100;
+if(+g.value>100){o.textContent='La marge ne peut pas dépasser 100 %.';return}
 if(!gain){o.textContent='Indiquez un montant et une marge.';return}
 const mois=gain/99;o.innerHTML='Un chantier signé vous laisse <b>'+f(gain)+' €</b>. Cela paie <b>'+(mois>=12?'plus d’un an':mois<1?'moins d’un mois':f(Math.floor(mois))+' mois')+'</b> d’abonnement mensuel (99 € HT), '+(gain>=990?'ou une année entière en formule annuelle (990 € HT).':'soit '+f(gain/990*100)+' % de la formule annuelle (990 € HT).')};
 m.addEventListener('input',up);g.addEventListener('input',up);up()})();
