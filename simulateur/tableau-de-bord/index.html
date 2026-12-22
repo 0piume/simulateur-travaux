@@ -91,6 +91,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:
 dt{color:var(--ink2)}
 dd{text-align:right;font-weight:500;overflow-wrap:break-word;min-width:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media (max-width:389px){#suite .two{grid-template-columns:1fr}}
 .two .btn{white-space:nowrap;padding:0 10px;font-size:15px}
 .btn{min-height:50px;border-radius:12px;border:1px solid rgba(19,41,75,.22);background:transparent;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
 a.btn{text-decoration:none}
@@ -132,11 +133,6 @@ tr.tt td{font:800 20px "Archivo",sans-serif;font-stretch:82%;border-top:2px soli
 .kpi{background:var(--white);border-radius:16px;padding:16px}
 .kpi .num{font-size:36px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin-top:6px;display:block}
 .kpi small{font-size:14px}
-.fun{list-style:none;padding:0;display:grid;gap:12px;margin-top:12px}
-.fun li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:15px}
-.fun .tr{grid-column:1/-1;height:12px;border-radius:4px;background:rgba(19,41,75,.07)}
-.fun .tr i{display:block;height:100%;border-radius:4px;background:var(--ral)}
-.fun b{font-variant-numeric:tabular-nums}
 /* personnalisation */
 .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .look{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);font-size:12px}
@@ -175,6 +171,7 @@ details p{margin-top:8px;color:var(--ink2);font-size:15px}details ul{margin:8px 
 .end p{margin-top:8px;color:rgba(255,255,255,.78)}
 .end .wantb{margin-top:16px;background:#fff;color:var(--ink);border:0;font-weight:600;text-decoration:none}
 .foot{margin-top:28px;font-size:13px;color:var(--ink2)}
+.toast{pointer-events:none}.toast.on button{pointer-events:auto}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,12px);max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:var(--ink);color:#fff;font-size:15px;opacity:0;visibility:hidden;transition:.3s var(--ease);z-index:60}
 .toast button{border:0;background:transparent;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;margin:-10px -8px -10px 6px;padding:0 8px}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -247,26 +244,23 @@ h1,h2,h3,summary{text-wrap:balance}
     <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ne perdez plus une demande pendant que vous êtes sur un chantier.</b> Tout est déjà réglé : ces messages partent tout seuls, et vous n’avez rien à faire. Si une heure ou un message ne vous convient pas, vous le changez ici.</span></div>
     <div class="panel" id="hor"></div>
     <div class="msgs" id="msgs"></div>
-    <p class="sub" style="margin-top:16px"><b style="color:var(--ink)">Vous préférez vos mots ?</b> Dites-les-nous à la mise en service, et nous les mettons dans vos SMS. Sinon, gardez les nôtres. Vous pouvez aussi nous écrire plus tard, sans supplément.</p>
+    <p class="sub" style="margin-top:16px"><b style="color:var(--ink)">Vous préférez vos mots ?</b> Nos phrases conviennent telles quelles. Si vous en voulez d’autres, écrivez-nous et nous les changeons, sans supplément.</p>
   </section>
 
   <section id="chiffres" hidden>
     <h1>Vos chiffres</h1>
     <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Chiffres d’exemple depuis la mise en service, pas une promesse.</b> Vous verrez ici combien de clients ont essayé votre simulateur, combien ont demandé à être rappelés et combien ont signé. Si vous notez le montant de vos devis signés, le total s’affiche aussi.</span></div>
     <div class="kpis">
+      <div class="kpi"><small>Visites</small><span class="num">225</span></div>
       <div class="kpi"><small>Simulations</small><span class="num">148</span></div>
       <div class="kpi"><small>Demandes de rappel</small><span class="num">23</span></div>
       <div class="kpi"><small>Devis envoyés</small><span class="num">17</span></div>
       <div class="kpi"><small>Devis signés</small><span class="num">6</span></div>
+      <div class="kpi" id="kE" hidden><small>Montant signé, d’après vos notes</small><span class="num"></span></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <h2>Parmi vos visiteurs, combien signent</h2>
-      <ul class="fun" aria-label="Parcours des clients depuis la mise en service">
-        <li title="148 simulations"><span>Ont essayé le simulateur</span><b>148</b><span class="tr"><i style="width:100%"></i></span></li>
-        <li title="23 demandes, soit 16 % des simulations"><span>Ont demandé à être rappelés</span><b>23</b><span class="tr"><i style="width:15.5%"></i></span></li>
-        <li title="17 devis, 74 % des demandes"><span>Ont reçu un devis</span><b>17</b><span class="tr"><i style="width:11.5%"></i></span></li>
-        <li title="6 signés, 35 % des devis"><span>Ont signé</span><b>6</b><span class="tr"><i style="width:4%"></i></span></li>
-      </ul>
+      <h2>D’où viennent vos visiteurs</h2>
+      <table style="margin-top:10px"><tr><th style="text-align:left">Source</th><th>Visites</th></tr><tr><td>Fiche Google</td><td>121</td></tr><tr><td>Appel manqué</td><td>58</td></tr><tr><td>Devis et mails</td><td>24</td></tr><tr><td>QR code</td><td>13</td></tr><tr><td>En visite</td><td>9</td></tr></table>
     </div>
   </section>
 
@@ -345,15 +339,16 @@ h1,h2,h3,summary{text-wrap:balance}
   <div class="in">
     <div>
       <div class="two acts"><button class="btn dark" type="button" data-toast="Avec votre simulateur, ce bouton appelle le client.">Appeler</button><button class="btn" type="button" data-toast="Avec votre simulateur, ce bouton ouvre un SMS pour ce client.">Envoyer un SMS</button></div>
-      <div class="panel" style="margin-bottom:14px"><h2>Où en est-il ?</h2><p id="etat" style="margin:6px 0 10px"></p><div id="suite"></div><div class="seg" id="seg" style="margin-top:14px"></div><p class="sub" style="margin:12px 0 0">« Signé » et « Sans suite » arrêtent les relances. « Chantier fini » envoie la demande d’avis Google.</p></div>
+      <div class="panel" style="margin-bottom:14px"><h2>Où en est ce projet ?</h2><p id="etat" style="margin:6px 0 10px"></p><div id="suite"></div><div class="seg" id="seg" style="margin-top:14px"></div><p class="sub" style="margin:12px 0 0">« Signé » et « Sans suite » arrêtent les relances. « Chantier fini » envoie la demande d’avis Google.</p></div>
       <div class="ba" id="ba"><img id="bB" src="../facade.webp" alt="Photo envoyée par le client"><span class="af"><img src="../facade-r0.webp" alt="Projet choisi par le client, simulation IA"></span><span class="mv"><span class="bl"></span><span class="kn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></span><span class="tg" style="left:10px">Sa photo</span><span class="tg" style="right:10px">Simulation IA</span></div>
       <div class="tip" style="margin-bottom:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Vous connaissez son projet avant de l’appeler.</b> Glissez pour comparer. Ici, une maison d’exemple. En vrai, c’est la photo de votre client.</span></div>
       <div class="panel" style="margin-top:14px"><h2>Ses choix</h2><dl id="sD" style="margin-top:12px"></dl>
         </div>
     </div>
     <div>
-      <div class="panel"><h2>Estimation détaillée</h2><p class="sub" style="margin-top:4px">Pour chaque produit, nous prenons le milieu entre votre prix bas et votre prix haut, pose comprise. À vérifier avant votre devis. Vous la reprenez dans votre logiciel de devis.</p><table id="sT" style="margin-top:10px"></table>
+      <div class="panel"><h2>Estimation détaillée</h2><p class="sub" style="margin-top:4px">Pour chaque produit, nous prenons le milieu entre votre prix bas et votre prix haut, pose comprise. Les lignes sont hors taxes, la TVA est ajoutée à la fin. À vérifier avant votre devis. Vous la reprenez dans votre logiciel de devis.</p><table id="sT" style="margin-top:10px"></table>
         <div class="two" style="grid-template-columns:1fr"><button class="btn dark" type="button" id="cop">Copier l’estimation</button><button class="btn" type="button" id="pdv">Avant / après pour mon devis (PDF)</button></div></div>
+      <div class="panel"><h2><label for="note">Vos notes</label></h2><textarea id="note" class="ch" style="width:100%;min-height:80px;margin-top:10px" placeholder="Ex. rappeler après 18 h, portail de 3,50 m"></textarea></div>
       <div class="panel"><h2>La suite pour ce client</h2><ul class="hist" id="sH" style="margin-top:10px"></ul></div>
     </div>
   </div>
@@ -435,21 +430,24 @@ function suivi(l){$('sSt').className='st '+l.st[0];$('sSt').textContent=l.st[1];
 function suite(l,o){const q=quand(l),v=visite(l),n=depuis(l),d=l.st[1]==='Devis envoyé',fin=['Signé','Chantier fini','Sans suite'].includes(l.st[1]);
  $('etat').innerHTML=q?`${retard(q)?`<b class="tard">Rappel en retard${NB}:</b>`:'À rappeler'} <b>${esc(q.txt.replace(/^./,c=>c.toLowerCase()))}</b>`:v?`Visite <b>${esc(v)}</b>`:d?(n>0?`Devis envoyé il y a <b>${n}${NB}jour${n>1?'s':''}</b>`:'Devis envoyé'):'';$('etat').hidden=!$('etat').innerHTML;
  const dates=(v,h)=>`<div class="dt"><input type="date" id="qd" aria-label="Date" min="${iso()}" value="${v||iso(1)}"><input type="time" id="qh" aria-label="Heure" step="900" value="${h||''}"></div>`;
- $('suite').innerHTML=fin?'':`<div class="two" style="margin-top:0"><button class="btn" type="button" data-o="rap" aria-expanded="${o==='rap'}">${d?'Le relancer plus tard':'Il ne répond pas'}</button>${d?'<button class="btn" type="button" data-toast="Avec votre simulateur, ce bouton ouvre un SMS déjà écrit pour ce client.">Relancer par SMS</button>':`<button class="btn" type="button" data-o="rdv" aria-expanded="${o==='rdv'}">${v?'Changer la visite':'Noter une visite'}</button>`}</div>`
- +(o==='rap'?`<div class="choix"><b>Quand le rappeler${NB}?</b><div class="seg">${[...(new Date().getHours()<17?[[`Ce soir, 18${NB}h`,iso(),'18:00']]:[]),['Demain',iso(1),''],...[2,3,4].map(k=>[maj1(JJ[new Date(iso(k)+'T12:00').getDay()]),iso(k),'']).filter(x=>x[0]!=='Dimanche').slice(0,2)].map(([t,j,h])=>`<button type="button" data-d="${j}" data-h="${h}">${t}</button>`).join('')}</div>${dates()}<button class="btn dark" type="button" data-ok="rap">Garder cette date</button><small>Il sera dans votre SMS du matin, ce jour-là.</small></div>`:'')
- +(o==='rdv'?`<div class="choix"><b>Quand est la visite${NB}?</b>${dates(l.rdv&&l.rdv.d,l.rdv&&l.rdv.h)}<button class="btn dark" type="button" data-ok="rdv">Garder ce rendez-vous</button><small>Elle sera dans votre SMS du matin. Avec votre simulateur, vous l’ajoutez aussi à l’agenda de votre téléphone.</small></div>`:'')}
+ $('suite').innerHTML=fin?(l.st[1]==='Sans suite'?'':`<label style="display:block;font-weight:600">Montant du devis signé, en € TTC (facultatif)<input id="mt" class="ch" inputmode="numeric" style="display:block;width:100%;margin-top:6px" placeholder="Ex. 4200" value="${l.eur||''}"></label><small>Vous verrez le total dans « Chiffres ».</small>`):`<div class="two" style="margin-top:0"><button class="btn" type="button" data-o="rap" aria-expanded="${o==='rap'}">${d?'Relancer plus tard':'Pas de réponse'}</button>${d?'<button class="btn" type="button" data-toast="Avec votre simulateur, ce bouton ouvre un SMS déjà écrit pour ce client.">Relancer par SMS</button>':`<button class="btn" type="button" data-o="rdv" aria-expanded="${o==='rdv'}">${v?'Changer la visite':'Noter une visite'}</button>`}</div>`
+ +(o==='rap'?`<div class="choix"><b>Quand rappeler${NB}?</b><div class="seg">${[...(new Date().getHours()<17?[[`Ce soir, 18${NB}h`,iso(),'18:00']]:[]),['Demain',iso(1),''],...[2,3,4].map(k=>[maj1(JJ[new Date(iso(k)+'T12:00').getDay()]),iso(k),'']).filter(x=>x[0]!=='Dimanche').slice(0,2)].map(([t,j,h])=>`<button type="button" data-d="${j}" data-h="${h}">${t}</button>`).join('')}</div>${dates()}<button class="btn dark" type="button" data-ok="rap">Garder cette date</button>${OFF[JOUR]?'':'<small>Un SMS vous le rappelle le jour venu.</small>'}</div>`:'')
+ +(o==='rdv'?`<div class="choix"><b>Quand est la visite${NB}?</b>${dates(l.rdv&&l.rdv.d,l.rdv&&l.rdv.h)}<button class="btn dark" type="button" data-ok="rdv">Garder ce rendez-vous</button>${v?'<button class="btn" type="button" data-ok="vno">Supprimer la visite</button>':''}<small>${OFF[JOUR]?'':'Un SMS vous la rappelle le jour venu. '}Avec votre simulateur, vous l’ajoutez aussi à l’agenda de votre téléphone.</small></div>`:'')}
 $('suite').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=cur,o=b.dataset.o,k=b.dataset.ok||(b.dataset.d&&'rap');if(o){suite(l,b.getAttribute('aria-expanded')==='true'?'':o);$('suite').querySelector(`[data-o=${o}]`).focus({preventScroll:true,focusVisible:false});return}if(!k)return;
- const x={d:b.dataset.d||$('qd').value,h:b.dataset.d?b.dataset.h:$('qh').value};if(!x.d||x.d<iso()){toast('Choisissez une date à venir.');return}if(k==='rap')l.rap=x;else{l.rdv=x;delete l.rap;l.st=SUIVI.find(y=>y[1]==='Visite prévue');l.stage=Math.max(l.stage,1);l.fait=1;l.devis=false}suivi(l);leads();toast(k==='rap'?`C’est noté : ${jourDe(x.d)}${x.h?' à '+hh(x.h):''}.`:'Visite notée.')});
+ const av=etat(l);if(k==='vno'){delete l.rdv;suivi(l);leads();toast('Visite supprimée.',()=>rendre(l,av));return}const x={d:b.dataset.d||$('qd').value,h:b.dataset.d?b.dataset.h:$('qh').value};if(!x.d||x.d<iso()){toast('Choisissez une date à venir.');return}if(k==='rap')l.rap=x;else{l.rdv=x;delete l.rap;l.st=SUIVI.find(y=>y[1]==='Visite prévue');l.stage=Math.max(l.stage,1);l.fait=1;l.devis=false}suivi(l);leads();toast(k==='rap'?`C’est noté : ${jourDe(x.d)}${x.h?' à '+hh(x.h):''}.`:'Visite notée.',()=>rendre(l,av))});
+const CH=['st','stage','fait','devis','rap','rdv'],etat=l=>Object.fromEntries(CH.map(k=>[k,l[k]])),rendre=(l,av)=>{Object.assign(l,av);if(cur===l)suivi(l);leads();toast('Annulé.')};
+$('suite').addEventListener('change',e=>{if(e.target.id!=='mt')return;cur.eur=+e.target.value.replace(/[^\d,.]/g,'').replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,'')||0;const t=L.reduce((s,l)=>s+(l.eur||0),0);$('kE').hidden=!t;$('kE').querySelector('.num').textContent=eur(t);toast(cur.eur?'Montant noté.':'Montant retiré.')});
+$('note').addEventListener('change',e=>{cur.note=e.target.value;toast('Note enregistrée.')});
 function open(i){if(history.state!=='fiche')history.pushState('fiche','');const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;
   $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],['Coloris',l.col],['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail||'Non donné'],...(l.besoin?[['Précision',l.besoin]]:[]),['Rappel souhaité',l.cr.replace(/^./,c=>c.toUpperCase())]].map(([k,v])=>`<dt>${k}</dt><dd>${k==='E-mail'?esc(v).replace('@','<wbr>@'):esc(v)}</dd>`).join('');
   const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
   $('sT').innerHTML=l.items.map(([id,q])=>{const o=pr(id);return `<tr><td>${esc(o.t)}${o.u?`\u00a0×\u00a0${q}${o.t.toLowerCase().startsWith(o.u)?'':'\u00a0'+o.u+(q>1?'s':'')}`:''}${o.c?`<br><small>${esc(l.col)}</small>`:''}</td><td>${eur(lh(id,q))}</td></tr>`}).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr class="tt"><td>Total TTC</td><td>${eur(ht+tv)}</td></tr>`;
-  suivi(l);glisse(50);{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po,m=h?'pierre':'facade',dir=$('bB').src.replace(/[^\/]*$/,''),im=document.querySelector('#ba .af img'),av=dir+m+'.webp';$('bB').src=av;im.style.visibility='hidden';photo(av,`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`,l.items.map(x=>x[0])).catch(()=>`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`).then(u=>{if(cur===l){im.src=u;im.style.visibility=''}});$('ba').classList.toggle('pi',!!h)}
+  suivi(l);$('note').value=l.note||'';glisse(50);{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po,m=h?'pierre':'facade',dir=$('bB').src.replace(/[^\/]*$/,''),im=document.querySelector('#ba .af img'),av=dir+m+'.webp';$('bB').src=av;im.style.visibility='hidden';photo(av,`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`,l.items.map(x=>x[0])).catch(()=>`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`).then(u=>{if(cur===l){im.src=u;im.style.visibility=''}});$('ba').classList.toggle('pi',!!h)}
   $('sheet').classList.add('open');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus({preventScroll:true,focusVisible:false}),50)}
 function close(){if(history.state==='fiche')history.back();else ferme()}
 addEventListener('popstate',()=>{if(history.state!=='fiche'&&$('sheet').classList.contains('open'))ferme();else if(history.state!=='fiche'){const t=location.hash.slice(1);go(tabs.some(b=>b.dataset.t===t)?t:'demandes')}});
 function ferme(){$('toast').classList.remove('on');$('sheet').classList.remove('open');document.body.style.overflow='';const b=$('leads').querySelector(`[data-i="${L.indexOf(cur)}"]`);if(b)b.focus({preventScroll:true,focusVisible:false})}
-$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s,l=cur,av={st:l.st,stage:l.stage,fait:l.fait,devis:l.devis,rap:l.rap};cur.st=SUIVI.find(x=>x[1]===s);delete cur.rap;if(s==='Nouvelle'){cur.fait=cur.devis=0}else if(!cur.stage)cur.stage=1;if(s!=='Sans suite'&&s!=='Nouvelle'){cur.fait=1;cur.devis=!['Rappelé','Visite prévue'].includes(s)}suivi(cur);$('seg').querySelector(`[data-s="${s}"]`).focus({preventScroll:true,focusVisible:false});leads();toast({'Nouvelle':'C’est noté.','Rappelé':'C’est noté.','Visite prévue':'C’est noté.','Devis envoyé':'C’est noté.','Signé':'C’est noté. Les relances s’arrêtent.','Chantier fini':'C’est noté. Avec votre simulateur, la demande d’avis part au client.','Sans suite':'C’est noté. Les relances s’arrêtent.'}[s],av.st[1]===s?null:()=>{Object.assign(l,av);if(cur===l)suivi(l);leads();toast('Annulé.')})});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s,l=cur,av=etat(l);cur.st=SUIVI.find(x=>x[1]===s);delete cur.rap;if(s==='Nouvelle'){cur.fait=cur.devis=0}else if(!cur.stage)cur.stage=1;if(s!=='Sans suite'&&s!=='Nouvelle'){cur.fait=1;cur.devis=!['Rappelé','Visite prévue'].includes(s)}suivi(cur);$('seg').querySelector(`[data-s="${s}"]`).focus({preventScroll:true,focusVisible:false});leads();toast({'Nouvelle':'C’est noté.','Rappelé':'C’est noté.','Visite prévue':'C’est noté.','Devis envoyé':'C’est noté.','Signé':'C’est noté. Les relances s’arrêtent.','Chantier fini':'C’est noté. Avec votre simulateur, la demande d’avis part au client.','Sans suite':'C’est noté. Les relances s’arrêtent.'}[s],av.st[1]===s?null:()=>rendre(l,av))});
 $('leads').addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(+b.dataset.i)});
 $('close').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
@@ -457,9 +455,9 @@ $('cop').addEventListener('click',async()=>{const T=[...$('sT').rows].map(r=>[..
 $('pdv').addEventListener('click',async()=>{const b=$('pdv'),l=cur;b.disabled=true;try{const im=document.querySelector('#ba .af img');await im.decode();const f=await pageDevis({n:nm(),nom:l.nom,projet:what(l).replace(/^./,c=>c.toUpperCase()),coloris:l.col.replace(/^./,c=>c.toLowerCase()),avant:$('bB').src,apres:im.src,note:'Démo, client et entreprise fictifs. Image simulée par IA, non contractuelle. Les dimensions, les teintes et le prix sont ceux du devis.'});if(await donnerPage(f)==='telecharge')toast('Page téléchargée. C’est un exemple.')}catch(e){toast('La page n’a pas pu être créée. Réessayez.')}b.disabled=false});
 glisse=window.curseur?curseur($('ba')):glisse;
 // horaires : tout marche sans y toucher
-const HO={matin:'07:30',de:8,a:20,sam:true,nuit:false};
+const OFF={},JOUR='Clients à rappeler aujourd’hui',HO={matin:'07:30',de:8,a:20,sam:true,nuit:false};
 function horaires(){const n=(x,y)=>Array.from({length:y-x+1},(_,i)=>x+i),op=(T,v,f)=>T.map(x=>`<option value="${x}"${x===v?' selected':''}>${f(x)}</option>`).join(''),sw=(k,on,t)=>`<button class="sw" type="button" role="switch" data-k="${k}" aria-checked="${on}" aria-label="${t}"></button>`,h=x=>x+NB+'h';
- $('hor').innerHTML=`<h2>Vos horaires</h2><div class="lig"><span><b>Le SMS du matin</b><small>La liste des clients à rappeler et des visites du jour.${HO.matin>'08:00'&&HO.de*60<+HO.matin.slice(0,2)*60+ +HO.matin.slice(3)?` Si un client veut être appelé avant ${hh(HO.matin)}, vous le savez la veille, à 18${NB}h.`:''}</small></span><select class="ch" data-r="matin" aria-label="Heure du SMS du matin">${op(['06:00','06:30','07:00','07:30','08:00','08:30','09:00','09:30','10:00'],HO.matin,hh)}</select></div>
+ $('hor').innerHTML=`<h2>Vos horaires</h2><div class="lig"><span><b>Le SMS du matin</b><small>La liste des clients à rappeler et des visites du jour.${HO.matin>'08:00'&&HO.de*60<+HO.matin.slice(0,2)*60+ +HO.matin.slice(3)?` Si un client veut être appelé avant ${hh(HO.matin)}, vous le savez la veille, à 18${NB}h. Si sa demande arrive plus tard, le SMS « Nouvelle demande » vous prévient.`:''}</small></span><select class="ch" data-r="matin" aria-label="Heure du SMS du matin">${op(['06:00','06:30','07:00','07:30','08:00','08:30','09:00','09:30','10:00'],HO.matin,hh)}</select></div>
  <div class="lig"><span><b>Quand vos clients peuvent demander un rappel</b><small>Votre simulateur leur propose ces heures.</small></span><span class="dt"><select class="ch" data-r="de" aria-label="À partir de">${op(n(7,18).filter(x=>x<=HO.a-2),HO.de,h)}</select> à <select class="ch" data-r="a" aria-label="Jusqu’à">${op(n(10,21).filter(x=>x>=HO.de+2),HO.a,h)}</select></span></div>
  <div class="lig"><span><b>Le samedi aussi</b></span>${sw('sam',HO.sam,'Rappels le samedi')}</div>
  <div class="lig"><span><b>Un SMS même la nuit</b><small>${HO.nuit?'Vous recevez chaque nouvelle demande tout de suite, à toute heure.':`De 21${NB}h à 7${NB}h, les nouvelles demandes attendent 7${NB}h. L’e-mail, lui, part tout de suite.`}</small></span>${sw('nuit',HO.nuit,'SMS la nuit')}</div>`}
@@ -478,8 +476,8 @@ function msgs(){horaires();const l=L[0],f=l.nom,n1=name()===DEF?'Menuiserie Lamb
  ['artisan','Client qui revient','Quand il rouvre votre simulateur ou son projet, au moins 2 jours après sa demande. Une seule fois.',`${l.nom} a regardé à nouveau son projet : ${what(l)}. C’est le bon moment pour l’appeler : ${l.tel}`],
  ['artisan','Message vocal d’un client','Si vous ne décrochez pas, le client entend votre annonce, à la place de votre répondeur : votre phrase, dite par une voix de femme, une voix d’homme ou votre propre voix. S’il laisse un message, vous recevez un SMS pour l’écouter. Sinon, vous recevez son numéro.',`Appel manqué de ${l.tel}. Votre lien lui a été envoyé. Son message (12 s) : lien`]];
  const GROUPES={client:['Envoyés à votre client','À votre nom, par SMS. La confirmation part aussi par e-mail. La deuxième relance part seulement par e-mail.'],artisan:['Envoyés à vous','Par SMS, sur votre portable.']};
- $('msgs').innerHTML=Object.entries(GROUPES).map(([g,[h,s]])=>`<div class="grp"><h2>${h}</h2><p>${s}</p></div>`+M.filter(m=>m[0]===g).map(m=>`<article class="msg"><header><h3>${esc(m[1])}</h3><small>${esc(m[2])}</small><button class="sw" type="button" role="switch" aria-checked="true" aria-label="${esc(m[1])}, activé"></button></header><details class="voir"${m[1]==='Réponse à un appel manqué'?' open':''}><summary>${m[4]?'Lire l’e-mail':'Lire le SMS'}</summary><p class="bub ${m[4]?'mail':g==='client'?'sms':'me'}">${m[4]?'<b>'+esc(m[4])+'</b>':''}${esc(m[3])}</p></details></article>`).join('')).join('')}
-$('msgs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.closest('.msg').classList.toggle('off',!on);toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')});
+ $('msgs').innerHTML=Object.entries(GROUPES).map(([g,[h,s]])=>`<div class="grp"><h2>${h}</h2><p>${s}</p></div>`+M.filter(m=>m[0]===g).map(m=>`<article class="msg${OFF[m[1]]?' off':''}"><header><h3>${esc(m[1])}</h3><small>${esc(m[2])}</small><button class="sw" type="button" role="switch" data-m="${esc(m[1])}" aria-checked="${!OFF[m[1]]}" aria-label="${esc(m[1])}"></button></header><details class="voir"${m[1]==='Réponse à un appel manqué'?' open':''}><summary>${m[4]?'Lire l’e-mail':'Lire le SMS'}</summary><p class="bub ${m[4]?'mail':g==='client'?'sms':'me'}">${m[4]?'<b>'+esc(m[4])+'</b>':''}${esc(m[3])}</p></details></article>`).join('')).join('')}
+$('msgs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);OFF[b.dataset.m]=!on;b.closest('.msg').classList.toggle('off',!on);toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')});
 // personnalisation
 // onglets
 const tabs=[...document.querySelectorAll('.tabs button')];
