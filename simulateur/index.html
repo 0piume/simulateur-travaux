@@ -510,14 +510,14 @@ if(LIVE){
     clearInterval(iv);enCours='';stage.classList.remove('busy');stage.classList.add('on');stage.tabIndex=0;verrou(false);if(!shown)apercu=true;reveler();changed();
   }
   const capi=t=>t.replace(/^./,c=>c.toUpperCase());
-  // bouton « Redessiner » sous les choix, quand le client a mis sa propre photo
+  // bouton « Redessiner » sous les choix, quand le client a mis sa propre photo
   const redo=document.createElement('button');redo.type='button';redo.className='ghost';redo.id='redo';redo.hidden=true;redo.style.cssText='margin-top:12px;width:100%;min-height:48px';redo.textContent='Redessiner ma maison avec ces choix';
   $('prods').after(redo);redo.addEventListener('click',()=>rendre(userImg));
   const ecart=document.createElement('p');ecart.className='sub';ecart.hidden=true;ecart.style.cssText='margin:12px 0 0;color:var(--ink)';redo.before(ecart);
   function changed(){if(occupe)return;if($('ask').classList.contains('sent')){redo.hidden=true;const ch=parti&&parti.e!==etat(),im=parti&&parti.r!==renderOut;ecart.hidden=!ch&&!im;ecart.textContent=ch?`Votre demande est déjà partie, avec vos choix d’avant. Dites les nouveaux à ${nm()} pendant l’appel.`:`Votre demande est partie avant cette image. Faites une capture d’écran pour la montrer à ${nm()}.`;return}if(!renderOut)return;const d=dessin()!==renderOut.voulu;redo.hidden=!d||essais>=MAXR;ecart.hidden=!d;ecart.textContent=`L’image montre encore\u00a0: ${renderOut.mots}. ${nm()} recevra vos derniers choix.`}
   $('prods').addEventListener('change',()=>setTimeout(changed,0));$('prods').addEventListener('click',e=>{if(e.target.closest('button[data-k]')&&$('ask').classList.contains('sent'))setTimeout(changed,0)});
   $('rals').addEventListener('click',()=>{if(renderOut)pose(['iA','pA'],jpg(renderOut.data));setTimeout(changed,0)});
-  // les messages « Dans la démo… » ne concernent pas la version en service
+  // les messages « Dans la démo… » ne concernent pas la version en service
   const toast0=toast;toast=t=>{if(/^Dans la démo/.test(t)){if(!renderOut)toast0('Pour voir ce choix, prenez votre maison en photo.');return}toast0(t)};
   // sa photo
   const f=$('file'),f2=f.cloneNode(true);f.replaceWith(f2);
@@ -534,7 +534,7 @@ if(LIVE){
     try{const r=await fetch(LIVE.api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),envoi:envoiId,lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,before:enCours||(renderOut?userImg:''),after:!enCours&&renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:'',montre:!enCours&&renderOut&&dessin()!==renderOut.voulu?renderOut.mots:''}})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'envoi');
       if(j.id){lid=j.id;try{localStorage.setItem(LK,lid)}catch(x){}}
-      parti=avant;$('ask').classList.add('sent');redo.hidden=true;ecart.hidden=true;$('okt').textContent=LIVE.t?'Essai réussi. En mode test, la demande n’est pas enregistrée et aucun SMS ne part. Vous recevez seulement les e-mails.':`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. ${/^(\+33|0033|0)[\s.\-]*[67]/.test(lead.tel)?`Vous recevez un SMS récapitulatif${lead.mail?', et un e-mail':''}.`:lead.mail?'Vous recevez un e-mail récapitulatif.':''}`.trim();
+      parti=avant;$('ask').classList.add('sent');redo.hidden=true;ecart.hidden=true;$('okt').textContent=LIVE.t?'Essai réussi. En mode test, la demande n’est pas enregistrée et aucun SMS ne part. Vous recevez seulement les e-mails.':`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. ${j.recap===false?'':/^(\+33|0033|0)[\s.\-]*[67]/.test(lead.tel)?`Vous recevez un SMS récapitulatif${lead.mail?', et un e-mail':''}.`:lead.mail?'Vous recevez un e-mail récapitulatif.':''}`.trim();
       requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp&&barUp();
     }catch(err){toast(/trop/.test(err.message)?capi(err.message)+'.':/incomplet/.test(err.message)?'Vérifiez votre nom, votre téléphone, votre e-mail et votre code postal.':'L’envoi n’a pas marché. Vérifiez votre connexion et réessayez.')}
     finally{btn.disabled=false;btn.textContent='Être rappelé'}});
