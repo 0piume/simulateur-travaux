@@ -47,10 +47,10 @@ ATOUTS = [
     ('relance du client qui hésite', r"(?i)relanc", ['accueil visible', 'tableau démo', 'CGV', 'mentions', 'messages']),
     ('avis Google à la fin', r"avis Google", ['accueil visible', 'tableau démo', 'tableau réel', 'mentions', 'messages']),
     ('avis à la fin (CGV)', r"demande d'avis", ['CGV']),
-    ('usage chez le client', r"(?i)en visite|chez lui|chez un client|pendant une visite", ['accueil visible', 'tableau démo', 'tableau réel', 'CGV', 'mentions']),
+    ('usage chez le client', r"(?i)en visite|chez lui|chez un client|chez votre client|pendant une visite", ['accueil visible', 'tableau démo', 'tableau réel', 'CGV', 'mentions']),
     ('avant / après pour le devis', r"(?i)avant / après", ['accueil', 'tableau démo', 'tableau réel']),
     ('tableau de bord', r"(?i)tableau de bord", ['accueil visible', 'tableau démo', 'CGV', 'mails client']),
-    ('bouton « En visite »', r'chez un client \?[\s\S]{0,700}En visite', ['accueil', 'tableau démo', 'tableau réel']),
+    ('bouton « En visite »', r'(?i)chez un client[\s\S]{0,700}En visite', ['accueil', 'tableau démo', 'tableau réel']),
     ('messages vocaux', r'Messages vocaux', ['tableau démo', 'tableau réel']),
     ('annuel payé en une fois', r'pay[ée]+s? en une fois|factur[ée]+s? en une fois', ['accueil visible', 'tableau démo', 'réponses', 'CGV']),
     ('produits pris en charge', r'portes de garage, portails', ['accueil', 'tableau démo']),
@@ -89,6 +89,14 @@ for s in VISIBLES:
         if s == 'mails prospection' and re.search(r'5 premiers menuisiers ont le $', S[s][:m.start()]): continue
         if s == 'CGV' and m[0].lower().startswith('parrain'): continue
         E.append(f'{s} : ancien texte « {m[0].strip()} »')
+
+# 3 bis. Un cas (qui n'arrive pas toujours) porte son « si » et n'est jamais dans la suite d'étapes.
+for s in VISIBLES:
+    for m in re.finditer(r"([^.\n]{0,60}?)vous ne décrochez pas( \?)?", S[s], re.I):
+        if m[2] or not re.search(r"\b(si|quand|que)\b", m[1], re.I): E.append(f"{s} : cas sans « si » → « {m[0].strip()} »")
+frise = re.search(r'<ol class="route">.*?</ol>', open(os.path.join(ICI, 'index.html'), encoding='utf-8').read(), re.S)
+if not frise: E.append('accueil : la suite d’étapes est introuvable, contrôle à revoir')
+elif re.search(r"décroch|hésite|chez lui|chez votre client|<b>(?:Si|S’il) ", frise[0]): E.append('accueil : un cas « si » est rangé dans la suite d’étapes')
 
 # 4. Les textes disent ce que le code fait vraiment.
 if PROJET:
