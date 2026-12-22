@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.fr/">
 <meta property="og:title" content="Pratikia · Vos menuiseries, sur la maison du client">
 <meta property="og:description" content="Le simulateur avant/après à votre nom : vos clients voient vos produits sur leur maison et vous demandent d’être rappelés. 1er mois à 49 € HT, remboursé sans demande.">
-<meta property="og:image" content="https://pratikia.fr/partage-v4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://pratikia.fr/partage-v5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#ffffff;--card:#f4f1ec;--stone:#b9b0a0;--ink:#13294b;--ink2:#4a5468;--line:#e6e3dc}
 *{box-sizing:border-box}
@@ -56,11 +56,11 @@ h2{font:700 26px/1.15 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spa
 .steps li::before{content:counter(n);position:absolute;left:20px;top:20px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 16px/1 "Archivo",system-ui,sans-serif}
 .steps li b{display:block;font:700 19px/1.2 "Archivo",system-ui,sans-serif;font-stretch:90%;margin-bottom:4px}
 .steps li span{color:var(--ink2)}
-.steps .note{margin:16px 0 0;color:var(--ink2)}
+.steps .note{margin:16px 0 0;color:var(--ink2);max-width:62ch}.steps .note b{color:var(--ink)}.steps .notif{margin-top:0}
 .offer dl{margin:0;background:var(--card);border-radius:16px;padding:4px 20px}
 .offer dl div{padding:16px 0;border-top:1px solid var(--line)}.offer dl div:first-child{border-top:0}
 .offer dt{font-size:14px;color:var(--ink2);margin-bottom:2px}
-.offer dd{margin:0;color:var(--ink2)}.offer dd b{color:var(--ink);font-size:19px}
+.offer dd{margin:0;color:var(--ink2)}.offer dd b{color:var(--ink);font-size:19px}.offer dd .pt{font-size:inherit}
 .fond{margin:12px 0 0;padding:14px 20px;border:1.5px solid var(--stone);border-radius:16px;color:var(--ink2)}.fond b{color:var(--ink)}
 .roi{margin:22px 0 0;color:var(--ink2);max-width:62ch}.roi b{display:block;color:var(--ink);font:700 22px/1.2 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:6px}
 .offer .btn{width:100%}
@@ -93,10 +93,8 @@ html{-webkit-tap-highlight-color:transparent}
 .ba,.ba *,.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ba img,.stage img{-webkit-user-drag:none}
 
-.js-anim .notif{opacity:0;transform:translateY(14px)}
-.js-anim .notif.in{opacity:1;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 #ap{transition:opacity .25s ease}
-@media (prefers-reduced-motion:reduce){.js-anim .notif{opacity:1;transform:none}#ap{transition:none}}
+@media (prefers-reduced-motion:reduce){#ap{transition:none}}
 
 h1,h2,h3,summary{text-wrap:balance}
 </style>
@@ -111,23 +109,23 @@ h1,h2,h3,summary{text-wrap:balance}
 <section class="hero">
   <div class="vis">
   <div class="ba" id="ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparer avant et après : la même maison avec des volets et des fenêtres neufs, image simulée par IA. Flèches gauche et droite pour déplacer.">
-    <img src="simulateur/blanche.webp" alt="" fetchpriority="high" width="1248" height="832">
-    <div class="after"><div class="in"><img id="ap" src="simulateur/blanche-r0.webp" alt="" fetchpriority="high" width="1248" height="832"></div></div>
+    <img src="simulateur/facade.webp" alt="" fetchpriority="high" width="1248" height="832">
+    <div class="after"><div class="in"><img id="ap" src="simulateur/facade-r0.webp" alt="" fetchpriority="high" width="1248" height="832"></div></div>
     <div class="mv"><div class="bar"></div><div class="hd" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#13294b"><path d="M10 7v10l-6-5zM14 7v10l6-5z"/></svg></div></div>
     <span class="tag l">Aujourd’hui</span><span class="tag r">Simulation IA</span>
   </div>
     <div class="chips" role="group" aria-label="Couleur des volets">
-      <button class="chip" type="button" style="background:#383e42" data-i="blanche-r0.webp" data-n="gris anthracite RAL 7016" aria-pressed="true" aria-label="Gris anthracite"></button>
-      <button class="chip" type="button" style="background:#6c6960" data-i="blanche-r1.webp" data-n="gris quartz RAL 7039" aria-pressed="false" aria-label="Gris quartz"></button>
-      <button class="chip" type="button" style="background:#587f4b" data-i="blanche-r2.webp" data-n="vert réséda RAL 6011" aria-pressed="false" aria-label="Vert réséda"></button>
-      <button class="chip" type="button" style="background:#637d96" data-i="blanche-r3.webp" data-n="bleu pigeon RAL 5014" aria-pressed="false" aria-label="Bleu pigeon"></button>
+      <button class="chip" type="button" style="background:#383e42" data-i="facade-r0.webp" data-n="gris anthracite RAL 7016" aria-pressed="true" aria-label="Gris anthracite"></button>
+      <button class="chip" type="button" style="background:#6c6960" data-i="facade-r1.webp" data-n="gris quartz RAL 7039" aria-pressed="false" aria-label="Gris quartz"></button>
+      <button class="chip" type="button" style="background:#587f4b" data-i="facade-r2.webp" data-n="vert réséda RAL 6011" aria-pressed="false" aria-label="Vert réséda"></button>
+      <button class="chip" type="button" style="background:#637d96" data-i="facade-r3.webp" data-n="bleu pigeon RAL 5014" aria-pressed="false" aria-label="Bleu pigeon"></button>
     </div>
   </div>
   <div class="txt">
     <h1>Vos clients voient vos menuiseries sur leur maison.</h1>
     <p class="lead">Ils choisissent la couleur, voient le prix et demandent à être rappelés. Vous recevez leur demande par SMS.</p>
     <div class="btns"><a class="btn dark" href="simulateur/">Essayer la démo (2 min)</a></div>
-    <p class="trust"><b>1er mois à 49 € HT, puis 99 € HT par mois, sans engagement.</b> Aucune demande le 1er mois ? Vous êtes remboursé, ou le mois suivant est offert, si votre lien est sur votre fiche Google.</p>
+    <p class="trust"><b>1er mois à 49 € HT, puis 99 € HT par mois, sans engagement.</b> <br><b>Aucune demande le 1er mois ? Remboursé,</b> ou le mois suivant offert. <b>Il faut juste votre lien sur votre fiche Google.</b></p>
   </div>
   <div class="notif"><div class="nh"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></i>SMS reçu par le menuisier<em>14 h 32</em></div>
   <p><b>Nouvelle demande : Claire Martin, Ablis</b><br>3 paires de volets, 1 fenêtre et 1 porte-fenêtre, <span id="ral">gris anthracite RAL 7016</span>, <b>4 800 à 7 600 € TTC</b>. Rappel souhaité demain entre 8 h et 10 h.</p></div>
@@ -144,22 +142,19 @@ h1,h2,h3,summary{text-wrap:balance}
 
 <section class="steps" aria-labelledby="s2">
   <h2 id="s2">Vous ne décrochez pas ? Votre client reçoit votre simulateur.</h2>
-  <ol>
-    <li><b>Un client vous appelle</b><span>Votre portable sonne, mais vous êtes sur un chantier.</span></li>
-    <li><b>Il reçoit un SMS à votre nom</b><span>Dedans, il y a le lien de votre simulateur. L’envoi est automatique.</span></li>
-    <li><b>Il avance sans vous attendre</b><span>Il voit sa maison, il voit un prix, et il vous dit quand le rappeler.</span></li>
-  </ol>
-  <p class="note">Pour l’activer, vous tapez un code sur votre portable, une seule fois. Notre annonce remplace alors votre répondeur. Si le client laisse un message, vous l’écoutez grâce à un lien reçu par SMS.</p>
+  <div class="notif"><div class="nh"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></i>SMS reçu par votre client<em>tout de suite</em></div>
+  <p>Bonjour, ici Menuiserie Lambert. Je ne peux pas répondre tout de suite et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes : <u>lien</u></p></div>
+  <p class="note"><b>Votre client peut toujours laisser un message.</b> Notre annonce à votre nom remplace votre répondeur, et vous recevez un SMS pour l’écouter. Pour l’activer, vous tapez un code sur votre portable, une seule fois.</p>
 </section>
 
 <section class="offer" aria-labelledby="s3">
   <h2 id="s3">Le prix</h2>
   <dl>
-    <div><dt>Mise en place</dt><dd><b>Offerte.</b> Nous préparons votre simulateur à votre nom, en 48 heures ouvrées après votre accord.</dd></div>
+    <div><dt>Mise en place</dt><dd><b>Offerte.</b> <b class="pt">Vous nous donnez vos tarifs, nous faisons le reste.</b> C’est prêt en 48 heures ouvrées après votre accord.</dd></div>
     <div><dt>1er mois</dt><dd><b>49 € HT.</b> Aucune demande de client, avec votre lien sur Google ? Vous êtes remboursé, ou le mois suivant est offert.</dd></div>
     <div><dt>Ensuite</dt><dd><b>99 € HT par mois</b>, sans engagement, SMS et appels compris. Ou 990 € HT par an, soit 2 mois gagnés.</dd></div>
   </dl>
-  <p class="fond"><b>Les 5 premiers menuisiers ont le 1er mois offert,</b> en échange de leur avis à la fin du mois. Sans demande, le mois suivant est offert aussi.</p>
+  <p class="fond"><b>Les 5 premiers menuisiers ne paient pas ces 49 €,</b> en échange de leur avis à la fin du mois. Sans demande, le mois suivant est offert aussi.</p>
   <p class="roi"><b>Un seul chantier en plus peut payer votre année.</b> Sur un chantier de 4 000 € HT avec 30 % de marge, il vous reste 1 200 €. Le simulateur coûte 990 € HT pour l’année entière.</p>
   <div class="btns">
     <a class="btn dark" href="mailto:contact@pratikia.fr?subject=Je%20veux%20mon%20simulateur&amp;body=Bonjour%2C%0A%0AJe%20veux%20mon%20simulateur.%20Mon%20entreprise%20%3A%20%0AMon%20site%20(ou%20une%20photo%20de%20mon%20catalogue)%20%3A%20%0A">Je veux le mien</a>
@@ -200,18 +195,16 @@ let sx=0,sy=0,t=false;ba.addEventListener('pointerdown',e=>{if(e.target.closest(
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));{const ap=document.getElementById('ap');if(matchMedia('(prefers-reduced-motion: reduce)').matches){ap.src='simulateur/'+c.dataset.i}else{ap.style.opacity='0';setTimeout(()=>{ap.onload=()=>{ap.style.opacity='1'};ap.src='simulateur/'+c.dataset.i;if(ap.complete)ap.style.opacity='1'},180)}}document.getElementById('ral').textContent=c.dataset.n.replace(' RAL ',' RAL\u00a0')}))})();
 </script>
 <script>
-(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ba=document.getElementById('ba'),n=document.querySelector('.notif');
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ba=document.getElementById('ba');
 if(rm||!ba)return;document.documentElement.classList.add('js-anim');
 let stop=false;['pointerdown','keydown'].forEach(t=>ba.addEventListener(t,()=>{stop=true},{once:true}));
-const show=()=>{if(!n)return;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){n.classList.add('in');io.disconnect()}},{threshold:.2});io.observe(n)};
 // Balayage d'ouverture : une seule courbe continue, animée par la carte graphique (transform), donc sans à-coups.
-const sweep=()=>{if(stop){show();return}const N=60,pos=u=>{const e=(1-Math.cos(Math.PI*u))/2;return 50-24*Math.sin(2*Math.PI*e)};
+const sweep=()=>{if(stop)return;const N=60,pos=u=>{const e=(1-Math.cos(Math.PI*u))/2;return 50-24*Math.sin(2*Math.PI*e)};
 const kf=k=>Array.from({length:N+1},(_,i)=>({transform:`translate3d(${k*pos(i/N)}%,0,0)`}));const o={duration:3400,easing:'linear'};
 const A=[['.after',1],['.in',-1],['.mv',1]].map(([c,k])=>ba.querySelector(c).animate(kf(k),o));
 ['pointerdown','keydown'].forEach(t=>ba.addEventListener(t,()=>{const u=Math.min(1,(A[0].currentTime||3400)/3400);if(A[0].playState==='running')ba.style.setProperty('--x',pos(u)+'%');A.forEach(a=>a.cancel())},{once:true}));
-A[0].onfinish=show;A[0].oncancel=show};
-const imgs=[...ba.querySelectorAll('img')].slice(0,2);Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(()=>setTimeout(sweep,500));
-setTimeout(show,4000)})();
+};
+const imgs=[...ba.querySelectorAll('img')].slice(0,2);Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(()=>setTimeout(sweep,500));})();
 </script>
 </body>
 </html>

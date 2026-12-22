@@ -25,7 +25,7 @@ def style(logo_url,pol=None):
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(f'{root}/{slug}/tableau-de-bord',exist_ok=True)
 c=open(f'{root}/simulateur/index.html',encoding='utf-8').read()
-for img in [m+c+x for m in ('blanche','pierre') for c in ('','-r0','-r1','-r2','-r3') for x in ('.webp','.jpg')]+['avant2.jpg','apres2.jpg']:
+for img in [m+c+x for m in ('facade','pierre') for c in ('','-r0','-r1','-r2','-r3') for x in ('.webp','.jpg')]+['avant2.jpg','apres2.jpg']:
     c=re.sub(r"(['\"(])"+re.escape(img),r"\1../simulateur/"+img,c)
 c=re.sub(r"\{n:'VOTRE ENTREPRISE',m:'[^']*'",lambda m_:f"{{n:{nom!r},m:{acc!r}",c)
 c=c.replace('<b id="bn">VOTRE ENTREPRISE</b>',f'<b id="bn">{_h.escape(nom)}</b>').replace('<small id="bm">Menuiserie et fermetures</small>',f'<small id="bm">{acc}</small>')
@@ -50,9 +50,9 @@ if A.api:
     if 'window.SIMU=' not in c:sys.exit('injection de window.SIMU impossible : la page a changé')
 open(f'{root}/{slug}/index.html','w',encoding='utf-8').write(c)
 d=open(f'{root}/simulateur/tableau-de-bord/index.html',encoding='utf-8').read()
-d=re.sub(r"\.\./(?=(?:blanche|pierre)[\w-]*\.(?:webp|jpg))",'../../simulateur/',d)
+d=re.sub(r"\.\./(?=(?:facade|pierre)[\w-]*\.(?:webp|jpg))",'../../simulateur/',d)
 d=d.replace("src='../'+(","src='../../simulateur/'+(")
-if re.search(r"['\"(]\.\./(blanche|pierre)[\w-]*\.(webp|jpg)",d):sys.exit('tableau de bord : une image reste en ../ (chemin cassé)')
+if re.search(r"['\"(]\.\./(facade|pierre)[\w-]*\.(webp|jpg)",d):sys.exit('tableau de bord : une image reste en ../ (chemin cassé)')
 d=d.replace("const DEF='VOTRE ENTREPRISE';",f"const DEF='VOTRE ENTREPRISE';const OWN={nom!r};").replace("const name=()=>S.n&&S.n!==DEF?S.n:DEF;","const name=()=>S.n&&S.n!==DEF?S.n:OWN;")
 d=d.replace('</head>',style('../'+logo if logo else None,'../polices/police.css')+'</head>',1)
 d=d.replace('<head>','<head>'+'<meta name="robots" content="noindex">',1)

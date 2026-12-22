@@ -41,6 +41,11 @@ def caler(avant, apres):
 
 B = cv2.resize(cv2.imread(AVANT), (L, H), interpolation=cv2.INTER_AREA)
 W = caler(B, cv2.imread(APRES))
+# taches de soleil sous la gouttière : en petit, elles font une ligne pointillée qui ressemble à un trucage
+g = cv2.cvtColor(B, cv2.COLOR_BGR2GRAY).astype(np.int16)
+t = np.zeros((H, L), np.uint8)
+t[352:366, 200:1140] = (g - cv2.medianBlur(g.astype(np.uint8), 31).astype(np.int16) > 9)[352:366, 200:1140]
+B = cv2.inpaint(B, cv2.dilate(t, np.ones((5, 5), np.uint8)), 4, cv2.INPAINT_TELEA)
 # seules les ouvertures changent : mur, toit, haie et ciel restent au pixel près ceux de la photo
 z = np.zeros((H, L), np.float32)
 for x0, y0, x1, y1 in OUVERTURES:
@@ -65,8 +70,8 @@ def ecrire(nom, img):
     cv2.imwrite(f'{OUT}/{nom}.webp', img, [cv2.IMWRITE_WEBP_QUALITY, 84])
 
 
-ecrire('blanche', b)
-ecrire('blanche-r0', base)
+ecrire('facade', b)
+ecrire('facade-r0', base)
 for nom, (r, g, bl) in COLORIS.items():
     c = np.array([bl, g, r], np.float32) * 1.02 * ((lum / ref) ** .9)[..., None]
-    ecrire('blanche-' + nom, c * peint[..., None] + base * (1 - peint[..., None]))
+    ecrire('facade-' + nom, c * peint[..., None] + base * (1 - peint[..., None]))
