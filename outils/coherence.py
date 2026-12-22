@@ -53,6 +53,16 @@ ATOUTS = [
     ('bouton « En visite »', r'chez un client \?[\s\S]{0,700}En visite', ['accueil', 'tableau démo', 'tableau réel']),
     ('messages vocaux', r'Messages vocaux', ['tableau démo', 'tableau réel']),
     ('annuel payé en une fois', r'pay[ée]+s? en une fois|factur[ée]+s? en une fois', ['accueil visible', 'tableau démo', 'réponses', 'CGV']),
+    ('produits pris en charge', r'portes de garage, portails', ['accueil', 'tableau démo']),
+    ('produits visibles sans rien ouvrir', r'(?i)fenêtres, volets, portes ou portails', ['accueil visible']),
+    ('prix bas et prix haut', r'un prix bas et un prix haut', ['accueil', 'tableau démo', 'réponses']),
+    ('client hors zone', r'hors de votre zone', ['accueil', 'tableau démo', 'tableau réel', 'messages', 'serveur', 'messages serveur']),
+    ('réparation ou autre demande', r'(?i)réparation', ['accueil', 'tableau démo', 'démo', 'messages']),
+    ('congés : date de retour', r'(?i)congés', ['accueil', 'tableau démo', 'démo', 'réponses', 'messages']),
+    ('proches sans SMS', r'(?i)famille', ['accueil', 'tableau démo', 'guide', 'réponses', 'messages']),
+    ('panne : ##61#', r'##61#', ['accueil', 'tableau démo', 'guide']),
+    ('bilan chaque mois', r'(?i)vous recevez un bilan par e-mail chaque mois|bilan chaque mois|Votre bilan', ['accueil', 'tableau démo', 'suivi']),
+    ('sans engagement pour le client', r'Cette demande ne vous engage à rien', ['démo']),
     ('avis bon ou mauvais', r'avis, bon ou mauvais', ['accueil visible', 'tableau démo']),
 ]
 for nom, motif, ou in FAITS + ATOUTS:
@@ -90,8 +100,8 @@ if PROJET:
                       ('tableau démo', rf'{j1} jours après', '1re relance'), ('tableau démo', rf'{j2} jours après', '2e relance'), ('messages', rf'(?i){j1} jours', '1re relance'), ('messages', rf'(?i){j2} jours', '2e relance')]:
         if not re.search(m, S[s]): E.append(f'{s} : ne correspond pas au code ({nom} : {m})')
     # Les phrases clés des SMS sont mot pour mot les mêmes dans le serveur, la démo et le document à relire.
-    for ph in ["Je ne peux pas répondre tout de suite et je vous rappelle vite. En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes", 'Une question, un coloris à changer ?', "Vous ne voulez plus recevoir de message au sujet de ce projet ?"]:
-        for s in ['tableau démo', 'messages', 'messages serveur'] + (['accueil'] if ph.startswith('Je ne') else []):
+    for ph in ["Je ne peux pas répondre tout de suite et je vous rappelle vite.", "En attendant, voyez votre maison avec nos produits et un prix, en 2 minutes", 'Une question, un coloris à changer ?', "Vous ne voulez plus recevoir de message au sujet de ce projet ?"]:
+        for s in ['tableau démo', 'messages', 'messages serveur'] + (['accueil'] if ph.startswith(('Je ne', 'En attendant')) else []):
             if ph not in S[s] and not (s == 'messages serveur' and ph in S['serveur']): E.append(f'{s} : le SMS a changé ailleurs, pas ici « {ph[:60]}… »')
 
 # 5. Images et vidéos : un programme ne lit pas leur texte. On note l'offre qu'elles montrent ; un changement d'offre les signale.
