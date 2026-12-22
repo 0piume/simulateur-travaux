@@ -32,6 +32,7 @@ button,input,select{font:inherit;color:inherit}
 .gbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.07);display:grid;place-items:center;cursor:pointer}
 .stage{position:relative;overflow:hidden;margin:0 -12px;background:#e8e2d6;user-select:none;touch-action:pan-y;height:39svh}
 @media(max-width:979px){.stage.haut{height:54svh}}
+@media(min-width:980px){.stage.haut img{object-fit:contain}}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,62%) 68%;pointer-events:none}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,60,.14),transparent 22%)}
 /* avant/après : uniquement des translations, animées par la carte graphique */
@@ -258,13 +259,14 @@ h1,h2,h3,summary{text-wrap:balance}
         <label class="ghost" for="file"><span class="mob">Prendre ma maison en photo</span><span class="pc">Envoyer une photo de ma maison</span></label>
       </div>
       <p class="tips">De face, en plein jour, toute la façade dans le cadre</p>
-      <p class="tips" style="color:var(--ink)">Ce sont deux maisons d’exemple. Avec votre simulateur, votre client voit la sienne.</p>
+      <p class="tips" style="color:var(--ink)">Dans cette démo, la photo reste une maison d’exemple. Avec votre simulateur, votre client voit la sienne.</p>
       <p class="tips"><a href="../mentions/" style="color:inherit">Démo · Mentions légales, données et crédits photos</a></p>
     </div>
     <div id="st2" hidden>
       <h2 id="vc" tabindex="-1" style="outline:0">Vos choix</h2>
       <p class="sub">Glissez sur la photo pour comparer. L’image est simulée par IA. L’artisan confirme tout à la visite.</p>
       <label class="ghost" for="file" id="mamaison" style="margin-top:14px">Essayer avec ma maison</label>
+      <button class="ghost" type="button" id="autre" style="margin-top:14px">Changer de maison d’exemple</button>
       <div id="prods" style="margin-top:12px"></div>
       <div class="block"><h3>Coloris</h3><div class="ralrow" id="rals"></div></div>
       <div class="price"><div class="row"><span class="pxl">Prix de cet exemple</span><b class="chip" id="chip"></b></div><strong id="tot">–</strong><p>TTC, pose comprise, TVA 10 % (logement de plus de 2 ans). Tarifs de l’artisan, confirmés gratuitement à la visite. Simulation indicative et non contractuelle.</p></div>
@@ -388,10 +390,10 @@ function build(){
   $('rals').innerHTML=cur.rals.map((r,i)=>`<button type="button" class="sw" data-i="${i}" aria-pressed="${i===ral}"><i style="background:${r[2]}"></i>${esc(r[0])}<br>${/^\d/.test(r[1])?'RAL ':''}${esc(r[1])}</button>`).join('');
   $('bn').textContent=$('pbn').textContent=cur.n;[$('bn'),$('pbn')].forEach(fit);$('mono').textContent=$('pmono').textContent=cur.n[0];$('bm').textContent=cur.m;
   ['iB','pB'].forEach(x=>$(x).src=cur.b);pret=maj();
-  stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').innerHTML=`J’accepte que ${esc(nm(1))} me contacte pour mon projet, par téléphone, SMS ou e-mail.`;$('rgd').textContent=`${nm()} utilise votre photo et vos coordonnées pour vous rappeler, faire votre devis et suivre votre projet. Vous recevez au plus deux relances, puis une demande d’avis Google à la fin du chantier. Vous arrêtez les messages quand vous voulez. ${nm()} est responsable de vos données. Pratikia les héberge pour son compte. Elles sont effacées 6 mois après votre dernière demande restée sans suite. Pour les consulter, les corriger ou les effacer, contactez l’artisan. Vous pouvez aussi saisir la CNIL.`;paintRal();calc();
+  stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('rgt').innerHTML=`J’accepte que ${esc(nm(1))} me contacte pour mon projet, par téléphone, SMS ou e-mail.`;$('rgd').textContent=`${nm()} utilise votre photo et vos coordonnées pour vous rappeler, faire votre devis et suivre votre projet. Vous recevez au plus deux relances, puis une demande d’avis Google à la fin du chantier. Vous arrêtez les messages quand vous voulez. ${nm()} est responsable de vos données. Pratikia les héberge pour son compte. Elles sont effacées 6 mois après le dernier suivi de votre demande, si elle reste sans suite. Pour les consulter, les corriger ou les effacer, contactez l’artisan. Vous pouvez aussi saisir la CNIL.`;paintRal();calc();
 }
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans la démo, la photo ne suit pas les quantités. Le prix, si.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
-$('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();const im=cur.ar&&cur.ar[cur.rals[ral][2]];pret=maj();art();if(ral&&!im)toast('Dans la démo, seule la première couleur est dessinée. Votre simulateur les dessinera toutes.')});
+$('rals').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;ral=+b.dataset.i;[...$('rals').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paintRal();const im=cur.ar&&cur.ar[cur.rals[ral][2]];pret=maj();art();if(ral&&!im)toast('Dans la démo, seule la première couleur est dessinée.')});
 let pLo=0,pHi=0,tRaf=0;function calc(){const s=cur.L.filter(o=>o.on);const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);const T=$('tot');cancelAnimationFrame(tRaf);
  document.querySelectorAll('.pxl').forEach(e=>e.style.visibility=s.length?'':'hidden');
  if(!s.length){T.textContent='Choisissez un produit';pLo=pHi=0;art();return}
@@ -415,7 +417,7 @@ $('go').addEventListener('click',()=>{
 $('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans la démo, nous gardons la maison d’exemple. Votre simulateur transformera la vraie photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
 $('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
 $('f').addEventListener('submit',e=>{e.preventDefault();if(!cur.L.some(o=>o.on)){toast('Choisissez au moins un produit.');$('prods').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value};
-  $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. (Démo : rien n’est envoyé. En vrai, ${/^(\+33|0033|0)\s*[67]/.test(lead.tel)?'vous recevez un SMS de confirmation':'le menuisier vous rappelle, sans SMS sur un fixe'}${lead.mail?', et votre simulation par e-mail':''}.)`;art();requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp()});
+  $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. (Démo : rien n’est envoyé. En vrai, ${/^(\+33|0033|0)[\s.\-]*[67]/.test(lead.tel)?'vous recevez un SMS de confirmation':'le menuisier vous rappelle, sans SMS sur un fixe'}${lead.mail?', et votre simulation par e-mail':''}.)`;art();requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp()});
 function art(){
   const s=cur.L.filter(o=>o.on),r=cur.rals[ral],mid=o=>Math.round((o.lo+o.hi)/2*o.q/10)*10;
   const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);
@@ -437,6 +439,7 @@ document.querySelectorAll('.pro .ba').forEach(ba=>{let d=false;const mv=e=>{cons
 $('share').addEventListener('click',async()=>{const t=`J’ai simulé nos travaux sur la maison avec ${nm(1)}. Tu peux essayer aussi : ${location.href.split(/[?#]/)[0]}`;try{if(navigator.share){await navigator.share({title:nm(),text:t});return}}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
 $('call').addEventListener('click',()=>toast('Appel de '+lead.nom+' au '+lead.tel));
 $('dv').addEventListener('click',()=>toast('Visite proposée à '+lead.nom+' (simulation)'));
+$('mamaison').hidden=!window.SIMU;$('autre').hidden=!!window.SIMU;$('autre').addEventListener('click',()=>{const i=1-maison;reset();$('ex').children[i].click()});
 function reset(){clearInterval(ivGo);clearTimeout(finGo);stage.classList.remove('busy');$('go').disabled=false;ral=0;shown=false;stage.classList.remove('on');setCut(100);$('st1').hidden=false;$('st2').hidden=true;$('ask').classList.remove('sent');app.classList.remove('started');build();montrerApercu();scrollTo(0,0)}
 function perso(){$('pn').value=cur.n===DEF?'':cur.n;$('pn').placeholder='Nom de votre entreprise';$('pm').value=cur.m;$('prices').innerHTML=cur.L.map(o=>`<div class="pr"><span style="text-align:left;color:var(--ink)">${esc(o.t)}${o.u?` <small style="color:var(--ink2)">(par ${esc(o.u[0])})</small>`:''}</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="lo" value="${o.lo}" aria-label="${esc(o.t)}, prix bas"><span>à</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="hi" value="${o.hi}" aria-label="${esc(o.t)}, prix haut"></div>`).join('')}
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x===b));cur=A[+b.dataset.i];reset();perso();toast('Métier : '+b.textContent.toLowerCase())});
@@ -450,7 +453,7 @@ $('tryit').addEventListener('click',()=>{$('pro').classList.remove('open');reset
 {let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}if(S.n)A.forEach(a=>a.n=S.n);if(S.prices)A[0].L.forEach(o=>{const q=S.prices[o.id];if(q){o.lo=q.lo;o.hi=Math.max(q.lo,q.hi)}})}
 build();perso();montrerApercu();
 // retour depuis le tableau de bord : la maison et les choix sont toujours là
-if(!window.SIMU)try{const E=JSON.parse(sessionStorage.getItem('simu-etat')||'null');if(E){maison=E.maison;Object.assign(A[0],MAISONS[maison]);cur=A[0];[...$('ex').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===maison));E.L.forEach(([id,on,q])=>{const o=cur.L.find(x=>x.id===id);if(o){o.on=on;o.q=q}});ral=E.ral;build();perso();shown=true;app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;montrerApercu()}}catch(e){}
+if(!window.SIMU&&(/tableau-de-bord/.test(document.referrer)||(performance.getEntriesByType('navigation')[0]||{}).type==='back_forward'))try{const E=JSON.parse(sessionStorage.getItem('simu-etat')||'null');if(E){maison=E.maison;Object.assign(A[0],MAISONS[maison]);cur=A[0];[...$('ex').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===maison));E.L.forEach(([id,on,q])=>{const o=cur.L.find(x=>x.id===id);if(o){o.on=on;o.q=q}});ral=E.ral;build();perso();shown=true;app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;montrerApercu()}}catch(e){}
 
 /* ===== Version en service (window.SIMU posé par perso.py --api) : vraie photo, vraie demande, compteurs. Sans SIMU, la page reste une démo. ===== */
 const LIVE=window.SIMU&&window.SIMU.api&&window.SIMU.a?window.SIMU:null;
@@ -487,7 +490,7 @@ if(LIVE){
   const plein=()=>toast(`Vous avez fait ${MAXR} essais. ${nm()} vous montrera les autres choix à la visite.`);
   async function rendre(photo){
     if(occupe)return;if(!cur.L.some(o=>o.on&&o.c!==undefined)){toast('Choisissez au moins un élément visible sur la façade.');return}
-    if(essais>=MAXR){plein();return}
+    if(essais>=MAXR){plein();return}clearInterval(ivGo);clearTimeout(finGo);
     const voulu=dessin(),mots=enMots(),demande=picked();verrou(true);redo.hidden=true;ecart.hidden=true;
     pose(['iB','pB'],jpg(photo));stage.style.setProperty('--focus','50%');const iv=busy();
     try{const r=await fetch(LIVE.api+'/render',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...demande,img:photo}),...delai(90000)});
@@ -508,7 +511,7 @@ if(LIVE){
   const redo=document.createElement('button');redo.type='button';redo.className='ghost';redo.id='redo';redo.hidden=true;redo.style.cssText='margin-top:12px;width:100%;min-height:48px';redo.textContent='Redessiner ma maison avec ces choix';
   $('prods').after(redo);redo.addEventListener('click',()=>rendre(userImg));
   const ecart=document.createElement('p');ecart.className='sub';ecart.hidden=true;ecart.style.cssText='margin:12px 0 0;color:var(--ink)';redo.before(ecart);
-  function changed(){if(!renderOut||occupe)return;const d=dessin()!==renderOut.voulu;redo.hidden=!d||essais>=MAXR;ecart.hidden=!d;ecart.textContent=`L’image montre encore\u00a0: ${renderOut.mots}. ${nm()} recevra vos derniers choix.`}
+  function changed(){if(occupe)return;if($('ask').classList.contains('sent')){redo.hidden=true;ecart.hidden=false;ecart.textContent=`Votre demande est déjà partie, avec vos choix d’avant. Dites les nouveaux à ${nm()} pendant l’appel.`;return}if(!renderOut)return;const d=dessin()!==renderOut.voulu;redo.hidden=!d||essais>=MAXR;ecart.hidden=!d;ecart.textContent=`L’image montre encore\u00a0: ${renderOut.mots}. ${nm()} recevra vos derniers choix.`}
   $('prods').addEventListener('change',()=>setTimeout(changed,0));
   $('rals').addEventListener('click',()=>{if(renderOut)pose(['iA','pA'],jpg(renderOut.data));setTimeout(changed,0)});
   // les messages « Dans la démo… » ne concernent pas la version en service
@@ -528,9 +531,9 @@ if(LIVE){
     try{const r=await fetch(LIVE.api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,before:renderOut?userImg:'',after:renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:'',montre:renderOut&&dessin()!==renderOut.voulu?renderOut.mots:''}})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'envoi');
       if(j.id){lid=j.id;try{localStorage.setItem(LK,lid)}catch(x){}}
-      $('ask').classList.add('sent');$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. ${/^(\+33|0033|0)\s*[67]/.test(lead.tel)?`Vous recevez un SMS récapitulatif${lead.mail?', et un e-mail':''}.`:lead.mail?'Vous recevez un e-mail récapitulatif.':''}`.trim();
+      $('ask').classList.add('sent');redo.hidden=true;ecart.hidden=true;$('okt').textContent=LIVE.t?'Essai réussi. En mode test, la demande n’est pas enregistrée et aucun SMS ne part. Vous recevez seulement les e-mails.':`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. ${/^(\+33|0033|0)[\s.\-]*[67]/.test(lead.tel)?`Vous recevez un SMS récapitulatif${lead.mail?', et un e-mail':''}.`:lead.mail?'Vous recevez un e-mail récapitulatif.':''}`.trim();
       requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp&&barUp();
-    }catch(err){toast(/incomplet/.test(err.message)?'Vérifiez votre nom, votre téléphone et votre code postal.':'L’envoi n’a pas marché. Vérifiez votre connexion et réessayez.')}
+    }catch(err){toast(/trop/.test(err.message)?capi(err.message)+'.':/incomplet/.test(err.message)?'Vérifiez votre nom, votre téléphone et votre code postal.':'L’envoi n’a pas marché. Vérifiez votre connexion et réessayez.')}
     finally{btn.disabled=false;btn.textContent='Être rappelé'}});
   $('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
 }
