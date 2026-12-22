@@ -11,7 +11,7 @@ Les produits, coloris et prix se modifient ensuite à la main dans <dossier>/ind
 et <dossier>/tableau-de-bord/index.html (tableau P)."""
 import html as _h,sys,os,re,shutil,argparse
 ap=argparse.ArgumentParser();ap.add_argument('slug');ap.add_argument('nom');ap.add_argument('acc')
-ap.add_argument('--couleur');ap.add_argument('--produits',default='fenêtres, volets et portails',help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--logo');ap.add_argument('--api',help='adresse du serveur : la page devient la version en service (vraie photo, vraie demande). Sans --api : démo.')
+ap.add_argument('--couleur');ap.add_argument('--produits',default='fenêtres, volets et portails',help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--logo');ap.add_argument('--forme',choices=['carre','rond'],help='forme des boutons, si l\'artisan le demande');ap.add_argument('--api',help='adresse du serveur : la page devient la version en service (vraie photo, vraie demande). Sans --api : démo.')
 A=ap.parse_args();slug,nom,acc=A.slug,' '.join(A.nom.split()),A.acc  # nom gardé tel que l'artisan l'écrit
 if A.couleur and not re.fullmatch(r'#[0-9a-fA-F]{6}',A.couleur):sys.exit('couleur au format #rrggbb')
 def style(logo_url,pol=None):
@@ -21,6 +21,7 @@ def style(logo_url,pol=None):
         fam=A.police.strip();head+=f'<link rel="stylesheet" href="{pol}">'
         css.append(f'h1,h2,h3,.brand b,.mono,.price strong,.num{{font-family:"{fam}",system-ui,sans-serif!important;font-stretch:100%!important}}')
     if logo_url:css.append(f'.mono{{background:#fff url({logo_url}) center/contain no-repeat!important;color:transparent!important}}')
+    if A.forme:r={'carre':'2px','rond':'99px'}[A.forme];css.append(f'.btn,.cta{{border-radius:{r}!important}}')
     return head+(f'<style>{"".join(css)}</style>' if css else '')
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(f'{root}/{slug}/tableau-de-bord',exist_ok=True)
@@ -49,14 +50,20 @@ if A.api:
     if not re.fullmatch(r'https://[a-z0-9.-]+',A.api):sys.exit('--api au format https://serveur')
     c=c.replace('<script>\n{\nconst $=i=>',f'<script>window.SIMU={{api:{A.api!r},a:{slug!r}}}</script>\n<script>\n{{\nconst $=i=>',1)
     if 'window.SIMU=' not in c:sys.exit('injection de window.SIMU impossible : la page a changé')
+# un mot par chose : « exemple » = page publique, « démo » = la sienne, gratuite, « simulateur » = celle en service
+def mots(x):
+    for o,n in (('Dans cet exemple','Dans cette démo'),('Cet exemple commence','Cette démo commence'),('C’est un exemple :','C’est une démo :'),('C’est un exemple\u00a0:','C’est une démo\u00a0:'),('>Exemple<','>Démo<'),('>Exemple.','>Démo.'),('>Exemple ·','>Démo ·'),('>Exemple :','>Démo :'),('>Exemple\u00a0:','>Démo\u00a0:'),('(Exemple','(Démo'),("'Exemple, client","'Démo, client"),('· Exemple<','· Démo<'),('(exemple)','(démo)')):x=x.replace(o,n)
+    return x
+c=mots(c)
 open(f'{root}/{slug}/index.html','w',encoding='utf-8').write(c)
 d=open(f'{root}/simulateur/tableau-de-bord/index.html',encoding='utf-8').read()
 d=re.sub(r"\.\./(?=(?:facade|pierre)[\w-]*\.(?:webp|jpg))",'../../simulateur/',d)
 d=d.replace("src='../'+(","src='../../simulateur/'+(")
 if re.search(r"['\"(]\.\./(facade|pierre)[\w-]*\.(webp|jpg)",d):sys.exit('tableau de bord : une image reste en ../ (chemin cassé)')
-d=d.replace("const DEF='VOTRE ENTREPRISE';",f"const DEF='VOTRE ENTREPRISE';const OWN={nom!r};").replace("const name=()=>S.n&&S.n!==DEF?S.n:DEF;","const name=()=>S.n&&S.n!==DEF?S.n:OWN;")
+d=d.replace("const DEF='VOTRE ENTREPRISE';",f"const DEF='VOTRE ENTREPRISE';const OWN={nom!r};").replace("const name=()=>S.n&&S.n!==DEF?S.n:DEF;","const name=()=>OWN;")
 d=d.replace('</head>',style('../'+logo if logo else None,'../polices/police.css')+'</head>',1)
 d=d.replace('<head>','<head>'+'<meta name="robots" content="noindex">',1)
+d=mots(d)
 open(f'{root}/{slug}/tableau-de-bord/index.html','w',encoding='utf-8').write(d)
 print(f'ok : /{slug}/ et /{slug}/tableau-de-bord/')
 import subprocess as _sp
