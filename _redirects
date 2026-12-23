@@ -6,3 +6,5 @@
 /simulateur/guide /simulateur/tableau-de-bord/#mise-en-place 301
 /:slug/guide/ /:slug/tableau-de-bord/#mise-en-place 301
 /:slug/guide /:slug/tableau-de-bord/#mise-en-place 301
+/outils/* / 302
+/README.md / 302
