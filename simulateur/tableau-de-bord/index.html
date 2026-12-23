@@ -264,7 +264,7 @@ h1,h2,h3,summary{text-wrap:balance}
 
   <section id="chiffres" hidden>
     <h1>Vos chiffres</h1>
-    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Chiffres d’exemple depuis la mise en service, pas une promesse.</b> Vous verrez ici combien de fois votre simulateur a été ouvert, combien ont demandé à être rappelés et combien ont signé. Si vous notez le montant de vos devis signés, le total s’affiche aussi.</span></div>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Chiffres d’exemple depuis la mise en service, pas une promesse.</b> Vous verrez ici combien de fois votre simulateur a été ouvert, combien de clients ont demandé à être rappelés et combien ont signé. Si vous notez le montant de vos devis signés, le total s’affiche aussi.</span></div>
     <div class="kpis">
       <div class="kpi"><small>Ouvertures du simulateur</small><span class="num">225</span></div>
       <div class="kpi"><small>Simulations</small><span class="num">148</span></div>
@@ -497,7 +497,7 @@ addEventListener('popstate',()=>{if(history.state!=='fiche'&&$('sheet').classLis
 // au clavier, la page cachée derrière la fiche est hors d'atteinte
 function derriere(x){document.querySelectorAll('header.top,main,#want').forEach(e=>e.inert=x)}
 function ferme(){derriere(false);$('sheet').classList.remove('open');document.body.style.overflow='';const b=$('leads').querySelector(`[data-i="${L.indexOf(cur)}"]`);if(b)b.focus({preventScroll:true,focusVisible:false})}
-$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s,l=cur,av=etat(l),clos=['Signé','Chantier fini','Sans suite'];if(av.st[1]===s){if(s==='Visite prévue'&&!l.rdv)suite(l,'rdv');return}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s,l=cur,av=etat(l),clos=['Signé','Chantier fini','Sans suite'];if(av.st[1]===s&&!l.rap){if(s==='Visite prévue'&&!l.rdv)suite(l,'rdv');return}
  l.st=SUIVI.find(x=>x[1]===s);delete l.rap;if(s==='Devis envoyé')l.dev||=new Date();else if(!['Signé','Chantier fini'].includes(s))delete l.dev;
  suivi(l);$('seg').querySelector(`[data-s="${s}"]`).focus({preventScroll:true,focusVisible:false});leads();if(s==='Visite prévue'&&!l.rdv)suite(l,'rdv');
  toast(s==='Chantier fini'&&mobile(l)&&!OFF['Demande d’avis Google']?'C’est noté. Avec votre simulateur, la demande d’avis part '+(tardAvis()?'le prochain matin possible.':'dans 15 minutes.'):clos.includes(s)&&!clos.includes(av.st[1])?'C’est noté. Les relances s’arrêtent.':'C’est noté.',()=>rendre(l,av))});
