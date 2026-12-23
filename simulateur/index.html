@@ -107,10 +107,10 @@ form label{display:block;margin-top:16px;font-size:15px;font-weight:500;color:va
 form input::placeholder,form textarea::placeholder{color:#666c7a}
 form input,form select,form textarea{scroll-margin:120px 0 140px}
 #ask{scroll-margin-top:16px}
-.large{display:none}.app.exemple-cache .stage{display:none}
-@media(min-width:980px){#ask{scroll-margin-top:112px}.large{display:flex;margin-top:18px}.app:has(#ask.sent) .large{display:none}.app.exemple-cache .stage{display:block}}
+.app.exemple-cache .stage{display:none}
+@media(min-width:980px){#ask{scroll-margin-top:112px}.app.exemple-cache .stage{display:block}}
 .cbar{display:none}
-@media(min-width:980px){.large{display:none!important}.cbar{position:fixed;right:0;bottom:0;width:440px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 44px;background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}.cbar.on{transform:none;visibility:visible;transition:transform .3s var(--ease)}.cbar small{display:block;font-size:14px;color:var(--ink2)}.cbar b{font:700 20px/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;font-variant-numeric:tabular-nums}.cbar button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;cursor:pointer}}
+@media(min-width:980px){.cbar{position:fixed;right:0;bottom:0;width:440px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 44px;background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}.cbar.on{transform:none;visibility:visible;transition:transform .3s var(--ease)}.cbar small{display:block;font-size:14px;color:var(--ink2)}.cbar b{font:700 20px/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;font-variant-numeric:tabular-nums}.cbar button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;cursor:pointer}}
 @media(max-width:979px){body.saisie .left,.app:has(#ask.sent) .left{position:relative}
  .cbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease)}
  .cbar.on{transform:none}
@@ -284,7 +284,6 @@ h1,h2,h3,summary{text-wrap:balance}
       <p class="sub" id="tri" style="margin:14px 0 0"><b style="color:var(--ink)">Cochez ce que vous voulez changer,</b> et vérifiez les quantités.</p>
       <div id="prods" style="margin-top:12px"></div>
       <p class="sub demo2" style="margin-top:12px">Avec votre simulateur, votre client peut aussi demander une réparation ou un autre travail, sans prix.</p>
-      <button class="cta large" type="button" id="versf">Être rappelé</button>
       <label class="ghost" for="file" id="mamaison" style="margin-top:18px">Essayer avec ma maison</label>
       <button class="ghost" type="button" id="autre" style="margin-top:18px">Changer de maison d’exemple</button>
       <div class="price"><div class="row"><span class="pxl">Prix de cet exemple</span><b class="chip" id="chip"></b></div><strong id="tot">–</strong><p>Le prix exact dépend surtout des dimensions, du modèle et de la pose. Ces prix sont ceux de l’artisan, TTC et pose comprise, pour un logement de plus de 2 ans. Il les confirme à la visite. Simulation indicative et non contractuelle. Si l’aspect de votre façade change, une déclaration en mairie est en général nécessaire.</p></div>
@@ -617,7 +616,7 @@ if(LIVE){
   function partager(){navigator.share({files:[fichier()],text:`Notre maison après les travaux, image simulée par IA. Simulation faite avec ${nm(1)}${tel?', '+tel:''} : ${location.origin+location.pathname}`}).catch(()=>{})}
   $('share').addEventListener('click',e=>{if(!partageable())return;e.stopImmediatePropagation();partager()},true);
   // en visite : mêmes écrans, mais le projet est gardé au lieu d'un rappel
-  if(VISITE){$('ask').querySelector('h2').textContent=ENVOI;$('cbgo').textContent=$('versf').textContent=ENVOI;$('f').querySelector('button[type=submit]').textContent=ENVOI;$('cr').closest('label').hidden=true;$('libre').hidden=true;$('pq').hidden=true;$('aide').textContent='Glissez sur la photo pour comparer. L’image est simulée par IA.';
+  if(VISITE){$('ask').querySelector('h2').textContent=ENVOI;$('cbgo').textContent=ENVOI;$('f').querySelector('button[type=submit]').textContent=ENVOI;$('cr').closest('label').hidden=true;$('libre').hidden=true;$('pq').hidden=true;$('aide').textContent='Glissez sur la photo pour comparer. L’image est simulée par IA.';
     const p=document.querySelector('.price p');p.textContent=p.textContent.replace('Il les confirme à la visite','Le devis les confirme');$('share').hidden=true;
     const d=document.createElement('div');d.innerHTML=`<a class="cta" style="margin-top:20px" href="${LIVE.demo?'tableau-de-bord/':'../espace/?a='+LIVE.a}">Voir mes demandes</a><a class="ghost" style="margin-top:10px" href="?s=visite${LIVE.demo?'&photo':''}">Nouveau client</a>`;$('share').after(d)}
   // la maison d'exemple compte aussi comme une simulation
@@ -664,7 +663,7 @@ new MutationObserver(barUp).observe(document.querySelector('.stage'),{attributes
 new MutationObserver(()=>{g$('cbt').textContent=g$('tot').textContent;barUp()}).observe(g$('tot'),{childList:true,characterData:true,subtree:true});
 new MutationObserver(()=>{barUp();place()}).observe(g$('app'),{attributes:true,attributeFilter:['class']});
 addEventListener('resize',barUp);
-['cbgo','versf'].forEach(i=>g$(i).addEventListener('click',()=>{g$('ask').scrollIntoView({behavior:gReduce?'auto':'smooth',block:'start'});setTimeout(()=>g$('nom').focus({preventScroll:true}),gReduce?0:500)}));
+['cbgo'].forEach(i=>g$(i).addEventListener('click',()=>{g$('ask').scrollIntoView({behavior:gReduce?'auto':'smooth',block:'start'});setTimeout(()=>g$('nom').focus({preventScroll:true}),gReduce?0:500)}));
 </script>
 </body>
 </html>
