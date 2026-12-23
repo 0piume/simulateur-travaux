@@ -39,7 +39,7 @@ button,input,select{font:inherit;color:inherit}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,62%) 68%;pointer-events:none}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,60,.14),transparent 22%)}
 /* avant/après : uniquement des translations, animées par la carte graphique */
-@media(max-width:979px) and (max-height:480px){.left{position:static}}
+@media(max-width:979px) and (max-height:480px),(max-width:300px){.left{position:static}}
 .stage .after{position:absolute;inset:0;overflow:hidden;transform:translate3d(var(--cut,100%),0,0);will-change:transform}
 .stage .after img{transform:translate3d(calc(var(--cut,100%)*-1),0,0);will-change:transform}
 .blade{position:absolute;inset:0;transform:translate3d(var(--cut,100%),0,0);will-change:transform;pointer-events:none;opacity:0;transition:opacity .35s}
@@ -100,7 +100,7 @@ h3{font-size:17px;font-weight:600;margin:0}
 .price .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .chip{font:700 14px/1 "Archivo",sans-serif;font-stretch:82%;letter-spacing:.06em;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:8px;background:var(--ral);background:color-mix(in srgb,var(--ral) 90%,#13294b);color:var(--ral-ink);white-space:nowrap}
 .price span{font-size:14px;color:var(--ink2)}
-.price strong{display:block;overflow-wrap:anywhere;font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;font-size:40px;line-height:1.05;margin-top:2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price strong{display:block;font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;font-size:min(40px,10.4vw);line-height:1.05;margin-top:2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .price p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
 form label{display:block;margin-top:16px;font-size:15px;font-weight:500;color:var(--ink)}
 form input::placeholder,form textarea::placeholder{color:#666c7a}
@@ -113,6 +113,7 @@ form input,form select,form textarea{scroll-margin:120px 0 140px}
  .cbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease)}
  .cbar.on{transform:none}
  .cbar small{display:block;font-size:14px;color:var(--ink2)}
+ .left{transition:transform .3s var(--ease)}body.plus-bas:not(.saisie) .app:not(:has(#ask.sent)) .left{transform:translateY(-104%)}
  .cbar{flex-wrap:wrap}.cbar span{min-width:0} /* texte agrandi : le bouton passe dessous au lieu de sortir de l’écran */
  .cbar b{font:700 20px/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;font-variant-numeric:tabular-nums}
  .cbar button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-family:inherit;font-weight:600;font-size:15px}
@@ -227,6 +228,7 @@ tr:last-child td{border:0;font-weight:600}
 .demo1{margin:10px 0 0;font-size:14px;color:var(--ink2)}
 @media(max-width:979px) and (max-height:480px) and (orientation:landscape){.left{position:static}.stage{height:70svh}}
 @media(min-width:980px){.demob{height:37px;overflow:hidden}.demob+.app,.demob+.app .left,.demob+.app>.panel{height:calc(100vh - 37px)}.demob+.app .stage{max-height:calc(100vh - 187px)}}
+@media(max-width:300px){.prod{grid-template-columns:minmax(0,1fr)}.qty{justify-self:start}}
 .demob{margin:0;padding:9px 16px;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;text-align:center}
 
 html{-webkit-tap-highlight-color:transparent}
@@ -284,13 +286,13 @@ h1,h2,h3,summary{text-wrap:balance}
       <div class="block" id="ask">
         <div class="formwrap">
           <h2>Être rappelé</h2>
-          <p class="sub" id="libre">Cette demande ne vous engage à rien.</p>
+          <p class="sub" id="recapf"></p><p class="sub" id="libre">Cette demande ne vous engage à rien.</p>
           <p class="demo1">Exemple : rien n’est envoyé. Vous verrez ensuite ce que reçoit le menuisier.</p>
           <form id="f">
             <label for="nom">Nom<input id="nom" autocomplete="name" required minlength="2" pattern="(?=.*\S.*\S)[^0-9\/:@&lt;&gt;]+" title="Votre nom, sans chiffre ni barre « / »" placeholder="Ex. Claire Martin"></label>
             <label for="tel">Téléphone<input id="tel" type="tel" autocomplete="tel" required pattern="^\s*((0|\+33\s?|0033\s?)[1-9]([\s.\-]?\d{2}){4}|\+(?!33)[1-9][\d\s.\-]{7,16})\s*$" title="Un numéro à 10 chiffres, par exemple 06 39 98 12 34" placeholder="Ex. 06 39 98 12 34"><small class="pq" id="pq"></small></label>
-            <label for="mail">E-mail (facultatif), pour recevoir votre projet<input id="mail" type="email" autocomplete="email" placeholder="Ex. claire.martin@exemple.fr"></label>
-            <label for="cp">Code postal du chantier<input id="cp" inputmode="numeric" autocomplete="postal-code" required pattern="\d{5}" title="5 chiffres, par exemple 78660" maxlength="6" placeholder="Ex. 78660"><small class="pq" id="loin" role="status" hidden></small></label>
+            <label for="mail">E-mail (facultatif), pour recevoir votre projet<input id="mail" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" autocomplete="email" placeholder="Ex. claire.martin@exemple.fr"></label>
+            <label for="cp">Code postal du chantier<input id="cp" inputmode="numeric" autocomplete="postal-code" required pattern="(0[1-9]|[1-8]\d|9[0-578])\d{3}" title="5 chiffres, par exemple 78660" maxlength="6" placeholder="Ex. 78660"><small class="pq" id="loin" role="status" hidden></small></label>
             <label for="besoin"><span id="besoinl">Une précision ? (facultatif)</span><textarea id="besoin" rows="2" maxlength="300" placeholder="Ex. j’ai aussi 5 fenêtres à changer"></textarea></label>
             <label for="cr">Quand voulez-vous être rappelé ?<select id="cr"><option>Demain entre 8 h et 10 h</option></select></label>
             <label class="consent"><input type="checkbox" id="rg" required><span id="rgt"></span></label>
@@ -396,7 +398,7 @@ const charge=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.o
 async function photo(avant,apres,ids){const Z=ZONES[/pierre/.test(avant)?'pierre':'facade'],K=Object.keys(Z).filter(k=>ids.includes(k));if(K.length===Object.keys(Z).length)return apres;if(!K.length)return avant;
  const cle=apres+K;if(DEJA[cle])return DEJA[cle];const [a,b]=await Promise.all([charge(avant),charge(apres)]),c=document.createElement('canvas');c.width=a.naturalWidth;c.height=a.naturalHeight;const x=c.getContext('2d');x.drawImage(a,0,0);
  K.forEach(k=>Z[k].forEach(([l,t,r,m])=>x.drawImage(b,l,t,r-l,m-t,l,t,r-l,m-t)));const o=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));return DEJA[cle]=URL.createObjectURL(o)}
-let nMaj=0,pret=Promise.resolve();async function maj(){const k=stage.dataset.maj=++nMaj,g=cur.ar&&cur.ar[cur.rals[ral][2]]||cur.a;let u=g;if(!window.SIMU)try{u=await photo(cur.b,g,cur.L.filter(o=>o.on).map(o=>o.id));if(u!==cur.b)await charge(u)}catch(e){u=g}if(k===nMaj){['iA','pA'].forEach(x=>{const e=$(x);if(e&&e.getAttribute('src')!==u)e.src=u});stage.dataset.vu=k}}
+let nMaj=0,pret=Promise.resolve();async function maj(){const k=stage.dataset.maj=++nMaj,T=stage.querySelector('.taga'),lent=shown&&setTimeout(()=>{if(k===nMaj)T.textContent='Un instant…'},300),g=cur.ar&&cur.ar[cur.rals[ral][2]]||cur.a;let u=g;if(!window.SIMU)try{u=await photo(cur.b,g,cur.L.filter(o=>o.on).map(o=>o.id));if(u!==cur.b)await charge(u)}catch(e){u=shown?null:g}clearTimeout(lent);if(k===nMaj)T.textContent='Simulation IA';if(!u){if(k===nMaj){stage.dataset.vu=k;toast('L’image n’a pas pu se charger. Vérifiez votre connexion, puis touchez à nouveau la couleur.')}return}if(k===nMaj){['iA','pA'].forEach(x=>{const e=$(x);if(e&&e.getAttribute('src')!==u)e.src=u});stage.dataset.vu=k}}
 function build(){
   $('prods').innerHTML=cur.L.map(o=>`<div class="prod"><label class="tog"><input type="checkbox" id="c-${o.id}" ${o.on?'checked':''}><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ral-ink)"><path d="m5 12 5 5 9-10"/></svg></span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span></label>${o.fix?'<span></span>':`<span class="qty ${o.on?'':'off'}" id="q-${o.id}"><button type="button" data-k="${o.id}" data-d="-1" aria-label="Moins, ${esc(o.t)}">−</button><output id="o-${o.id}">${o.q}<small>${esc(unit(o))}</small></output><button type="button" data-k="${o.id}" data-d="1" aria-label="Plus, ${esc(o.t)}">+</button></span>`}</div>`).join('');
   cur.L.forEach(o=>$('c-'+o.id).addEventListener('change',e=>{o.on=e.target.checked?1:0;if(window.SIMU&&!o.on&&shown)toast('Dans cet exemple, l’image ne change pas.');if(!window.SIMU)pret=maj();const q=$('q-'+o.id);if(q)q.classList.toggle('off',!o.on);calc()}));
@@ -430,10 +432,16 @@ $('go').addEventListener('click',()=>{
 });
 $('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans cet exemple, nous gardons la maison d’exemple. Votre simulateur transformera la vraie photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
 $('tel').addEventListener('change',e=>{const v=e.target.value.replace(/\(0\)/,'').replace(/[\s.\/()\-]/g,'').replace(/^(?:\+|00)?33(?=[1-9]\d{8}$)/,'0');if(/^0[1-9]\d{8}$/.test(v))e.target.value=fmt(v).replace(/\u00a0/g,' ');else if(/^(\+|00)(?!33)/.test(v))e.target.value=v.replace(/^00/,'+')});$('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
+// messages d'erreur en français, posés sur la page entière : ils valent aussi pour le formulaire de la version en service
+{const M={nom:['Indiquez votre nom.','Votre nom, sans chiffre ni barre « / ».'],mail:['','Cette adresse n’est pas complète. Exemple : claire.martin@exemple.fr'],cp:['Indiquez le code postal du chantier.','Vérifiez votre code postal : 5 chiffres, par exemple 78660.'],rg:['Cochez cette case pour être rappelé.','']};
+ document.addEventListener('invalid',e=>{const m=M[e.target.id];if(m)e.target.setCustomValidity(m[e.target.validity.valueMissing?0:1])},true);['input','change'].forEach(t=>document.addEventListener(t,e=>{if(M[e.target.id])e.target.setCustomValidity('')},true))}
 $('f').addEventListener('submit',e=>{e.preventDefault();if(!cur.L.some(o=>o.on)){toast('Choisissez au moins un produit.');$('prods').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}if($('nom').value.trim().length<2){$('nom').setCustomValidity('Indiquez votre nom');$('nom').reportValidity();$('nom').setCustomValidity('');return}lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:$('cr').value,besoin:$('besoin').value.trim()};
-  $('ask').classList.add('sent');arrive();$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. (Exemple : rien n’est envoyé. Avec votre simulateur, ${/^(\+33|0033|0)[\s.\-]*[67]/.test(lead.tel)?'votre client reçoit ici un SMS de confirmation'+(lead.mail?', et sa simulation par e-\u2060mail':''):lead.mail?'votre client reçoit sa simulation par e-\u2060mail. Les SMS partent seulement vers un portable français':'vous rappelez votre client. Les SMS partent seulement vers un portable français'}.)`;art();requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp()});
+  $('ask').classList.add('sent');arrive();$('okt').textContent=`${nm()} vous rappelle ${lead.cr.toLowerCase()} au ${lead.tel}. (Exemple : rien n’est envoyé. Avec votre simulateur, ${/^(\+33|0033|0)[\s.\-]*[67]/.test(lead.tel)?'votre client reçoit un SMS de confirmation'+(tard()?' le prochain matin possible':'')+(lead.mail?', et sa simulation par e-\u2060mail':''):lead.mail?'votre client reçoit sa simulation par e-\u2060mail. Les SMS partent seulement vers un portable français':'vous rappelez votre client. Les SMS partent seulement vers un portable français'}.)`;art();requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp()});
 // pendant la saisie, la photo ne colle plus en haut. Elle ne recolle qu'après le geste : sinon l'appui suivant tombe à côté
 {let t=0;const dans=e=>e&&e.closest&&e.closest('#f');document.addEventListener('focusin',e=>{if(dans(e.target)){clearTimeout(t);document.body.classList.add('saisie')}});document.addEventListener('focusout',e=>{if(dans(e.target)&&!dans(e.relatedTarget)){clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('saisie'),450)}})}
+const tard=()=>{const d=new Date(),h=d.getHours();return h<8||h>=20||!d.getDay()};
+// sur téléphone, la photo s'efface quand le formulaire arrive : elle prenait la moitié de l'écran
+new IntersectionObserver(([e])=>document.body.classList.toggle('plus-bas',e.isIntersecting||e.boundingClientRect.top<0),{rootMargin:'0px 0px -45% 0px'}).observe($('ask'));
 // après l’envoi : le lecteur d’écran arrive sur « C’est noté », et un double appui ne touche pas le bouton qui apparaît dessous
 function arrive(){const e=$('fait');e.focus({preventScroll:true});e.style.pointerEvents='none';setTimeout(()=>e.style.pointerEvents='',700)}
 function art(){
@@ -441,6 +449,7 @@ function art(){
   const lo=s.reduce((a,o)=>a+o.lo*o.q,0),hi=s.reduce((a,o)=>a+o.hi*o.q,0);
   const what=s.map(o=>o.fix?bas(o.t):`${bas(o.t)} (${o.q}\u00a0${unit(o)})`).join(', ');
   $('nt').innerHTML=`<b style="color:var(--ink)">${esc(lead.nom)}, ${esc(lead.cp)}</b><br>${esc(what?what.charAt(0).toUpperCase()+what.slice(1):'Aucun élément')}. Rappel ${esc(lead.cr.toLowerCase())}.<span class="nl"><b class="chip">${esc(/^\d/.test(r[1])?'RAL '+r[1]:r[1])}</b><b class="nr">${s.length?rng(lo,hi):'–'}</b></span>`;
+  $('recapf').textContent=what?`Votre projet\u00a0: ${what}. ${hi?rng(lo,hi)+'.':''}`.trim():'';
   $('aN').textContent=lead.nom;
   $('aD').innerHTML=[['Téléphone',lead.tel],['Chantier',lead.cp],['Rappel',lead.cr.replace(/^./,c=>c.toUpperCase())],['E-mail',lead.mail||'Non donné'],['Coloris',r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase())],['Estimation',s.length?rng(lo,hi):'–']].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   {const lh=o=>Math.round(mid(o)/1.1/10)*10,ht=s.reduce((a,o)=>a+lh(o),0),tv=Math.round(ht*.1),tt=ht+tv;$('aT').innerHTML=s.map(o=>`<tr><td>${esc(o.t)}${o.fix?'':`<span style="white-space:nowrap"> × ${o.q} ${esc(unit(o))}</span>`}${o.c?`<br><small style="color:var(--ink2)">${esc(r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase()))}</small>`:''}</td><td>${eur(lh(o))}</td></tr>`).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr><td>Total TTC</td><td>${eur(tt)}</td></tr>`;}
@@ -451,7 +460,7 @@ if(document.fonts){document.fonts.ready.then(()=>fit($('bn')));document.fonts.ad
 const openPro=()=>{$('pro').classList.add('open');$('pro').scrollTop=0;requestAnimationFrame(()=>fit($('pbn')))};
 const store=f=>{try{const S=JSON.parse(localStorage.getItem('simu')||'{}');f(S);localStorage.setItem('simu',JSON.stringify(S))}catch(e){}};
 $('openPro').addEventListener('click',()=>{location.href='tableau-de-bord/'});
-const garder=()=>{try{shown?sessionStorage.setItem('simu-etat',JSON.stringify({maison,ral,L:cur.L.map(o=>[o.id,o.on,o.q])})):sessionStorage.removeItem('simu-etat')}catch(e){}};if(!window.SIMU)addEventListener('pagehide',garder);
+const CH=['nom','tel','mail','cp','besoin'],garder=()=>{try{shown?sessionStorage.setItem('simu-etat',JSON.stringify({maison,ral,L:cur.L.map(o=>[o.id,o.on,o.q]),f:CH.map(i=>$(i).value),rg:$('rg').checked,lead:$('ask').classList.contains('sent')?lead:0,ok:$('okt').textContent})):sessionStorage.removeItem('simu-etat')}catch(e){}};if(!window.SIMU)addEventListener('pagehide',garder);
 $('seePro').addEventListener('click',()=>{const r=cur.rals[ral];store(S=>{S.lead={j:new Date().toDateString(),h:maison,nom:cap(lead.nom),cp:lead.cp,tel:lead.tel.replace(/\u00a0/g,' '),mail:lead.mail,cr:lead.cr,besoin:lead.besoin||'',items:cur.L.filter(o=>o.on).map(o=>[o.id,o.q]),col:r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase())}});garder();location.href='tableau-de-bord/?d=1'});
 $('closePro').addEventListener('click',()=>$('pro').classList.remove('open'));
 document.querySelectorAll('.pro .ba').forEach(ba=>{let d=false;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--c',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
@@ -476,8 +485,8 @@ $('tryit').addEventListener('click',()=>{$('pro').classList.remove('open');reset
 {const pn=document.querySelector('.panel');pn.addEventListener('scroll',()=>pn.classList.toggle('scrolled',pn.scrollTop>4),{passive:true})}
 {let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}if(!window.SIMU&&A[0].n==='VOTRE ENTREPRISE'){if(S.n)A.forEach(a=>a.n=S.n);/* le style choisi dans « Personnalisation » se retrouve ici */if(S.vu){const [c,f,r]=[['#23483d','Georgia,serif','8px'],['#7a2e22','"Archivo",sans-serif','3px'],['#2c4a6e','"Instrument Sans",sans-serif','99px']][S.sty]||[];if(c){const e=document.createElement('style');e.textContent=`.mono,.cta{background:${c}!important;color:#fff!important}.cta{border-radius:${r}!important}.mono{border-radius:min(${r},18px)!important}h1,h2,h3,.brand b,.mono,.price strong{font-family:${f}!important}`;document.head.append(e)}}}if(S.prices)A[0].L.forEach(o=>{const q=S.prices[o.id];if(q){o.lo=q.lo;o.hi=Math.max(q.lo,q.hi)}})}
 build();perso();montrerApercu();
-// retour depuis le tableau de bord : la maison et les choix sont toujours là
-{const nav=(performance.getEntriesByType('navigation')[0]||{}).type;if(!window.SIMU&&(nav==='back_forward'||(nav!=='reload'&&/tableau-de-bord/.test(document.referrer))))try{const E=JSON.parse(sessionStorage.getItem('simu-etat')||'null');if(E){maison=E.maison;Object.assign(A[0],MAISONS[maison]);cur=A[0];[...$('ex').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===maison));E.L.forEach(([id,on,q])=>{const o=cur.L.find(x=>x.id===id);if(o){o.on=on;o.q=q}});ral=E.ral;build();perso();shown=true;app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;montrerApercu()}}catch(e){}}
+// page rechargée, ou retour depuis le tableau de bord : la maison, les choix, le formulaire et « C’est noté » sont toujours là
+{const nav=(performance.getEntriesByType('navigation')[0]||{}).type;if(!window.SIMU&&(nav==='back_forward'||nav==='reload'||/tableau-de-bord/.test(document.referrer)))try{const E=JSON.parse(sessionStorage.getItem('simu-etat')||'null');if(E){maison=E.maison;Object.assign(A[0],MAISONS[maison]);cur=A[0];[...$('ex').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===maison));E.L.forEach(([id,on,q])=>{const o=cur.L.find(x=>x.id===id);if(o){o.on=on;o.q=q}});ral=E.ral;build();perso();shown=true;app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;(E.f||[]).forEach((v,i)=>{$(CH[i]).value=v});$('rg').checked=!!E.rg;if(E.lead){lead=E.lead;$('okt').textContent=E.ok;$('ask').classList.add('sent');art();requestAnimationFrame(()=>$('ask').scrollIntoView({block:'start'}))}montrerApercu()}}catch(e){}}
 
 /* ===== Version en service (window.SIMU posé par perso.py --api) : vraie photo, vraie demande, compteurs. Sans SIMU, la page reste une démo. ===== */
 const LIVE=window.SIMU&&window.SIMU.api&&window.SIMU.a?window.SIMU:null;
