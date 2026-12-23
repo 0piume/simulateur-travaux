@@ -48,7 +48,7 @@ button,input,select{font:inherit;color:inherit}
 .knob{position:absolute;top:50%;left:0;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .on .blade{opacity:1}
 .tag{position:absolute;top:14px;padding:6px 10px;border-radius:99px;background:rgba(19,41,75,.66);color:#fff;font-size:14px;font-weight:500;z-index:2;opacity:0;transition:opacity .4s}
-.tagb{left:14px}.taga{right:14px}
+.tag{max-width:calc(50% - 20px);overflow-wrap:anywhere}.tagb{left:14px}.taga{right:14px}
 .on .tag{opacity:1}
 .sweep{position:absolute;top:0;bottom:0;width:34%;left:-34%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.18) 75%,rgba(255,255,255,.45) 98%);border-right:2px solid #fff;box-shadow:6px 0 22px rgba(255,255,255,.55);display:none;z-index:1}
 .busy .sweep{display:block;animation:sw 1.5s .3s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
@@ -281,7 +281,7 @@ h1,h2,h3,summary{text-wrap:balance}
       <h2 id="vc" tabindex="-1" style="outline:0">Vos choix</h2>
       <div class="ralrow" id="rals" role="group" aria-label="Coloris"></div>
       <p class="sub" id="aide">Glissez sur la photo pour comparer. L’image est simulée par intelligence artificielle (IA), pour vous donner une idée. L’artisan vérifie les mesures et le prix à la visite.</p>
-      <p class="sub" id="tri" style="margin:14px 0 0"><b style="color:var(--ink)">Cochez ce que vous voulez changer,</b> et vérifiez les quantités.</p>
+      <p class="sub" id="tri" style="margin:14px 0 0"><b style="color:var(--ink)">Cochez seulement ce que vous voulez changer,</b> et vérifiez les quantités.</p>
       <div id="prods" style="margin-top:12px"></div>
       <p class="sub demo2" style="margin-top:12px">Avec votre simulateur, votre client peut aussi demander une réparation ou un autre travail, sans prix.</p>
       <label class="ghost" for="file" id="mamaison" style="margin-top:18px">Essayer avec ma maison</label>
@@ -373,9 +373,10 @@ const A=[
 const MAISONS=[(({b,a,ar,focus,L,msg})=>({b,a,ar,focus,L,msg}))(A[0]),
  {b:'pierre.webp',a:'pierre-v2-r0.webp',ar:{'#383e42':'pierre-v2-r0.webp','#6c6960':'pierre-v2-r1.webp','#587f4b':'pierre-v2-r2.webp','#637d96':'pierre-v2-r3.webp'},focus:'64%',msg:['Repérage des ouvertures','Pose des volets','Pose du portail'],
   L:[{id:'vo',t:'Volets battants aluminium',s:'Semi-persiennés',u:['paire','paires'],q:5,lo:900,hi:1400,on:1,c:1},
+     {id:'fe',t:'Fenêtre aluminium',s:'2 vantaux, double vitrage',u:['fenêtre','fenêtres'],q:1,lo:800,hi:1300,on:0,c:1},
      {id:'po',t:'Portail aluminium',s:'Lames horizontales, 4 m',q:1,lo:3200,hi:4600,on:1,fix:1,c:1},
      {id:'pt',t:'Portillon assorti',s:'Gâche électrique',q:1,lo:900,hi:1400,on:1,fix:1,c:1},
-     {id:'mo',t:'Motorisation du portail',s:'Deux télécommandes',q:1,lo:700,hi:1100,on:0,fix:1}]}];
+     {id:'mo',t:'Motorisation du portail',s:'Deux télécommandes, arrivée électrique à prévoir',q:1,lo:700,hi:1100,on:0,fix:1}]}];
 let maison=0;
 cur=A[0];let ral=0,shown=false,lead={nom:'Claire Martin',tel:'06\u00a039\u00a098\u00a012\u00a034',cp:'78660',cr:'Demain entre 8 h et 10 h',mail:'claire.martin@exemple.fr'};
 const stage=$('stage'),app=$('app'),root=document.documentElement;
@@ -408,7 +409,7 @@ function montre(){if(!shown)return;const Z=ZONES[/pierre/.test(cur.b)?'pierre':'
 let nMaj=0,pret=Promise.resolve();async function maj(){const k=stage.dataset.maj=++nMaj,T=stage.querySelector('.taga'),lent=shown&&setTimeout(()=>{if(k===nMaj)T.textContent='Un instant…'},300),g=cur.ar&&cur.ar[cur.rals[ral][2]]||cur.a;let u=g;if(!window.SIMU)try{u=await photo(cur.b,g,cur.L.filter(o=>o.on).map(o=>o.id));if(u!==cur.b)await charge(u)}catch(e){u=shown?null:g}clearTimeout(lent);if(k===nMaj)T.textContent=u===cur.b?'Pas visible sur la photo':'Simulation IA';if(!u){if(k===nMaj){stage.dataset.vu=k;toast('L’image n’a pas pu se charger. Vérifiez votre connexion, puis touchez à nouveau la couleur.')}return}if(k===nMaj){['iA','pA'].forEach(x=>{const e=$(x);if(e&&e.getAttribute('src')!==u)e.src=u});stage.dataset.vu=k}}
 function build(){
   $('prods').innerHTML=cur.L.map(o=>`<div class="prod"><label class="tog"><input type="checkbox" id="c-${o.id}" ${o.on?'checked':''}><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ral-ink)"><path d="m5 12 5 5 9-10"/></svg></span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span></label>${o.fix?'<span></span>':`<span class="qty ${o.on?'':'off'}" id="q-${o.id}"><button type="button" ${o.on?'':'disabled'} data-k="${o.id}" data-d="-1" aria-label="Moins, ${esc(o.t)}">−</button><output id="o-${o.id}">${o.q}<small>${esc(unit(o))}</small></output><button type="button" ${o.on?'':'disabled'} data-k="${o.id}" data-d="1" aria-label="Plus, ${esc(o.t)}">+</button></span>`}</div>`).join('');
-  cur.L.forEach(o=>$('c-'+o.id).addEventListener('change',e=>{o.on=e.target.checked?1:0;if(window.SIMU&&!o.on&&shown)toast('Dans cet exemple, l’image ne change pas.');if(!window.SIMU){pret=maj();montre()}const q=$('q-'+o.id);if(q){q.classList.toggle('off',!o.on);q.querySelectorAll('button').forEach(b=>b.disabled=!o.on)}calc()}));
+  cur.L.forEach(o=>$('c-'+o.id).addEventListener('change',e=>{o.on=e.target.checked?1:0;if(window.SIMU&&!o.on&&shown)toast('Dans cet exemple, l’image ne change pas.');if(!window.SIMU){pret=maj();montre();if(o.on&&o.c&&!ZONES[/pierre/.test(cur.b)?'pierre':'facade'][o.id])toast('Compté dans le prix, mais pas dessiné sur cette maison d’exemple.')}const q=$('q-'+o.id);if(q){q.classList.toggle('off',!o.on);q.querySelectorAll('button').forEach(b=>b.disabled=!o.on)}calc()}));
   $('rals').innerHTML=cur.rals.map((r,i)=>`<button type="button" class="sw" data-i="${i}" aria-pressed="${i===ral}"><i style="background:${r[2]}"></i>${esc(r[0])}<br>${/^\d/.test(r[1])?'RAL ':''}${esc(r[1])}</button>`).join('');
   $('bn').textContent=$('pbn').textContent=cur.n;[$('bn'),$('pbn')].forEach(fit);$('mono').textContent=$('pmono').textContent=cur.n[0];$('bm').textContent=cur.m;
   ['iB','pB'].forEach(x=>$(x).src=cur.b);pret=maj();
@@ -438,7 +439,7 @@ $('go').addEventListener('click',()=>{
   },2550);
 });
 $('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans cet exemple, nous gardons la maison d’exemple. Votre simulateur transformera la vraie photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
-$('tel').addEventListener('change',e=>{const v=e.target.value.replace(/\(0\)/,'').replace(/[\s.\/()\-]/g,'').replace(/^(?:\+|00)?33(?=[1-9]\d{8}$)/,'0');if(/^0[1-9]\d{8}$/.test(v))e.target.value=fmt(v).replace(/\u00a0/g,' ');else if(/^(\+|00(?=[1-9]))(?!33)/.test(v))e.target.value=v.replace(/^00/,'+')});$('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
+$('tel').addEventListener('change',e=>{const v=e.target.value.replace(/\(0\)/,'').replace(/[\s.\/()\-]/g,'').replace(/^(?:\+|00)?33(?=[1-9]\d{8}$)/,'0');if(/^0[1-9]\d{8}$/.test(v))e.target.value=fmt(v).replace(/\u00a0/g,' ');else if(/^(\+|00(?=[1-9]))(?!33)/.test(v)&&!/^00\d{8}$/.test(v))e.target.value=v.replace(/^00/,'+')});$('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
 // messages d'erreur en français, posés sur la page entière : ils valent aussi pour le formulaire de la version en service
 {const M={nom:['Indiquez votre nom.','Votre nom, sans chiffre ni barre « / ».'],mail:['','Cette adresse n’est pas complète. Exemple : claire.martin@exemple.fr'],cp:['Indiquez le code postal du chantier.','Vérifiez votre code postal : 5 chiffres, par exemple 78660.'],rg:['Cochez cette case pour être rappelé.','']};
  document.addEventListener('invalid',e=>{const m=M[e.target.id];if(m)e.target.setCustomValidity(m[e.target.validity.valueMissing?0:1])},true);['input','change'].forEach(t=>document.addEventListener(t,e=>{if(M[e.target.id])e.target.setCustomValidity('')},true))}
@@ -637,7 +638,7 @@ if(LIVE){
       requestAnimationFrame(()=>$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));barUp&&barUp();
     }catch(err){toast(/trop/.test(err.message)?capi(err.message)+'.':/incomplet/.test(err.message)?'Vérifiez votre nom, votre téléphone, votre e-mail et votre code postal.':'L’envoi n’a pas marché. Réessayez dans un instant.')}
     finally{btn.disabled=false;btn.textContent=ENVOI}});
-  $('tel').addEventListener('change',e=>{const v=e.target.value.replace(/\(0\)/,'').replace(/[\s.\/()\-]/g,'').replace(/^(?:\+|00)?33(?=[1-9]\d{8}$)/,'0');if(/^0[1-9]\d{8}$/.test(v))e.target.value=fmt(v).replace(/\u00a0/g,' ');else if(/^(\+|00(?=[1-9]))(?!33)/.test(v))e.target.value=v.replace(/^00/,'+')});$('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
+  $('tel').addEventListener('change',e=>{const v=e.target.value.replace(/\(0\)/,'').replace(/[\s.\/()\-]/g,'').replace(/^(?:\+|00)?33(?=[1-9]\d{8}$)/,'0');if(/^0[1-9]\d{8}$/.test(v))e.target.value=fmt(v).replace(/\u00a0/g,' ');else if(/^(\+|00(?=[1-9]))(?!33)/.test(v)&&!/^00\d{8}$/.test(v))e.target.value=v.replace(/^00/,'+')});$('tel').addEventListener('invalid',e=>e.target.setCustomValidity(e.target.validity.valueMissing?'Indiquez votre numéro de téléphone.':'Un numéro à 10 chiffres, par exemple 06 39 98 12 34.'));$('tel').addEventListener('input',e=>e.target.setCustomValidity(''));
 }
 }
 
