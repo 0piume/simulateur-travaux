@@ -3,14 +3,14 @@
 window.pageDevis=async({n,nom,cp,projet,coloris,avant,apres,note})=>{
   const W=1240,H=1754,M=90,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const img=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error('image'));i.src=u});
-  const [a,b]=await Promise.all([img(avant),img(apres)]);if(document.fonts)await document.fonts.ready;
+  const [a,b]=await Promise.all([img(avant),apres&&img(apres)]);if(document.fonts)await document.fonts.ready;
   const T=(t,y,f,col,max=W-2*M,lh=44)=>{x.font=f+' "Instrument Sans",system-ui,sans-serif';while(String(t).split(' ').some(m=>x.measureText(m).width>max)&&parseInt(f.split(' ')[1])>12){f=f.replace(/ (\d+)px/,(z,s)=>` ${s-2}px`);x.font=f+' "Instrument Sans",system-ui,sans-serif'}x.fillStyle=col;let l='';for(const m of String(t).split(' ')){const e=l?l+' '+m:m;if(l&&x.measureText(e).width>max){x.fillText(l,M,y);y+=lh;l=m}else l=e}x.fillText(l,M,y);return y+lh};
   x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='top';
   let y=T(n,76,'700 44px','#13294b',W-2*M,54);y=T(`Votre projet, ${nom}`,y+4,'600 34px','#13294b',W-2*M,44);
-  y=T(`${projet}. Coloris ${coloris}.`,y+6,'400 26px','#4a566b',W-2*M,36)+14;
+  y=T(`${projet}.${coloris?` Coloris ${coloris}.`:''}`,y+6,'400 26px','#4a566b',W-2*M,36)+14;
   // deux photos l'une sous l'autre, entières, dans la place qui reste
   const bas=H-150,h=(bas-y-2*50)/2;
-  for(const [t,i] of [['Aujourd’hui',a],['Après, image simulée par IA',b]]){T(t,y,'600 26px','#13294b');y+=42;const k=Math.min((W-2*M)/i.naturalWidth,(h-42)/i.naturalHeight),w=i.naturalWidth*k,g=i.naturalHeight*k;x.drawImage(i,M+(W-2*M-w)/2,y,w,g);y+=g+34}
+  for(const [t,i] of [['Aujourd’hui',a],...(b?[['Après, image simulée par IA',b]]:[])]){T(t,y,'600 26px','#13294b');y+=42;const k=Math.min((W-2*M)/i.naturalWidth,(h-42)/i.naturalHeight),w=i.naturalWidth*k,g=i.naturalHeight*k;x.drawImage(i,M+(W-2*M-w)/2,y,w,g);y+=g+34}
   T(note||'Image simulée par IA, non contractuelle. Les dimensions, les teintes et le prix sont ceux du devis.',H-110,'400 22px','#4a566b',W-2*M,30);
   const j=Uint8Array.from(atob(c.toDataURL('image/jpeg',.9).split(',')[1]),s=>s.charCodeAt(0));
   // PDF minimal : une page, une image
