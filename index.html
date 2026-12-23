@@ -6,9 +6,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pratikia · Vos menuiseries, sur la maison du client</title>
 <meta name="description" content="Vos clients voient leur maison avec vos produits posés, puis vous demandent de les rappeler. Ne perdez plus une demande. Simulateur avant/après à votre nom, préparé pour vous. 1er mois à 49 € HT.">
-<link rel="preload" href="polices/archivo-latin-v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="simulateur/facade-960.avif" as="image" type="image/avif" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" href="polices/archivo-titres-v3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="polices/polices-v2.css">
+<link rel="stylesheet" href="polices/polices-v3.css">
 <link rel="icon" href="favicon-32-v3.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon-v3.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v3.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.fr/">
 <meta property="og:title" content="Pratikia · Vos menuiseries, sur la maison du client">
@@ -120,8 +121,8 @@ h1,h2,h3,summary{text-wrap:balance}
 <section class="hero">
   <div class="vis">
   <div class="ba" id="ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparer avant et après : la même maison avec des volets et des fenêtres neufs, image simulée par IA. Flèches gauche et droite pour déplacer.">
-    <picture><source srcset="simulateur/facade.avif" type="image/avif"><img src="simulateur/facade.webp" alt="" fetchpriority="high" width="1248" height="832"></picture>
-    <div class="after"><div class="in"><picture><source srcset="simulateur/facade-r0.avif" type="image/avif"><img id="ap" src="simulateur/facade-r0.webp" alt="" fetchpriority="high" width="1248" height="832"></picture></div></div>
+    <picture><source srcset="simulateur/facade-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="simulateur/facade.avif" type="image/avif"><img src="simulateur/facade.webp" alt="" fetchpriority="high" width="1248" height="832"></picture>
+    <div class="after"><div class="in"><picture><source srcset="simulateur/facade-r0-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="simulateur/facade-r0.avif" type="image/avif"><img id="ap" src="simulateur/facade-r0.webp" alt="" width="1248" height="832"></picture></div></div>
     <div class="mv"><div class="bar"></div><div class="hd" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#13294b"><path d="M10 7v10l-6-5zM14 7v10l6-5z"/></svg></div></div>
     <span class="tag l">Aujourd’hui</span><span class="tag r">Simulation IA</span>
   </div>
@@ -207,7 +208,7 @@ h1,h2,h3,summary{text-wrap:balance}
 <script>
 (()=>{const ba=document.getElementById('ba');let cx=50;const put=x=>{cx=Math.min(95,Math.max(5,x));ba.style.setProperty('--x',cx+'%');ba.setAttribute('aria-valuenow',Math.round(cx))};const set=e=>{const r=ba.getBoundingClientRect();put((e.clientX-r.left)/r.width*100)};ba.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){put(cx-5);e.preventDefault()}if(e.key==='ArrowRight'){put(cx+5);e.preventDefault()}});let d=false;
 let sx=0,sy=0,t=false;ba.addEventListener('pointerdown',e=>{if(e.target.closest('.chips'))return;if(e.pointerType==='mouse'){d=true;set(e)}else{t=true;d=false;sx=e.clientX;sy=e.clientY}});addEventListener('pointermove',e=>{if(t&&!d){const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dy>8&&dy>dx){t=false;return}if(dx>8&&dx>dy)d=true}if(d)set(e)});addEventListener('pointerup',e=>{if(t&&!d&&Math.abs(e.clientX-sx)<8&&Math.abs(e.clientY-sy)<8)set(e);d=false;t=false});addEventListener('pointercancel',()=>{d=false;t=false});
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.getElementById('ap').parentNode.querySelector('source')?.remove();document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));{const ap=document.getElementById('ap');if(matchMedia('(prefers-reduced-motion: reduce)').matches){ap.src='simulateur/'+c.dataset.i}else{const n=new Image(),u='simulateur/'+c.dataset.i;ap.dataset.v=u;n.src=u;(n.decode?n.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(ap.dataset.v!==u)return;ap.style.opacity='0';setTimeout(()=>{if(ap.dataset.v===u)ap.src=u;ap.style.opacity='1'},180)})}}}))})();
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const f=(ba.querySelector('img').currentSrc.match(/facade((-960)?\.avif)$/)||[])[1],img=f?c.dataset.i.replace('.webp',f):c.dataset.i;{const a=document.getElementById('ap'),S=a.parentNode.querySelectorAll('source');if(S.length){a.src=a.currentSrc||a.src;S.forEach(s=>s.remove())}}document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));{const ap=document.getElementById('ap');if(matchMedia('(prefers-reduced-motion: reduce)').matches){ap.src='simulateur/'+img}else{const n=new Image(),u='simulateur/'+img;ap.dataset.v=u;n.src=u;(n.decode?n.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(ap.dataset.v!==u)return;ap.style.opacity='0';setTimeout(()=>{if(ap.dataset.v===u)ap.src=u;ap.style.opacity='1'},180)})}}}))})();
 </script>
 <script>
 (()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ba=document.getElementById('ba');

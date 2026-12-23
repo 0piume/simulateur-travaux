@@ -20,6 +20,8 @@ async function page(b,w,url,fn,nomAttendu=true){
   p.on('response',r=>{if(r.status()>=400)err.push(r.status()+' '+r.url())});
   const res=await p.goto(url+(url.includes('?')?'&':'?')+'v='+Date.now());ok(res&&res.status()===200,`${w}px ${url} répond 200`);
   await p.waitForTimeout(600);
+  // la vraie police des titres est utilisée, pas celle de secours (23/12 : une feuille mal déclarée la faisait disparaître sans aucune erreur)
+  ok(await p.evaluate(()=>![...document.querySelectorAll('h1')].some(h=>/^"?Archivo/.test(getComputedStyle(h).fontFamily))||[...document.fonts].some(f=>/Archivo/.test(f.family)&&f.status==='loaded')),`${w}px ${url} police des titres chargée`);
   const txt=await p.evaluate(()=>document.body.innerText);for(const r of INTERDIT)ok(!r.test(txt),`${w}px ${url} sans « ${r.source} »`);
   if(slug&&nomAttendu){const nm=process.env.NOM;if(nm)ok((txt+await p.content()).toUpperCase().includes(nm.toUpperCase()),`${w}px ${url} affiche « ${nm} »`)}
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(ov<=1,`${w}px ${url} pas de débordement horizontal (${ov}px)`);
@@ -38,6 +40,8 @@ async function visible(p,sel,nom,minH=40){const e=await p.$(sel);const r=e&&awai
   ok(!!r&&r.height>=minH&&r.y>=0,`${nom} visible et assez grand (${r?Math.round(r.height):0}px)`)}
 
 (async()=>{const b=await chromium.launch();
+// le bouton d'essai se voit sans défiler, petits écrans et téléphone couché compris
+if((process.env.LARGEURS||'390').includes('390'))for(const[w,h]of[[320,568],[375,553],[390,664],[568,320],[667,375],[844,390]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.goto(base);await p.waitForTimeout(400);const y=await p.$eval('#go',e=>e.getBoundingClientRect().bottom);ok(y<=h,`${w}x${h} bouton d'essai visible sans défiler (${Math.round(y)})`);await p.close()}
 for(const w of (process.env.LARGEURS||'360,390,1366').split(',').map(Number)){ // téléphone et ordinateur
   // 1. Simulateur client
   await page(b,w,base,async p=>{

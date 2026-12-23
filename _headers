@@ -2,6 +2,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /simulateur/*.webp
   Cache-Control: public, max-age=604800
+/simulateur/*.avif
+  Cache-Control: public, max-age=604800
 /simulateur/*.jpg
   Cache-Control: public, max-age=604800
 /*.png

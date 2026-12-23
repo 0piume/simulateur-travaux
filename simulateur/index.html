@@ -10,9 +10,10 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Votre entreprise · Simulez vos travaux">
 <meta property="og:description" content="Prenez votre maison en photo, choisissez vos produits et vos coloris, et voyez le résultat avec une estimation de prix.">
 <meta property="og:image" content="https://pratikia.fr/simulateur/partage-v5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.fr/simulateur/"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../polices/archivo-latin-v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="facade-960.avif" as="image" type="image/avif" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" href="../polices/archivo-titres-v3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../polices/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../polices/polices-v2.css">
+<link rel="stylesheet" href="../polices/polices-v3.css">
 <style>
 :root{color-scheme:light;--stone:#ffffff;--ink:#13294b;--ink2:#4a5468;--white:#f4f1ec;--glass:rgba(255,255,255,.88);--line:rgba(19,41,75,.12);--ral:#383e42;--ral-ink:#fff;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.32,.5,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -265,8 +266,8 @@ h1,h2,h3,summary{text-wrap:balance}
       <button class="pill" id="openPro" type="button">Tableau de bord</button>
     </header>
     <div class="stage" id="stage" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Comparateur avant après. Glissez pour comparer.">
-      <img id="iB" fetchpriority="high" src="facade.webp" alt="La maison aujourd’hui">
-      <div class="after"><img id="iA" src="facade-r0.webp" alt="La maison avec le projet choisi"></div>
+      <picture><source srcset="facade-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="facade.avif" type="image/avif"><img id="iB" fetchpriority="high" src="facade.webp" alt="La maison aujourd’hui"></picture>
+      <div class="after"><picture><source srcset="facade-r0-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="facade-r0.avif" type="image/avif"><img id="iA" fetchpriority="low" src="facade-r0.webp" alt="La maison avec le projet choisi"></picture></div>
       <div class="sweep"></div>
       <div class="blade"><div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
       <span class="tag tagb">Aujourd’hui</span><span class="tag taga">Simulation IA</span>
@@ -279,8 +280,8 @@ h1,h2,h3,summary{text-wrap:balance}
       <h1>Voyez votre maison après les travaux</h1>
       <p class="lead">Prenez votre façade en photo et choisissez parmi nos produits. Vous voyez le résultat, avec une fourchette de prix.</p>
       <div class="ex" id="ex" role="group" aria-label="Maison d’exemple">
-        <button type="button" data-i="0" aria-pressed="true"><img src="facade-r0.webp" alt=""><span>Volets et fenêtres</span></button>
-        <button type="button" data-i="1" aria-pressed="false"><img src="pierre-vignette.webp" alt="" style="object-position:88% 70%"><span>Volets et portail</span></button>
+        <button type="button" data-i="0" aria-pressed="true"><img src="facade-vignette.webp" alt=""><span>Volets et fenêtres</span></button>
+        <button type="button" data-i="1" aria-pressed="false"><img src="pierre-vignette-v2.webp" alt="" style="object-position:88% 70%"><span>Volets et portail</span></button>
       </div>
       <div class="acts">
         <button class="cta" id="go" type="button">Essayer sur cette maison</button>
@@ -343,7 +344,7 @@ h1,h2,h3,summary{text-wrap:balance}
       <div>
         <div class="card">
           <h2 id="aN">Claire Martin</h2>
-          <div class="ba"><img id="pB" src="facade.webp" alt="Photo envoyée par le client"><img id="pA" class="after" src="facade-r0.webp" alt="Projet choisi par le client"><span style="left:10px">Avant</span><span style="right:10px">Simulation IA</span><div class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
+          <div class="ba"><img id="pB" alt="Photo envoyée par le client"><img id="pA" class="after" alt="Projet choisi par le client"><span style="left:10px">Avant</span><span style="right:10px">Simulation IA</span><div class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
           <dl id="aD"></dl>
           <div class="two"><button class="ghost" id="call" type="button">Appeler</button><button class="cta ral" id="dv" type="button" style="min-height:50px;font-size:16px">Envoyer un SMS</button></div>
         </div>
@@ -412,20 +413,25 @@ const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing=''
 addEventListener('resize',()=>[$('bn'),$('pbn')].forEach(fit));document.fonts&&document.fonts.ready.then(()=>[$('bn'),$('pbn')].forEach(fit));
 // la photo ne montre que les produits choisis : zones de chaque maison d'exemple (x1, y1, x2, y2), prises dans l'image du coloris
 const ZONES={facade:{vo:[[205,440,295,700],[432,440,518,700],[518,440,598,640],[736,440,820,640],[880,436,1065,645]],pf:[[295,440,432,700]],fe:[[598,440,736,640]]},pierre:{vo:[[597,340,900,640]],po:[[970,530,1248,831]],pt:[[530,530,592,831]]}};
-const charge=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u}),DEJA={};
+// les photos d'exemple gardent leur nom .webp dans le code ; le navigateur reçoit la version légère qu'il a choisie à l'ouverture (parfois connue seulement une fois la photo chargée)
+let LEGER;const leger=u=>LEGER&&/(facade|pierre)[\w-]*\.webp$/.test(u)?u.replace('.webp',LEGER):u,sansSource=e=>e.parentNode.querySelectorAll('source').forEach(s=>s.remove());
+const fixer=()=>{LEGER=(($('iB').currentSrc||'').match(/((-960)?\.avif)$/)||[])[1]||'';for(const x of['iB','iA']){const e=$(x);e.src=leger(e.getAttribute('src'));sansSource(e)}/* src d'abord : sinon le .webp part aussi */};
+const choix=$('iB').currentSrc?Promise.resolve(fixer()):new Promise(ok=>['load','error'].forEach(t=>$('iB').addEventListener(t,()=>{if(LEGER===undefined)fixer();ok()},{once:true})));
+const poserB=()=>['iB','pB'].forEach(x=>{const e=$(x),s=e.getAttribute('src'),v=leger(cur.b);if(s!==v)e.src=v});
+const charge=u=>choix.then(()=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=leger(u)})),DEJA={};
 async function photo(avant,apres,ids){const Z=ZONES[/pierre/.test(avant)?'pierre':'facade'],K=Object.keys(Z).filter(k=>ids.includes(k));if(K.length===Object.keys(Z).length)return apres;if(!K.length)return avant;
- const cle=apres+K;if(DEJA[cle])return DEJA[cle];const [a,b]=await Promise.all([charge(avant),charge(apres)]),c=document.createElement('canvas');c.width=a.naturalWidth;c.height=a.naturalHeight;const x=c.getContext('2d');x.drawImage(a,0,0);
- K.forEach(k=>Z[k].forEach(([l,t,r,m])=>x.drawImage(b,l,t,r-l,m-t,l,t,r-l,m-t)));const o=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));return DEJA[cle]=URL.createObjectURL(o)}
+ const cle=apres+K;if(DEJA[cle])return DEJA[cle];const [a,b]=await Promise.all([charge(avant),charge(apres)]),c=document.createElement('canvas');c.width=a.naturalWidth;c.height=a.naturalHeight;const x=c.getContext('2d'),e=a.naturalWidth/1248;x.drawImage(a,0,0);
+ K.forEach(k=>Z[k].forEach(([l,t,r,m])=>{const z=[l,t,r-l,m-t].map(v=>v*e);x.drawImage(b,...z,...z)}));const o=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));return DEJA[cle]=URL.createObjectURL(o)}
 // tout ce qui est choisi se trouve à gauche du curseur, côté « Aujourd'hui » : le curseur se décale pour le montrer
 function montre(){if(!shown)return;const Z=ZONES[/pierre/.test(cur.b)?'pierre':'facade'],B=cur.L.filter(o=>o.on).flatMap(o=>Z[o.id]||[]);if(!B.length)return;const W=stage.clientWidth,H=stage.clientHeight,k=Math.max(W/1248,H/831),dx=(W-1248*k)*parseFloat(cur.focus)/100,X=x=>(x*k+dx)/W*100;
  if(Math.max(...B.map(z=>X(z[2])))<=position()+4)pret.then(()=>glisser(Math.max(6,Math.min(...B.map(z=>X(z[0])))-4),700))}
-let nMaj=0,pret=Promise.resolve();async function maj(){const k=stage.dataset.maj=++nMaj,T=stage.querySelector('.taga'),lent=shown&&setTimeout(()=>{if(k===nMaj)T.textContent='Un instant…'},300),g=cur.ar&&cur.ar[cur.rals[ral][2]]||cur.a;let u=g;if(!window.SIMU)try{u=await photo(cur.b,g,cur.L.filter(o=>o.on).map(o=>o.id));if(u!==cur.b)await charge(u)}catch(e){u=shown?null:g}clearTimeout(lent);if(k===nMaj)T.textContent=u!==cur.b?'Simulation IA':cur.L.some(o=>o.on)?'Pas visible sur la photo':'Aucun produit choisi';if(!u){if(k===nMaj){stage.dataset.vu=k;toast('L’image n’a pas pu se charger. Vérifiez votre connexion, puis touchez à nouveau la couleur.')}return}if(k===nMaj){['iA','pA'].forEach(x=>{const e=$(x);if(e&&e.getAttribute('src')!==u)e.src=u});stage.dataset.vu=k}}
+let nMaj=0,pret=Promise.resolve();async function maj(){const k=stage.dataset.maj=++nMaj,T=stage.querySelector('.taga'),lent=shown&&setTimeout(()=>{if(k===nMaj)T.textContent='Un instant…'},300),g=cur.ar&&cur.ar[cur.rals[ral][2]]||cur.a;let u=g;if(!window.SIMU)try{u=await photo(cur.b,g,cur.L.filter(o=>o.on).map(o=>o.id));if(u!==cur.b)await charge(u)}catch(e){u=shown?null:g}if(LEGER===undefined){await choix;if(/^data:/.test($('iA').getAttribute('src'))){clearTimeout(lent);return}}clearTimeout(lent);if(k===nMaj)T.textContent=u!==cur.b?'Simulation IA':cur.L.some(o=>o.on)?'Pas visible sur la photo':'Aucun produit choisi';if(!u){if(k===nMaj){stage.dataset.vu=k;toast('L’image n’a pas pu se charger. Vérifiez votre connexion, puis touchez à nouveau la couleur.')}return}if(k===nMaj){['iA','pA'].forEach(x=>{const e=$(x),v=leger(u);if(e&&e.getAttribute('src')!==v)e.src=v});stage.dataset.vu=k}}
 function build(){
   $('prods').innerHTML=cur.L.map(o=>`<div class="prod"><label class="tog"><input type="checkbox" autocomplete="off" id="c-${o.id}" ${o.on?'checked':''}><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ral-ink)"><path d="m5 12 5 5 9-10"/></svg></span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span></label>${o.fix?'<span></span>':`<span class="qty ${o.on?'':'off'}" id="q-${o.id}"><button type="button" ${o.on?'':'disabled'} data-k="${o.id}" data-d="-1" aria-label="Moins, ${esc(o.t)}">−</button><output id="o-${o.id}">${o.q}<small>${esc(unit(o))}</small></output><button type="button" ${o.on?'':'disabled'} data-k="${o.id}" data-d="1" aria-label="Plus, ${esc(o.t)}">+</button></span>`}</div>`).join('');
   cur.L.forEach(o=>$('c-'+o.id).addEventListener('change',e=>{o.on=e.target.checked?1:0;if(window.SIMU&&!o.on&&shown)toast('Dans cet exemple, l’image ne change pas.');if(!window.SIMU){pret=maj();montre();if(o.on&&o.c&&!ZONES[/pierre/.test(cur.b)?'pierre':'facade'][o.id])toast('Compté dans le prix, mais pas dessiné sur cette maison d’exemple.')}const q=$('q-'+o.id);if(q){q.classList.toggle('off',!o.on);q.querySelectorAll('button').forEach(b=>b.disabled=!o.on)}calc()}));
   $('rals').innerHTML=cur.rals.map((r,i)=>`<button type="button" class="sw" data-i="${i}" aria-pressed="${i===ral}"><i style="background:${r[2]}"></i>${esc(r[0])}<br>${/^\d/.test(r[1])?'RAL ':''}${esc(r[1])}</button>`).join('');
   $('bn').textContent=$('pbn').textContent=cur.n;[$('bn'),$('pbn')].forEach(fit);$('mono').textContent=$('pmono').textContent=[...cur.n][0];$('bm').textContent=cur.m;
-  ['iB','pB'].forEach(x=>$(x).src=cur.b);pret=maj();
+  LEGER!==undefined?poserB():choix.then(()=>{if(!/^data:/.test($('iB').getAttribute('src')))poserB()});pret=maj();
   stage.style.setProperty('--focus',cur.focus);$('ib').innerHTML=cur.ib.map(([n,t,st,c,im,p])=>`<div><i class="av">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</i><b>${n}</b><span class="st ${c}">${st}</span><small>${t}</small></div>`).join('');$('pq').textContent=`${nm()} vous appelle au moment choisi. Votre numéro n’est jamais revendu.`;$('rgt').innerHTML=`J’accepte que ${esc(nm(1))} me contacte pour mon projet, par téléphone, SMS ou e-mail.`;$('rgd').textContent=`${nm()} utilise votre photo et vos coordonnées pour vous rappeler, faire votre devis et suivre votre projet. Vous recevez au plus deux relances par projet, puis une demande d’avis Google à la fin du chantier. Chaque relance contient un lien pour arrêter les messages. ${nm()} est responsable de vos données. Pratikia les héberge pour son compte. Sans devis signé, elles sont effacées 6 mois après votre demande, ou après la dernière action de l’artisan sur votre demande. Pour les consulter, les corriger ou les effacer, contactez ${window.TELPUB?nm(1)+' au '+window.TELPUB.replace(/ /g,'\u00a0'):'l’artisan'}. Vous pouvez aussi saisir la CNIL.`;paintRal();calc();
 }
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const o=cur.L.find(x=>x.id===b.dataset.k);o.q=Math.min(99,Math.max(o.step||1,o.q+(+b.dataset.d)*(o.step||1)));if(shown&&o.c&&!window._qw){window._qw=1;toast('Dans cet exemple, la photo ne suit pas les quantités. Le prix, si.')}$('o-'+o.id).innerHTML=o.q+'<small>'+esc(unit(o))+'</small>';calc()});
@@ -486,7 +492,7 @@ let envoye=null;const CH=['nom','tel','mail','cp','besoin'],garder=()=>{try{show
 addEventListener('pageshow',()=>cur.L.forEach(o=>{const c=$('c-'+o.id);if(c)c.checked=!!o.on}));
 // après l’envoi, la demande ne change plus : même message que dans la version en service
 if(!window.SIMU)['prods','rals'].forEach(i=>$(i).addEventListener('click',e=>{if($('ask').classList.contains('sent')&&e.target.closest('button,input'))toast(`Votre demande est déjà partie, avec vos choix d’avant. Dites les nouveaux à ${nm(1)} pendant l’appel.`)}));
-$('seePro').addEventListener('click',()=>{const r=cur.rals[envoye?envoye.ral:ral];store(S=>{S.lead={j:new Date().toDateString(),h:maison,nom:cap(lead.nom),cp:lead.cp,tel:lead.tel.replace(/\u00a0/g,' '),mail:lead.mail,cr:lead.cr,besoin:lead.besoin||'',items:envoye?envoye.L:cur.L.filter(o=>o.on).map(o=>[o.id,o.q]),col:r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase())}});garder();location.href='tableau-de-bord/?d=1'});
+$('seePro').addEventListener('click',()=>{const r=cur.rals[envoye?envoye.ral:ral];store(S=>{S.leger=LEGER||'';S.lead={j:new Date().toDateString(),h:maison,nom:cap(lead.nom),cp:lead.cp,tel:lead.tel.replace(/\u00a0/g,' '),mail:lead.mail,cr:lead.cr,besoin:lead.besoin||'',items:envoye?envoye.L:cur.L.filter(o=>o.on).map(o=>[o.id,o.q]),col:r[0]+(/^\d/.test(r[1])?' RAL '+r[1]:', '+r[1].toLowerCase())}});garder();location.href='tableau-de-bord/?d=1'});
 $('closePro').addEventListener('click',()=>$('pro').classList.remove('open'));
 document.querySelectorAll('.pro .ba').forEach(ba=>{let d=false;const mv=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--c',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
  ba.addEventListener('pointerdown',e=>{d=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>{if(d)mv(e)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>d=false))});
@@ -568,7 +574,7 @@ if(LIVE){
     return c.toDataURL('image/jpeg',.88).split(',')[1]}
   function busy(){finApercu();stage.classList.add('busy');app.classList.add('started');let k=0;$('bt').textContent=cur.msg[0];$('pg').style.setProperty('--p','8%');requestAnimationFrame(()=>$('pg').style.setProperty('--p','33%'));
     return setInterval(()=>{k++;const lent=k>=4;if(k===4&&!$('st2').hidden&&!$('ask').classList.contains('sent'))toast(VISITE?'L’image peut prendre jusqu’à une minute.':'L’image peut prendre jusqu’à une minute. Vous pouvez déjà remplir votre demande, plus bas.');$('bt').textContent=lent?'Encore un instant':cur.msg[Math.min(k,cur.msg.length-1)];$('pg').style.setProperty('--p',(lent?Math.min(97,90+k*.7):Math.min(88,(k+1)*28))+'%')},2600)}
-  const pose=(ids,u)=>ids.forEach(x=>{const e=$(x);if(e)e.src=u}),jpg=d=>'data:image/jpeg;base64,'+d;
+  const pose=(ids,u)=>ids.forEach(x=>{const e=$(x);if(e){e.src=u;sansSource(e)}}),jpg=d=>'data:image/jpeg;base64,'+d;
   // ce que l'image montre : le coloris et les produits visibles (ni les quantités, ni la motorisation)
   const dessin=()=>JSON.stringify([ral,cur.L.filter(o=>o.on&&o.c!==undefined).map(o=>o.id)]);
   const enMots=()=>{const r=cur.rals[ral];return cur.L.filter(o=>o.on&&o.c!==undefined).map(o=>bas(o.t)).join(', ')+', '+r[0].toLowerCase()+(/^\d/.test(r[1])?' RAL '+r[1]:'')};
@@ -600,7 +606,7 @@ if(LIVE){
   // sa photo sans image : ses choix, le prix et la demande de rappel marchent quand même
   function ecranSeul(){apercu=false;shown=false;setCut(100);stage.classList.remove('on');stage.style.setProperty('--focus','50%');pose(['iB','pB'],jpg(seule));app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;document.querySelectorAll('.pxl').forEach(e=>e.textContent='Votre estimation');$('mamaison').textContent='Changer de photo';redo.textContent=avantImage?'Voir ma maison avec ces choix':'Réessayer l’image';redo.className=avantImage?'cta':'ghost';$('aide').hidden=true;ecart.hidden=false;const p=$('ask').classList.contains('sent');redo.hidden=p||!visible();if(avantImage&&!p&&!visible()){ecart.textContent=VISITE?'Le projet garde la photo.':`${nm()} recevra votre photo.`;barre();return}if(avantImage&&!p){const reste=MAXR-faites();ecart.textContent=reste<1?(VISITE?`Vous avez créé ${MAXR} images pour ce projet, c’est le maximum.`:`Vous avez créé vos ${MAXR} images du jour. Vous pouvez quand même demander à être rappelé.`):`Choisissez vos produits et votre couleur, puis touchez le bouton. Vous pouvez faire ${reste} image${reste>1?'s':''}.`;barre();return}barre();ecart.textContent=p?(VISITE?'L’image n’a pas pu être créée. '+(parti&&parti.id?'Ce projet est déjà gardé, ':'Ce projet est parti par e-mail, ')+(parti&&parti.p===seule?'avec la photo.':'sans cette photo.'):'L’image n’a pas pu être créée. Votre demande est déjà partie, '+(parti&&parti.p===seule?'avec votre photo.':'sans cette photo.')):VISITE?'L’image n’a pas pu être créée. Le projet garde la photo et les choix.':LIVE.demo?'L’image n’a pas pu être créée. Vous pouvez continuer avec la maison d’exemple, en revenant à la page précédente.':`L’image n’a pas pu être créée. ${nm()} recevra votre photo et vos choix.`}
   // l'image de gauche dit toujours ce qu'elle montre : la maison du client, ou la maison d'exemple (jamais prise pour un chantier du menuisier)
-  {const g=stage.querySelector('.tagb'),b=$('iB'),dit=()=>{const t=/\/(facade|pierre)[^/]*\.webp/.test(b.src)?'Maison d’exemple':'Aujourd’hui';if(g.textContent!==t)g.textContent=t};new MutationObserver(dit).observe(b,{attributes:true,attributeFilter:['src']});dit()}
+  {const g=stage.querySelector('.tagb'),b=$('iB'),dit=()=>{const t=/\/(facade|pierre)[^/]*\.(webp|avif)/.test(b.src)?'Maison d’exemple':'Aujourd’hui';if(g.textContent!==t)g.textContent=t};new MutationObserver(dit).observe(b,{attributes:true,attributeFilter:['src']});dit()}
   const montrer=document.createElement('button');montrer.type='button';montrer.className='ghost';montrer.id='montrer';montrer.hidden=true;montrer.style.marginTop='12px';montrer.textContent='Montrer l’image à mes proches';$('aide').after(montrer);montrer.addEventListener('click',()=>partager());
   const ecart=document.createElement('p');ecart.className='sub';ecart.id='ecart';ecart.hidden=true;ecart.style.cssText='margin:12px 0 0;color:var(--ink);font-size:15px';redo.before(ecart);
   // la barre du bas propose l'image tant qu'elle ne montre pas les derniers choix
