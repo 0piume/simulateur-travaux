@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Votre tableau de bord · Pratikia · Démo</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Votre tableau de bord Pratikia (démo)"><meta property="og:description" content="Chaque demande de vos clients arrive ici : photo, projet, prix et créneau de rappel."><meta property="og:image" content="https://pratikia.fr/partage-v5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon-32-v3.png" sizes="32x32" type="image/png"><link rel="icon" href="../../favicon-v3.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon-v3.png">
+<link rel="preload" href="../../polices/archivo-titres-v3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../polices/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../polices/polices-v3.css">
+<style>
+:root{--stone:#ffffff;--ink:#13294b;--ink2:#4a5468;--white:#f4f1ec;--line:rgba(19,41,75,.12);--ral:#383e42;--ok:#2f6b4f;--warn:#8a5a12;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--stone);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif;min-height:100svh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.num{font-family:"Archivo",system-ui,sans-serif;font-stretch:82%;letter-spacing:-.005em}
+h1{font-size:32px;line-height:1.1;font-weight:700}
+h2{font-size:22px;line-height:1.1;font-weight:700}
+h3{font-size:17px;font-weight:700}
+small,.sub{color:var(--ink2)}
+.sub{font-size:15px}
+/* barre du haut */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 10px}
+.mono{width:36px;height:36px;border-radius:8px;background:var(--ral);color:#fff;display:grid;place-items:center;font:700 20px/1 "Archivo",sans-serif;font-stretch:82%;flex:none}
+.brand{min-width:0;flex:1;line-height:1.1}
+.brand b{display:block;font:700 19px "Archivo",sans-serif;font-stretch:82%;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:13px}
+.top .brand small{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}.top .dm{margin-left:0!important}
+.pill{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.tabs{display:flex;gap:0;overflow-x:auto;padding:0 16px 10px;scroll-padding:0 16px;scrollbar-width:none}
+@media (max-width:859px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.tabs.fin{-webkit-mask-image:none;mask-image:none}}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;padding:8px 10px;border-radius:99px;font-size:15px;font-weight:500;color:var(--ink2)}
+.tabs button[aria-current]{background:var(--ink);color:#fff}
+.tabs .n{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;margin-left:6px;padding:0 .4em;border-radius:99px;background:var(--ral);color:#fff;font-size:14px}
+.tabs button[aria-current] .n{background:#fff;color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+.lead em.cr{grid-column:1;display:block;white-space:normal;font-size:15px;font-style:normal;font-weight:600;color:var(--ink);margin-top:2px}
+.free{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;line-height:1.45}
+.free b{display:block;font:700 19px/1.2 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:2px}
+.free dl{display:block;margin:10px 0 0}.free dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.22)}.free dt{margin:0;color:#fff;font-size:15px}.free dd{margin:0;font-weight:600;text-align:right}.free p{margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.22)}.free p+p{border:0}.free strong{font-weight:600}
+section[hidden]{display:none}
+/* encart explicatif */
+.tip{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:12px;background:rgba(19,41,75,.06);font-size:15px;margin:14px 0 18px}
+.tip svg{margin-top:2px}
+.tip b{font-weight:600}
+.panel{background:var(--white);border-radius:16px;padding:18px;box-shadow:0 1px 0 rgba(19,41,75,.04)}
+.panel+.panel{margin-top:14px}
+/* demandes */
+.leads{list-style:none;padding:0;background:var(--white);border-radius:16px;overflow:hidden}
+#leads:empty~*{display:none}/* évite le saut de page au chargement */
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cher{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(19,41,75,.22);padding:0 14px;font:inherit;font-size:16px;background:#fff;color:inherit;margin-bottom:14px;-webkit-appearance:none;appearance:none}
+.empty{background:var(--white);border-radius:16px;padding:22px 18px;font-size:15px}
+.leads li+li{border-top:1px solid var(--line)}
+.leads li{display:flex;align-items:stretch}.tel{flex:none;width:64px;display:grid;place-items:center;border:0;border-left:1px solid var(--line);background:transparent}.tel i{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.gr{display:flex;align-items:baseline;gap:8px;margin:20px 0 8px;font-size:19px}.gr small{font:500 14px "Instrument Sans",sans-serif;letter-spacing:0}.tard{color:#8b2a1d!important}
+.ch{min-height:48px;border-radius:12px;border:1px solid rgba(19,41,75,.22);padding:0 10px;font:inherit;font-size:16px;background:#fff;color:inherit;min-width:0;width:auto}
+.lig{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}h2+.lig{border-top:0}.lig>span:first-child{flex:1 1 190px;min-width:0}.lig small{display:block;font-size:14px}.lig .sw{flex:none}
+.choix{background:#fff;border-radius:12px;padding:14px;margin-top:12px;display:grid;gap:12px}.dt{display:flex;gap:8px;align-items:center}.dt input{flex:1 1 0;min-width:0;padding:0 8px}.choix>*{min-width:0}.sheet .in>div{min-width:0}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;flex:1;min-width:0;padding:14px 16px;border:0;background:transparent;text-align:left}
+.lead:hover{background:rgba(19,41,75,.03)}
+.lead b{font-weight:600;overflow-wrap:anywhere}
+.lead small{grid-column:1;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lead .r{grid-column:2;grid-row:1/span 3;text-align:right;display:grid;gap:4px;justify-items:end}
+.st{font-size:14px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(19,41,75,.08);white-space:nowrap}
+.st.new{background:var(--ral);color:#fff}
+.st.ok{background:var(--ok);color:#fff}
+.st.warn{background:#f1e4cc;color:var(--warn)}
+.price small{display:block;font:400 13px "Instrument Sans",sans-serif;font-stretch:100%;color:var(--ink2)}
+.price{font:700 15px "Archivo",sans-serif;font-stretch:82%;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* fiche demande */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--stone);overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.sheet.open{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+.sheet .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
+.back{height:44px;padding:0 16px 0 10px;border-radius:99px;border:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:4px;flex:none;font:inherit;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(19,41,75,.22);cursor:pointer}
+.sheet .in{max-width:980px;margin:0 auto;padding:16px 16px 60px;display:grid;gap:14px}
+.ba{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#e8e2d6;touch-action:pan-y pinch-zoom;user-select:none;--cut:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .af,.ba .mv{position:absolute;inset:0;transform:translate3d(var(--cut),0,0);will-change:transform}
+.ba .af{overflow:hidden}.ba .af img{transform:translate3d(calc(var(--cut)*-1),0,0);will-change:transform}.ba .mv{pointer-events:none}
+.ba .bl{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;background:#ffffff}
+.ba .kn{position:absolute;top:50%;left:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#ffffff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ba .tg{position:absolute;top:10px;padding:5px 11px;border-radius:99px;background:rgba(19,41,75,.66);color:#fff;font-size:14px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px}
+dt{color:var(--ink2)}
+dd{text-align:right;font-weight:500;overflow-wrap:break-word;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2em),1fr));gap:10px;margin-top:16px}
+.two .btn{padding:4px 10px;font-size:15px;line-height:1.2}
+.btn{min-height:50px;border-radius:12px;border:1px solid rgba(19,41,75,.22);background:transparent;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+a.btn{text-decoration:none}
+.btn.danger{color:#8b2a1d;border-color:rgba(139,42,29,.35)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+#sT td:last-child{overflow-wrap:normal}.sheet .bar{flex-wrap:wrap}.sheet .bar .brand{flex:1 1 7em}.sheet .bar .brand b{white-space:normal;overflow-wrap:anywhere}#sT tr{display:flex;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line)}#sT tr.tt{border-top:2px solid var(--ink)}#sT td{border:0}#sT td:first-child{flex:1 1 9em;padding-right:12px}#sT td:last-child{margin-left:auto}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sm td{color:var(--ink2);font-size:14px}
+tr.tt td{font:700 20px "Archivo",sans-serif;font-stretch:82%;border-top:2px solid var(--ink)}
+.hist{list-style:none;padding:0}
+.hist li{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,45%);gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start;font-size:15px}
+.hist li:first-child{border-top:0}
+.hist small{font-size:14px;text-align:right;line-height:1.35}
+.hist .dot{width:10px;height:10px;border-radius:50%;margin:6px 0 0 4px;background:var(--ink2)}
+.hist .dot.done{background:var(--ok)}
+.hist .dot.next{background:transparent;box-shadow:inset 0 0 0 2px var(--ink2)}
+/* messages automatiques */
+.msgs{display:grid;gap:14px}
+.grp{margin-top:12px;grid-column:1/-1}.grp h2{font-size:21px}.grp p{margin:2px 0 0}
+.msg{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px;align-content:start}
+.msg header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;align-content:start}
+.msg h3{font-size:17px}
+.msg header small{grid-column:1;font-size:14px}
+.sw{grid-row:1/span 2;grid-column:2;width:50px;height:30px;border-radius:99px;border:0;background:rgba(19,41,75,.2);position:relative;transition:background .25s}
+.sw::before{content:"";position:absolute;inset:-7px 0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.sw[aria-checked=true]{background:var(--ok)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.bub{max-width:420px;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#e8e2d6;font-size:15px;line-height:1.4}
+.bub.me{background:#dfe4ec}
+.bub.mail{border-radius:12px;background:#ffffff;border:1px solid var(--line)}
+.bub.mail b{display:block;margin-bottom:4px}
+.to{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
+.msg.off .bub{opacity:.75}
+.msgs .voir{border:0;margin:0;padding:0;background:none}.msgs .voir summary{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}.msgs .voir summary::-webkit-details-marker,.msgs .voir summary::marker{display:none;content:""}.msgs .voir summary::after{content:none}.msgs .voir[open] summary{margin-bottom:4px}
+.why{font-size:14px;color:var(--ink);margin-top:8px}
+/* chiffres */
+#etat[hidden]+#suite{margin-top:12px}
+@media(max-width:300px){#sT tr,#sT td{display:block;text-align:left!important}.sheet .bar{flex-wrap:wrap}.sheet .bar .brand{order:3;flex:1 0 100%}}
+.top .bar{flex-wrap:wrap}.top .bar .brand{flex:1 1 7em}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6em),1fr));gap:10px}
+.kpi{background:var(--white);border-radius:16px;padding:16px}
+.kpi .num{font-size:36px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-top:6px;display:block}
+.kpi small{font-size:14px}
+/* personnalisation */
+.try{display:grid;gap:10px;margin-top:6px}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+input{font:inherit;font-size:16px;color:var(--ink);min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(19,41,75,.2);background:#fff;width:100%}
+.prices{display:grid;gap:8px;margin-top:10px}
+.prices .pr{display:grid;grid-template-columns:minmax(0,1fr) 84px auto 84px;gap:8px;align-items:center;font-size:14px}
+.prices input{min-height:42px;padding:0 10px;text-align:right}
+/* mise en place */
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px}
+.steps li{background:var(--white);border-radius:16px;padding:16px 16px 16px 64px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 17px "Archivo";font-stretch:82%}
+.steps b{display:block;font-size:17px}
+.steps .dur{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(19,41,75,.07)}
+details{background:var(--white);border-radius:14px;padding:14px 16px}
+details+details{margin-top:10px}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;color:var(--ink2)}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--ink2);font-size:15px}details ul{margin:8px 0 0;padding-left:20px;color:var(--ink2);font-size:15px}details ul li{margin-top:4px}
+.end{margin-top:22px;padding:20px;border-radius:16px;background:var(--ink);color:#fff}
+.end h2{color:#fff}
+.end p{margin-top:8px;color:rgba(255,255,255,.78)}
+.end .wantb{margin-top:16px;background:#fff;color:var(--ink);border:0;font-weight:600;text-decoration:none}
+.foot{margin-top:28px;font-size:14px;color:var(--ink2)}
+.toast{pointer-events:none}.toast.on button{pointer-events:auto}
+.toast{position:fixed;width:max-content;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,12px);max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:var(--ink);color:#fff;font-size:15px;opacity:0;visibility:hidden;transition:.3s var(--ease);z-index:60}
+.toast button{border:0;background:transparent;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;margin:-10px -8px -10px 6px;padding:0 8px}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dm{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:rgba(19,41,75,.1);color:var(--ink);font-size:13px;font-weight:600;vertical-align:1px}
+.grid2{display:grid;gap:14px}
+@media(min-width:860px){
+  .bar{padding:14px 28px;max-width:980px;margin:0 auto}
+  .tabs{padding:0 22px 12px;max-width:980px;margin:0 auto}
+  .sheet .bar{max-width:none;padding-left:max(28px,calc((100% - 980px)/2 + 28px));padding-right:max(28px,calc((100% - 980px)/2 + 28px))}
+  main{padding:28px 28px 80px}
+  h1{font-size:40px}
+  .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis:has(#kE:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+  .sheet .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;padding:24px 28px 80px}
+  .msgs{grid-template-columns:1fr 1fr}
+  .grid2>.panel+.panel{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+.pc{display:none}@media (hover:hover) and (pointer:fine){.mob{display:none}.pc{display:inline}p.pc,div.pc{display:block}}.care{border-left:5px solid #b9b0a0}
+.sheet .acts{margin:0 0 14px}
+.want{flex-wrap:wrap;position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);font-size:14px;line-height:1.3;color:var(--ink2)}
+.want span{flex:1 1 7em}.want b{color:var(--ink);font-weight:600}
+.want a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+@media (min-width:860px){.want span{flex:none}.want{justify-content:center;gap:24px;font-size:15px}}
+main{padding-bottom:96px}main section{scroll-margin-top:200px}details{scroll-margin-top:calc(150px + env(safe-area-inset-top))}.foot a{padding:12px 0}details a{color:var(--ink)}
+
+html{-webkit-tap-highlight-color:transparent}
+.tl44{display:inline-block;padding:10px 0;margin:-10px 0}
+.pill,.tabs button,.seg button,summary{min-height:44px}summary{align-items:center}
+.ba,.ba *,.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ba img,.stage img{-webkit-user-drag:none}
+
+h1,h2,h3,summary{text-wrap:balance}
+@media (max-width:359px){.brand b,.sheet .bar .brand b{white-space:normal;font-size:16px}.top .pill{padding:0 10px;font-size:13px}.top .brand small{font-size:13px}}
+/* atelier : le simulateur habillé pour l'entreprise */
+.intro{font-size:17px;line-height:1.45;color:var(--ink2);margin:8px 0 18px;max-width:60ch}
+.atelier{display:grid;gap:18px}
+.ap{--c:#23483d;--f:Georgia,serif;--r:6px;border-radius:22px;overflow:hidden;background:#fff;border:6px solid var(--ink);box-shadow:0 18px 40px -22px rgba(19,41,75,.55);max-width:420px;width:100%;margin:0 auto}
+.ap[data-s="1"]{--c:#7a2e22;--f:"Archivo",sans-serif;--r:2px}.ap[data-s="2"]{--c:#2c4a6e;--f:"Instrument Sans",sans-serif;--r:99px}
+.ah{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:3px solid var(--c)}
+.ah i{flex:none;width:40px;height:40px;border-radius:min(var(--r),20px);background:var(--c);color:#fff;display:grid;place-items:center;font:700 21px/1 var(--f)}
+.ah span{min-width:0}.ah b{display:block;font:700 19px/1.15 var(--f);color:var(--c);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ap[data-s="1"] .ah b,.ap[data-s="1"] .ah i{font-stretch:82%}.ah small{font-size:14px}
+.aph{position:relative;aspect-ratio:3/2;background:#ddd}.aph img{width:100%;height:100%;object-fit:cover;display:block}.aph span{position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:6px;background:rgba(19,41,75,.7);color:#fff;font-size:14px;font-weight:600}
+.apc{padding:14px}.apc p{font-size:15px;color:var(--ink2)}.apc strong{display:block;font:700 25px/1.2 var(--f);color:var(--c);margin:2px 0 12px}.apc small{white-space:nowrap;font:400 14px "Instrument Sans",sans-serif;color:var(--ink2)}
+.apb{display:block;width:100%;border:0;font-size:16px;padding:13px;border-radius:var(--r);background:var(--c);color:#fff;text-align:center;font-weight:600}
+.ah i,.ah b,.ah,.apb,.apc strong{transition:background-color .25s,color .25s,border-color .25s,border-radius .25s}
+.ac{display:contents}#monnom{order:-1}.styles{display:grid;gap:12px}.ac label{display:block;font-weight:600;margin-bottom:6px}.ac .ch{width:100%}.ac small{display:block;margin-top:6px;font-size:14px}
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st3 button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 4px;font-size:15px;font-weight:600;display:grid;justify-items:center;gap:8px}.st3 button[aria-pressed=true]{border-color:var(--ink);background:var(--white)}
+.st3 i{width:36px;height:36px;border-radius:7px;color:#fff;display:grid;place-items:center;font:700 19px/1 "Archivo";font-stretch:82%}
+.qg{margin:30px 0 12px}
+.tu{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}.tu div{height:74px;display:flex;align-items:center;gap:7px}.tu h3{font:600 16px/1.25 "Instrument Sans",sans-serif;margin-bottom:2px;line-height:1.25}.tu small{font-size:15px;display:block;line-height:1.4}
+.lg{width:38px;height:38px;border-radius:8px;background:var(--ral);color:#fff;display:grid;place-items:center;font:700 20px/1 "Archivo"}.aa{font:700 31px/1 "Archivo";font-stretch:82%;margin-right:4px}.cl{width:34px;height:52px;border-radius:4px}.pr{font:700 23px/1 "Archivo";font-stretch:82%}
+.objets{display:grid;gap:22px 16px;margin-bottom:26px}.ob h3,.tu h3{font:600 16px/1.25 "Instrument Sans",sans-serif;margin:10px 0 2px}.ob small{font-size:15px;line-height:1.4;display:block}.obv{height:236px;border-radius:16px;background:#dcd6ca;display:grid;place-items:center;padding:16px;overflow:hidden}.obv.sm{height:auto;padding:26px 16px}.obv .bub{background:#fff;margin:0;max-width:300px;font-size:15px}
+.dv{position:relative;width:200px;height:226px;margin-bottom:-22px;background:#fff;padding:12px;box-shadow:0 10px 24px -12px rgba(19,41,75,.5);transform:rotate(-2deg)}.dv b{display:block;font:700 14px/1.2 "Archivo";font-stretch:82%;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dvi{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:10px}.dvi img{width:100%;aspect-ratio:1;object-fit:cover;object-position:42% 60%;display:block}.dv i{display:block;height:5px;border-radius:3px;background:#d9dde4;margin:0 0 8px}
+.rien{margin-top:28px;padding:18px;border-radius:16px;background:var(--white)}.rien p{margin-top:8px;font-size:16px}
+/* mise en place : qui fait quoi */
+.steps li.n{background:none;box-shadow:inset 0 0 0 1px var(--line)}.steps li.n::before{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.steps .qui{position:absolute;right:16px;top:18px;font-size:14px;font-weight:600;color:var(--ink2)}.steps li>b{padding-right:44px;line-height:1.25}.steps .sub{display:block;margin-top:4px}
+.cmp{margin-top:12px;table-layout:fixed}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:11px 8px 11px 0;border-bottom:1px solid var(--line);font-weight:400;font-size:15px;line-height:1.3;white-space:normal}.cmp thead>tr>*{font-weight:700;vertical-align:bottom}.cmp tbody th{color:var(--ink2)}.cmp td:last-child{font-weight:600}.cmp tr:last-child>*{border-bottom:0}
+#leads:empty~*,.bas:empty{display:none}main:has(#leads:empty) .bas{display:none}
+@media(min-width:860px){.atelier{grid-template-columns:420px minmax(0,1fr);gap:40px}.ac{display:grid;gap:26px;align-content:center}.objets{grid-template-columns:1fr 1fr!important}.tu{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.ap *{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <i class="mono" id="mono">V</i>
+    <span class="brand"><b id="bn">VOTRE ENTREPRISE</b><small>Tableau de bord<span class="dm">Démo</span></small></span>
+    <a class="pill" href="../" id="toClient">Voir côté client</a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" aria-current="page" data-t="demandes">Demandes<span class="n" id="nNew">1</span></button>
+    <button type="button" data-t="auto">Messages</button>
+    <button type="button" data-t="chiffres">Chiffres</button>
+    <button type="button" data-t="perso">Personnalisation</button>
+    <button type="button" data-t="install">Mise en place</button>
+    <button type="button" data-t="questions">Questions</button>
+  </nav>
+</header>
+
+<main>
+  <section id="demandes">
+    <h1>Vos demandes</h1>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Voici à quoi ressemblera votre tableau de bord.</b> Les demandes ci-dessous sont des exemples. Chaque client qui demande à être rappelé arrive ici, et vous recevez un SMS. <span class="mob">Touchez</span><span class="pc">Cliquez sur</span> une demande pour l’ouvrir.</span></div>
+    <input class="cher" id="cher" type="search" placeholder="Nom, téléphone ou code postal" aria-label="Chercher une demande" autocomplete="off">
+    <div id="leads"></div>
+    <div class="panel" style="margin-top:14px"><h2>Si vous êtes chez un client</h2><p class="sub" style="margin:6px 0 12px">Avec votre simulateur, vous touchez « En visite » et vous prenez sa façade en photo avec lui. Il voit vos produits sur sa maison, et son projet est enregistré ici, avec une page avant / après à joindre à votre devis.</p><p class="sub" id="vex" style="margin:0 0 12px"><b style="color:var(--ink)">Dans cette démo, la photo est déjà prise :</b> vous essayez sur une maison d’exemple.</p><a class="btn dark" id="ven" href="../">Essayer sur la maison d’exemple</a></div>
+    <div class="panel" style="margin-top:14px"><h2>Messages vocaux</h2><button class="btn" type="button" style="margin-top:12px;width:100%" data-toast="Exemple : avec votre simulateur, vous écoutez le message de votre client.">Écouter 06 39 98 21 47 (18 s)</button></div>
+    <button class="btn" type="button" style="width:100%;margin-top:14px" data-toast="Avec votre simulateur, ce bouton télécharge toutes vos demandes dans un fichier Excel, avec les photos.">Télécharger mes demandes (Excel et photos)</button>
+  </section>
+
+  <section id="auto" hidden>
+    <h1>Messages et horaires</h1>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ces messages partent tout seuls.</b> Vous pouvez changer une heure ou couper un message ici.</span></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="panel" id="hor" style="margin-top:26px"></div>
+    <p class="sub" style="margin-top:16px"><b style="color:var(--ink)">Vous préférez vos mots ?</b> Nos phrases conviennent telles quelles. Si vous en voulez d’autres, écrivez-nous et nous les changeons, sans supplément.</p>
+  </section>
+
+  <section id="chiffres" hidden>
+    <h1>Vos chiffres</h1>
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Chiffres d’exemple depuis la mise en service, pas une promesse.</b> Vous verrez ici combien de fois votre simulateur a été ouvert, combien de clients ont demandé à être rappelés et combien ont signé. Si vous notez le montant de vos devis signés, le total s’affiche aussi.</span></div>
+    <div class="kpis">
+      <div class="kpi"><small>Ouvertures du simulateur</small><span class="num">225</span></div>
+      <div class="kpi"><small>Simulations</small><span class="num">148</span></div>
+      <div class="kpi"><small>Demandes de rappel</small><span class="num">23</span></div>
+      <div class="kpi"><small>Devis envoyés</small><span class="num" id="kD">17</span></div>
+      <div class="kpi"><small>Devis signés</small><span class="num" id="kS">6</span></div>
+      <div class="kpi" id="kE" hidden><small>Montant signé, d’après vos notes</small><span class="num"></span></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>D’où viennent vos visiteurs</h2>
+      <table style="margin-top:10px"><tr><th style="text-align:left">Source</th><th style="text-align:right">Ouvertures</th></tr><tr><td>Fiche Google</td><td>121</td></tr><tr><td>Appel manqué</td><td>58</td></tr><tr><td>Devis et e-mails</td><td>24</td></tr><tr><td>QR code</td><td>13</td></tr><tr><td>En visite</td><td>9</td></tr></table>
+    </div>
+  </section>
+
+  <section id="perso" hidden>
+    <h1>Votre simulateur, à votre image</h1>
+    <p class="intro">Vos clients voient votre entreprise : votre nom, vos couleurs, vos produits, vos prix.</p>
+    <div class="atelier">
+      <div class="ap" id="ap" data-s="0">
+        <div class="ah"><i id="apm">M</i><span><b id="apn">Menuiserie Lambert</b><small>Menuiserie et fermetures</small></span></div>
+        <div class="aph"><img id="apa" loading="lazy" src="../../simulateur/facade-r2.webp" alt="Maison d’exemple avec les produits choisis, image simulée par IA" width="1248" height="832"><span>Simulation IA</span></div>
+        <div class="apc"><p id="apq"></p><strong id="app"></strong><button type="button" class="apb" data-toast="Ici, c’est un aperçu. Touchez « Voir côté client », en haut, pour essayer.">Être rappelé</button></div>
+      </div>
+      <div class="ac">
+        <div class="styles"><h2 id="aps">Trois styles, pour vous donner une idée</h2>
+        <div class="st3" id="st3" role="group" aria-labelledby="aps"><button type="button" aria-pressed="true"><i style="background:#23483d;font-family:Georgia,serif">A</i>Classique</button><button type="button" aria-pressed="false"><i style="background:#7a2e22;border-radius:3px">A</i>Affirmé</button><button type="button" aria-pressed="false"><i style="background:#2c4a6e;border-radius:50%;font-family:inherit;font-stretch:100%">A</i>Doux</button></div></div>
+        <div id="monnom"><label for="nom">Voir avec le nom de votre entreprise</label><input class="ch" id="nom" maxlength="32" autocomplete="organization" autocapitalize="words" enterkeyhint="done" placeholder="Ex. Menuiserie Durand"><small>Facultatif. Le nom reste sur votre appareil, rien n’est envoyé.</small></div>
+      </div>
+    </div>
+    <h2 class="qg">Vos messages et vos documents portent votre nom</h2>
+    <div class="objets">
+      <div class="ob"><div class="obv sm"><p class="bub sms" id="obs"></p></div><h3>Vos SMS</h3><small>Votre client reçoit celui-ci après sa demande.</small></div>
+      <div class="ob"><div class="obv" aria-hidden="true"><div class="dv"><b id="obn"></b><span class="dvi"><img src="../../simulateur/facade.webp" alt="" loading="lazy"><img id="oba" src="../../simulateur/facade-r2.webp" alt="" loading="lazy"></span><i></i><i></i><i style="width:55%"></i></div></div><h3>Votre page avant / après</h3><small>Vous la joignez à votre devis.</small></div>
+    </div>
+    <ul class="tu"><li><div aria-hidden="true"><svg width="46" height="46" viewBox="0 0 46 46"><rect width="46" height="46" rx="9" fill="#23483d"/><path d="M11 36V20L23 10l12 10v16z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M23 20v16M17 28h12" stroke="#e3b94f" stroke-width="3"/></svg></div><h3>Votre logo</h3><small>Si vous n’en avez pas, nous écrivons votre nom.</small></li><li><div aria-hidden="true"><b class="aa" style="color:#7a2e22">Aa</b><b class="aa" style="color:#23483d;font-family:Georgia,serif;font-stretch:100%">Aa</b><b class="aa" style="color:#2c4a6e;font-family:inherit;font-stretch:100%;font-weight:600">Aa</b></div><h3>Vos couleurs et votre écriture</h3><small>Si vous avez un site, nous pouvons reprendre les mêmes.</small></li><li><div aria-hidden="true"><i class="cl" style="background:#383e42"></i><i class="cl" style="background:#6c6960"></i><i class="cl" style="background:#587f4b"></i><i class="cl" style="background:#637d96"></i></div><h3>Vos produits et vos coloris</h3><small>Vos clients ne voient que ce que vous posez.</small></li><li><div aria-hidden="true"><b class="pr">800 –⁠ 1 300 €</b></div><h3>Vos prix</h3><small>Un prix bas et un prix haut par produit, donnés par vous.</small></li><li><div aria-hidden="true"><svg width="120" height="34" viewBox="0 0 120 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 14v6M14 8v18M24 12v10M34 4v26M44 10v14M54 14v6M64 6v22M74 12v10M84 9v16M94 14v6M104 11v12M114 15v4"/></svg></div><h3>Votre annonce</h3><small>Si vous ne décrochez pas, votre client entend votre phrase, avec votre propre voix si vous voulez.</small></li><li><div aria-hidden="true"><img src="../qr.png" alt="" width="64" height="64" loading="lazy"></div><h3>Votre QR code</h3><small>Pour vos devis, vos cartes et votre camion.</small></li></ul>
+    <div class="rien"><h2>Nous préparons tout</h2><p>Nous partons de votre site. Si vous n’en avez pas, dites-nous ce que vous posez, ou envoyez-nous quelques photos de vos chantiers.</p><p>Un détail à changer ensuite ? Un mail suffit.</p></div>
+  </section>
+
+  <section id="install" hidden>
+    <h1>Mise en place</h1>
+    <p class="intro">Vous voyez d’abord une démo gratuite. Si elle vous plaît, nous préparons votre vrai simulateur. Vous n’avez rien à installer.</p>
+    <ol class="steps">
+      <li class="v"><span class="qui">Vous</span><b>Vous demandez votre démo</b><span class="sub">Touchez « Je veux mon simulateur », ou répondez « oui » à notre mail. Dites-nous seulement ce que vous posez.</span><span class="dur">1 minute</span></li>
+      <li class="n"><span class="qui">Nous</span><b>Nous vous envoyons votre démo</b><span class="sub">C’est une page à votre nom, avec vos produits, sur une maison d’exemple. Les prix ne sont pas encore les vôtres. Elle est gratuite et ne vous engage à rien.</span><span class="dur">Gratuit</span></li>
+      <li class="v"><span class="qui">Vous</span><b>La démo vous plaît : vous donnez votre accord</b><span class="sub">Vous acceptez nos conditions par mail, et vous nous envoyez vos prix. Vous ne payez toujours rien.</span><span class="dur">Un mail</span></li>
+      <li class="n"><span class="qui">Nous</span><b>Nous préparons votre simulateur</b><span class="sub">C’est la version que vos clients utiliseront, avec vos prix, votre logo et vos couleurs. Si elle n’est pas prête en 48 heures ouvrées, votre 2e mois est offert.</span><span class="dur">48 heures ouvrées</span></li>
+      <li class="v"><span class="qui">Vous</span><b>Vous l’essayez, puis vous payez</b><span class="sub">Prenez une maison en photo et vérifiez vos produits et vos prix. Nous corrigeons ce que vous voulez. Si le résultat vous convient, vous payez le 1er mois par carte. Sinon, vous arrêtez sans rien payer.</span><span class="dur">À votre rythme</span></li>
+      <li class="v"><span class="qui">Vous</span><b>Vous le mettez en service</b><span class="sub">Vous ajoutez le lien sur votre fiche Google. Si vous le voulez, vous tapez aussi un code sur votre téléphone, pour que votre client reçoive un SMS si vous manquez son appel. <a href="../../guide-google/">Notre guide</a> vous montre comment faire. Pour vérifier, demandez à un proche de vous appeler, et ne décrochez pas : s’il reçoit le SMS, tout marche.</span><span class="dur">10 minutes</span></li>
+    </ol>
+    <div class="panel" style="margin-top:14px"><h2>Quelle différence entre la démo et le simulateur ?</h2><table class="cmp"><thead><tr><td></td><th scope="col">Votre démo</th><th scope="col">Votre simulateur</th></tr></thead><tbody><tr><th scope="row">Votre nom et vos produits</th><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Les prix</th><td>Des exemples</td><td>Vos prix</td></tr><tr><th scope="row">Votre logo et vos couleurs</th><td>Un aperçu</td><td>Oui</td></tr><tr><th scope="row">La photo</th><td>Une maison d’exemple</td><td>La maison de votre client</td></tr><tr><th scope="row">Les demandes</th><td>Rien n’est envoyé</td><td>Vous recevez un SMS</td></tr><tr><th scope="row">Ce que vous payez</th><td>Rien</td><td>49 € HT le 1er mois</td></tr></tbody></table></div>
+    <div class="panel care" style="margin-top:14px"><h2>Nous restons à vos côtés</h2><p class="sub" style="margin-top:6px">Vous recevez un SMS à chaque demande, et vos chiffres sont dans votre tableau de bord. Le premier mois, nous vous les envoyons aussi par mail, après 1 semaine, après 3 semaines et à la fin du mois. Un prix ou un produit à changer ? Écrivez-nous, c’est fait sous 24 heures ouvrées, sans supplément.</p></div>
+    <div class="panel" style="margin-top:14px"><h2>Votre QR code et votre affiche</h2><p class="sub" style="margin-top:6px">Pour vos devis, vos cartes, votre camion ou votre boutique. Voici des exemples : les vôtres arrivent avec votre simulateur, prêts à imprimer. <a class="tl44" href="../qr.png" download>Voir le QR code</a> · <a class="tl44" href="../affiche/">Voir l’affiche</a></p></div>
+  </section>
+  <section id="questions" hidden>
+    <h1>Vos questions</h1>
+    <h2 class="qg">Avant de commencer</h2>
+    <details><summary>Ça marche pour ce que je pose ?</summary><p>Le simulateur est prévu pour l’extérieur : fenêtres et portes-fenêtres, volets battants ou roulants, portes d’entrée, portes de garage, portails et portillons. En PVC, alu, bois ou acier.</p><p>L’intérieur n’est pas prévu : pas de cuisines, d’escaliers ni de placards.</p></details>
+    <details><summary>Je n’ai pas de site, ni de catalogue. C’est possible ?</summary><p>Oui. Dites-nous ce que vous posez : le nom des marques, ou quelques photos de vos chantiers. Si vous n’avez pas de logo, nous écrivons le nom de votre entreprise.</p></details>
+    <details><summary>Je n’ai pas de fiche Google. Comment faire ?</summary><p>Nous vous aidons à la créer, étape par étape, par mail. Comptez 10 minutes environ. Google vous demande ensuite une vérification, souvent une courte vidéo de votre camion ou de votre local.</p><p>Vous mettez votre simulateur en service quand votre fiche est prête. Votre 1er mois ne démarre pas avant.</p></details>
+    <details><summary>Et si mon simulateur ne me plaît pas ?</summary><p><b>Vous arrêtez, et vous ne payez rien.</b> S’il ne vous convient pas, un mail suffit : vous répondez « j’arrête ».</p><p>Si c’est seulement un détail, par exemple une couleur ou un prix, écrivez-nous. Nous le corrigeons sous 24 heures ouvrées, sans supplément.</p></details>
+    <details><summary>Et si mon simulateur n’est pas prêt en 48 heures ouvrées ?</summary><p><b>Votre 2e mois est offert.</b> Vous ne payez pas les 99 € HT de ce mois, et vous n’êtes pas obligé de continuer ensuite. Si vous avez choisi l’année, vous avez un mois de plus. C’est écrit dans nos conditions.</p><p>Les 48 heures ouvrées commencent quand vous avez accepté nos conditions et envoyé vos tarifs. Si vous préférez une date plus tardive, c’est elle qui compte.</p></details>
+    <details><summary>Pourquoi vous faire confiance ?</summary><p>Nous débutons, et vous pouvez tout vérifier vous-même : vous essayez votre simulateur avec vos produits et vos prix avant de payer.</p><p>Vous payez par Stripe, une société de paiement en ligne : nous ne voyons jamais votre carte. Nous ne demandons ni mot de passe ni accès à vos comptes. Pratikia est le nom commercial de Gabriel Roskis, entrepreneur individuel.</p></details>
+    <h2 class="qg">Le prix et le paiement</h2>
+    <details><summary>Quand est-ce que je paie ?</summary><p><b>Quand votre simulateur est prêt et qu’il vous plaît.</b> Vous l’essayez d’abord, puis vous payez le 1er mois par carte : 49 € HT. La démo et la mise en place sont gratuites.</p><p>Les 5 premiers menuisiers ne paient pas ce 1er mois. En échange, ils nous donnent leur avis, bon ou mauvais.</p></details>
+    <details><summary>Quand commence mon 1er mois ?</summary><p><b>Le jour où votre simulateur sert pour la première fois,</b> ouvert par un client, ou par vous en visite. Un SMS vous prévient, au plus tard le lendemain. Le jour du paiement ne compte pas, ni vos essais avec le lien d’essai que nous vous envoyons.</p><p>Si personne ne l’ouvre, le mois commence quand même 30 jours après la mise en service. C’est le jour où votre lien est sur votre fiche Google. Si vous avez tapé le code pour vos appels manqués, votre appel de vérification doit aussi avoir marché.</p></details>
+    <details id="garantie"><summary>Et si aucun client ne demande à être rappelé le 1er mois ?</summary><p><b>Vous choisissez : vos 49 € remboursés, ou le mois suivant offert.</b> Il faut seulement que votre lien soit sur votre fiche Google. Les 5 premiers menuisiers n’ont rien payé : pour eux, c’est le mois suivant qui est offert.</p><p>Certaines demandes ne vous apportent pas de nouveau projet. Si vous n’avez reçu que celles‑là, vous gardez la garantie :</p><ul><li>un client qui veut seulement une réparation ;</li><li>un client qui a laissé un faux numéro, si vous nous le signalez avant la fin du mois ;</li><li>un client dont le chantier est dans un département où vous ne travaillez pas, si vous nous avez donné vos départements.</li></ul></details>
+    <details><summary>Que se passe-t-il après le 1er mois ?</summary><p><b>Rien n’est prélevé sans votre accord.</b> À la fin du mois, nous vous demandons par mail si vous continuez.</p><p>Si vous dites oui, vous choisissez : 99 € HT par mois, sans engagement, ou 990 € HT pour un an, payés en une fois (2 mois gagnés).</p><p>Si vous ne répondez pas, le simulateur se met en pause et votre carte n’est pas débitée. Nous vous rappelons alors comment retrouver votre répondeur habituel.</p></details>
+    <details><summary>Y a-t-il des frais en plus ?</summary><p><b>Pas chez nous :</b> les SMS et les appels sont compris, et vous payez pareil pour une demande ou pour trente dans la journée.</p><p><b>Chez votre opérateur, cela dépend de votre forfait,</b> parce que vos appels manqués sont renvoyés vers nous. C’est gratuit avec un forfait illimité Orange, SFR, RED ou Bouygues. Free Mobile ne le permet pas avec le forfait à 2 €. Avec ses autres forfaits, il vous facture 0,05 € par minute : par exemple, 1 € pour 20 appels manqués d’une minute. Si votre forfait n’est pas illimité, demandez-nous avant de commencer.</p></details>
+    <details><summary>Et si je veux arrêter ?</summary><p><b>Un mail suffit,</b> ou un clic sur le lien de gestion de votre abonnement. Vous gardez le simulateur jusqu’à la fin du mois payé, et plus rien n’est prélevé ensuite.</p><p>Avec la formule à l’année, vous le gardez jusqu’à la fin de l’année payée, qui n’est pas remboursée. Elle ne se renouvelle jamais toute seule.</p><p>Il vous reste deux gestes : retirez le lien de votre fiche Google, puis enlevez le renvoi de vos appels manqués. <a href="../../guide-google/#enlever">Notre guide vous montre comment</a>.</p></details>
+    <h2 class="qg">Vos clients</h2>
+    <details><summary>Mes clients vont-ils s’en servir ?</summary><p>Au début, ce sont surtout les clients qui vous contactent déjà. Ils trouvent votre lien sur votre fiche Google, sur vos devis, ou dans le SMS qu’ils reçoivent si vous ne décrochez pas. Vous pouvez aussi l’ouvrir avec eux en visite.</p></details>
+    <details><summary>Comment le simulateur calcule-t-il le prix ?</summary><p>Pour chaque produit, vous nous donnez un prix bas et un prix haut, TTC et pose comprise. Votre client choisit ses produits. L’IA compte les fenêtres sur sa photo, il corrige si besoin, et le simulateur fait le total. Par exemple, avec une fenêtre entre 600 € et 900 €, il voit un total de 2 400 € à 3 600 € pour 4 fenêtres.</p><p>Cette fourchette ne vous engage pas. Vous prenez les mesures à la visite, et le vrai prix est celui de votre devis.</p></details>
+    <details><summary>L’image ressemble-t-elle au résultat ?</summary><p>Elle donne une bonne idée du rendu sur sa maison. Elle est simulée par intelligence artificielle (IA), et c’est écrit sur l’image. Les dimensions et les détails se règlent avec vous, à la visite.</p></details>
+    <details><summary>Et si mon client n’a pas de photo de sa maison ?</summary><p>Il essaie sur une maison d’exemple. Il voit vos produits et le prix, et il peut vous envoyer sa demande tout de suite. Quand il est devant chez lui, il rouvre votre lien et prend sa façade en photo.</p></details>
+    <details><summary>Et si le client habite trop loin ?</summary><p>Vous nous donnez vos départements. Le simulateur dit au client qu’il est loin de chez vous. S’il envoie quand même sa demande, elle vous arrive marquée « hors de votre zone ».</p></details>
+    <details><summary>Et s’il veut seulement une réparation ?</summary><p>Il décrit son problème, sans voir de prix, et vous le rappelez. Il ne reçoit pas de relance.</p></details>
+    <details><summary>Que se passe-t-il pendant mes congés ?</summary><p>Écrivez-nous vos dates, par exemple « du 3 au 20 août ». Vos clients peuvent toujours envoyer leur demande, mais ils choisissent un rappel après votre retour. Si l’un d’eux vous appelle, votre annonce et le SMS lui disent quand vous revenez. Si l’annonce est enregistrée avec votre voix, une autre voix la remplace pendant ces dates.</p></details>
+    <details><summary>Mes concurrents peuvent-ils avoir le même ?</summary><p>Oui. Nous ne réservons pas de secteur. Mais votre simulateur reste à votre nom, et vos demandes n’arrivent que chez vous. Nous ne les revendons pas.</p><p>Un confrère peut ouvrir votre lien, comme n’importe qui. Il voit vos fourchettes, jamais vos devis ni votre marge.</p></details>
+    <details><summary>Y a-t-il une limite de demandes ou d’images ?</summary><p>Jusqu’à 30 demandes et 40 images par jour. Au-delà, le simulateur propose de revenir le lendemain, pour éviter les abus. Les projets que vous gardez en visite ne comptent pas dans les 30 demandes.</p><p>Une image, c’est la maison du client avec vos produits dessus. Chaque client peut en créer 3, par exemple avec des volets gris, puis blancs, puis verts. Ensuite, il peut toujours envoyer sa demande. En visite, vous pouvez en créer 6 par projet.</p></details>
+    <h2 class="qg">Tous les jours</h2>
+    <details><summary>Comment garder le projet d’un client que je visite ?</summary><p>Dans « En visite », vous notez son nom et son numéro. Si c’est un portable, il reçoit par SMS le lien de son projet. S’il donne son e-mail, il reçoit aussi l’image.</p></details>
+    <details><summary>Nous sommes plusieurs. Qui reçoit les demandes ?</summary><p>Le SMS arrive sur le portable de votre choix, et un e-mail à l’adresse que vous voulez, par exemple celle du bureau. Le tableau de bord s’ouvre sur plusieurs téléphones ou ordinateurs.</p><p>Si vous n’avez qu’un fixe, il n’y a pas de SMS : les demandes arrivent par e-mail et dans le tableau de bord.</p></details>
+    <details><summary>Ma famille recevra-t-elle aussi le SMS ?</summary><p>Non, si vous nous donnez ses numéros, et ceux de vos fournisseurs. Ils peuvent quand même vous laisser un message.</p></details>
+    <details><summary>Dois-je changer de logiciel de devis ?</summary><p>Non. Vous recevez les produits, les coloris, les quantités et la photo. Vous faites votre devis dans votre logiciel, comme d’habitude.</p></details>
+    <details><summary>Qu’est-ce qui change sur ma fiche Google ?</summary><p>Un lien en plus, c’est tout. Votre numéro, vos avis et vos photos ne bougent pas. Vous retirez le lien quand vous voulez.</p></details>
+    <details><summary>Et si le service tombe en panne ?</summary><p><b>Votre portable sonne toujours, et vous pouvez répondre.</b> Si vous manquez un appel pendant la panne, votre client peut ne pas entendre votre annonce. <a href="../../guide-google/#enlever">Notre guide vous montre comment</a> retrouver votre répondeur habituel en attendant.</p></details>
+    <details><summary>Qui garde les données de mes clients ?</summary><p><b>Elles sont à vous, et nous les hébergeons.</b> Vous pouvez les télécharger quand vous voulez.</p><p>Vos chantiers signés sont gardés tant que vous êtes abonné. Si un client n’a pas signé, sa demande est effacée 6 mois après votre dernière action sur sa fiche, ou 6 mois après sa demande si vous n’y avez pas touché. Les messages vocaux sont effacés au bout de 6 mois, même si le chantier est signé.</p><p>Après la fin de votre abonnement, vous avez 30 jours pour nous les demander. Ensuite, tout est effacé, chantiers signés compris.</p><p>Si un client veut voir, corriger ou effacer ses données, c’est à vous de lui répondre. Nous vous aidons à le faire.</p></details>
+    <details><summary>Et si Pratikia s’arrête ?</summary><p>Nous vous prévenons au moins un mois avant, et vous ne payez plus rien ensuite. Si vous avez payé une année, nous vous remboursons les mois restants. Vous récupérez toutes vos demandes, avec leurs photos.</p></details>
+  </section>
+  <div class="bas">
+    <p class="foot">Démo. Entreprises, clients, messages et chiffres fictifs. Images « Simulation IA » créées par IA. Photo d’origine de la maison blanche : Karine Zenda, Unsplash, couleurs retouchées. Maison en pierre : Lionel Allorge, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>, modifiée.</p>
+    <p class="foot">Un service <a href="../../">Pratikia</a><br><a href="../../mentions/">Mentions légales et données personnelles</a></p></div>
+</main>
+
+<div class="want" id="want"><span>C’est un exemple. <b>Vous voulez le vôtre ?</b></span><a href="mailto:contact@pratikia.fr?subject=Je%20veux%20mon%20simulateur&amp;body=Bonjour%2C%0A%0AJe%20veux%20mon%20simulateur.%0A%0AMon%20entreprise%20%3A%20%0AMa%20ville%20%3A%20%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20%0ACe%20que%20je%20pose%20(fen%C3%AAtres%2C%20volets%2C%20portes%2C%20portails...)%20%3A%20%0AMon%20site%2C%20si%20j%27en%20ai%20un%20%3A%20%0A%0ASi%20je%20n%27ai%20pas%20de%20site%2C%20je%20peux%20joindre%20des%20photos%20de%20mes%20chantiers.%0A">Je veux mon simulateur</a></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sN">
+  <div class="bar"><button class="back" id="close" type="button" aria-label="Revenir aux demandes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Retour</button><span class="brand"><b id="sN" style="letter-spacing:0;text-transform:none"></b><small id="sS"></small></span><span class="st" id="sSt"></span></div>
+  <div class="in">
+    <div>
+      <div class="two acts"><button class="btn dark" type="button" data-toast="Avec votre simulateur, ce bouton appelle le client.">Appeler</button><button class="btn" type="button" data-toast="Avec votre simulateur, ce bouton ouvre un SMS pour ce client.">Envoyer un SMS</button></div>
+      <div class="panel" style="margin-bottom:14px"><h2>Où en est ce projet ?</h2><p id="etat" style="margin:6px 0 10px"></p><div id="suite"></div><div class="seg" id="seg" style="margin-top:14px"></div><p class="sub" id="regle" style="margin:12px 0 0"></p></div>
+      <div class="ba" id="ba"><img id="bB" data-src="../../simulateur/facade.webp" alt="Photo envoyée par le client"><span class="af"><img alt="Projet choisi par le client, simulation IA"></span><span class="mv"><span class="bl"></span><span class="kn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294b" stroke-width="2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></span><span class="tg" style="left:10px">Sa photo</span><span class="tg" style="right:10px">Simulation IA</span></div>
+      <div class="tip" style="margin-bottom:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Vous connaissez son projet avant de l’appeler.</b> Glissez pour comparer. Ici, une maison d’exemple. En vrai, c’est la photo de votre client.</span></div>
+      <div class="panel" style="margin-top:14px"><h2>Ses choix</h2><dl id="sD" style="margin-top:12px"></dl>
+        </div>
+    </div>
+    <div>
+      <div class="panel"><h2>Estimation détaillée</h2><p class="sub" style="margin-top:4px">Les quantités ont pu être comptées par l’IA : vérifiez-les sur la photo. Pour chaque produit, nous prenons le milieu entre votre prix bas et votre prix haut, pose comprise. Les lignes sont hors taxes et arrondies, la TVA est ajoutée à la fin. À vérifier avant votre devis : selon le logement et le produit, la TVA est à 5,5 %, 10 % ou 20 %. Vous la reprenez dans votre logiciel de devis.</p><table id="sT" style="margin-top:10px"></table>
+        <div class="two" style="grid-template-columns:1fr"><button class="btn dark" type="button" id="cop">Copier l’estimation</button><button class="btn" type="button" id="pdv">Avant / après pour mon devis (PDF)</button></div></div>
+      <div class="panel"><h2><label for="note">Vos notes</label></h2><textarea id="note" class="ch" style="width:100%;min-height:80px;margin-top:10px" placeholder="Ex. rappeler après 18 h, portail de 3,50 m"></textarea><small>Dans cette démo, rien n’est gardé si vous rechargez la page.</small></div>
+      <div class="panel"><h2>La suite pour ce client</h2><ul class="hist" id="sH" style="margin-top:10px"></ul></div>
+      <button class="btn" id="fx" type="button" style="width:100%;margin-top:14px" data-toast="Avec votre simulateur, un faux numéro ne reçoit plus rien, et la demande ne compte pas pour votre garantie.">Signaler un faux numéro</button>
+      <button class="btn danger" type="button" style="width:100%;margin-top:10px" data-toast="Avec votre simulateur, ce bouton efface la demande et ses photos.">Effacer cette demande</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/avant-apres.js?v=3"></script>
+<script>
+let glisse=x=>document.getElementById('ba').style.setProperty('--cut',x+'%'); // remplacé par le curseur, plus bas
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Math.round(n).toLocaleString('fr-FR').replace(/\s/g,'\u00a0')+'\u00a0€';
+const DEF='VOTRE ENTREPRISE';const OWN='Menuiserie';
+let S={};try{S=JSON.parse(localStorage.getItem('simu')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('simu',JSON.stringify(S))}catch(e){}};
+const name=()=>OWN;
+const cap=s=>{s=s.trim();if(/\p{Lu}/u.test(s)&&/\p{Ll}/u.test(s))return s.replace(/^./,c=>c.toUpperCase());return s.toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase()).replace(/ (Et|De|Du|Des|La|Le) /g,m=>m.toLowerCase())};
+const nm=mid=>name()===DEF?(mid?'votre entreprise':'Votre entreprise'):name();
+function toast(t,annuler){const e=$('toast');e.textContent=t;if(annuler){const b=document.createElement('button');b.type='button';b.textContent='Annuler';b.addEventListener('click',()=>{e.classList.remove('on');b.remove();annuler()});e.append(b)}e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>{e.classList.remove('on');e.querySelector('button')?.remove()},annuler?8000:3200)}
+// produits du menuisier (mêmes prix que la démo client, modifiables)
+const P=[{id:'vo',t:'Volets battants aluminium',u:'paire',lo:900,hi:1400,c:1},{id:'fe',t:'Fenêtre aluminium',u:'fenêtre',lo:800,hi:1300,c:1},{id:'pf',t:'Porte-fenêtre aluminium',u:'porte-fenêtre',pl:'portes-fenêtres',lo:1300,hi:2100,c:1},{id:'po',t:'Portail aluminium',u:'',lo:3200,hi:4600,c:1},{id:'pt',t:'Portillon assorti',u:'',lo:900,hi:1400,c:1},{id:'mo',t:'Motorisation du portail',u:'',lo:700,hi:1100}];
+const pr=id=>{const o=P.find(x=>x.id===id),q=(S.prices||{})[id];return q?{...o,...q}:o};
+const mid=(id,q)=>{const o=pr(id);return (o.lo+o.hi)/2*q};
+// demandes d'exemple ; la première peut venir de la démo client
+const nl=S.lead&&S.lead.j===new Date().toDateString()?S.lead:null;
+const JJ=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MM=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d},fer=d=>{const y=d.getFullYear();if(['1/1','5/1','5/8','7/14','8/15','11/1','11/11','12/25'].includes((d.getMonth()+1)+'/'+d.getDate()))return true;const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),P=new Date(y,Math.floor((h+l-7*m+114)/31)-1,(h+l-7*m+114)%31+1);return [1,39,50].some(x=>{const q=new Date(P);q.setDate(q.getDate()+x);return q.getMonth()===d.getMonth()&&q.getDate()===d.getDate()})};
+const nextOk=d=>{const x=new Date(d);do x.setDate(x.getDate()+1);while(x.getDay()===0||fer(x));return x},full=d=>`${JJ[d.getDay()]} ${d.getDate()===1?'1er':d.getDate()} ${MM[d.getMonth()]}`,sh=d=>full(d).replace(/^./,c=>c.toUpperCase());
+const slot=(d,h)=>`${full(d)} entre\u00a0${h}\u00a0h et ${h+2}\u00a0h`,cl0=slot(nextOk(new Date()),8);
+const ouvre=n=>{let d=ago(n);while(d.getDay()===0||fer(d))d=ago(++n);return d},dvis=d=>{const x=new Date(d);x.setDate(x.getDate()+7);return nextOk(x)},/* le devis part après la visite et les mesures */dK=ouvre(20),dM=ouvre(1),dJ=ouvre(26),dS=ouvre(11),rS=nextOk(dS),dvS=dvis(dS);
+const L=[ // vieux : demande d'avant aujourd'hui, ses premiers messages sont partis ; sj : SMS du jour du rappel parti ; r1 : 1re relance partie ; dev0 : date de devis d'où elle est comptée
+ {nom:nl?.nom||'Claire Martin',cp:nl?.cp||'78660',tel:nl?.tel||'06 39 98 12 34',mail:nl?nl.mail:'claire.martin@exemple.fr',cr:nl?.cr||cl0,besoin:nl?.besoin||'',
+  h:nl?.h,items:nl?.items||[['vo',3],['fe',1],['pf',1]],col:nl?.col||'Gris anthracite RAL 7016',st:['new','Nouvelle'],when:'À l’instant',dem:new Date()},
+ {nom:'Marc Dubois',cp:'78120',tel:'06 39 98 24 51',mail:'marc.d@exemple.fr',cr:slot(nextOk(dM),14),items:[['po',1],['pt',1]],col:'Gris anthracite RAL 7016',st:['new','Nouvelle'],when:(dM.toDateString()===ago(1).toDateString()?'Hier':sh(dM))+', 18\u00a0h\u00a012',dem:dM,vieux:1},
+ {nom:'Sophie Renard',cp:'78730',tel:'06 39 98 37 62',mail:'sophie.r@exemple.fr',cr:slot(rS,18),items:[['fe',1],['pf',1]],col:'Gris quartz RAL 7039',st:['warn','Devis envoyé'],when:sh(dS),dem:dS,dev:dvS,vieux:1,sj:1,s:'Fiche Google'},
+ {nom:'Karim Benali',cp:'91410',tel:'06 39 98 45 73',mail:'k.benali@exemple.fr',cr:slot(nextOk(dK),10),items:[['po',1],['pt',1],['mo',1]],col:'Bleu pigeon RAL 5014',st:['warn','Devis envoyé'],when:sh(dK),dem:dK,dev:dvis(dK),vieux:1,sj:1,r1:1,s:'Appel manqué'},
+ {nom:'Julie Lefèvre',cp:'78490',tel:'06 39 98 58 84',mail:'julie.l@exemple.fr',cr:slot(nextOk(dJ),10),items:[['vo',5],['po',1],['pt',1]],col:'Vert réséda RAL 6011',st:['ok','Signé'],when:sh(dJ),dem:dJ,dev:dvis(dJ),vieux:1,sj:1,r1:1,s:'Votre site'}];
+L.forEach(l=>l.dev0=l.dev);
+const teinte=l=>l.items.some(([id])=>pr(id).c);
+const what=l=>l.items.map(([id,q])=>{const o=pr(id);return o.u&&!(q===1&&o.t.toLowerCase().startsWith(o.u))?`${o.t.toLowerCase()} (${q}\u00a0${q>1?o.pl||o.u+'s':o.u})`:o.t.toLowerCase()}).join(', ');
+const rng=l=>{const lo=l.items.reduce((a,[id,q])=>a+pr(id).lo*q,0),hi=l.items.reduce((a,[id,q])=>a+pr(id).hi*q,0);return Math.round(lo).toLocaleString('fr-FR').replace(/\s/g,'\u00a0')+'\u00a0–\u2060\u00a0'+eur(hi)};
+const ini=n=>n.split(' ').slice(0,2).map(w=>[...w][0]).join('');
+const fit=e=>{if(!e.clientWidth)return;e.style.fontSize=e.style.letterSpacing='';let f=19;if(e.scrollWidth>e.clientWidth)e.style.letterSpacing='.01em';while(e.scrollWidth>e.clientWidth&&f>13){f--;e.style.fontSize=f+'px'}};
+addEventListener('resize',()=>fit($('bn')));if(document.fonts){document.fonts.ready.then(()=>fit($('bn')));document.fonts.addEventListener('loadingdone',()=>fit($('bn')))}
+function head(){$('bn').textContent=name();fit($('bn'));$('mono').textContent=[...name()][0];document.title=nm()+' · Tableau de bord (démo)'}
+// à rappeler, et quand (mêmes règles que le vrai tableau de bord)
+const NB='\u00a0',iso=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toLocaleDateString('sv-SE')},hh=h=>`${+h.slice(0,2)}${NB}h${h.slice(3)==='00'?'':NB+h.slice(3)}`,maj1=t=>t.replace(/^./,c=>c.toUpperCase());
+const jourDe=d=>{const e=Math.round((new Date(d+'T12:00')-new Date(iso()+'T12:00'))/864e5);return e===0?'aujourd’hui':e===1?'demain':e===-1?'hier':full(new Date(d+'T12:00'))};
+function quand(l){if(['Signé','Chantier fini','Sans suite'].includes(l.st[1]))return null;if(l.rap)return{d:l.rap.d,h:l.rap.h||'',fin:l.rap.h?+l.rap.h.slice(0,2)+1:24,txt:jourDe(l.rap.d)+(l.rap.h?` à ${hh(l.rap.h)}`:'')};if(l.st[1]!=='Nouvelle')return null;
+ const m=l.cr.match(/(\d+)(?:er)?\s(\S+)\sentre\s(\d+)\sh et (\d+)/);if(!m)return{d:'',h:'',fin:24,txt:l.cr};const n=new Date(),d=new Date(n.getFullYear(),MM.indexOf(m[2]),+m[1],12);if(n-d>200*864e5)d.setFullYear(d.getFullYear()+1);const j=d.toLocaleDateString('sv-SE');return{d:j,h:m[3].padStart(2,'0')+':00',fin:+m[4],txt:`${jourDe(j)}, entre ${m[3]}${NB}h et ${m[4]}${NB}h`}}
+const retard=q=>!!q&&!!q.d&&(q.d<iso()||(q.d===iso()&&new Date().getHours()>=q.fin)),visite=l=>l.st[1]==='Visite prévue'&&l.rdv?jourDe(l.rdv.d)+(l.rdv.h?` à ${hh(l.rdv.h)}`:''):'';
+const midi=d=>{const x=new Date(d);x.setHours(12,0,0,0);return x},depuis=l=>l.st[1]==='Devis envoyé'&&l.dev?Math.round((midi(new Date())-midi(l.dev))/864e5):0;
+const TELI='<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>';
+// seuls les projets signés comptent ; recalculé à chaque changement d'état
+const nbS=()=>L.filter(l=>['Signé','Chantier fini'].includes(l.st[1])).length,nbD=()=>nbS()+L.filter(l=>l.st[1]==='Devis envoyé').length,KD=17-nbD(),KS=6-nbS();
+function montant(){$('kD').textContent=KD+nbD();$('kS').textContent=KS+nbS();const S_=L.filter(l=>l.eur&&['Signé','Chantier fini'].includes(l.st[1])),t=S_.reduce((s,l)=>s+l.eur,0);$('kE').hidden=!t;$('kE').querySelector('.num').textContent=eur(t);$('kE').querySelector('small').textContent=`Montant noté sur ${S_.length} devis signé${S_.length>1?'s':''}`}
+const plat=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function leads(){montant();const m=plat($('cher').value).trim(),nu=m.replace(/[\s.]/g,'').replace(/^(\+33|0033)0?/,'0'),tl=x=>x.tel.replace(/[^\d+]/g,'').replace(/^(\+33|0033)0?/,'0'),R=x=>!m||(/^\d{2,}$/.test(nu)&&(x.cp.startsWith(nu)||tl(x).includes(nu)))||m.split(/\s+/).every(w=>plat(x.nom).includes(w)||x.cp.startsWith(w)||(/^\d{2,}$/.test(w)&&tl(x).includes(w)));
+ const cle=q=>(q.d||'0')+(q.h||'99'),A_=L.filter(quand).sort((x,y)=>cle(quand(x)).localeCompare(cle(quand(y))));$('nNew').textContent=A_.length;$('nNew').hidden=!A_.length;
+ const G=[['À rappeler',A_,1],['En cours',L.filter(l=>!quand(l)&&['Nouvelle','Rappelé','Visite prévue','Devis envoyé'].includes(l.st[1])),0,OFF['Première relance']&&OFF['Deuxième relance']?'':'Tant qu’un client n’a pas signé, il reçoit jusqu’à deux messages de relance par projet, à votre nom.'],['Signés',L.filter(l=>['Signé','Chantier fini'].includes(l.st[1]))],['Sans suite',L.filter(l=>l.st[1]==='Sans suite')]].map(g=>[g[0],g[1].filter(R),g[2],g[3]]).filter(g=>g[1].length);
+ $('leads').innerHTML=G.map(([t,T,tel,mot])=>`<h2 class="gr">${t} <small>${T.length}</small></h2>${mot?`<p class="sub" style="margin:-2px 0 8px">${mot}</p>`:''}<ul class="leads">${T.map(l=>{const q=quand(l),v=visite(l),n=depuis(l);return `<li><button class="lead ${l.st[1]==='Nouvelle'?'new':''}" type="button" data-i="${L.indexOf(l)}"><b>${esc(l.nom)}, ${esc(l.cp)}</b>${q?`<em class="cr${retard(q)?' tard':''}">${retard(q)?'En retard'+NB+': '+esc(q.txt):esc(maj1(q.txt))}</em>`:''}${v?`<em class="cr">Visite ${esc(v)}</em>`:''}${!q&&!v&&n>=7?`<em class="cr">Il y a ${n} jours</em>`:''}<small>${esc(maj1(what(l)))}</small>${tel?'':`<span class="r"><span class="st ${l.st[0]}">${l.st[1]}</span><span class="price"><small>${l.eur&&['Signé','Chantier fini'].includes(l.st[1])?'Devis signé':'Estimation'}</small>${l.eur&&['Signé','Chantier fini'].includes(l.st[1])?eur(l.eur):rng(l)}</span></span>`}</button>${tel?`<button class="tel" type="button" data-toast="Avec votre simulateur, ce bouton appelle ${esc(l.nom)}." aria-label="Appeler ${esc(l.nom)}">${TELI}</button>`:''}</li>`}).join('')}</ul>`).join('')||'<p class="empty">Aucune demande ne correspond. Essayez avec le nom seul.</p>'}
+$('cher').addEventListener('input',()=>leads());
+// la photo ne montre que les produits choisis : zones de chaque maison d'exemple (x1, y1, x2, y2), prises dans l'image du coloris
+const ZONES={facade:{vo:[[205,440,295,700],[432,440,518,700],[518,440,598,640],[736,440,820,640],[880,436,1065,645]],pf:[[295,440,432,700]],fe:[[598,440,736,640]]},pierre:{vo:[[597,340,900,640]],po:[[970,530,1248,831]],pt:[[530,530,592,831]]}};
+// venu du simulateur : la version légère de la photo est déjà dans le téléphone
+const leger=u=>/^(-960)?\.avif$/.test(S.leger||'')?u.replace(/((?:facade|pierre)[\w-]*)\.webp$/,(_,m)=>m+S.leger):u;
+const charge=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u}),DEJA={};
+async function photo(avant,apres,ids){const Z=ZONES[/pierre/.test(avant)?'pierre':'facade'],K=Object.keys(Z).filter(k=>ids.includes(k));if(K.length===Object.keys(Z).length)return apres;if(!K.length)return avant;
+ const cle=apres+K;if(DEJA[cle])return DEJA[cle];const [a,b]=await Promise.all([charge(avant),charge(apres)]),c=document.createElement('canvas');c.width=a.naturalWidth;c.height=a.naturalHeight;const x=c.getContext('2d'),e=a.naturalWidth/1248;x.drawImage(a,0,0);
+ K.forEach(k=>Z[k].forEach(([l,t,r,m])=>{const z=[l,t,r-l,m-t].map(v=>v*e);x.drawImage(b,...z,...z)}));const o=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));return DEJA[cle]=URL.createObjectURL(o)}
+// fiche
+let cur=null;
+// 8 h à 20 h, jamais le dimanche ni un jour férié
+const permis=d=>{const x=new Date(d);if(x.getHours()>=20){x.setDate(x.getDate()+1);x.setHours(8,0,0,0)}else if(x.getHours()<8)x.setHours(8,0,0,0);while(x.getDay()===0||fer(x)){x.setDate(x.getDate()+1);x.setHours(8,0,0,0)}return x};
+const tardAvis=()=>{const d=new Date(Date.now()+12e5);return +permis(d)!==+d},mobile=l=>/^(\+33|0033|0)\s*[67]/.test(l.tel);
+const cren=l=>{const m=l.cr.match(/(\d+)(?:er)?\s(\S+)\sentre\s(\d+)\sh/);if(!m)return null;const n=new Date(),d=new Date(n.getFullYear(),MM.indexOf(m[2]),+m[1],+m[3]);if(n-d>200*864e5)d.setFullYear(d.getFullYear()+1);return d};
+const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},jr=d=>{const t=jourDe(d.toLocaleDateString('sv-SE'));return /^\S+\s\d/.test(t)?'Le '+t:maj1(t)};
+function hist(l){const s=l.st[1],clos=['Signé','Chantier fini','Sans suite'].includes(s),vu=s!=='Nouvelle',mob=mobile(l),now=new Date(),R=[],
+  met=(t,x,fait)=>R.push([t,x,fait]),coupe=t=>OFF[t]?'Coupé dans « Messages »':'',FIXE='SMS seulement vers un portable français',DEJA='Inutile, vous l’avez déjà appelé';
+ // nouvelle demande, puis confirmation
+ const h=now.getHours(),nuit=!l.vieux&&!HO.nuit&&(h>=21||h<7);met('SMS et e-mail à vous : nouvelle demande',nuit?'L’e-mail maintenant, le SMS à 7 h':l.when,1);
+ const rc=permis(l.dem),att=!l.vieux&&rc>now;
+ if(!mob&&!l.mail)met('Confirmation de sa demande, par SMS',FIXE);else met('Confirmation de sa demande, par '+(mob?'SMS':'e-⁠mail'),!att?l.when:vu||l.rap?DEJA:coupe('Confirmation de sa demande')||(jr(rc)+' matin').replace('Aujourd’hui matin','Ce matin à 8 h'),!att);
+ // le jour du rappel : à 8 h, ou la veille à 18 h si le rappel est prévu dès 8 h
+ const c=cren(l);let w=null;if(c){w=new Date(c);if(c.getHours()===8){do w.setDate(w.getDate()-1);while(w.getDay()===0||fer(w));w.setHours(18,0,0,0)}else w.setHours(8,0,0,0)}
+ const meme=w&&(w.toDateString()===rc.toDateString()||(!l.vieux&&w<=now)),parti=l.sj||(l.vieux&&w&&!meme&&w<=now);
+ met('SMS du jour du rappel',!mob?FIXE:parti?'Envoyé '+(w.getHours()===18?'la veille':w.toDateString()===now.toDateString()?'ce matin':'le matin'):vu?DEJA:l.rap?'Inutile, vous avez déplacé le rappel':!w?'Pas de jour choisi':meme?'Inutile, la confirmation part le même jour':coupe('SMS du jour du rappel')||`${jr(w)} à ${w.getHours()} h`,mob&&parti);
+ met('Vous envoyez votre devis',l.dev?jr(l.dev):s==='Sans suite'?'Pas envoyé':['Signé','Chantier fini'].includes(s)?'Fait':'Quand vous l’envoyez',l.dev||['Signé','Chantier fini'].includes(s));
+ // relances : comptées depuis la demande, la visite, le rappel noté ou le devis
+ const base=new Date(Math.max(l.dem,l.dev||0,s==='Visite prévue'&&l.rdv?new Date(l.rdv.d+'T10:00'):0,l.rap?new Date(l.rap.d+'T10:00'):0,!l.dev&&c&&c-l.dem>7*864e5?c:0)),apres=x=>permis(x<now?plus(now,1):x),d1=l.r1?permis(plus(l.dev0||l.dev||l.dem,10)):apres(plus(base,10)),d2=apres(new Date(Math.max(plus(base,17),plus(d1,7))));
+ met('Première relance, par SMS',!mob?FIXE:l.r1?jr(d1):clos?'Arrêtée':coupe('Première relance')||jr(d1),l.r1);
+ met('Deuxième relance, par e-⁠mail',!l.mail?'Pas d’e-mail donné':clos?'Arrêtée':coupe('Deuxième relance')||jr(d2));
+ met('Demande d’avis Google',!mob?FIXE:s==='Sans suite'?'Pas envoyée':coupe('Demande d’avis Google')||(s==='Chantier fini'?tardAvis()?'Part le prochain matin possible':'Part dans 15 minutes':'Un quart d’heure après « Chantier fini », ou le prochain matin possible'));
+ return R.map(([t,x,fait])=>`<li><i class="dot ${fait?'done':'next'}"></i><span>${esc(t)}</span><small>${esc(x)}</small></li>`).join('')}
+const SUIVI=[['new','Nouvelle'],['','Rappelé'],['','Visite prévue'],['warn','Devis envoyé'],['ok','Signé'],['ok','Chantier fini'],['','Sans suite']];
+function suivi(l){$('sSt').className='st '+l.st[0];$('sSt').textContent=l.st[1];suite(l);$('seg').innerHTML=SUIVI.map(s=>`<button type="button" data-s="${s[1]}" aria-pressed="${s[1]===l.st[1]}">${s[1]}</button>`).join('');$('sH').innerHTML=hist(l);$('fx').hidden=l.st[1]==='Sans suite';$('regle').textContent=mobile(l)&&!OFF['Demande d’avis Google']?'« Signé » et « Sans suite » arrêtent les relances, « Chantier fini » envoie la demande d’avis Google.':'« Signé », « Chantier fini » et « Sans suite » arrêtent les relances.'}
+const jourOk=k=>{const d=new Date(iso(k)+'T12:00');return d.getDay()!==0&&!fer(d)};
+// la suite pour ce client : rappel, visite, devis en attente
+function suite(l,o){const q=quand(l),v=visite(l),n=depuis(l),d=l.st[1]==='Devis envoyé',fin=['Signé','Chantier fini','Sans suite'].includes(l.st[1]);
+ $('etat').innerHTML=[q?`${retard(q)?`<b class="tard">Rappel en retard${NB}:</b>`:'À rappeler'} <b>${esc(q.txt.replace(/^./,c=>c.toLowerCase()))}</b>`:'',v?`Visite <b>${esc(v)}</b>`:'',!q&&d?(n>0?`Devis envoyé il y a <b>${n}${NB}jour${n>1?'s':''}</b>`:'Devis envoyé <b>aujourd’hui</b>'):''].filter(Boolean).join('<br>');$('etat').hidden=!$('etat').innerHTML;
+ const dates=(v,h)=>`<div class="dt"><input type="date" id="qd" aria-label="Date" min="${iso()}" max="${iso(180)}" value="${v||iso(1)}"><input type="time" id="qh" aria-label="Heure" step="900" value="${h||''}"></div>`;
+ $('suite').innerHTML=fin?(l.st[1]==='Sans suite'?'':`<label style="display:block;font-weight:600">Montant du devis signé, en € TTC (facultatif)<input id="mt" class="ch" inputmode="numeric" style="display:block;width:100%;margin-top:6px" placeholder="Ex. 4200" value="${l.eur||''}"></label><small>Vous verrez le total dans « Chiffres ».</small>`):`<div class="two" style="margin-top:0"><button class="btn" type="button" data-o="rap" aria-expanded="${o==='rap'}">${d?'Relancer plus tard':'Pas de réponse'}</button>${d?'<button class="btn" type="button" data-toast="Avec votre simulateur, ce bouton ouvre un SMS déjà écrit pour ce client.">Relancer par SMS</button>':`<button class="btn" type="button" data-o="rdv" aria-expanded="${o==='rdv'}">${v?'Changer la visite':'Noter une visite'}</button>`}</div>`
+ +(o==='rap'?`<div class="choix"><b>Quand ${d?'relancer':'rappeler'}${NB}?</b><div class="seg">${[...(new Date().getHours()<17?[[`Ce soir, 18${NB}h`,iso(),'18:00']]:[]),...(jourOk(1)?[['Demain',iso(1),'']]:[]),...[2,3,4,5,6].filter(jourOk).slice(0,2).map(k=>[maj1(JJ[new Date(iso(k)+'T12:00').getDay()]),iso(k),''])].map(([t,j,h])=>`<button type="button" data-d="${j}" data-h="${h}">${t}</button>`).join('')}</div>${dates()}<button class="btn dark" type="button" data-ok="rap">Garder cette date</button>${OFF[JOUR]?'':'<small>Un SMS vous le rappelle le jour venu, ou à l’heure choisie si c’est aujourd’hui.</small>'}</div>`:'')
+ +(o==='rdv'?`<div class="choix"><b>Quand est la visite${NB}?</b>${dates(l.rdv&&l.rdv.d,l.rdv&&l.rdv.h)}<label style="font-weight:600">Adresse du chantier (facultatif)<input class="ch" id="va" maxlength="120" autocomplete="off" style="display:block;width:100%;margin-top:6px" value="${esc(l.adresse||'')}"></label><button class="btn dark" type="button" data-ok="rdv">Garder ce rendez-vous</button>${v?'<button class="btn" type="button" data-ok="vno">Supprimer la visite</button>':''}<small>${OFF[JOUR]?'':'Un SMS vous la rappelle le jour venu. '}Votre client ne reçoit rien tout seul. Vous pourrez ensuite lui envoyer un SMS déjà écrit.</small></div>`:'')
+ +(v&&o!=='rdv'?'<div class="two" style="margin-top:10px"><button class="btn" type="button" data-toast="Avec votre simulateur, ce bouton ouvre un SMS déjà écrit, avec la date, l’heure et l’adresse.">Confirmer la visite par SMS</button><button class="btn" type="button" data-toast="Avec votre simulateur, ce bouton ajoute la visite à l’agenda de votre téléphone.">Ajouter à mon agenda</button></div>':'')
+ +(fin?'':'<button class="btn" type="button" style="width:100%;margin-top:10px" data-toast="Avec votre simulateur, ce bouton prend sa façade en photo, avec son nom et son numéro déjà remplis.">En visite : prendre la façade en photo</button>')}
+$('suite').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=cur,o=b.dataset.o,k=b.dataset.ok||(b.dataset.d&&'rap');if(o){suite(l,b.getAttribute('aria-expanded')==='true'?'':o);$('suite').querySelector(`[data-o=${o}]`).focus({preventScroll:true,focusVisible:false});return}if(!k)return;
+ const av=etat(l);if(k==='vno'){delete l.rdv;suivi(l);leads();$('suite').querySelector('button').focus({preventScroll:true,focusVisible:false});toast('Visite supprimée.',()=>rendre(l,av));return}const x={d:b.dataset.d||$('qd').value,h:b.dataset.d?b.dataset.h:$('qh').value};const non=!x.d?'Choisissez une date.':x.d<iso()?'Cette date est déjà passée.':x.d>iso(180)?'Choisissez une date dans les 6 mois.':x.d===iso()&&x.h&&x.h<=new Date().toTimeString().slice(0,5)?'Cette heure est déjà passée.':k==='rap'&&x.d===iso()&&!x.h?'Pour aujourd’hui, choisissez aussi une heure.':'';if(non){toast(non);return}if(k==='rap')l.rap=x;else{l.rdv=x;l.adresse=$('va').value.trim();delete l.rap;l.st=SUIVI.find(y=>y[1]==='Visite prévue');delete l.dev}suivi(l);leads();$('suite').querySelector('button').focus({preventScroll:true,focusVisible:false});toast(k==='rap'?`C’est noté : ${jourDe(x.d)}${x.h?' à '+hh(x.h):''}.`:'Visite notée.',()=>rendre(l,av))});
+const CH=['st','dev','rap','rdv','adresse'],etat=l=>Object.fromEntries(CH.map(k=>[k,l[k]])),rendre=(l,av)=>{Object.assign(l,av);if(cur===l){suivi(l);if($('sheet').classList.contains('open'))$('seg').querySelector('[aria-pressed=true]').focus({preventScroll:true,focusVisible:false})}leads();toast('Annulé.')};
+const lireMontant=v=>{const t=v.replace(/[\s€]|ttc|euros?/gi,'');if(!t)return 0;const m=t.match(/^(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]\d{1,2})?$/);return m?+m[1].replace(/\D/g,''):null};
+$('suite').addEventListener('change',e=>{if(e.target.id!=='mt')return;const n=lireMontant(e.target.value);if(n===null||n>1e7){toast(n?'Montant trop élevé.':'Écrivez un nombre, par exemple 4200.');return}cur.eur=n;leads();toast(n?'Montant noté.':'Montant retiré.')});
+$('note').addEventListener('change',e=>{cur.note=e.target.value;toast('Avec votre simulateur, cette note est gardée.')});
+function open(i){if(history.state!=='fiche')history.pushState('fiche','');const l=L[i];cur=l;$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;
+  $('sD').innerHTML=[['Projet',what(l).replace(/^./,c=>c.toUpperCase())],...(teinte(l)?[['Coloris',l.col]]:[]),['Estimation affichée',rng(l)+' TTC'],['Téléphone',l.tel],['E-mail',l.mail||'Non donné'],...(l.besoin?[['Précision',l.besoin]]:[]),['Rappel souhaité',l.cr.replace(/^./,c=>c.toUpperCase())],['Arrivé par',l.s||'Fiche Google']].map(([k,v])=>`<dt>${k}</dt><dd>${k==='E-mail'?esc(v).replace('@','<wbr>@'):esc(v)}</dd>`).join('');
+  const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
+  $('sT').innerHTML=l.items.map(([id,q])=>{const o=pr(id);return `<tr><td>${esc(o.t)}${o.u?`\u00a0×\u00a0${q}${o.t.toLowerCase().startsWith(o.u)?'':'\u00a0'+(q>1?o.pl||o.u+'s':o.u)}`:''}${o.c?`<br><small>${esc(l.col)}</small>`:''}</td><td>${eur(lh(id,q))}</td></tr>`}).join('')+`<tr class="sm"><td>Total HT</td><td>${eur(ht)}</td></tr><tr class="sm"><td>TVA 10 %</td><td>${eur(tv)}</td></tr><tr class="tt"><td>Total TTC</td><td>${eur(ht+tv)}</td></tr>`;
+  suivi(l);$('note').value=l.note||'';glisse(50);{const n=({'7016':0,'7039':1,'6011':2,'5014':3})[((l.col||'').match(/\d{4}/)||[])[0]]||0,po=l.items.some(([k])=>k==='po'||k==='pt'||k==='mo'),h=l.h!==undefined?+l.h:+po,m=h?'pierre':'facade',dir=$('bB').dataset.src.replace(/[^\/]*$/,''),im=document.querySelector('#ba .af img'),av=leger(dir+m+'.webp'),ap=leger(`${dir}${m==='pierre'?'pierre-v2':m}-r${n}.webp`);$('bB').src=av;im.style.visibility='hidden';photo(av,ap,l.items.map(x=>x[0])).catch(()=>ap).then(u=>{if(cur===l){im.src=u;im.style.visibility='';document.querySelectorAll('#ba .tg')[1].textContent=im.src===$('bB').src?'Pas visible sur la photo':'Simulation IA'}});$('ba').classList.toggle('pi',!!h)}
+  $('sheet').classList.add('open');$('sheet').scrollTop=0;derriere(true);document.body.style.overflow='hidden';setTimeout(()=>$('close').focus({preventScroll:true,focusVisible:false}),50)}
+function close(){if(history.state==='fiche')history.back();else ferme()}
+addEventListener('popstate',()=>{if(history.state!=='fiche'&&$('sheet').classList.contains('open'))ferme();else if(history.state!=='fiche'){const t=location.hash.slice(1);go(tabs.some(b=>b.dataset.t===t)?t:'demandes')}});
+// au clavier, la page cachée derrière la fiche est hors d'atteinte
+function derriere(x){document.querySelectorAll('header.top,main,#want').forEach(e=>e.inert=x)}
+function ferme(){derriere(false);$('sheet').classList.remove('open');document.body.style.overflow='';const b=$('leads').querySelector(`[data-i="${L.indexOf(cur)}"]`);if(b)b.focus({preventScroll:true,focusVisible:false})}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s,l=cur,av=etat(l),clos=['Signé','Chantier fini','Sans suite'];if(av.st[1]===s&&!l.rap){if(s==='Visite prévue'&&!l.rdv)suite(l,'rdv');return}
+ l.st=SUIVI.find(x=>x[1]===s);delete l.rap;if(s==='Devis envoyé')l.dev||=new Date();else if(!['Signé','Chantier fini'].includes(s))delete l.dev;
+ suivi(l);$('seg').querySelector(`[data-s="${s}"]`).focus({preventScroll:true,focusVisible:false});leads();if(s==='Visite prévue'&&!l.rdv)suite(l,'rdv');
+ toast(s==='Chantier fini'&&mobile(l)&&!OFF['Demande d’avis Google']?'C’est noté. Avec votre simulateur, la demande d’avis part '+(tardAvis()?'le prochain matin possible.':'dans 15 minutes.'):clos.includes(s)&&!clos.includes(av.st[1])?'C’est noté. Les relances s’arrêtent.':'C’est noté.',()=>rendre(l,av))});
+$('leads').addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)open(+b.dataset.i)});
+$('close').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
+$('cop').addEventListener('click',async()=>{const l=cur,T=[...$('sT').rows].map(r=>[...r.cells].map(c=>c.innerText.replace(/\s*\n\s*/g,', ').trim()).join(' : ')).join('\n')+'\nTVA à vérifier : 5,5 %, 10 % ou 20 % selon le logement et le produit.';try{await navigator.clipboard.writeText(`${l.nom}, ${l.tel}, ${l.cp}\n${T}`.replace(/[\u00a0\u202f\u2060]/g,' '));toast('Estimation copiée.')}catch(e){toast('La copie n’a pas marché. Réessayez.')}});
+$('pdv').addEventListener('click',async()=>{const b=$('pdv'),l=cur;b.disabled=true;try{const im=document.querySelector('#ba .af img');await im.decode();const f=await pageDevis({n:nm(),nom:l.nom,projet:what(l).replace(/^./,c=>c.toUpperCase()),coloris:teinte(l)?l.col.replace(/^./,c=>c.toLowerCase()):'',avant:$('bB').src,apres:im.src===$('bB').src?'':im.src,note:'Démo, client et entreprise fictifs. '+(im.src===$('bB').src?'Ce projet ne se voit pas sur la photo.':'Image simulée par IA, non contractuelle.')+' Les dimensions, les teintes et le prix sont ceux du devis.'});if(await donnerPage(f)==='telecharge')toast('Page téléchargée. C’est un exemple.')}catch(e){toast('La page n’a pas pu être créée. Réessayez.')}b.disabled=false});
+glisse=window.curseur?curseur($('ba')):glisse;
+// horaires : tout marche sans y toucher
+const OFF={},JOUR='Clients à rappeler aujourd’hui',HO={matin:'07:30',de:8,a:20,sam:true,nuit:false};
+function horaires(){const n=(x,y)=>Array.from({length:y-x+1},(_,i)=>x+i),op=(T,v,f)=>T.map(x=>`<option value="${x}"${x===v?' selected':''}>${f(x)}</option>`).join(''),sw=(k,on,t)=>`<button class="sw" type="button" role="switch" data-k="${k}" aria-checked="${on}" aria-label="${t}"></button>`,h=x=>x+NB+'h';
+ $('hor').innerHTML=`<h2>Vos horaires</h2><div class="lig"><span><b>Le SMS du matin</b><small>La liste des clients à rappeler et des visites du jour.${HO.de*60<+HO.matin.slice(0,2)*60+ +HO.matin.slice(3)?` Si un client veut être appelé avant ${hh(HO.matin)}, vous le savez la veille, à 18${NB}h. Si sa demande arrive plus tard, le SMS « Nouvelle demande » vous prévient.`:''}</small></span><select class="ch" data-r="matin" aria-label="Heure du SMS du matin">${op(['06:00','06:30','07:00','07:30','08:00','08:30','09:00','09:30','10:00'],HO.matin,hh)}</select></div>
+ <div class="lig"><span><b>Quand vos clients peuvent demander un rappel</b><small>Votre simulateur leur propose ces heures.</small></span><span class="dt"><select class="ch" data-r="de" aria-label="À partir de">${op(n(7,18).filter(x=>x<=HO.a-2),HO.de,h)}</select> à <select class="ch" data-r="a" aria-label="Jusqu’à">${op(n(10,21).filter(x=>x>=HO.de+2),HO.a,h)}</select></span></div>
+ <div class="lig"><span><b>Le samedi aussi</b></span>${sw('sam',HO.sam,'Rappels le samedi')}</div>
+ <div class="lig"><span><b>Un SMS même la nuit</b><small>${HO.nuit?'Vous recevez chaque nouvelle demande tout de suite, à toute heure.':`De 21${NB}h à 7${NB}h, les nouvelles demandes attendent 7${NB}h. L’e-mail, lui, part tout de suite.`}</small></span>${sw('nuit',HO.nuit,'SMS la nuit')}</div>`}
+$('hor').addEventListener('change',e=>{const k=e.target.dataset.r;if(!k)return;HO[k]=k==='matin'?e.target.value:+e.target.value;msgs();toast('C’est noté.')});
+$('hor').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;HO[b.dataset.k]=!HO[b.dataset.k];msgs();toast('C’est noté.')});
+// messages automatiques
+function msgs(){horaires();const TP='01 30 00 00 00'.replace(/ /g,NB),l=L[0],f=l.nom,n1=name()===DEF?'Menuiserie Lambert':name();const cre=(l.cr.match(/entre\s.*/)||[''])[0];const M=[
+ ['client','Réponse à un appel manqué','Si vous ne décrochez pas, le client reçoit aussitôt, à toute heure, ce SMS avec le lien de votre simulateur. Cela marche aussi si vous téléphonez déjà, ou si votre portable est éteint. Il faut qu’il appelle d’un portable, sans masquer son numéro. Un même numéro reçoit au plus un SMS par semaine.',`Bonjour, vous venez d’appeler ${n1}. Je ne peux pas répondre tout de suite et je vous rappelle vite. Un projet de travaux ? Voyez-le sur votre maison, avec un prix, en 2 minutes : lien`],
+ ['client','Confirmation de sa demande','Juste après sa demande. De 20 h à 8 h, le dimanche et les jours fériés, le message attend le prochain matin possible. Aussi par e-mail, s’il l’a donné.',`Bonjour ${f}, votre projet est bien transmis à ${n1}, qui vous rappelle ${l.cr.toLowerCase()}. Un changement ? Appelez le ${TP}. Revoir votre simulation : lien`],
+ ['client','SMS du jour du rappel','Le matin du rappel, à 8 h. Pour un rappel prévu dès 8 h, il part la veille à 18 h, ou le samedi pour un lundi. Il ne part pas si la confirmation part le même jour.',`Bonjour ${f}, ${n1} vous appelle ${/entre\s8\s/.test(cre)?'demain':'aujourd’hui'} ${cre} pour votre projet. Pas disponible ? Appelez le ${TP}. Revoir votre simulation : lien`],
+ ['client','Première relance','10 jours après sa demande. Si vous avez noté un rappel, une visite ou un devis, 10 jours après cette date. Après un devis, il demande au client s’il a pu le regarder. Une seule fois par projet. Rien si vous avez noté « Signé » ou « Sans suite ».',`Bonjour ${f}, votre projet avec ${n1} avance-t-il ? Une question, un coloris à changer ? Appelez le ${TP}. Votre simulation : lien. Ne plus recevoir de SMS : lien`],
+ ['client','Deuxième relance','17 jours après sa demande. Si vous avez noté un rappel, une visite ou un devis, 17 jours après cette date. Après un devis, il demande au client s’il a pris une décision. Une seule fois par projet. Rien si vous avez noté « Signé » ou « Sans suite ». Par e-mail, s’il l’a donné.',`Bonjour ${f}, votre projet tient toujours ? Une question, un coloris à changer ? Répondez simplement à ce message, ou appelez le ${TP}. Votre projet : ${what(l)}. Votre simulation est jointe. Vous ne voulez plus recevoir de message au sujet de ce projet ? Cliquez ici.`,`Votre projet avec ${n1}`],
+ ['client','Demande d’avis Google','Un quart d’heure après « Chantier fini », ou le prochain matin possible. Vous pouvez donc encore annuler.',`Bonjour ${f}, merci d’avoir confié vos travaux à ${n1}. Un avis sur Google prend 2 minutes et nous aide beaucoup : lien. Ne plus recevoir de SMS : lien`],
+ ['artisan','Nouvelle demande','Dès qu’un client veut être rappelé. '+(HO.nuit?'':'De 21 h à 7 h, ce SMS attend 7 h. ')+'Vous recevez aussi un e-mail avec sa photo, tout de suite.',`Nouvelle demande : ${l.nom}, ${l.cp}. Rappel ${l.cr.toLowerCase()} : ${l.tel.replace(/ /g,NB)}. ${what(l).replace(/^./,c=>c.toUpperCase())}${teinte(l)?', '+l.col.replace(/^./,c=>c.toLowerCase()):''}. ${rng(l).replace(/[\s\u2060]*–[\s\u2060]*/,' à ')} TTC. Voir la demande : lien`],
+ ['artisan','Clients à rappeler aujourd’hui',`À ${hh(HO.matin)}, les jours où vous avez des rappels ou des visites.`,`À rappeler aujourd’hui : ${l.nom} ${cre} (${l.tel}). Voir la demande : lien`],
+ ['artisan','Client qui revient','Quand il rouvre votre simulateur ou son projet, au moins 2 jours après sa demande. Une seule fois.',`${l.nom} a regardé à nouveau son projet : ${what(l)}. C’est le bon moment pour l’appeler : ${l.tel}. Voir la demande : lien`],
+ ['artisan','Message vocal d’un client','Si vous ne décrochez pas, le client entend votre annonce, à la place de votre répondeur : votre phrase, dite par une voix de femme, une voix d’homme ou votre propre voix. S’il laisse un message, vous recevez un SMS pour l’écouter. Sinon, vous recevez son numéro.',`Appel manqué de ${l.tel}.${/^(\+33|0033|0)\s*[67]/.test(l.tel)?' Le lien de votre simulateur lui a été envoyé.':''} Écoutez son message (12 s) : lien`]];
+ const GROUPES={client:['Envoyés à votre client','À votre nom, par SMS. La confirmation part aussi par e-mail. La deuxième relance part seulement par e-mail.'],artisan:['Envoyés à vous','Par SMS, sur votre portable.']};
+ $('msgs').innerHTML=['artisan','client'].map(g=>[g,GROUPES[g]]).map(([g,[h,s]])=>`<div class="grp"><h2>${h}</h2><p>${s}</p></div>`+M.filter(m=>m[0]===g).map(m=>`<article class="msg${OFF[m[1]]?' off':''}"><header><h3>${esc(m[1])}</h3><small>${esc(m[2])}</small><button class="sw" type="button" role="switch" data-m="${esc(m[1])}" aria-checked="${!OFF[m[1]]}" aria-label="${esc(m[1])}"></button></header><details class="voir"${m[1]==='Réponse à un appel manqué'?' open':''}><summary>${m[4]?'Lire l’e-mail':'Lire le SMS'}</summary><p class="bub ${m[4]?'mail':g==='client'?'sms':'me'}">${m[4]?'<b>'+esc(m[4])+'</b>':''}${esc(m[3])}</p></details></article>`).join('')).join('')}
+$('msgs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);OFF[b.dataset.m]=!on;b.closest('.msg').classList.toggle('off',!on);leads();toast(on?'Envoi réactivé.':'Envoi coupé. Vous le réactivez quand vous voulez.')});
+// personnalisation : un seul geste, un style ; et le nom, si l'on veut
+const STY=[['../../simulateur/facade-r2.webp','Vert réséda'],['../../simulateur/facade-r0.webp','Gris anthracite'],['../../simulateur/facade-r3.webp','Bleu pigeon']];let sty=+S.sty||0;
+function apercu(){const [im,co]=STY[sty],N=name()===DEF?'Menuiserie Lambert':name();$('ap').dataset.s=sty;$('apn').textContent=$('obn').textContent=N;$('apm').textContent=[...N][0].toUpperCase();$('apa').src=$('oba').src=im;$('apq').textContent='Volets et fenêtres, '+co.toLowerCase();$('app').innerHTML=rng({items:[['vo',3],['fe',1],['pf',1]]})+' <small>TTC, pose comprise</small>';$('obs').textContent=`Bonjour Claire Martin, votre projet est bien transmis à ${N}, qui vous rappelle demain entre 8 h et 10 h. Un changement ? Appelez le 01 30 00 00 00. Revoir votre simulation : lien`;[...$('st3').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===sty))}
+$('st3').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sty=[...$('st3').children].indexOf(b);S.sty=sty;S.vu=1;save();apercu()}});
+$('monnom').hidden=typeof OWN!=='undefined';$('nom').value=S.n&&S.n!==DEF?S.n:'';
+$('nom').addEventListener('input',e=>{const v=e.target.value.replace(/\s+/g,' ').trim();if(v)S.n=v;else delete S.n;save();head();msgs();apercu()});$('nom').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+apercu();
+// onglets
+const tabs=[...document.querySelectorAll('.tabs button')];
+let charges=0;
+function go(t,push){if(t==='perso'&&!charges){charges=1;STY.forEach(x=>{new Image().src=x[0]})} // les images des styles ne se chargent que si l'onglet est ouvert
+$('toast').classList.remove('on');tabs.forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(push){const u=location.pathname+location.search+(t==='demandes'?'':'#'+t);history[t!=='demandes'&&history.state!=='onglet'?'pushState':'replaceState'](t==='demandes'?null:'onglet','',u)}{const b=tabs.find(x=>x.dataset.t===t),z=b.parentNode;z.scrollLeft=b.offsetLeft-z.offsetLeft-(z.clientWidth-b.offsetWidth)/2}scrollTo({top:0})}
+tabs.forEach(b=>b.addEventListener('click',()=>{go(b.dataset.t,1)}));
+{const tb=document.querySelector('.tabs'),fin=()=>tb.classList.toggle('fin',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.addEventListener('scroll',fin,{passive:true});addEventListener('resize',fin);fin()}
+head();leads();msgs();
+const h=location.hash.slice(1);if(h==='garantie'){history.scrollRestoration='manual';go('questions');const g=$('garantie');g.open=true;addEventListener('load',()=>g.scrollIntoView())}else if(tabs.some(b=>b.dataset.t===h)){history.scrollRestoration='manual';go(h);addEventListener('load',()=>scrollTo(0,0))}
+if(new URLSearchParams(location.search).has('d'))setTimeout(()=>open(0),400);
+}
+
+if(location.hash==='#mise-en-place'){const b=document.querySelector('.tabs [data-t=install]');if(b)setTimeout(()=>b.click(),0)}
+</script>
+<script>{const w=document.getElementById('want'),e=document.querySelector('.end');if(w&&e)new IntersectionObserver(x=>w.style.display=x[0].isIntersecting?'none':'').observe(e)}</script>
+</body>
+</html>
