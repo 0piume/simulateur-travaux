@@ -248,7 +248,7 @@ body.serre .left{position:static}
 /* au clavier : ce qui prend le focus ne se cache pas sous la photo collée, ni sous la barre du prix */
 .prod input,.qty button,.sw,.price a,#st2 .ghost{scroll-margin:calc(var(--haut,0px) + 14px) 0 100px}
 @media(max-width:300px){.ex{grid-template-columns:1fr}.tag{top:8px;padding:4px 6px;font-size:12px}.tagb{left:8px}.taga{right:8px}}
-.demob{margin:0;padding:9px 16px;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;text-align:center}
+.demob{margin:0;padding:9px 16px;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;text-align:center}.demob a{color:inherit;text-underline-offset:3px;white-space:nowrap;display:inline-block;padding:8px 6px;margin:-8px 0}
 
 html{-webkit-tap-highlight-color:transparent}
 .ba,.ba *,.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -258,7 +258,7 @@ h1,h2,h3,summary{text-wrap:balance}
 </style>
 </head>
 <body>
-<p class="demob">Exemple. Voici ce que voit votre client.</p>
+<p class="demob">Exemple : ce que voit votre client. <a href="../">Retour à Pratikia</a></p>
 <div class="app" id="app">
   <div class="left">
     <header class="top">

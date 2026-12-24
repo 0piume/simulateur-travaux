@@ -229,7 +229,7 @@ h1,h2,h3,summary{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.ap *{transition:none!important}}
 </style>
 </head>
-<body>
+<body><!--email_off-->
 <header class="top">
   <div class="bar">
     <i class="mono" id="mono">V</i>
@@ -254,7 +254,7 @@ h1,h2,h3,summary{text-wrap:balance}
     <div id="leads"></div>
     <div class="panel" style="margin-top:14px"><h2>Si vous êtes chez un client</h2><p class="sub" style="margin:6px 0 12px">Avec votre simulateur, vous touchez « En visite » et vous prenez sa façade en photo avec lui. Il voit vos produits sur sa maison, et son projet est enregistré ici, avec une page avant / après à joindre à votre devis.</p><p class="sub" id="vex" style="margin:0 0 12px"><b style="color:var(--ink)">Dans cet exemple, la photo est déjà prise :</b> vous essayez sur une maison d’exemple.</p><a class="btn dark" id="ven" href="../">Essayer sur la maison d’exemple</a></div>
     <div class="panel" style="margin-top:14px"><h2>Messages vocaux</h2><button class="btn" type="button" style="margin-top:12px;width:100%" data-toast="Exemple : avec votre simulateur, vous écoutez le message de votre client.">Écouter 06 39 98 21 47 (18 s)</button></div>
-    <button class="btn" type="button" style="width:100%;margin-top:14px" data-toast="Avec votre simulateur, ce bouton télécharge toutes vos demandes dans un fichier Excel, avec les photos.">Télécharger mes demandes (Excel et photos)</button>
+    <button class="btn" type="button" style="width:100%;margin-top:14px;padding:10px 16px" data-toast="Avec votre simulateur, ce bouton télécharge toutes vos demandes dans un fichier Excel, avec les photos.">Télécharger mes demandes (Excel et photos)</button>
   </section>
 
   <section id="auto" hidden>
@@ -561,5 +561,5 @@ if(new URLSearchParams(location.search).has('d'))setTimeout(()=>open(0),400);
 if(location.hash==='#mise-en-place'){const b=document.querySelector('.tabs [data-t=install]');if(b)setTimeout(()=>b.click(),0)}
 </script>
 <script>{const w=document.getElementById('want'),e=document.querySelector('.end');if(w&&e)new IntersectionObserver(x=>w.style.display=x[0].isIntersecting?'none':'').observe(e)}</script>
-</body>
+<!--/email_off--></body>
 </html>

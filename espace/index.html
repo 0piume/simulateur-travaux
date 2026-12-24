@@ -129,7 +129,7 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet.open,.toast{transition:none}}
 </style>
 </head>
-<body>
+<body><!--email_off-->
 <header class="top">
   <div class="bar"><i class="mono" id="mono" aria-hidden="true">P</i><div class="brand"><h1 id="bn">Vos demandes</h1><small>Tableau de bord Pratikia</small></div><a class="pill dark" id="venv" href="#" hidden>En visite</a></div>
   <nav class="tabs" aria-label="Sections" id="tabs" hidden>
@@ -152,7 +152,7 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
     <div class="panel" id="voc" hidden style="margin-top:14px"><h2 style="font-size:19px">Messages vocaux</h2><ul class="hist" id="vocl"></ul></div>
     <div class="empty" id="vide" hidden><b>Pas encore de demande</b>Dès qu’un client demande à être rappelé, vous recevez un SMS et il apparaît ici.</div>
     <div class="panel" id="pvis" style="margin-top:20px"><h2 class="t">Si vous êtes chez un client</h2><p class="sub" style="margin:4px 0 0">Touchez « En visite », en haut, puis prenez sa façade en photo avec lui. Il voit vos produits sur sa maison, et son projet est enregistré ici.<span id="vdeb" hidden> Si votre 1er mois n’a pas encore commencé, il démarre à la première utilisation. Pour essayer seul, touchez « Ouvrir mon simulateur » dans « Mise en place ».</span></p></div>
-    <button class="btn" id="exp" type="button" style="width:100%;margin-top:14px" hidden>Télécharger mes demandes (Excel et photos)</button>
+    <button class="btn" id="exp" type="button" style="width:100%;margin-top:14px;padding:10px 16px" hidden>Télécharger mes demandes (Excel et photos)</button>
   </section>
   <section id="messages" hidden>
     <p class="intro"><b style="color:var(--ink)">Ces messages partent tout seuls.</b> Vous pouvez changer une heure ou couper un message ici.</p>
@@ -380,5 +380,5 @@ load();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&!$('sheet').classList.contains('open'))file.then(relire)});
 }
 </script>
-</body>
+<!--/email_off--></body>
 </html>
