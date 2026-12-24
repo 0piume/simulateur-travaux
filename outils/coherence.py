@@ -33,7 +33,6 @@ FAITS = [
     ('990 € HT par an', r'990 € HT', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
     ('prêt en 48 heures ouvrées', r'48 heures ouvrées', ['accueil', 'tableau démo', 'CGV', 'réponses']),
     ('retard : 2e mois offert', r'2e mois (?:de la formule mensuelle )?est offert', ['tableau démo', 'CGV', 'mails client', 'suivi']),
-    ('5 premiers menuisiers', r'5 premiers', ['accueil', 'tableau démo', 'CGV', 'réponses']),
     ('début au plus tard 30 jours après la mise en service', r'30 jours après la mise en service', ['tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
     ('garantie liée à la fiche Google', r'fiche Google', ['accueil', 'tableau démo', 'CGV', 'suivi', 'réponses']),
     ('sans réponse : pause, rien de prélevé', r'(?i)en pause', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
@@ -69,7 +68,6 @@ ATOUTS = [
     ('pas d’exclusivité', r'ne réservons pas de secteur|sans exclusivité de secteur', ['tableau démo', 'CGV', 'réponses']),
     ('garantie : hors zone non comptée', r"un département où vous ne travaillez pas|que vous ne couvrez pas ne compte pas|venue d'ailleurs lui est transmise", ['tableau démo', 'CGV', 'réponses']),
     ('garantie : faux numéro non compté', r'faux numéro', ['tableau démo', 'tableau réel', 'CGV', 'réponses', 'suivi']),
-    ('avis bon ou mauvais', r'avis, bon ou mauvais', ['accueil visible', 'tableau démo']),
 ]
 for nom, motif, ou in FAITS + ATOUTS:
     for s in ou:
@@ -86,9 +84,14 @@ for s in VISIBLES:
     for m in re.finditer(r"[^.\n]{0,60}mise en ligne[^.\n]{0,40}", S[s]):
         if re.search(r'\d+ jours', m[0]): E.append(f"{s} : écrire « mise en service » → « {m[0].strip()} »")
 ANCIEN = r"(?<!\d)3 minutes(?! après)|appel test|(?<!\d)(?:69|89|690|890) ?€|parrain(?:age|ez) (?!: rien)|15 minutes après|premier mois offert|crée?r votre site|vous ne perdez plus|claude\.ai|github\.io"
+# Offre retirée le 24/12 (Gabriel) : elle disait que nous débutons. Interdite partout, pages, CGV, mails et programmes compris.
+RETIRE = r"nous débutons|(?:5|cinq)[ \u00a0]premiers|premiers (?:menuisiers|clients|artisans)|fondateur|pour les premiers|en échange de (?:leur|votre) avis|(?:1er|premier)[ \u00a0]mois (?:est )?(?:offert|gratuit)"
+PARTOUT = dict(S)
+for f in glob.glob(f'{ICI}/*/tableau-de-bord/index.html') + ([f'{P}/{x}' for x in ('produit/suivi/mails_client.py', 'produit/facture-modele.html', 'produit/nouveau-client/nouveau.py', 'test-menuisiers/relances.csv', 'test-menuisiers/mails-30.csv')] if PROJET else []): PARTOUT[f] = lire(f)
+for s in PARTOUT:
+    for m in re.finditer(RETIRE, PARTOUT[s], re.I): E.append(f'{s} : offre retirée le 24/12 « {m[0].strip()} »')
 for s in VISIBLES:
     for m in re.finditer(ANCIEN, S[s], re.I):
-        if s == 'mails prospection' and re.search(r'5 premiers menuisiers ont le $', S[s][:m.start()]): continue
         if s == 'CGV' and m[0].lower().startswith(('parrain', 'appel test')): continue  # mot des CGV, à changer seulement avec l'accord de Gabriel
         E.append(f'{s} : ancien texte « {m[0].strip()} »')
 
@@ -102,7 +105,7 @@ elif re.search(r"décroch|hésite|chez lui|chez votre client|<b>(?:Si|S’il) ",
 
 # 3 ter. Pas de répétition : une phrase entière n'est écrite qu'à un seul endroit (accueil, exemple, tableau de bord, guide).
 # Seules exceptions voulues : le prix, la garantie courte, et les étapes que l'accueil résume.
-PERMIS = r"(?i)sans engagement|sur votre fiche google|un service pratikia|simulation ia|licence|unsplash|google vous demande ensuite|comment (?:se passe|faire)|ça marche pour|rien n'est envoyé|avis, bon ou mauvais|pas de fiche google|et si je veux arrêter|qui est derrière"
+PERMIS = r"(?i)sans engagement|sur votre fiche google|un service pratikia|simulation ia|licence|unsplash|google vous demande ensuite|comment (?:se passe|faire)|ça marche pour|rien n'est envoyé|pas de fiche google|et si je veux arrêter|qui est derrière"
 vues = {}
 for s, f in (('accueil', 'index.html'), ('exemple', 'simulateur/index.html'), ('tableau de bord', 'simulateur/tableau-de-bord/index.html'), ('guide', 'guide-google/index.html')):
     t = open(f'{ICI}/{f}', encoding='utf-8').read(); t = re.sub(r'<(style|script).*?</\1>', ' ', t[t.index('<body'):], flags=re.S); t = re.sub(r'</(?:p|li|div|dt|dd|h\d|summary|small|td|th)>|<br>', '\n', t)
@@ -132,7 +135,7 @@ if PROJET:
             if ph not in S[s] and not (s == 'messages serveur' and ph in S['serveur']): E.append(f'{s} : le SMS a changé ailleurs, pas ici « {ph[:60]}… »')
 
 # 5. Images et vidéos : un programme ne lit pas leur texte. On note l'offre qu'elles montrent ; un changement d'offre les signale.
-OFFRE = '49 / 99 / 990, 5 premiers, 48 h, garantie Google'
+OFFRE = '49 / 99 / 990 pour tous, 48 h, garantie Google'
 MEDIAS = {'partage-v5.jpg': OFFRE}
 for f, o in MEDIAS.items():
     if not os.path.exists(f'{ICI}/{f}'): E.append(f'{f} : image absente')
