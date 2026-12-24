@@ -37,6 +37,7 @@ FAITS = [
     ('garantie liée à la fiche Google', r'fiche Google', ['accueil', 'tableau démo', 'CGV', 'suivi', 'réponses']),
     ('sans réponse : pause, rien de prélevé', r'(?i)en pause', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
     ('changement sous 24 heures ouvrées', r'24 heures ouvrées', ['tableau démo', 'CGV', 'mails client']),
+    ('démo sous 24 heures ouvrées', r'(?i)sous 24 heures ouvrées', ['accueil', 'tableau démo']),
     ('sans engagement', r'sans engagement', ['accueil', 'tableau démo', 'CGV', 'mails client', 'suivi', 'réponses']),
 ]
 # 2. Ce que le produit fait : chaque atout doit être visible à l'accueil et dans la démo du tableau de bord, et couvert par les CGV.
