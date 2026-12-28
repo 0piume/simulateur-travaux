@@ -127,6 +127,8 @@ if PROJET:
     for k in codes:
         for m in ((f'facade-v2-{FAITS4[k]}', f'pierre-v3-{FAITS4[k]}') if k in FAITS4 else (f'facade-e-{k}', f'pierre-e-{k}')):
             if not all(os.path.exists(f'{ICI}/simulateur/{m}{x}') for x in ('.webp', '.avif', '-960.avif')): E.append(f'coloris « {k} » : image {m} absente (outils/coloris-maisons.py)')
+        for m in (f'appart-b-{k}', f'appart-vr-b-{k}', f'appart-v-b-{k}'):
+            if not all(os.path.exists(f'{ICI}/simulateur/{m}{x}') for x in ('.webp', '.avif', '-960.avif')): E.append(f'coloris « {k} » : image {m} absente (outils/coloris-appart.py)')
         if f"'{k}'" not in page: E.append(f'coloris « {k} » : inconnu de la page du simulateur')
     def nombre(s, motif, nom):
         m = re.search(motif, S[s]); 
