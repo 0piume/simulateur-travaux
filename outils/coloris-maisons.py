@@ -91,10 +91,10 @@ def maison(nom, suite):
         if bois: n = n * (1 + .03 * v)
         if k == 'chene-dore': c = c * np.array([.97, 1, 1.12], np.float32)
         o = c * n[..., None] + (13 if clair < .08 else 0)
-        img = Image.fromarray(np.clip(o * t[..., None] + a * (1 - t[..., None]), 0, 255).astype(np.uint8)); f = f'{OUT}/{nom}-c-{k}'  # image refaite : changer le « c » du nom, ici, dans la page et dans coherence.py (cache)
+        img = Image.fromarray(np.clip(o * t[..., None] + a * (1 - t[..., None]), 0, 255).astype(np.uint8)); f = f'{OUT}/{nom}-d-{k}'  # image refaite : changer le « d » du nom, ici, dans la page et dans coherence.py (cache)
         img.save(f + '.webp', quality=82, method=4); img.save(f + '.avif', quality=60, speed=6)
         img.resize((960, round(960 * img.height / img.width)), Image.LANCZOS).save(f + '-960.avif', quality=58, speed=6)
 
 
 if __name__ == '__main__':
-    with ProcessPoolExecutor(2) as e: list(e.map(maison, ('facade', 'pierre'), ('', '-v2')))
+    with ProcessPoolExecutor(2) as e: list(e.map(maison, ('facade', 'pierre'), ('-v2', '-v2')))

@@ -26,8 +26,8 @@ def style(logo_url,pol=None):
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(f'{root}/{slug}/tableau-de-bord',exist_ok=True)
 c=open(f'{root}/simulateur/index.html',encoding='utf-8').read()
-for img in [m+c+x for m in ('facade','pierre') for c in ('','-r0','-r1','-r2','-r3') for x in ('.webp','.jpg','.avif','-960.avif')]+['pierre-v2-r%d.webp'%i for i in range(4)]+['facade-vignette.webp','pierre-vignette-v2.webp','avant2.jpg','apres2.jpg']:
-    c=re.sub(r"(['\"(])"+re.escape(img),r"\1../simulateur/"+img,c)
+# toute image du dossier simulateur, quel que soit son nom : une liste écrite à la main avait oublié les nouvelles (28/12)
+c=re.sub(r"(['\"(])((?:(?:facade|pierre)[\w-]*|avant2|apres2)\.(?:webp|jpg|avif))",r"\1../simulateur/\2",c)
 c=re.sub(r"\{n:'VOTRE ENTREPRISE',m:'[^']*'",lambda m_:f"{{n:{nom!r},m:{acc!r}",c)
 c=c.replace('<b id="bn">VOTRE ENTREPRISE</b>',f'<b id="bn">{_h.escape(nom)}</b>').replace('<small id="bm">Menuiserie et fermetures</small>',f'<small id="bm">{acc}</small>')
 c=c.replace('<i class="mono" id="mono">V</i>',f'<i class="mono" id="mono">{nom[0].upper()}</i>').replace('<title>Votre entreprise ·',f'<title>{_h.escape(nom)} ·').replace('<meta property="og:title" content="Votre entreprise ·',f'<meta property="og:title" content="{_h.escape(nom)} ·')
