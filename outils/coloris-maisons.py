@@ -10,6 +10,7 @@ from PIL import Image
 D = sys.argv[1]
 OUT = sys.argv[2] if len(sys.argv) > 2 else D
 FAITS = {'r1': '6c6960', 'r2': '587f4b', 'r3': '637d96'}
+SERIE = 'e'
 COLORIS = {'9016': 'f1f0ea', '9010': 'f1ece1', '1015': 'e6d2b5', '7035': 'c5c7c4', '6005': '0f4336', '6021': '89ac76',
            '3004': '6b1c23', '3005': '59191f', '8014': '49392d', '9005': '0e0e10', 'chene-dore': 'a5682a', 'bois': 'b78a56'}
 P = np.array([.299, .587, .114], np.float32)
@@ -71,6 +72,7 @@ def maison(nom, suite):
         # volets du bas : tout le panneau est peint, sauf les branches claires devant
         bas = forme(BAS, m.shape); libre = 1 - np.clip((lum - 95) / 30, 0, 1); chaud = 1 - np.clip((cv2.medianBlur(a.astype(np.uint8), 3).astype(np.float32) @ np.array([1, 0, -1], np.float32) - 8) / 14, 0, 1)
         m = np.where(cv2.dilate(bas, np.ones((5, 5), np.uint8)) > 0, bas * libre * chaud, m)
+        n_, zones, st, _ = cv2.connectedComponentsWithStats((m < .6).astype(np.uint8)); m = np.where((st[zones, cv2.CC_STAT_AREA] < 14) & (bas > .9), np.maximum(m, .95), m)  # points isolés : ce ne sont pas des branches
         m = np.where(loin > 0, main, m) * (1 - forme(JOURS + [POIGNEE], m.shape))
     m = np.clip((m - .06) / .88, 0, 1).astype(np.float32); plein = (m > .9).astype(np.float32)
     # le relief (rainures, barres, lames) se lit autour de la lumière moyenne du panneau ; le grain de la photo, invisible sur du gris foncé, serait grossi sur du clair
@@ -78,20 +80,24 @@ def maison(nom, suite):
     barres = flou(l, plein, 6, .5) / np.maximum(flou(l, plein, 6, 9), 1); fond = flou(l, plein, 9, 9)
     relief = np.clip(net / np.maximum(fond, 1), .55, 1.35) * (np.clip(barres, .7, 1.2) if nom == 'facade' else 1); large = fond / ref
     if nom == 'pierre': lierre = forme(BAS[3:], m.shape) > 0; relief = np.where(lierre, np.clip(relief, .9, 1.04), relief)  # l'ombre du lierre, tachetée, salirait un volet clair
+    fin = relief if nom == 'facade' else np.where(forme(VOLETS + BAS, m.shape) > .5, np.clip(net / np.maximum(flou(l, plein, 2.5, 2.5), 1), .84, 1.04), relief)  # volets clairs : les lames restent, les grandes taches d'ombre s'en vont
     g = np.random.default_rng(7).normal(0, 1, lum.shape).astype(np.float32); v = cv2.GaussianBlur(g, (0, 0), sigmaX=.8, sigmaY=22); w = cv2.GaussianBlur(g, (0, 0), sigmaX=22, sigmaY=.8)
     v /= v.std(); w /= w.std()  # veines du bois : dans le sens des lames
     if nom == 'pierre': v[:, 1002:1168] = w[:, 1002:1168]; v[:, 1202:] = w[:, 1202:]; v[:, 552:580] = w[:, 552:580]
-    for k, h in COLORIS.items():
+    porte = cv2.dilate(forme([PORTILLON], m.shape), np.ones((5, 5), np.uint8))[..., None]
+    for k, h in {**COLORIS, **({} if nom == 'facade' else FAITS)}.items():
         c = rvb(h); clair = float(c @ P) / 255; bois = k in ('chene-dore', 'bois'); t = m
         if clair > .45 or bois:
-            n = np.clip(large ** .4, .8 if nom == 'facade' else .93, 1.03) * np.clip(relief, .55 if nom == 'facade' else .72, 1.08) ** (.8 if clair > .6 else 1); t = np.clip(m * 1.3, 0, 1)
+            n = np.clip(large ** .4, .8 if nom == 'facade' else .93, 1.03) * np.clip(fin if clair > .6 else relief, .55 if nom == 'facade' else .72, 1.08) ** (.8 if clair > .6 else 1); t = np.clip(m * 1.3, 0, 1)
             if clair > .85: n = n * .96
         elif clair < .08: n = 1.1 * large ** .7 * relief ** 1.7
         else: n = nuance(nom, lum, ref) * (.9 if clair < .2 else 1) + (.12 if clair < .2 else 0)
         if bois: n = n * (1 + .03 * v)
         if k == 'chene-dore': c = c * np.array([.97, 1, 1.12], np.float32)
         o = c * n[..., None] + (13 if clair < .08 else 0)
-        img = Image.fromarray(np.clip(o * t[..., None] + a * (1 - t[..., None]), 0, 255).astype(np.uint8)); f = f'{OUT}/{nom}-d-{k}'  # image refaite : changer le « d » du nom, ici, dans la page et dans coherence.py (cache)
+        o = o * t[..., None] + a * (1 - t[..., None]); f = f'{OUT}/{nom}-{SERIE}-{k}'
+        if k in FAITS: o = o * porte + F[k] * (1 - porte); f = f'{OUT}/{nom}-v3-{k}'  # coloris déjà faits : seul le portillon est repris (bord droit, jours ouverts)
+        img = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8))  # image refaite : changer SERIE, ici, dans la page et dans coherence.py (cache)
         img.save(f + '.webp', quality=82, method=4); img.save(f + '.avif', quality=60, speed=6)
         img.resize((960, round(960 * img.height / img.width)), Image.LANCZOS).save(f + '-960.avif', quality=58, speed=6)
 
