@@ -10,7 +10,7 @@ from PIL import Image
 D = sys.argv[1]
 OUT = sys.argv[2] if len(sys.argv) > 2 else D
 FAITS = {'r1': '6c6960', 'r2': '587f4b', 'r3': '637d96'}
-SERIE = 'e'
+SERIE = {'facade': 'e', 'pierre': 'f'}  # une image refaite change de lettre
 COLORIS = {'9016': 'f1f0ea', '9010': 'f1ece1', '1015': 'e6d2b5', '7035': 'c5c7c4', '6005': '0f4336', '6021': '89ac76',
            '3004': '6b1c23', '3005': '59191f', '8014': '49392d', '9005': '0e0e10', 'chene-dore': 'a5682a', 'bois': 'b78a56'}
 P = np.array([.299, .587, .114], np.float32)
@@ -84,18 +84,28 @@ def maison(nom, suite):
     g = np.random.default_rng(7).normal(0, 1, lum.shape).astype(np.float32); v = cv2.GaussianBlur(g, (0, 0), sigmaX=.8, sigmaY=22); w = cv2.GaussianBlur(g, (0, 0), sigmaX=22, sigmaY=.8)
     v /= v.std(); w /= w.std()  # veines du bois : dans le sens des lames
     if nom == 'pierre': v[:, 1002:1168] = w[:, 1002:1168]; v[:, 1202:] = w[:, 1202:]; v[:, 552:580] = w[:, 552:580]
+    # volets du bas, derrière la grille : sur du clair, les branches font des trous et les barreaux disparaissent. Panneau plein, barreaux redessinés à leur place
+    plat = forme(BAS[3:], m.shape); grille = np.zeros(m.shape, np.float32)
+    if nom == 'pierre':
+        G = np.zeros((m.shape[0] * 8, m.shape[1] * 8), np.uint8)
+        for x in (759.5, 765.5, 771.5, 777.5, 842, 849.5, 857.5, 865.5): cv2.rectangle(G, (round(x * 8 - 5), 572 * 8), (round(x * 8 + 5), 640 * 8), 255, -1)
+        cv2.rectangle(G, (750 * 8, round(580.6 * 8)), (875 * 8, round(582.2 * 8)), 255, -1)
+        grille = cv2.resize(G, m.shape[::-1], interpolation=cv2.INTER_AREA).astype(np.float32) / 255 * np.minimum(forme(BAS[2:], m.shape), np.maximum(m, plat)) * .85
+    if nom == 'pierre': fin = np.where(plat > .5, cv2.GaussianBlur(fin, (0, 0), 5), fin); relief = np.where(plat > .5, cv2.GaussianBlur(relief, (0, 0), 5), relief)  # sans les taches des branches
     porte = cv2.dilate(forme([PORTILLON], m.shape), np.ones((5, 5), np.uint8))[..., None]
     for k, h in {**COLORIS, **({} if nom == 'facade' else FAITS)}.items():
         c = rvb(h); clair = float(c @ P) / 255; bois = k in ('chene-dore', 'bois'); t = m
         if clair > .45 or bois:
             n = np.clip(large ** .4, .8 if nom == 'facade' else .93, 1.03) * np.clip(fin if clair > .6 else relief, .55 if nom == 'facade' else .72, 1.08) ** (.8 if clair > .6 else 1); t = np.clip(m * 1.3, 0, 1)
+            if nom == 'pierre': t = np.maximum(t, plat)
             if clair > .85: n = n * .96
         elif clair < .08: n = 1.1 * large ** .7 * relief ** 1.7
         else: n = nuance(nom, lum, ref) * (.9 if clair < .2 else 1) + (.12 if clair < .2 else 0)
         if bois: n = n * (1 + .03 * v)
         if k == 'chene-dore': c = c * np.array([.97, 1, 1.12], np.float32)
         o = c * n[..., None] + (13 if clair < .08 else 0)
-        o = o * t[..., None] + a * (1 - t[..., None]); f = f'{OUT}/{nom}-{SERIE}-{k}'
+        o = o * t[..., None] + a * (1 - t[..., None]); f = f'{OUT}/{nom}-{SERIE[nom]}-{k}'
+        if nom == 'pierre' and (clair > .45 or bois): o = o * (1 - grille[..., None]) + np.array([58, 53, 44], np.float32) * grille[..., None]
         if k in FAITS: o = o * porte + F[k] * (1 - porte); f = f'{OUT}/{nom}-v3-{k}'  # coloris déjà faits : seul le portillon est repris (bord droit, jours ouverts)
         img = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8))  # image refaite : changer SERIE, ici, dans la page et dans coherence.py (cache)
         img.save(f + '.webp', quality=82, method=4); img.save(f + '.avif', quality=60, speed=6)
@@ -103,4 +113,4 @@ def maison(nom, suite):
 
 
 if __name__ == '__main__':
-    with ProcessPoolExecutor(2) as e: list(e.map(maison, ('facade', 'pierre'), ('-v2', '-v2')))
+    with ProcessPoolExecutor(2) as e: list(e.map(maison, *zip(*[(n, '-v2') for n in ('facade', 'pierre') if len(sys.argv) < 4 or n in sys.argv[3:]])))

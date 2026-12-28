@@ -103,7 +103,7 @@ for s in VISIBLES:
         if m[2] or not re.search(r"\b(si|quand|que)\b", m[1], re.I): E.append(f"{s} : cas sans « si » → « {m[0].strip()} »")
 frise = re.search(r'<ol class="route">.*?</ol>', open(os.path.join(ICI, 'index.html'), encoding='utf-8').read(), re.S)
 if not frise: E.append('accueil : la suite d’étapes est introuvable, contrôle à revoir')
-elif re.search(r"décroch|hésite|chez lui|chez votre client|<b>(?:Si|S’il) ", frise[0]): E.append('accueil : un cas « si » est rangé dans la suite d’étapes')
+elif re.search(r"décroch|hésite|(?:êtes|vous) chez (?:lui|votre client)|<b>(?:Si|S’il) ", frise[0]): E.append('accueil : un cas « si » est rangé dans la suite d’étapes')
 
 # 3 ter. Pas de répétition : une phrase entière n'est écrite qu'à un seul endroit (accueil, exemple, tableau de bord, guide).
 # Seules exceptions voulues : le prix, la garantie courte, et les étapes que l'accueil résume.
@@ -125,7 +125,7 @@ if PROJET:
     FAITS4 = {'7016': 'r0', '7039': 'r1', '6011': 'r2', '5014': 'r3'}; codes = re.findall(r"'([\w-]+)': \('[^']+', '[^']+', '#", nv)
     if len(codes) < 16: E.append('coloris : liste introuvable dans nouveau.py, contrôle à revoir')
     for k in codes:
-        for m in ((f'facade-v2-{FAITS4[k]}', f'pierre-v3-{FAITS4[k]}') if k in FAITS4 else (f'facade-e-{k}', f'pierre-e-{k}')):
+        for m in ((f'facade-v2-{FAITS4[k]}', f'pierre-v3-{FAITS4[k]}') if k in FAITS4 else (f'facade-e-{k}', f'pierre-f-{k}')):
             if not all(os.path.exists(f'{ICI}/simulateur/{m}{x}') for x in ('.webp', '.avif', '-960.avif')): E.append(f'coloris « {k} » : image {m} absente (outils/coloris-maisons.py)')
         for m in (f'appart-b-{k}', f'appart-vr-b-{k}', f'appart-v-b-{k}'):
             if not all(os.path.exists(f'{ICI}/simulateur/{m}{x}') for x in ('.webp', '.avif', '-960.avif')): E.append(f'coloris « {k} » : image {m} absente (outils/coloris-appart.py)')
@@ -148,7 +148,7 @@ if PROJET:
 
 # 5. Images et vidéos : un programme ne lit pas leur texte. On note l'offre qu'elles montrent ; un changement d'offre les signale.
 OFFRE = '49 / 99 / 990 pour tous, 48 h, garantie Google'
-MEDIAS = {'partage-v5.jpg': OFFRE}
+MEDIAS = {'partage-v6.jpg': OFFRE}
 for f, o in MEDIAS.items():
     if not os.path.exists(f'{ICI}/{f}'): E.append(f'{f} : image absente')
     elif o != OFFRE: E.append(f'{f} : montre une ancienne offre')

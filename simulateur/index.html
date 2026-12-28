@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Votre entreprise · Simulez vos travaux</title>
-<meta name="description" content="Prenez votre maison en photo, choisissez vos produits et vos coloris, et voyez le résultat avec une estimation de prix.">
+<meta name="description" content="Prenez une photo de chez vous, choisissez vos produits et vos coloris, et voyez le résultat avec une estimation de prix.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313294b'/%3E%3Cpath d='M14 32 32 16l18 16v18H14z' fill='%23b9b0a0'/%3E%3C/svg%3E"><link rel="icon" href="maison-32-v3.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="maison-180-v3.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Votre entreprise · Simulez vos travaux">
-<meta property="og:description" content="Prenez votre maison en photo, choisissez vos produits et vos coloris, et voyez le résultat avec une estimation de prix.">
+<meta property="og:description" content="Prenez une photo de chez vous, choisissez vos produits et vos coloris, et voyez le résultat avec une estimation de prix.">
 <meta property="og:image" content="https://pratikia.fr/simulateur/partage-v5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.fr/simulateur/"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="facade-960.avif" as="image" type="image/avif" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" href="../polices/archivo-titres-v3.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,11 +28,11 @@ button,input,select{font:inherit;color:inherit}
 .brand b{display:block;font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;font-size:22px;letter-spacing:.04em}
 .brand small{display:block;margin-top:5px;font-size:13px;color:var(--ink2)}
 .mk{display:flex;align-items:center;gap:10px}
-.mono{flex:none;width:36px;height:36px;border-radius:8px;background:var(--ral);color:var(--ral-ink);display:grid;place-items:center;font:700 20px/1 "Archivo",sans-serif;font-style:normal;font-stretch:82%;transition:background .4s}
+.mono{flex:none;width:36px;height:36px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 20px/1 "Archivo",sans-serif;font-style:normal;font-stretch:82%}
 .pill{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(19,41,75,.2);background:transparent;font-size:14px;font-weight:500;cursor:pointer}
 .gbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.07);display:grid;place-items:center;cursor:pointer}
 .stage{position:relative;overflow:hidden;margin:0 -12px;background:#e8e2d6;user-select:none;touch-action:pan-y;height:39svh}
-@media(max-width:979px){.stage.haut{height:54svh}}
+/* photo du client : montrée en entier, jamais rognée ; le cadre prend sa forme, le curseur reste dessus */
 @media(max-width:979px) and (max-height:620px) and (orientation:portrait){.started .stage{height:34svh}}
 /* démo : le bouton se voit sans défiler, même avec les deux vignettes */
 @media(max-width:979px) and (orientation:portrait){.demob+.app:not(.started) .stage{height:32svh}}
@@ -41,7 +41,6 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:979px) and (max-height:620px) and (orientation:portrait){.app:not(.started):has(#log:not([hidden])) .stage{height:22svh}}
 /* petits écrans : le bouton d'essai se voit sans faire défiler */
 @media(max-width:979px) and (max-height:620px) and (orientation:portrait){.demob+.app:not(.started) #bm{display:none}.demob+.app:not(.started) .top{padding-top:10px;padding-bottom:8px}.demob+.app .ex,.demob+.app .acts{margin-top:12px}.demob+.app #st1 .lead{margin-top:8px;line-height:1.4}}
-@media(min-width:980px){.stage.haut img{object-fit:contain}}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,62%) var(--fy,68%);pointer-events:none}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,60,.14),transparent 22%)}
 /* avant/après : uniquement des translations, animées par la carte graphique */
@@ -82,11 +81,11 @@ h2{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;f
 .prod{padding-left:16px}
 .prod::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--ral);transform:scaleY(0);transition:transform .35s var(--ease)}
 .prod:has(input:checked)::before{transform:none}
-.tog{display:flex;flex:1 1 7em;align-items:center;gap:12px;cursor:pointer}.qty{flex:none}
+.tog{display:flex;flex:1 1 10.5em;align-items:center;gap:12px;cursor:pointer}.qty{flex:none}
 .tog input{position:absolute;opacity:0;pointer-events:none}
 .box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid #7b8494;display:grid;place-items:center;transition:background .25s,border-color .25s}
 .box svg{opacity:0;transition:opacity .2s}
-.tog input:checked+.box{background:var(--ral);border-color:var(--ral)}.tog input:checked+.box,.cta.ral,.chip,.mono,.done .ck,.notif .ic{box-shadow:inset 0 0 0 1.5px rgba(19,41,75,.28)}.prod::before{box-shadow:0 0 0 1px rgba(19,41,75,.25)}
+.tog input:checked+.box{background:var(--ral);border-color:var(--ral)}.tog input:checked+.box,.cta.ral,.chip,.done .ck,.notif .ic{box-shadow:inset 0 0 0 1.5px rgba(19,41,75,.28)}.prod::before{box-shadow:0 0 0 1px rgba(19,41,75,.25)}
 .tog input:checked+.box svg{opacity:1}
 .tog input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}
 .tog b{display:block;font-weight:500}
@@ -97,12 +96,12 @@ h2{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-stretch:82%;f
 .qty output small{display:block;font-size:13px;font-weight:500;color:var(--ink2)}
 .qty.off{opacity:.3;pointer-events:none}
 h3{font-size:17px;font-weight:600;margin:0}
-.ralrow{font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(70px,5.6em),1fr));gap:8px 4px;align-items:start;margin:12px 0 14px}
+.ralrow{font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(66px,4.8em),1fr));gap:8px 4px;align-items:start;margin:12px 0 14px}
 .sw{border:0;background:none;padding:0;cursor:pointer;text-align:center;font-size:14px;color:var(--ink2);line-height:1.25}
 .sw i{display:block;width:46px;height:46px;border-radius:50%;margin:0 auto 6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .3s var(--spring)}
 .sw[aria-pressed=true] i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 3px var(--stone),0 0 0 5px var(--ink);transform:scale(1.06)}
 .sw[aria-pressed=true]{color:var(--ink)}
-.price{margin-top:28px;padding:20px;border-radius:16px;background:color-mix(in srgb,var(--ral) 4%,#f4f1ec);transition:background .4s}
+.price{margin-top:28px;padding:20px;border-radius:16px;background:color-mix(in srgb,var(--ral) 4%,#f4f1ec)}
 .price .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .chip{font:700 14px/1 "Archivo",sans-serif;font-stretch:82%;letter-spacing:.06em;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:8px;background:var(--ral);background:var(--ral);color:var(--ral-ink);white-space:nowrap}
 .price span{font-size:14px;color:var(--ink2)}
@@ -126,7 +125,7 @@ form input,form select,form textarea{scroll-margin:120px 0 140px}
  .cbar button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-family:inherit;font-weight:600;font-size:15px}
  .started #st2{padding-bottom:84px}}
 form textarea{resize:vertical;font-family:inherit;line-height:1.4}form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;min-height:50px;border:1px solid #7b8494;border-radius:12px;background:#fff;padding:10px 14px;font-size:16px;color:var(--ink)}
-.seg.log{display:flex;margin:16px 0 0}.seg.log[hidden]{display:none}.log button{flex:1;min-width:0;padding:8px}.seg.log button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink)}.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}.ex button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:6px;border:1.5px solid var(--line,#d9d5cc);border-radius:12px;background:transparent;font:600 14px/1.25 "Instrument Sans",system-ui,sans-serif;color:var(--ink)}.ex button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.ex img{width:52px;height:44px;object-fit:cover;object-position:35% 65%;border-radius:7px}
+.seg.log{display:flex;margin:16px 0 0}.seg.log[hidden]{display:none}.log button{flex:1;min-width:0;padding:8px}.seg.log button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink)}.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}form .deux select{padding:10px 6px 10px 12px}.ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}.ex button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:6px;border:1.5px solid var(--line,#d9d5cc);border-radius:12px;background:transparent;font:600 14px/1.25 "Instrument Sans",system-ui,sans-serif;color:var(--ink)}.ex button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.ex img{width:52px;height:44px;object-fit:cover;object-position:35% 65%;border-radius:7px}
 .consent{display:flex!important;gap:10px;align-items:flex-start;font-size:14px!important;font-weight:400!important;color:var(--ink2)!important}
 .rgd{font-size:14px;color:var(--ink2);margin:6px 0 0 30px}.rgd summary{cursor:pointer;text-decoration:underline;min-height:44px;display:flex;align-items:center;list-style:none}.rgd summary::-webkit-details-marker{display:none}.rgd p{margin:4px 0 0}
 .consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--ink);flex:none}
@@ -261,6 +260,9 @@ html{-webkit-tap-highlight-color:transparent}
 .ba img,.stage img{-webkit-user-drag:none}
 
 h1,h2,h3,summary{text-wrap:balance}
+.started .stage.sienne{--w:min(100vw,calc(64svh*var(--ar,1.5)));width:var(--w);height:auto;aspect-ratio:var(--ar,1.5);margin:0 0 0 calc(50% - var(--w)/2);flex:none;max-height:none}
+@media(max-width:979px) and (max-height:480px) and (orientation:landscape){.started .stage.sienne{--w:min(100vw,calc((100svh - 146px)*var(--ar,1.5)))}}
+@media(min-width:980px){.started .stage.sienne{width:min(100%,calc((100vh - 150px)*var(--ar,1.5)));margin:0 auto}.demob+.app.started .stage.sienne{width:min(100%,calc((100vh - 187px)*var(--ar,1.5)))}}
 </style>
 </head>
 <body>
@@ -288,7 +290,7 @@ h1,h2,h3,summary{text-wrap:balance}
       <div class="ex" id="ex" role="group" aria-label="Exemple à essayer">
         <button type="button" data-i="0" aria-pressed="true"><img src="facade-vignette.webp" alt=""><span>Volets et fenêtres</span></button>
         <button type="button" data-i="1" aria-pressed="false"><img src="pierre-vignette-v2.webp" alt="" style="object-position:88% 70%"><span>Volets et portail</span></button>
-        <button type="button" data-i="2" aria-pressed="false"><img src="appart-vignette-b.webp" alt=""><span>Fenêtres en appartement</span></button>
+        <button type="button" data-i="2" aria-pressed="false"><img src="appart-vignette-c.webp" alt=""><span>Fenêtres en appartement</span></button>
       </div>
       <div class="seg log" id="log" role="group" aria-label="Votre logement" hidden><button type="button" data-ap="0" aria-pressed="true">Maison</button><button type="button" data-ap="1" aria-pressed="false">Appartement</button></div>
       <div class="acts">
@@ -318,10 +320,10 @@ h1,h2,h3,summary{text-wrap:balance}
           <p class="demo1">Exemple : rien n’est envoyé. Vous verrez ensuite ce que reçoit le menuisier.</p>
           <form id="f">
             <label for="nom">Nom<input id="nom" autocomplete="name" required minlength="2" pattern="(?=.*\S.*\S)[^0-9\/:@&lt;&gt;]+" title="Votre nom en lettres, 2 au moins" placeholder="Ex. Claire Martin"></label>
-            <label for="tel">Téléphone<input id="tel" type="tel" autocomplete="tel" required pattern="^\s*((0|\+33\s?|0033\s?)[1-9]([\s.\-]?\d{2}){4}|\+(?!33)[1-9][\d\s.\-]{7,16})\s*$" title="Un numéro à 10 chiffres, par exemple 06 39 98 12 34" placeholder="Ex. 06 39 98 12 34"><small class="pq" id="pq"></small></label>
+            <label for="tel">Téléphone<input id="tel" type="tel" autocomplete="tel" required pattern="^\s*((0|\+33\s?|0033\s?)(?!8[\s.\-]?9)[1-9]([\s.\-]?\d{2}){4}|\+(?!33)[1-9][\d\s.\-]{7,16})\s*$" title="Un numéro à 10 chiffres, par exemple 06 39 98 12 34" placeholder="Ex. 06 39 98 12 34"><small class="pq" id="pq"></small></label>
             <label for="mail">E-mail (facultatif), pour recevoir votre projet<input id="mail" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" autocomplete="email" placeholder="Ex. claire.martin@exemple.fr"></label>
             <label for="cp">Code postal du chantier<input id="cp" inputmode="numeric" autocomplete="postal-code" required pattern="(0[1-9]|[1-8]\d|9[0-578])\d{3}" title="5 chiffres, par exemple 78660" maxlength="6" placeholder="Ex. 78660"><small class="pq" id="loin" role="status" hidden></small></label>
-            <div class="deux" id="acces" hidden><label for="etage">Étage<select id="etage"><option value="">Choisir</option><option value="0">Rez-de-chaussée</option></select></label><label for="asc">Ascenseur<select id="asc"><option value="">Choisir</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>
+            <div class="deux" id="acces" hidden><label for="etage">Étage (facultatif)<select id="etage"><option value="">Choisir</option><option value="0">Rez-de-chaussée</option></select></label><label for="asc">Ascenseur (facultatif)<select id="asc"><option value="">Choisir</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>
             <label for="besoin"><span id="besoinl">Une précision ? (facultatif)</span><textarea id="besoin" rows="2" maxlength="300" placeholder="Ex. j’ai aussi 5 fenêtres à changer"></textarea></label>
             <label for="cr">Quand vous rappeler ?<select id="cr"><option>Demain entre 8 h et 10 h</option></select></label>
             <label class="consent"><input type="checkbox" id="rg" required><span id="rgt"></span></label>
@@ -398,7 +400,6 @@ const A=[
 const MAISONS=[(({b,a,ar,focus,L,msg})=>({b,a,ar,focus,L,msg}))(A[0]),
  {b:'pierre.webp',a:'pierre-v3-r0.webp',ar:{'#383e42':'pierre-v3-r0.webp','#6c6960':'pierre-v3-r1.webp','#587f4b':'pierre-v3-r2.webp','#637d96':'pierre-v3-r3.webp'},focus:'64%',msg:['Repérage des ouvertures','Pose des volets','Pose du portail'],
   L:[{id:'vo',t:'Volets battants aluminium',s:'Semi-persiennés',u:['paire','paires'],q:5,lo:900,hi:1400,on:1,c:1},
-     {id:'fe',t:'Fenêtre aluminium',s:'2 vantaux, double vitrage',u:['fenêtre','fenêtres'],q:1,lo:800,hi:1300,on:0,c:1},
      {id:'po',t:'Portail aluminium',s:'Lames horizontales, 4 m',q:1,lo:3200,hi:4600,on:1,fix:1,c:1},
      {id:'pt',t:'Portillon assorti',s:'Gâche électrique',q:1,lo:900,hi:1400,on:1,fix:1,c:1},
      {id:'mo',t:'Motorisation du portail',s:'Deux télécommandes, arrivée électrique à prévoir',q:1,lo:700,hi:1100,on:0,fix:1}]},
@@ -471,7 +472,7 @@ const LIVE_=!!(window.SIMU&&window.SIMU.api);let pLo=0,pHi=0,tRaf=0;function cal
  document.querySelectorAll('.pxl').forEach(e=>e.style.visibility=hi?'':'hidden');
  {const P=document.querySelector('.price p'),a=s.some(o=>o.id==='autre');/* demande hors liste : aucun prix, et elle n'est pas comptée dans l'estimation */if(P._t){P.textContent=P._t;P._t=''}if(a){P._t=P.textContent;P.textContent=hi?'Votre autre demande n’est pas comprise dans ce prix. '+P._t:'Le prix dépend du travail à faire. L’artisan vous le donnera.'}$('chip').hidden=!hi||!s.some(o=>o.c)}
  {const n=s.filter(o=>o.hi).map(o=>o.u&&!o.fix?`${bas(o.t)} (${o.q} ${unit(o)})`:bas(o.t)),c=$('compte');c.hidden=!LIVE_||!s.some(o=>o.u&&!o.fix);c.textContent=window.COMPTE&&window.COMPTE.encours(s)?window.COMPTE(s):`Prix pour : ${n.join(', ')}. ${window.COMPTE?window.COMPTE(s.filter(o=>o.u&&!o.fix)):lg('Comptez-les bien sur votre façade.','Comptez aussi les autres pièces.')}`}
- {const e=document.querySelector('#cbar .pxl'),o=s[0];if(window.COMPTE&&$('app').classList.contains('started'))e.textContent=s.length===1&&o.u&&!o.fix?`Pour ${o.q} ${unit(o)}`:'Votre estimation';if(window.COMPTE&&window.COMPTE.encours(s)){e.textContent='Votre estimation';T.textContent='Calcul en cours…';pLo=pHi=0;art();return}if(window.ETATP)e.textContent=window.ETATP}/* le prix attend le vrai nombre : il ne change pas sous ses yeux */
+ {const e=document.querySelector('#cbar .pxl'),o=s[0];if(window.COMPTE&&$('app').classList.contains('started'))e.textContent=s.length===1&&o.u&&!o.fix?`Pour ${o.q} ${unit(o)}`:document.querySelector('.price .pxl').textContent;if(window.COMPTE&&window.COMPTE.encours(s)){e.textContent='Votre estimation';T.textContent='Calcul en cours…';pLo=pHi=0;art();return}if(window.ETATP)e.textContent=window.ETATP}/* le prix attend le vrai nombre : il ne change pas sous ses yeux */
  if(!hi){T.textContent=s.length?'Prix sur devis':'Choisissez un produit';pLo=pHi=0;art();return}
   const a0=pLo,b0=pHi;pLo=lo;pHi=hi;
  if(reduce||!a0){T.textContent=rngl(lo,hi)}else{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-(1-k)**3;T.textContent=rngl(Math.round((a0+(lo-a0)*e)/10)*10,Math.round((b0+(hi-b0)*e)/10)*10);if(k<1)tRaf=requestAnimationFrame(st);else T.textContent=rngl(lo,hi)};tRaf=requestAnimationFrame(st);T.classList.remove('bump');void T.offsetWidth;T.classList.add('bump')}
@@ -584,14 +585,14 @@ if(LIVE){
     const parRal={'7016':'#383e42','7039':'#6c6960','6011':'#587f4b','5014':'#637d96'},PEINTS=['9016','9010','1015','7035','6005','6021','3004','3005','8014','9005'],BOIS={'Chêne doré':'chene-dore','Bois naturel':'bois'};
     const pret_=(L0,rals,ap)=>{APT=ap;const L=L0.map(o=>({...o,q0:o.q})),nb=[{vo:3,fe:1,pf:1},{vo:5,po:1,pt:1},{fe:3,vr:3}],vus=i=>L.filter(o=>cles(o,L).some(k=>nb[i][k])).length,i=ap?2:vus(1)>vus(0)||(vus(1)===vus(0)&&/portail|portillon/i.test(L[0].t))?1:0,m=MAISONS[i];
       L.forEach(o=>{const n=o.fix?0:cles(o,L).reduce((s,k)=>s+(nb[i][k]||0),0);if(n)o.q=n});if(L.some(o=>o.on&&cles(o,L).some(k=>nb[i][k])))L.forEach(o=>{if(o.on&&o.c&&!cles(o,L).some(k=>nb[i][k]))o.on=0});
-      const ar=Object.fromEntries(rals.map(x=>{const k=PEINTS.includes(x[1])||(ap&&parRal[x[1]])?x[1]:BOIS[x[0]];return[x[2],ap?k&&`${m.a.replace(/appart[\w-]*\.webp$/,'')}appart-b-${k}.webp`:m.ar[parRal[x[1]]]||(k&&m.a.replace(/(facade|pierre)[\w-]*\.webp$/,'$1-e-'+k+'.webp'))]}).filter(x=>x[1]));
+      const ar=Object.fromEntries(rals.map(x=>{const k=PEINTS.includes(x[1])||(ap&&parRal[x[1]])?x[1]:BOIS[x[0]];return[x[2],ap?k&&`${m.a.replace(/appart[\w-]*\.webp$/,'')}appart-b-${k}.webp`:m.ar[parRal[x[1]]]||(k&&m.a.replace(/(facade|pierre)[\w-]*\.webp$/,(_,x)=>x+(x==='facade'?'-e-':'-f-')+k+'.webp'))]}).filter(x=>x[1]));
       return{L,rals,b:m.b,a:m.a,focus:m.focus,ar,msg:ap?m.msg:c.msg||a.msg}};
     const LOGEMENTS=[pret_(c.L,c.rals,0),c.appart?pret_(c.appart.L,c.appart.rals,1):null];APT=0;
-    loger=ap=>{if(!LOGEMENTS[ap])return;APT=ap;Object.assign(a,LOGEMENTS[ap],{L:LOGEMENTS[ap].L.map(o=>({...o}))});ral=0;phrases();[...$('log').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ap===ap));$('autrelog').hidden=!LOGEMENTS[1];$('autrelog').textContent=ap?'C’est pour une maison':'C’est pour un appartement'};
+    const CHOIX=[];loger=ap=>{if(!LOGEMENTS[ap])return;CHOIX[APT]=a.L.map(o=>[o.id,o.on]);APT=ap;Object.assign(a,LOGEMENTS[ap],{L:LOGEMENTS[ap].L.map(o=>({...o}))});CHOIX[ap]?.forEach(([id,on])=>{const o=a.L.find(x=>x.id===id);if(o)o.on=on});/* de retour : les mêmes produits cochés */ral=0;phrases();[...$('log').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ap===ap));$('autrelog').hidden=!LOGEMENTS[1];$('autrelog').textContent=ap?'C’est pour une maison':'C’est pour un appartement'};
     $('log').hidden=!LOGEMENTS[1];let garde=0;try{garde=!VISITE&&+sessionStorage.getItem('pratikia-log-'+LIVE.a)}catch(e){}loger(LOGEMENTS[1]&&(PRE||garde)?1:0);if(PRE){$('etage').value=PRE[0];$('asc').value=PRE[1];$('asc').closest('label').hidden=PRE[0]==='0'}
     cur=A[0];ral=0;tel=window.TELPUB=c.tel||'';if(c.appels)window.APPELS=c.appels;build();
-    let surLog=0;const nouveauLog=ap=>{if(ap===APT)return;if(occupe){toast('Attendez la fin de l’image.');return}const avaitPhoto=!!(seule||userImg);if(avaitPhoto&&Date.now()-surLog>8000){surLog=Date.now();toast('Votre photo sera effacée. Touchez encore une fois pour continuer.');return}surLog=0;nCompte++;shown=false;touche=false;compteEnCours=false;seule='';renderOut=null;userImg='';avantImage=false;pasMaison='';refusee='';photoComptee='';echecs=0;window.VRAIE=false;regles.clear();vus.clear();stage.classList.remove('haut');redo.hidden=ecart.hidden=true;$('aide').hidden=false;loger(ap);try{sessionStorage.setItem('pratikia-log-'+LIVE.a,ap)}catch(e){}document.querySelector('.price .pxl').textContent='Prix de cet exemple';reset();besoinObligatoire();barre();memoriser();if(avaitPhoto)toast(lg('Prenez maintenant votre façade en photo.','Prenez maintenant votre fenêtre en photo, depuis la pièce.'))};
-    $('log').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nouveauLog(+b.dataset.ap)});$('autrelog').addEventListener('click',()=>{if($('ask').classList.contains('sent')){toast(`Votre demande est déjà partie. Dites-le à ${nm(1)} pendant l’appel.`);return}nouveauLog(1-APT)});
+    let surLog=0;const nouveauLog=ap=>{if(ap===APT)return;if(occupe){toast('Attendez la fin de l’image.');return}const avaitPhoto=!!(seule||userImg);if(avaitPhoto&&Date.now()-surLog>8000){surLog=Date.now();toast('Votre photo sera effacée. Touchez encore une fois pour continuer.');return}surLog=0;nCompte++;shown=false;touche=false;compteEnCours=false;seule='';renderOut=null;userImg='';avantImage=false;pasMaison='';refusee='';photoComptee='';echecs=0;window.VRAIE=false;regles.clear();vus.clear();cadrer();redo.hidden=ecart.hidden=true;$('aide').hidden=false;loger(ap);try{sessionStorage.setItem('pratikia-log-'+LIVE.a,ap)}catch(e){}document.querySelector('.price .pxl').textContent='Prix de cet exemple';reset();besoinObligatoire();barre();memoriser();if(avaitPhoto)toast(lg('Prenez maintenant votre façade en photo.','Prenez maintenant votre fenêtre en photo, depuis la pièce.'))};
+    $('log').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nouveauLog(+b.dataset.ap)});$('autrelog').addEventListener('click',()=>{if($('ask').classList.contains('sent')){toast(`Votre demande est déjà partie. Dites-le à ${nm(1)} pendant l’appel.`);return}const ex=!(seule||userImg);nouveauLog(1-APT);if(ex&&!seule&&!userImg)$('go').click()});/* depuis l’exemple : l’autre exemple s’ouvre */
     if(tel&&!VISITE){const p=document.createElement('p');p.className='tips';p.innerHTML=`Une question ? ${esc(c.n)} : <a href="tel:${tel.replace(/\s/g,'')}" style="color:inherit;white-space:nowrap;display:inline-block;padding:12px 0">${esc(tel)}</a>`;$('st1').querySelector('.acts').after(p)}
     // congés, zone, visite gratuite, appel manqué : ce que le client doit savoir avant de laisser son numéro
     if(c.reprise)window.ABSENCE=[c.depart||'',c.reprise];if(c.reprise||c.appels){delete $('cr').dataset.pret;creneaux()}
@@ -623,8 +624,8 @@ if(LIVE){
   const FORMATS=[['1:1',1],['2:3',2/3],['3:2',1.5],['3:4',.75],['4:3',4/3],['4:5',.8],['5:4',1.25],['9:16',9/16],['16:9',16/9],['21:9',21/9]];let format='';const formats=new Map();
   async function shrink(file){const bm=await createImageBitmap(file,{imageOrientation:'from-image'});const q=bm.width/bm.height;if(q>2.6||q<.42)throw 'format';const [fm,fr]=FORMATS.reduce((m,x)=>Math.abs(Math.log(x[1]/q))<Math.abs(Math.log(m[1]/q))?x:m),sw=Math.min(bm.width,bm.height*fr),sh=Math.min(bm.height,bm.width/fr),k=Math.min(1,1280/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(bm,(bm.width-sw)/2,(bm.height-sh)/2,sw,sh,0,0,c.width,c.height);format=fm;return c.toDataURL('image/jpeg',.85).split(',')[1]}
   function stampIA(im){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
-    const T=['Image simulée par IA,','non contractuelle'],fs=Math.max(14,Math.round(c.width/48));x.font=`600 ${fs}px system-ui,sans-serif`;const w=Math.max(...T.map(t=>x.measureText(t).width)),p=Math.round(fs*.6),l=Math.round(fs*1.25),h=l*2+p*2;
-    const x0=Math.round(c.width*.7-w/2)-p;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(x0,c.height-h-p,w+p*2,h);x.fillStyle='#fff';x.textBaseline='middle';T.forEach((t,i)=>x.fillText(t,x0+p,c.height-h+l*(i+.5))); /* à droite du milieu : lisible avec le curseur au centre, et quand l’image est recadrée */
+    const T=['Image simulée par IA,','non contractuelle'],fs=Math.max(14,Math.round(c.width/36));x.font=`600 ${fs}px system-ui,sans-serif`;const w=Math.max(...T.map(t=>x.measureText(t).width)),p=Math.round(fs*.6),l=Math.round(fs*1.25),h=l*2+p*2;
+    const x0=Math.round(c.width*.7-w/2)-p;const y0=c.height-h-p;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(x0,y0,w+p*2,h);x.fillStyle='#fff';x.textBaseline='middle';T.forEach((t,i)=>x.fillText(t,x0+p,y0+p+l*(i+.5))); /* à droite du milieu : lisible avec le curseur au centre, et quand l’image est recadrée */
     return c.toDataURL('image/jpeg',.88).split(',')[1]}
   function busy(){finApercu();stage.classList.add('busy');app.classList.add('started');let k=0;$('bt').textContent=cur.msg[0];$('pg').style.setProperty('--p','8%');requestAnimationFrame(()=>$('pg').style.setProperty('--p','33%'));
     return setInterval(()=>{k++;const lent=k>=4;if(k===4&&!$('st2').hidden&&!$('ask').classList.contains('sent'))toast(VISITE?'L’image peut prendre jusqu’à une minute.':'L’image peut prendre jusqu’à une minute. Vous pouvez déjà remplir votre demande, plus bas.');$('bt').textContent=lent?'Encore un instant':cur.msg[Math.min(k,cur.msg.length-1)];$('pg').style.setProperty('--p',(lent?Math.min(97,90+k*.7):Math.min(88,(k+1)*28))+'%')},2600)}
@@ -635,17 +636,18 @@ if(LIVE){
   const KE='pratikia-images-'+LIVE.a,jourE=()=>new Date().toDateString(),faites=()=>{if(VISITE||LIVE.t)return essais;try{const o=JSON.parse(localStorage.getItem(KE)||'null');return o&&o.j===jourE()?o.n|0:0}catch(e){return essais}},compter=()=>{const n=faites()+1;essais++;if(!VISITE&&!LIVE.t)try{localStorage.setItem(KE,JSON.stringify({j:jourE(),n}))}catch(e){}};
   let SURE,SANS,REPRENDRE,REDO,phrases=()=>{mots();SURE=lg('C’est bien ma maison : créer l’image','C’est bien ma fenêtre : créer l’image');SANS=lg('Nous ne voyons pas de maison sur cette photo.','Nous ne voyons pas votre fenêtre sur cette photo.');REPRENDRE=lg('Reprenez la façade de face, en entier.','Reprenez la fenêtre de face, en entier.');REDO=lg('Redessiner ma maison avec ces choix','Redessiner ma fenêtre avec ces choix');redo.textContent=REDO};
   const plein=()=>toast(VISITE?`Vous avez créé ${MAXR} images pour ce projet, c’est le maximum.`:`Vous avez créé vos ${MAXR} images du jour. Vous pourrez en créer d’autres demain.`);
+  function cadrer(im){stage.classList.toggle('sienne',!!im);if(im)Promise.resolve(im.complete||im.decode().catch(()=>{})).then(()=>{if(im.naturalWidth)stage.style.setProperty('--ar',(im.naturalWidth/im.naturalHeight).toFixed(3))})}
   let enCours='',envoiId='',signe='',parti=null;const etat=()=>JSON.stringify(picked());
   async function rendre(photo){
     if(occupe)return;if(!cur.L.some(o=>o.on&&o.c!==undefined)){toast('Choisissez au moins un produit visible sur la photo.');return}
     if(faites()>=MAXR){plein();return}clearInterval(ivGo);clearTimeout(finGo);
     const voulu=dessin(),mots=enMots(),demande=picked();enCours=photo;let refuse=false;refusee='';verrou(true);redo.hidden=true;redo.textContent=REDO;ecart.hidden=true;barre();
-    pose(['iB','pB'],jpg(photo));stage.style.setProperty('--focus','50%');const iv=busy();
+    pose(['iB','pB'],jpg(photo));cadrer($('iB'));stage.style.setProperty('--focus','50%');const iv=busy();
     try{const r=await Promise.race([fetch(LIVE.api+'/render',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...demande,img:photo,f:formats.get(photo)||''}),...delai(100000)}),new Promise((_,non)=>{refus=()=>non(new Error('maison'))})]);refus=null;/* photo sans maison : inutile d’attendre une image inventée */
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'le rendu a échoué');
       avantImage=false;pasMaison='';echecs=0;const im0=new Image();im0.src='data:'+j.mime+';base64,'+j.data;await im0.decode();
       renderOut={mime:'image/jpeg',data:stampIA(im0),voulu,mots};userImg=photo;seule='';redo.textContent=REDO;redo.className='ghost';$('aide').hidden=false;compter();pose(['iA','pA'],jpg(renderOut.data));
-      stage.classList.toggle('haut',im0.naturalHeight>im0.naturalWidth);
+      cadrer(im0);
       shown=window.VRAIE=true;stage.querySelector('.taga').textContent='Simulation IA';document.querySelector('.price .pxl').textContent='Votre estimation';calc();$('mamaison').textContent='Changer de photo';$('st1').hidden=true;$('st2').hidden=false;
       hit('simulation');
     }catch(e){
@@ -659,7 +661,7 @@ if(LIVE){
   const redo=document.createElement('button');redo.type='button';redo.className='ghost';redo.id='redo';redo.hidden=true;redo.style.cssText='margin-top:12px;width:100%;min-height:48px';
   $('prods').after(redo);redo.addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});const ph=refusee||seule||userImg;if(refusee||sansMaison())sure.add(ph);if(pasMaison===ph)pasMaison='';rendre(ph)});
   // sa photo sans image : ses choix, le prix et la demande de rappel marchent quand même
-  function ecranSeul(){apercu=false;shown=false;setCut(100);stage.classList.remove('on');stage.style.setProperty('--focus','50%');pose(['iB','pB'],jpg(seule));app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;document.querySelector('.price .pxl').textContent='Votre estimation';calc();$('mamaison').textContent='Changer de photo';redo.textContent=avantImage?lg('Voir ma maison avec ces choix','Voir ma fenêtre avec ces choix'):'Réessayer l’image';redo.className=avantImage?'cta':'ghost';$('aide').hidden=true;ecart.hidden=false;const p=$('ask').classList.contains('sent');redo.hidden=p||!visible();if(pasMaison===seule&&!p&&visible()){redo.textContent=SURE;redo.className='ghost';ecart.textContent=`${SANS} ${REPRENDRE}`;barre();return}if(avantImage&&!p&&!visible()){ecart.textContent=VISITE?'Le projet garde la photo.':`${nm()} recevra votre photo.`;barre();return}if(avantImage&&!p){const reste=MAXR-faites();ecart.textContent=reste<1?(VISITE?`Vous avez créé ${MAXR} images pour ce projet, c’est le maximum.`:`Vous avez créé vos ${MAXR} images du jour. Vous pouvez quand même demander à être rappelé.`):`Choisissez vos produits et votre couleur, puis touchez le bouton. Vous pouvez faire ${reste} image${reste>1?'s':''}.`;barre();return}barre();ecart.textContent=p?(VISITE?'L’image n’a pas pu être créée. '+(parti&&parti.id?'Ce projet est déjà gardé, ':'Ce projet est parti par e-mail, ')+(parti&&parti.p===seule?'avec la photo.':'sans cette photo.'):'L’image n’a pas pu être créée. Votre demande est déjà partie, '+(parti&&parti.p===seule?'avec votre photo.':'sans cette photo.')):VISITE?'L’image n’a pas pu être créée. Le projet garde la photo et les choix.':LIVE.demo?'L’image n’a pas pu être créée. Vous pouvez continuer avec l’exemple, en revenant à la page précédente.':`L’image n’a pas pu être créée. ${nm()} recevra votre photo et vos choix.`}
+  function ecranSeul(){apercu=false;shown=false;setCut(100);stage.classList.remove('on');stage.style.setProperty('--focus','50%');pose(['iB','pB'],jpg(seule));cadrer($('iB'));app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;document.querySelector('.price .pxl').textContent='Votre estimation';calc();$('mamaison').textContent='Changer de photo';redo.textContent=avantImage?lg('Voir ma maison avec ces choix','Voir ma fenêtre avec ces choix'):'Réessayer l’image';redo.className=avantImage?'cta':'ghost';$('aide').hidden=true;ecart.hidden=false;const p=$('ask').classList.contains('sent');redo.hidden=p||!visible();if(pasMaison===seule&&!p&&visible()){redo.textContent=SURE;redo.className='ghost';ecart.textContent=`${SANS} ${REPRENDRE}`;barre();return}if(avantImage&&!p&&!visible()){ecart.textContent=VISITE?'Le projet garde la photo.':`${nm()} recevra votre photo.`;barre();return}if(avantImage&&!p){const reste=MAXR-faites();ecart.textContent=reste<1?(VISITE?`Vous avez créé ${MAXR} images pour ce projet, c’est le maximum.`:`Vous avez créé vos ${MAXR} images du jour. Vous pouvez quand même demander à être rappelé.`):`Choisissez vos produits et votre couleur, puis touchez le bouton. Vous pouvez faire ${reste} image${reste>1?'s':''}.`;barre();return}barre();ecart.textContent=p?(VISITE?'L’image n’a pas pu être créée. '+(parti&&parti.id?'Ce projet est déjà gardé, ':'Ce projet est parti par e-mail, ')+(parti&&parti.p===seule?'avec la photo.':'sans cette photo.'):'L’image n’a pas pu être créée. Votre demande est déjà partie, '+(parti&&parti.p===seule?'avec votre photo.':'sans cette photo.')):VISITE?'L’image n’a pas pu être créée. Le projet garde la photo et les choix.':LIVE.demo?'L’image n’a pas pu être créée. Vous pouvez continuer avec l’exemple, en revenant à la page précédente.':`L’image n’a pas pu être créée. ${nm()} recevra votre photo et vos choix.`}
   // l'image de gauche dit toujours ce qu'elle montre : la maison du client, ou la maison d'exemple (jamais prise pour un chantier du menuisier)
   {const g=stage.querySelector('.tagb'),b=$('iB'),dit=()=>{const t=/\/appart[^/]*\.(webp|avif)/.test(b.src)?'Pièce d’exemple':/\/(facade|pierre)[^/]*\.(webp|avif)/.test(b.src)?'Maison d’exemple':'Aujourd’hui';if(g.textContent!==t)g.textContent=t};new MutationObserver(dit).observe(b,{attributes:true,attributeFilter:['src']});dit()}
   const montrer=document.createElement('button');montrer.type='button';montrer.className='ghost';montrer.id='montrer';montrer.hidden=true;montrer.style.marginTop='12px';montrer.textContent='Montrer l’image à mes proches';$('aide').after(montrer);montrer.addEventListener('click',()=>partager());
@@ -703,7 +705,7 @@ if(LIVE){
   function reprendre(){if(VISITE)return;let o;try{o=JSON.parse(sessionStorage.getItem(CM)||'null')}catch(e){}if(!o||!Array.isArray(o.L))return;if(APT!==(o.apt|0))loger(o.apt|0);if(APT!==(o.apt|0))return;
     o.L.forEach(([id,on,q])=>{const x=cur.L.find(y=>y.id===id);if(x){x.on=on;x.q=q}});(o.regles||[]).forEach(x=>regles.add(x));(o.vus||[]).forEach(x=>vus.add(x));if(vus.size||o.cp)photoComptee=o.seule||o.userImg;if(o.sur)sure.add(o.seule||o.userImg);ral=Math.min(o.ral|0,cur.rals.length-1);build();CH.forEach((i,k)=>{$(i).value=o.f?.[k]||''});$('asc').closest('label').hidden=$('etage').value==='0';essais=o.essais|0;touche=!!o.touche;if(o.cr){const s=$('cr');if([...s.options].some(x=>x.value===o.cr)){s.value=o.cr;s._choisi=true}else toast('Ce créneau est passé. Vérifiez le nouveau.')}
     if(o.format)formats.set(o.seule||o.userImg,o.format);
-    if(o.renderOut&&o.userImg){finApercu();({userImg,renderOut}=o);pose(['iB','pB'],jpg(userImg));pose(['iA','pA'],jpg(renderOut.data));stage.style.setProperty('--focus','50%');stage.classList.toggle('haut',!!o.haut);app.classList.add('started');shown=true;$('st1').hidden=true;$('st2').hidden=false;document.querySelector('.price .pxl').textContent='Votre estimation';window.VRAIE=true;calc();$('mamaison').textContent='Changer de photo';stage.classList.add('on');stage.tabIndex=0;setCut(50);changed()}
+    if(o.renderOut&&o.userImg){finApercu();({userImg,renderOut}=o);pose(['iB','pB'],jpg(userImg));pose(['iA','pA'],jpg(renderOut.data));stage.style.setProperty('--focus','50%');cadrer($('iB'));app.classList.add('started');shown=true;$('st1').hidden=true;$('st2').hidden=false;document.querySelector('.price .pxl').textContent='Votre estimation';window.VRAIE=true;calc();$('mamaison').textContent='Changer de photo';stage.classList.add('on');stage.tabIndex=0;setCut(50);changed()}
     else if(o.seule){finApercu();seule=o.seule;avantImage=!!o.avantImage;if(o.pm)pasMaison=seule;ecranSeul()}
     else if(cur.L.some(x=>x.on&&x.id==='autre')&&(o.ouvert||autreSeul()))depannage(true)}
   addEventListener('pagehide',memoriser);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')memoriser()});
@@ -723,7 +725,7 @@ if(LIVE){
   const fm=$('f'),fm2=fm.cloneNode(true);fm.replaceWith(fm2);$('cp').addEventListener('input',e=>{const v=e.target.value.replace(/\s/g,'').slice(0,5);if(v!==e.target.value)e.target.value=v});/* le formulaire copié perd ses réglages */
   fm2.addEventListener('submit',async e=>{e.preventDefault();if(!cur.L.some(o=>o.on)){toast('Choisissez au moins un produit.');$('prods').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}if($('nom').value.trim().length<2){$('nom').setCustomValidity('Écrivez votre nom en lettres, 2 au moins.');$('nom').reportValidity();$('nom').setCustomValidity('');return}
     if($('besoin').required&&!$('besoin').value.trim()){$('besoin').setCustomValidity('Décrivez votre demande');$('besoin').reportValidity();$('besoin').setCustomValidity('');return}
-    lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:VISITE?'En visite':$('cr').value,besoin:$('besoin').value.trim(),...(APT?{etage:$('etage').value,asc:$('asc').value}:{})};
+    lead={nom:$('nom').value.trim(),tel:fmt($('tel').value),cp:$('cp').value.trim(),mail:$('mail').value.trim(),cr:VISITE?'En visite':$('cr').value,besoin:$('besoin').value.trim(),...(APT?{etage:$('etage').value,asc:$('etage').value==='0'?'':$('asc').value}:{})};
     if(LIVE.demo){$('ask').classList.add('sent');arrive();$('f').reset();partage();barre();$('okt').innerHTML='C’est un exemple : rien n’est envoyé. Avec votre simulateur, vous recevez maintenant un SMS, et la demande arrive dans votre tableau de bord. <a href="tableau-de-bord/" style="color:inherit">Voir le tableau de bord</a>';return}
     stopCompte();/* un compte qui arriverait pendant l’envoi changerait le prix affiché, pas celui envoyé */const btn=fm2.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';{const g=JSON.stringify([etat(),lead,(enCours||userImg||seule||'').length,!enCours&&renderOut?renderOut.data.length:0]);if(g!==signe){signe=g;envoiId=''}}/* renvoi identique : même numéro ; demande corrigée : nouvelle demande */const avant={e:etat(),r:renderOut,p:enCours||(renderOut?userImg:seule)};envoiId=envoiId||Date.now().toString(36)+Math.random().toString(36).slice(2,10);
     try{const r=await fetch(LIVE.api+'/lead',{...delai(30000),method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...picked(),envoi:envoiId,lead:{...lead,tel:lead.tel.replace(/\u00a0/g,' '),consent:$('rg').checked,before:enCours||(renderOut?userImg:seule),after:!enCours&&renderOut?renderOut.data:'',afterMime:renderOut?renderOut.mime:'',montre:!enCours&&renderOut&&dessin()!==renderOut.voulu?renderOut.mots:''}})});
