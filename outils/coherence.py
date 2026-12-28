@@ -44,7 +44,8 @@ FAITS = [
 ATOUTS = [
     ('appel manqué : SMS au client', r"(?i)ne décroch|appels? manqué", ['accueil visible', 'tableau démo', 'CGV', 'guide', 'messages']),
     ('message vocal', r"(?i)laisser un message|message vocal", ['accueil visible', 'tableau démo', 'CGV', 'guide', 'messages']),
-    ('relance du client qui hésite', r"(?i)relanc", ['accueil visible', 'tableau démo', 'CGV', 'mentions', 'messages']),
+    ('le client demande à être rappelé', r"(?i)(?:demander|veux|demandé) (?:à )?être rappelé", ['accueil visible', 'tableau démo', 'tableau réel', 'messages', 'messages serveur']),
+    ('SMS de suivi à sa demande', r"(?i)(?:SMS|suivi)[^.]{0,60}10 jours", ['accueil visible', 'démo', 'tableau démo', 'tableau réel', 'mentions', 'messages', 'messages serveur']),
     ('avis Google à la fin', r"avis Google", ['accueil visible', 'tableau démo', 'tableau réel', 'mentions', 'messages']),
     ('avis à la fin (CGV)', r"demande d'avis", ['CGV']),
     ('usage chez le client', r"(?i)en visite|chez lui|chez un client|chez votre client|pendant une visite", ['accueil visible', 'tableau démo', 'tableau réel', 'CGV', 'mentions']),
@@ -131,8 +132,8 @@ if PROJET:
                       ('tableau démo', rf'{j1} jours après', '1re relance'), ('tableau démo', rf'{j2} jours après', '2e relance'), ('messages', rf'(?i){j1} jours', '1re relance'), ('messages', rf'(?i){j2} jours', '2e relance')]:
         if not re.search(m, S[s]): E.append(f'{s} : ne correspond pas au code ({nom} : {m})')
     # Les phrases clés des SMS sont mot pour mot les mêmes dans le serveur, la démo et le document à relire.
-    for ph in ["Voyez vos travaux sur votre maison, avec un prix", 'Une question, un coloris à changer ?', "Bonjour, vous avez appelé ", "Un changement ?", "Pas disponible ?", "Votre avis Google nous aide", 'Le lien de votre simulateur lui a été envoyé.', "Vous ne voulez plus recevoir de message au sujet de ce projet ?"]:
-        for s in ['tableau démo', 'messages', 'messages serveur'] + (['accueil'] if ph.startswith(('Voyez vos', 'Bonjour, vous')) else []):
+    for ph in ["Montrez-moi votre projet en photo", "vous avez demandé ce message pour votre projet avec ", " demande un rappel", "Me recontacter par SMS dans 10 jours", 'Une question, un coloris à changer ?', "Bonjour, vous avez appelé ", "Un changement ?", "Pas disponible ?", "Votre avis Google nous aide", 'Le lien de votre simulateur lui a été envoyé.', "Vous ne voulez plus recevoir de message au sujet de ce projet ?"]:
+        for s in ['tableau démo', 'messages', 'messages serveur'] + (['accueil'] if ph.startswith(('Montrez-moi', 'Bonjour, vous')) else []):
             if ph not in S[s] and not (s == 'messages serveur' and ph in S['serveur']): E.append(f'{s} : le SMS a changé ailleurs, pas ici « {ph[:60]}… »')
 
 # 5. Images et vidéos : un programme ne lit pas leur texte. On note l'offre qu'elles montrent ; un changement d'offre les signale.
