@@ -44,7 +44,7 @@ FAITS = [
 ATOUTS = [
     ('appel manqué : SMS au client', r"(?i)ne décroch|appels? manqué", ['accueil visible', 'tableau démo', 'CGV', 'guide', 'messages']),
     ('message vocal', r"(?i)laisser un message|message vocal", ['accueil visible', 'tableau démo', 'CGV', 'guide', 'messages']),
-    ('le client demande à être rappelé', r"(?i)(?:demander|veux|demandé) (?:à )?être rappelé", ['accueil visible', 'tableau démo', 'tableau réel', 'messages', 'messages serveur']),
+    ('le client demande à être rappelé', r"(?i)(?:(?:demander|demandé) à être rappelé|demande un rappel|demander un rappel)", ['accueil visible', 'tableau démo', 'tableau réel', 'messages', 'messages serveur']),
     ('SMS de suivi à sa demande', r"(?i)(?:SMS|suivi)[^.]{0,60}10 jours", ['accueil visible', 'démo', 'tableau démo', 'tableau réel', 'mentions', 'messages', 'messages serveur']),
     ('avis Google à la fin', r"avis Google", ['accueil visible', 'tableau démo', 'tableau réel', 'mentions', 'messages']),
     ('avis à la fin (CGV)', r"demande d'avis", ['CGV']),
