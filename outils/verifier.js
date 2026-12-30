@@ -41,7 +41,7 @@ async function visible(p,sel,nom,minH=40){const e=await p.$(sel);const r=e&&awai
 
 (async()=>{const b=await chromium.launch();
 // le bouton d'essai se voit sans défiler, petits écrans et téléphone couché compris
-if((process.env.LARGEURS||'390').includes('390'))for(const[w,h]of[[320,568],[375,553],[390,664],[568,320],[667,375],[844,390]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.goto(base);await p.waitForTimeout(400);const y=await p.$eval('#go',e=>e.getBoundingClientRect().bottom);ok(y<=h,`${w}x${h} bouton d'essai visible sans défiler (${Math.round(y)})`);await p.close()}
+if((process.env.LARGEURS||'390').includes('390'))for(const[w,h]of[[320,568],[360,640],[375,553],[390,664],[393,659],[412,660],[412,732],[568,320],[667,375],[844,390]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.goto(base);await p.waitForTimeout(400);const y=await p.$eval('#go',e=>e.getBoundingClientRect().bottom);ok(y<=h,`${w}x${h} bouton d'essai visible sans défiler (${Math.round(y)})`);await p.goto(new URL('/',base).href);await p.waitForTimeout(300);const z=await p.$eval('.btns .btn',e=>e.getBoundingClientRect().bottom);ok(z<=h,`${w}x${h} accueil, bouton visible sans défiler (${Math.round(z)})`);await p.close()}
 for(const w of (process.env.LARGEURS||'360,390,1366').split(',').map(Number)){ // téléphone et ordinateur
   // 1. Simulateur client
   await page(b,w,base,async p=>{
