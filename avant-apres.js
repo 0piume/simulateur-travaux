@@ -30,14 +30,18 @@ window.donnerPage=async f=>{
   const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return 'telecharge'};
 
 // curseur avant / après : un élément .ba qui contient l'image d'avant, .af (l'image d'après) et .mv (la barre)
-window.curseur=ba=>{let d=false,att=false,px=0,py=0,v=50;
-  const met=x=>{v=Math.max(0,Math.min(100,x));ba.style.setProperty('--cut',v+'%');ba.setAttribute('aria-valuenow',Math.round(v))},mv=e=>{const r=ba.getBoundingClientRect();met((e.clientX-r.left)/r.width*100)};
+window.curseur=ba=>{let oeil=null,d=false,att=false,px=0,py=0,v=50,g=null;
+  const met=x=>{if(oeil)oeil.disconnect();oeil=null;if(g)g.cancel();g=null;v=Math.max(0,Math.min(100,x));ba.style.setProperty('--cut',v+'%');ba.setAttribute('aria-valuenow',Math.round(v));ba.classList.toggle('plein',v<14);ba.classList.toggle('vide',v>86)},mv=e=>{const r=ba.getBoundingClientRect();met((e.clientX-r.left)/r.width*100)};
   for(const [k,x] of Object.entries({role:'slider',tabindex:0,'aria-label':'Comparer avant et après','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':50}))ba.setAttribute(k,x);
   ba.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const s={ArrowLeft:v-5,ArrowDown:v-5,ArrowRight:v+5,ArrowUp:v+5,Home:0,End:100}[e.key];if(s!==undefined){e.preventDefault();met(s)}});
   // au doigt : horizontal, on compare ; vertical, la page défile
   ba.addEventListener('pointerdown',e=>{if(e.button)return;if(e.pointerType==='mouse'){d=true;ba.setPointerCapture(e.pointerId);mv(e)}else{att=true;px=e.clientX;py=e.clientY}});
   ba.addEventListener('pointermove',e=>{if(att&&!d){const dx=Math.abs(e.clientX-px),dy=Math.abs(e.clientY-py);if(dy>8&&dy>dx){att=false;return}if(dx>6&&dx>dy){d=true;try{ba.setPointerCapture(e.pointerId)}catch(x){}}}if(d)mv(e)});
   ba.addEventListener('pointerup',e=>{if(att&&!d&&Math.abs(e.clientX-px)<8&&Math.abs(e.clientY-py)<8)mv(e);d=att=false});ba.addEventListener('pointercancel',()=>{d=att=false});ba.addEventListener('lostpointercapture',e=>{if(e.target===ba)d=att=false});
+  // à l'ouverture d'une fiche : le même mouvement que chez le client
+  met.joue=()=>{if(oeil)oeil.disconnect();oeil=null;if(d||!window.glissade||matchMedia('(prefers-reduced-motion:reduce)').matches)return met(50);met(100);const go=()=>g=glissade(ba,[ba.querySelector('.af'),ba.querySelector('.af img'),ba.querySelector('.mv')],()=>{g=null;met(50)});
+   // seulement quand la photo est vraiment à l'écran : sinon le mouvement se joue sans témoin
+   oeil=new IntersectionObserver(E=>{if(E.some(e=>e.intersectionRatio>=.55)){oeil.disconnect();oeil=null;if(!d)go()}},{threshold:[.55]});oeil.observe(ba)};
   return met};
 // Pastille qui glisse sous le choix actif (onglets, filtres), et entrée douce du contenu. Seulement transform et opacity : pas d'à-coups.
 {const calme=matchMedia('(prefers-reduced-motion:reduce)'),C='cubic-bezier(.3,.7,.2,1)';

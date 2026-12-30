@@ -128,7 +128,7 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
 @media (min-width:860px){.top .bar,.tabs,.sheet .bar{padding-left:max(16px,calc((100% - 980px)/2 + 16px));padding-right:max(16px,calc((100% - 980px)/2 + 16px))}.sheet .in{grid-template-columns:1.1fr .9fr;align-items:start}.sheet .in>.full{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet.open,.toast{transition:none}}
 .fil{display:flex;gap:2px;padding:3px;margin:0 0 4px;border-radius:99px;background:rgba(19,41,75,.08)}.fil button{flex:1 1 auto;min-height:44px;padding:0 8px;border:0;border-radius:99px;background:transparent;color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap}.fil button[aria-pressed=true]{color:#fff;background:var(--ink)}[data-f=artisan] .client,[data-f=client] .artisan,[data-f=hor] .msgs,[data-f=artisan] #hor,[data-f=client] #hor,[data-f=hor] .mots,[data-f=artisan] .mots{display:none!important}.regle{font-size:14px;color:var(--ink2);margin:0 0 10px}@media(max-width:359px){.fil button{font-size:14px;padding:0 5px}}@media(min-width:860px){.fil{max-width:520px}}
-.seg button,.st3 button{transition:background-color .2s,color .2s,border-color .2s}#etat[hidden]+#suite{margin-top:12px}#note{margin-top:10px}#vocl li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;justify-content:space-between}.eu{margin:0 0 14px}.eu p{margin:0 0 10px}
+.seg button,.st3 button{transition:background-color .2s,color .2s,border-color .2s}#etat[hidden]+#suite{margin-top:12px}#note{margin-top:10px}#vocl li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;justify-content:space-between}.ba .tg{transition:opacity .3s}.ba.plein .tg:nth-last-child(2),.ba.vide .tg:last-child{opacity:0}.eu{margin:0 0 14px}.eu p{margin:0 0 10px}
 </style>
 </head>
 <body><!--email_off-->
@@ -184,7 +184,8 @@ th{font-weight:600;color:var(--ink2);font-size:13px}
   <div class="in" id="sin"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/avant-apres.js?v=4"></script>
+<script src="/glissade.js?v=1"></script>
+<script src="/avant-apres.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -302,10 +303,10 @@ function open(id){const L=D.demandes.find(x=>x.id===id);if(!L){toast('Cette dema
  ${L.s==='visite'?'':`<button class="btn" id="faux" type="button" style="margin-top:18px;width:100%">${FAUX(L)}</button>`}
  <button class="btn danger" id="del" type="button" style="margin-top:18px;width:100%">Effacer cette demande</button></div>`;
  $('cop')?.addEventListener('click',async()=>{const T=lignes(L);try{await navigator.clipboard.writeText([`${L.nom}, ${L.tel}, ${L.cp}`,...(L.coloris?[`Coloris : ${L.coloris}`]:[]),...T.map(([n,p])=>`${n} : ${eur(p)} HT`),...(h=>[`Total HT : ${eur(h)}`,`TVA 10 % : ${eur(Math.round(h*.1))}`,`Total TTC : ${eur(h+Math.round(h*.1))}`])(T.reduce((s,x)=>s+x[1],0)),'TVA à vérifier : 5,5 %, 10 % ou 20 % selon le logement et le produit.'].join('\n').replace(/[\u00a0\u202f\u2060]/g,' '));toast('Estimation copiée.')}catch(e){toast('Votre téléphone refuse la copie. Appuyez longtemps sur l’estimation pour la copier.')}});
- {const pa=$('pa'),pb=$('pb'),ph=$('ph'),ba=$('ba'),b=$('pdv');if(ba&&window.curseur)curseur(ba);
+ {const pa=$('pa'),pb=$('pb'),ph=$('ph'),ba=$('ba'),b=$('pdv');const cu=ba&&window.curseur?curseur(ba):null;
   // le curseur prend la forme de la photo du client ; si une seule image arrive, elle est montrée seule
   if(pa||pb)Promise.all([pa&&img(L,'a',pa),pb&&img(L,'b',pb)]).then(([a,z])=>{if(!ph.isConnected)return;
-   if(a&&z){const k=pb.naturalWidth/pb.naturalHeight;ba.style.aspectRatio=k;ba.style.maxWidth=`max(210px,calc(70vh*${k}))`;b.disabled=false;return}
+   if(a&&z){const k=pb.naturalWidth/pb.naturalHeight;ba.style.aspectRatio=k;ba.style.maxWidth=`max(210px,calc(70vh*${k}))`;b.disabled=false;if(cu)cu.joue();return}
    if(b)b.remove();if(!a&&!z)ph.innerHTML='<small>Les photos n’ont pas pu être chargées. Fermez la demande, puis ouvrez-la à nouveau.</small>';
    else if(ba){const s=(a?pa:pb).src;ph.innerHTML=a?FA():FB(AUJ);$(a?'pa':'pb').src=s}});
   if(b)b.addEventListener('click',async()=>{b.disabled=true;try{const f=await pageDevis({n:D.n,nom:L.nom,projet:L.montre?capi(L.montre.replace(/, [^,]*$/,'')):capi(what(L.items)),coloris:col(L.montre?L.montre.split(', ').pop():L.coloris),avant:pb.src,apres:pa.src});if(await donnerPage(f)==='telecharge')toast('Page téléchargée. Joignez-la à votre devis.')}catch(e){toast('La page n’a pas pu être créée. Réessayez.')}b.disabled=false})}

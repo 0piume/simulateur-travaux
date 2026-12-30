@@ -27,25 +27,25 @@ header{display:flex;align-items:center;justify-content:space-between;height:64px
 .logo{display:inline-flex;align-items:center;gap:9px;font:700 22px/1 "Archivo",system-ui,sans-serif;font-stretch:85%;letter-spacing:-.015em;text-decoration:none;color:var(--ink)}.logo .mk{width:28px;height:28px;flex:none}
 .aud{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
 .hero{display:grid;padding:0 0 64px}
-.ba{position:relative;overflow:hidden;aspect-ratio:390/200;margin:0 -20px;background:#cfd6da;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
-.ba img{position:absolute;width:var(--w,128%);height:auto;max-width:none;left:var(--l,-16.5%);top:var(--t,-27.1%);pointer-events:none;opacity:0;transition:opacity .45s ease}.ba img.on{opacity:1}
-.ba img[data-s="1"]{--w:112%;--l:-12%;--t:-24%}.ba img[data-s="2"]{--w:100%;--l:0%;--t:-6%}
+.ba{position:relative;overflow:hidden;aspect-ratio:3/2;margin:0 -20px;background:#cfd6da;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.dia{--x:100%;position:absolute;inset:0;overflow:hidden;visibility:hidden}.dia.on{visibility:visible}@media(prefers-reduced-motion:reduce){.dia{--x:50%}}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba .after,.ba .in,.ba .mv{position:absolute;inset:0;will-change:transform}
-.ba .after{overflow:hidden;transform:translate3d(var(--x,50%),0,0)}
-.ba .in{transform:translate3d(calc(var(--x,50%)*-1),0,0)}
-.ba .mv{transform:translate3d(var(--x,50%),0,0);pointer-events:none}
+.ba .after{overflow:hidden;transform:translate3d(var(--x),0,0)}
+.ba .in{transform:translate3d(calc(var(--x)*-1),0,0)}
+.ba .mv{transform:translate3d(var(--x),0,0);pointer-events:none}
 .ba .bar{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:#fff}
 .ba .hd{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.22);display:grid;place-items:center}
 .tag{position:absolute;top:10px;padding:4px 8px;border-radius:6px;background:rgba(19,41,75,.62);color:#fff;font-size:14px;font-weight:600}
-.tag.l{left:10px;transition:opacity .3s}.plein .tag.l{opacity:0}.tag.r{right:10px}
+.tag{transition:opacity .3s}.tag.l{left:10px}.tag.r{right:10px}.plein .tag.l,.vide .tag.r{opacity:0}
 .vis{position:relative}
-.sms{display:flex;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 16px rgba(19,41,75,.12);will-change:transform,opacity}
+.sms{display:flex;gap:10px;margin:0;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 16px rgba(19,41,75,.12);will-change:transform,opacity}
 .sms i{flex:none;width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center;margin-top:1px}
 .sms p{margin:0;font-size:14px;line-height:1.35}.sms small{display:block;font-size:14px;color:var(--ink2)}.sms b{display:block;font-size:14px}
-.sous{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.vues{display:flex;gap:4px;flex:1}
-.vue{flex:1;min-height:44px;padding:0 4px;border:0;border-bottom:2px solid var(--line);background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer}
-.vue[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.sous{display:flex;align-items:center;justify-content:center;gap:16px}
+.vues{display:flex}
+.vue{padding:10px 4px;border:0;background:none;cursor:pointer;position:relative}.vue::after{content:"";position:absolute;inset:-10px 0}
+.vue i{display:block;width:26px;height:4px;border-radius:4px;background:#d3d7de;overflow:hidden}.vue u{display:block;height:100%;border-radius:4px;background:var(--ink);transform:scaleX(0);transform-origin:0 0}.vue[aria-pressed=true] u{transform:none}
 .chips{display:none;justify-content:center;gap:16px;padding:14px 0 0}
 .chip{position:relative;width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);cursor:pointer;padding:0}.chip::after{content:"";position:absolute;inset:-6px}
 .chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
@@ -85,14 +85,16 @@ h2{font:700 26px/1.15 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spa
 .next{padding:0 0 48px}.next p{margin:0;color:var(--ink2);max-width:62ch}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 @media (min-width:640px) and (max-width:859px) and (max-height:480px){.hero{grid-template-columns:1fr 1fr;gap:20px;align-items:start}.ba{margin:0;border-radius:12px}h1{margin-top:0;font-size:27px}}
+/* petits téléphones : le bouton avant le SMS, pour qu'il se voie sans défiler */
+@media (max-width:859px) and (max-height:663px) and (orientation:portrait){.vis{display:contents}.sms{order:3;margin-top:16px}h1{font-size:27px;margin:4px 0 8px}.lead{font-size:16px;line-height:1.4}.btns{margin-top:12px}}
 @media (min-width:860px){
  body{font-size:17px}
  header{height:72px}
  .hero{grid-template-columns:1fr 1.1fr;gap:20px 56px;align-items:center;padding:32px 0 112px}
  .hero .txt{order:-1}
- .sms{position:absolute;z-index:2;left:50%;top:14px;width:330px;margin:0 0 0 -165px;border:0;pointer-events:none} /* dans le ciel, entre les étiquettes : jamais sur la maison */
- .chips{display:flex;padding:0}.sous{margin-top:12px}.vues{flex:none}.vue{padding:0 14px}
- .ba{margin:0;aspect-ratio:auto;height:420px;border-radius:16px}.ba img{--w:118%;--l:-9%;--t:-8.1%;min-height:112%;object-fit:cover}.ba img[data-s="1"]{--w:112%;--l:-10%;--t:-3%}.ba img[data-s="2"]{--w:112%;--l:-4%;--t:-2%}
+ .sms{margin-top:12px}
+ .chips{display:flex;padding:0}.sous{margin-top:14px;justify-content:space-between}.vues{margin-left:-4px}
+ .ba{margin:0;border-radius:16px}
  h1{font-size:48px;line-height:1.08;margin-top:0}
  .lead{font-size:20px}
  .hero .btn.dark,.offer .btn{width:auto}
@@ -124,17 +126,17 @@ h1,h2,h3,summary{text-wrap:balance}
 
 <section class="hero">
   <div class="vis">
-  <div class="ba" id="ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparer avant et après : la même maison avec des volets et des fenêtres neufs, image simulée par IA. Flèches gauche et droite pour déplacer.">
-    <picture><source srcset="simulateur/facade-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="simulateur/facade.avif" type="image/avif"><img src="simulateur/facade.webp" alt="" class="on" data-s="0" fetchpriority="high" width="1248" height="832"></picture>
-    <div class="after"><div class="in"><picture><source srcset="simulateur/facade-v2-r0-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="simulateur/facade-v2-r0.avif" type="image/avif"><img src="simulateur/facade-v2-r0.webp" alt="" class="on" data-s="0" width="1248" height="832"></picture></div></div>
-    <div class="mv"><div class="bar"></div><div class="hd" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#13294b"><path d="M10 7v10l-6-5zM14 7v10l6-5z"/></svg></div></div>
+  <div class="ba" id="ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Comparer avant et après : la même maison avec des volets et des fenêtres neufs, image simulée par IA. Flèches gauche et droite pour déplacer.">
+    <div class="dia on"><picture><source srcset="simulateur/facade-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="simulateur/facade.avif" type="image/avif"><img src="simulateur/facade.webp" alt="" fetchpriority="high" width="1248" height="832"></picture>
+    <div class="after"><div class="in"><picture><source srcset="simulateur/facade-v2-r0-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="simulateur/facade-v2-r0.avif" type="image/avif"><img src="simulateur/facade-v2-r0.webp" alt="" width="1248" height="832"></picture></div></div>
+    <div class="mv"><div class="bar"></div><div class="hd" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#13294b"><path d="M10 7v10l-6-5zM14 7v10l6-5z"/></svg></div></div></div>
     <span class="tag l">Aujourd’hui</span><span class="tag r">Simulation IA</span>
   </div>
     <div class="sous">
     <div class="vues" role="group" aria-label="Choisir l’exemple">
-      <button class="vue" type="button" aria-pressed="true">Maison</button>
-      <button class="vue" type="button" aria-pressed="false">Portail</button>
-      <button class="vue" type="button" aria-pressed="false">Appartement</button>
+      <button class="vue" type="button" aria-pressed="true" aria-label="Maison"><i><u></u></i></button>
+      <button class="vue" type="button" aria-pressed="false" aria-label="Portail"><i><u></u></i></button>
+      <button class="vue" type="button" aria-pressed="false" aria-label="Appartement"><i><u></u></i></button>
     </div>
     <div class="chips" role="group" aria-label="Choisir la couleur"></div>
     </div>
@@ -142,7 +144,7 @@ h1,h2,h3,summary{text-wrap:balance}
   </div>
   <div class="txt">
     <h1>Vos clients voient vos menuiseries chez eux.</h1>
-    <p class="lead">Un simulateur à votre nom et à vos prix : fenêtres, volets, portes ou portails. Votre client prend en photo sa maison, ou sa fenêtre en appartement.</p>
+    <p class="lead">Un simulateur à votre nom et à vos prix : fenêtres, volets, portes ou portails. Une photo de chez eux suffit.</p>
     <div class="btns"><a class="btn dark" href="simulateur/">Essayer un exemple (2 min)</a></div>
     <p class="trust"><b>1er mois à 49 € HT, puis 99 € HT par mois, sans engagement.</b> <br>Aucune demande de rappel le 1er mois ? Vous êtes remboursé, ou le mois suivant est offert, si votre lien est sur votre fiche Google.</p>
   </div>
@@ -210,43 +212,52 @@ h1,h2,h3,summary{text-wrap:balance}
   <a href="mentions/">Mentions légales et crédits photos</a>
 </footer>
 </div>
+<script src="/glissade.js?v=1"></script>
 <script>
 (()=>{
-const ba=document.getElementById('ba'),avant=ba,apres=ba.querySelector('.in'),smsp=document.getElementById('smsp'),chips=ba.parentNode.querySelector('.chips'),vues=[...document.querySelectorAll('.vue')],calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ba=document.getElementById('ba'),sms=document.getElementById('sms'),smsp=document.getElementById('smsp'),chips=ba.parentNode.querySelector('.chips'),vues=[...document.querySelectorAll('.vue')],calme=!window.glissade||matchMedia('(prefers-reduced-motion: reduce)').matches,DUREE=window.GLISSADE;
 const G=['#383e42','Gris anthracite'],R=[G,['#6c6960','Gris quartz'],['#587f4b','Vert réséda'],['#637d96','Bleu pigeon']];
 const V=[
  {a:'facade',b:i=>'facade-v2-r'+i,c:R,t:'la même maison avec des volets et des fenêtres neufs',s:smsp.innerHTML},
  {a:'pierre',b:i=>'pierre-v3-r'+i,c:R,t:'la même maison avec des volets et un portail neufs',s:'Volets et portail. <span style="white-space:nowrap">8 600 –⁠ 13 000 € TTC</span>'},
  {a:'appart',b:i=>'appart-b-'+['9016','7016','6011','chene-dore'][i],c:[['#f1f0ea','Blanc'],G,['#587f4b','Vert réséda'],['#a5682a','Chêne doré']],t:'la même pièce d’appartement avec des fenêtres neuves',s:'Fenêtres. <span style="white-space:nowrap">2 100 –⁠ 3 300 € TTC</span>'}];
-let n=0,auto=!calme,minuteur=0,A=[],cx=50;
-// même format que la première photo, déjà choisi par le navigateur (léger sur téléphone)
-const fin=()=>(ba.querySelector('img').currentSrc.match(/((?:-960)?\.(?:avif|webp))$/)||[,'.webp'])[1];
+let n=0,auto=!calme,minuteur=0,tours=0,g=null,barre=null,cx=calme?50:100;
+// une diapositive par exemple : photo d'aujourd'hui, photo simulée et curseur avancent ensemble
+const D=[ba.querySelector('.dia')];
 const pret=im=>im.decode?im.decode().then(()=>1,()=>im.naturalWidth>0):Promise.resolve(1);
-const image=(ou,k,nom)=>{let im=ou.querySelector(`:scope>img[data-s="${k}"],:scope>picture>img[data-s="${k}"]`);if(!im){im=new Image(1248,832);im.alt='';im.dataset.s=k;ou.insertBefore(im,ou===ba?ba.querySelector('.after'):null)}if(nom){if(im.parentNode.tagName==='PICTURE')im.parentNode.querySelectorAll('source').forEach(x=>x.remove());im.src='simulateur/'+nom+fin()}return im};
-const charge=k=>{const a=image(avant,k),b=image(apres,k);if(!a.getAttribute('src'))image(avant,k,V[k].a);if(!b.getAttribute('src'))image(apres,k,V[k].b(0));return Promise.all([pret(a),pret(b)]).then(x=>x.every(Boolean))};
-const put=x=>{cx=Math.min(100,Math.max(0,x));ba.style.setProperty('--x',cx+'%');ba.setAttribute('aria-valuenow',Math.round(cx))};
-// Balayage : du milieu jusqu'au bout à gauche (on voit la photo entière après travaux), un arrêt, puis retour au milieu.
-// Une seule courbe, animée par la carte graphique (transform), donc sans à-coups. « Aujourd'hui » s'efface pendant qu'on ne voit plus la photo d'avant.
-const DUREE=3800,doux=x=>(1-Math.cos(Math.PI*x))/2,pos=u=>u<.4?50-50*doux(u/.4):u<.62?0:50*doux((u-.62)/.38);let T=[];
-const etiq=on=>ba.classList.toggle('plein',on),libre=()=>{T.forEach(clearTimeout);T=[];etiq(false)};
-const fige=()=>{if(A[0]&&A[0].playState==='running')put(pos(Math.min(1,(A[0].currentTime||DUREE)/DUREE)));A.forEach(x=>x.cancel());A=[];libre();etiq(cx<14)};
-const balaye=()=>{A.forEach(x=>x.cancel());A=[];libre();put(50);if(calme)return;const N=90,kf=k=>Array.from({length:N+1},(_,i)=>({transform:`translate3d(${k*pos(i/N)}%,0,0)`}));A=[['.after',1],['.in',-1],['.mv',1]].map(([c,k])=>ba.querySelector(c).animate(kf(k),{duration:DUREE,easing:'linear'}));T=[setTimeout(()=>etiq(true),DUREE*.27),setTimeout(()=>etiq(false),DUREE*.74)]};
-const arrive=d=>{if(!calme)document.getElementById('sms').animate([{opacity:0,transform:'translate3d(0,-24px,0) scale(.96)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1.15)',delay:d,fill:'backwards'})};
-const couleurs=()=>{chips.replaceChildren(...V[n].c.map(([fond,nom],i)=>{const c=document.createElement('button');c.type='button';c.className='chip';c.style.background=fond;c.setAttribute('aria-label',nom);const im=image(apres,n);c.setAttribute('aria-pressed',(im.dataset.c||0)==i);
- c.onclick=()=>{arrete();const k=n,s=new Image();im.dataset.c=i;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===c));s.src='simulateur/'+V[k].b(i)+fin();pret(s).then(()=>{if(+im.dataset.c===i)image(apres,k,V[k].b(i))})};return c}))};
-const montre=k=>charge(k).then(ok=>{if(!ok)return false;n=k;ba.querySelectorAll('img').forEach(im=>im.classList.toggle('on',+im.dataset.s===k));vues.forEach((v,i)=>v.setAttribute('aria-pressed',i===k));smsp.innerHTML=V[k].s;ba.setAttribute('aria-label','Comparer avant et après : '+V[k].t+', image simulée par IA. Flèches gauche et droite pour déplacer.');couleurs();balaye();arrive(900);return true});
-// Défilement : un seul tour, qui revient à la première photo. Le moindre geste l'arrête pour de bon.
+// même format que la première photo, déjà choisi par le navigateur (léger sur téléphone)
+const fin=()=>(D[0].querySelector('img').currentSrc.match(/((?:-960)?\.(?:avif|webp))$/)||[,'.webp'])[1];
+const poseB=(k,i)=>{const im=D[k].querySelector('.in img');if(im.parentNode.tagName==='PICTURE')im.parentNode.replaceWith(im);im.src='simulateur/'+V[k].b(i)+fin()};
+const charge=k=>{if(!D[k]){const f=fin(),x=D[k]=D[0].cloneNode(true);x.classList.remove('on');x.style.cssText='';x.querySelectorAll('picture').forEach(p=>p.replaceWith(p.querySelector('img')));const[a,b]=x.querySelectorAll('img');a.removeAttribute('fetchpriority');a.src='simulateur/'+V[k].a+f;b.src='simulateur/'+V[k].b(0)+f;D[0].after(x)}return Promise.all([...D[k].querySelectorAll('img')].map(pret)).then(x=>x.every(Boolean))};
+const etiq=()=>{ba.classList.toggle('plein',cx<14);ba.classList.toggle('vide',cx>86)};
+const put=x=>{cx=Math.min(100,Math.max(0,x));D[n].style.setProperty('--x',cx+'%');ba.setAttribute('aria-valuenow',Math.round(cx));etiq()};
+const RESTE=2600,libre=()=>{if(g)g.cancel();if(barre)barre.cancel();g=barre=null};
+const fige=()=>{const c=g?g.ou():cx;libre();put(c)};
+const balaye=()=>{libre();if(calme)return put(50);put(100);g=glissade(ba,['.after','.in','.mv'].map(c=>D[n].querySelector(c)),()=>{g=null;put(50)});
+ if(auto)barre=vues[n].querySelector('u').animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:DUREE+RESTE,easing:'linear'})};
+const arrive=d=>{if(!calme)sms.animate([{opacity:0,transform:'translate3d(0,-14px,0) scale(.97)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1.1)',delay:d,fill:'backwards'})};
+const couleurs=()=>{const k=n;chips.replaceChildren(...V[k].c.map(([fond,nom],i)=>{const c=document.createElement('button');c.type='button';c.className='chip';c.style.background=fond;c.setAttribute('aria-label',nom);c.setAttribute('aria-pressed',(D[k].dataset.c||0)==i);
+ c.onclick=()=>{arrete();fige();put(50);const s=new Image();D[k].dataset.c=i;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===c));s.src='simulateur/'+V[k].b(i)+fin();pret(s).then(()=>{if(+D[k].dataset.c===i)poseB(k,i)})};return c}))};
+let bouge=Promise.resolve();
+// la photo suivante pousse la précédente, comme une page
+const montre=k=>{fige();const av=D[n],ap=D[k],sens=(k-n+V.length)%V.length===V.length-1?-1:1;n=k;ap.classList.add('on');put(100);
+ vues.forEach((v,i)=>v.setAttribute('aria-pressed',i===k));smsp.innerHTML=V[k].s;ba.setAttribute('aria-label','Comparer avant et après : '+V[k].t+', image simulée par IA. Flèches gauche et droite pour déplacer.');couleurs();
+ if(calme){av.classList.remove('on');put(50);return}const o={duration:620,easing:'cubic-bezier(.45,0,.15,1)',fill:'both'},x=av.animate([{transform:'none'},{transform:`translateX(${-100*sens}%)`}],o),y=ap.animate([{transform:`translateX(${100*sens}%)`},{transform:'none'}],o);
+ arrive(300);balaye();ba.classList.remove('vide');setTimeout(()=>{if(n===k&&(g?g.ou():cx)>86)ba.classList.add('vide')},330);bouge=x.finished.then(()=>{av.classList.remove('on');x.cancel();y.cancel()})};
+// Défilement : la suivante vient seulement quand l'histoire est finie, que ses photos sont prêtes et que l'on regarde. Trois tours au plus.
 const arrete=()=>{auto=false;clearTimeout(minuteur)};
 const vu=()=>{const r=ba.getBoundingClientRect();return !document.hidden&&r.bottom>r.height/2&&r.top<innerHeight-r.height/2};
-const suite=()=>{clearTimeout(minuteur);if(auto)minuteur=setTimeout(()=>{if(!auto)return;if(!vu())return suite();const k=(n+1)%V.length;charge(k).then(ok=>{if(!auto)return;if(!ok)return arrete();montre(k).then(()=>k?suite():arrete())})},7000)};
-let voulu=0;vues.forEach((v,k)=>v.addEventListener('click',()=>{arrete();if(k===n)return balaye();const j=++voulu;charge(k).then(()=>{if(j===voulu)montre(k)})}));
-const set=e=>{const r=ba.getBoundingClientRect();put((e.clientX-r.left)/r.width*100);etiq(cx<14)};let d=false,sx=0,sy=0,t=false;
-ba.addEventListener('keydown',e=>{const p={ArrowLeft:-5,ArrowRight:5}[e.key];if(p){arrete();fige();put(cx+p);etiq(cx<14);e.preventDefault()}});
-ba.addEventListener('pointerdown',e=>{arrete();fige();if(e.pointerType==='mouse'){d=true;set(e)}else{t=true;d=false;sx=e.clientX;sy=e.clientY}});
-addEventListener('pointermove',e=>{if(t&&!d){const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dy>8&&dy>dx){t=false;return}if(dx>8&&dx>dy)d=true}if(d)set(e)});
-addEventListener('pointerup',e=>{if(t&&!d&&Math.abs(e.clientX-sx)<8&&Math.abs(e.clientY-sy)<8)set(e);d=false;t=false});addEventListener('pointercancel',()=>{d=false;t=false});
-couleurs();if(calme)return;document.documentElement.classList.add('js-anim');
-charge(0).then(()=>setTimeout(()=>{if(!auto)return;balaye();arrive(900);suite();charge(1).then(()=>charge(2))},500));
+const suite=(d=DUREE+RESTE)=>{clearTimeout(minuteur);if(auto)minuteur=setTimeout(()=>{if(!auto)return;if(!vu())return suite(700);const k=(n+1)%V.length;charge(k).then(ok=>{if(!auto)return;if(!ok)return arrete();if(!k&&++tours>=3)auto=false;montre(k);suite()})},d)};
+// un geste sur la photo met en pause ; sans geste pendant 10 secondes, le défilement reprend. Un exemple choisi reste affiché.
+let choisi=calme;const pause=()=>{arrete();if(!choisi&&tours<3)minuteur=setTimeout(()=>{if(d||t)return pause();auto=true;suite(0)},10000)};
+let voulu=0;vues.forEach((v,k)=>v.addEventListener('click',()=>{choisi=true;arrete();const j=++voulu;Promise.all([charge(k),bouge]).then(()=>{if(j!==voulu)return;if(k===n)balaye();else montre(k)})}));
+const set=e=>{const r=ba.getBoundingClientRect();put((e.clientX-r.left)/r.width*100)};let d=false,sx=0,sy=0,t=false;
+ba.addEventListener('keydown',e=>{const p={ArrowLeft:-5,ArrowRight:5}[e.key];if(p){pause();fige();put(cx+p);e.preventDefault()}});
+ba.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){pause();fige();d=true;set(e)}else{t=true;d=false;sx=e.clientX;sy=e.clientY}});
+addEventListener('pointermove',e=>{if(t&&!d){const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dy>8&&dy>dx){t=false;return}if(dx>8&&dx>dy){pause();fige();d=true}}if(d)set(e)});
+addEventListener('pointerup',e=>{if(t&&!d&&Math.abs(e.clientX-sx)<8&&Math.abs(e.clientY-sy)<8){pause();fige();set(e)}d=false;t=false});addEventListener('pointercancel',()=>{d=false;t=false});
+couleurs();if(calme)return put(50);etiq();document.documentElement.classList.add('js-anim');
+charge(0).then(()=>setTimeout(()=>{if(!auto)return;balaye();arrive(300);suite();charge(1).then(()=>charge(2))},300));
 })();
 </script>
 <!--/email_off--></body>
