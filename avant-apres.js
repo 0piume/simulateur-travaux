@@ -39,3 +39,13 @@ window.curseur=ba=>{let d=false,att=false,px=0,py=0,v=50;
   ba.addEventListener('pointermove',e=>{if(att&&!d){const dx=Math.abs(e.clientX-px),dy=Math.abs(e.clientY-py);if(dy>8&&dy>dx){att=false;return}if(dx>6&&dx>dy){d=true;try{ba.setPointerCapture(e.pointerId)}catch(x){}}}if(d)mv(e)});
   ba.addEventListener('pointerup',e=>{if(att&&!d&&Math.abs(e.clientX-px)<8&&Math.abs(e.clientY-py)<8)mv(e);d=att=false});ba.addEventListener('pointercancel',()=>{d=att=false});ba.addEventListener('lostpointercapture',e=>{if(e.target===ba)d=att=false});
   return met};
+// Pastille qui glisse sous le choix actif (onglets, filtres), et entrée douce du contenu. Seulement transform et opacity : pas d'à-coups.
+{const calme=matchMedia('(prefers-reduced-motion:reduce)'),C='cubic-bezier(.3,.7,.2,1)';
+document.head.insertAdjacentHTML('beforeend','<style>.gli{position:relative}.gli>button{position:relative;z-index:1;transition:color .2s}.gli>button[aria-current],.gli>button[aria-pressed=true]{background:transparent!important}.gl{position:absolute;left:0;top:0;border-radius:99px;background:var(--ink);transform-origin:0 0;pointer-events:none}</style>');
+window.pastille=(z,actif)=>{const g=document.createElement('i');g.className='gl';g.setAttribute('aria-hidden','true');z.prepend(g);z.classList.add('gli');let av='';
+ const poser=anime=>{const b=z.querySelector(actif);if(!b||!b.offsetWidth){g.style.width=0;av='';return}const x=b.offsetLeft,y=b.offsetTop,w=b.offsetWidth,h=b.offsetHeight,c=[x,y,w,h].join();if(c===av)return;
+  const r=g.getBoundingClientRect(),o=z.getBoundingClientRect(),X=r.left-o.left+z.scrollLeft-z.clientLeft,Y=r.top-o.top-z.clientTop;g.getAnimations().forEach(a=>a.cancel());
+  Object.assign(g.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});if(anime&&av&&!calme.matches)g.animate([{transform:`translate(${X-x}px,${Y-y}px) scale(${r.width/w},${r.height/h})`},{transform:'none'}],{duration:300,easing:C});av=c};
+ new MutationObserver(()=>poser(1)).observe(z,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-pressed']});
+ const ro=new ResizeObserver(()=>poser(0));ro.observe(z);z.querySelectorAll('button').forEach(b=>ro.observe(b));poser(0)};
+window.entree=e=>{if(e&&!calme.matches)e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:240,easing:C})}}

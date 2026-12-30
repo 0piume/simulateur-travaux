@@ -67,4 +67,4 @@ d=mots(d)
 open(f'{root}/{slug}/tableau-de-bord/index.html','w',encoding='utf-8').write(d)
 print(f'ok : /{slug}/ et /{slug}/tableau-de-bord/')
 import subprocess as _sp
-_sp.run([sys.executable,os.path.join(root,'outils','guide.py'),slug,A.produits,nom],check=True)
+_sp.run([sys.executable,os.path.join(root,'outils','guide.py'),slug,A.produits,nom,A.couleur or '',logo or ''],check=True)

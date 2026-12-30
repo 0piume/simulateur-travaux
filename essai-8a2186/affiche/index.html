@@ -19,8 +19,9 @@ body{background:#ffffff;font:400 16px/1.45 "Instrument Sans",system-ui,sans-seri
 .bt{display:flex;gap:10px;flex-wrap:wrap}.bar .b2{background:#fff;color:#13294b;box-shadow:inset 0 0 0 1.5px #13294b}
 .sheet{width:148mm;height:210mm;margin:16px auto 40px;background:#f4f1ec;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(10,30,60,.18)}
 .top{background:#13294b;color:#fff;padding:5mm 9mm;font:800 13pt/1 "Archivo",system-ui,sans-serif;font-stretch:82%;letter-spacing:.02em}
-.ph{position:relative;height:66mm;display:flex;margin:6mm 9mm 0;border-radius:5mm;overflow:hidden}
-.ph div{flex:1;background-size:cover;background-position:36% 70%}
+.top{display:flex;align-items:center;gap:4mm}.top img{height:10mm;max-width:40mm;object-fit:contain;background:#fff;border-radius:1.5mm;padding:1mm;margin:-1.5mm 0}
+.ph{position:relative;height:74mm;margin:6mm 9mm 0;border-radius:5mm;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.ph .ap{clip-path:inset(0 0 0 50%)}
 .ph i{position:absolute;top:0;bottom:0;left:50%;width:.7mm;background:#fff}
 .ph span{position:absolute;top:3mm;background:rgba(19,41,75,.72);color:#fff;border-radius:99px;padding:1mm 3mm;font-weight:600;font-size:10pt}
 .in{padding:6mm 9mm 7mm;display:flex;flex-direction:column;flex:1}
@@ -42,7 +43,7 @@ ol li::before{content:counter(n);display:grid;place-items:center;width:7mm;heigh
 <div class="bar"><p>Format A5. Imprimez-la en couleur, ou envoyez ce lien à votre imprimeur.</p><span class="bt"><button type="button" onclick="print()">Imprimer l’affiche</button><button type="button" class="b2" onclick="const b=this;navigator.clipboard.writeText(location.href).then(()=>b.textContent='Lien copié',()=>b.textContent='Copie impossible')">Copier le lien</button></span></div>
 <div class="sheet">
   <div class="top">Menuiserie</div>
-  <div class="ph"><div style="background-image:url(../../simulateur/facade.jpg)"></div><div style="background-image:url(../../simulateur/facade-v2-r0.jpg)"></div><i></i><span style="left:3mm">Aujourd’hui</span><span style="right:3mm">Simulation IA</span></div>
+  <div class="ph"><img src="../../simulateur/facade.jpg" alt=""><img class="ap" src="../../simulateur/facade-v2-r0.jpg" alt="Maison d’exemple, à gauche aujourd’hui, à droite après travaux, image simulée par IA"><i></i><span style="left:3mm">Aujourd’hui</span><span style="right:3mm">Simulation IA</span></div>
   <div class="in">
     <h1>Fenêtres, volets et portails : voyez-les chez vous avant les travaux.</h1>
     <ol><li>Prenez en photo votre façade, ou votre fenêtre en appartement</li><li>Choisissez nos produits et nos couleurs, voyez le résultat et le prix</li><li>Demandez à être rappelé quand ça vous arrange</li></ol>
