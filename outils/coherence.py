@@ -125,7 +125,7 @@ if PROJET:
     FAITS4 = {'7016': 'r0', '7039': 'r1', '6011': 'r2', '5014': 'r3'}; codes = re.findall(r"'([\w-]+)': \('[^']+', '[^']+', '#", nv)
     if len(codes) < 16: E.append('coloris : liste introuvable dans nouveau.py, contrôle à revoir')
     for k in codes:
-        for m in ((f'facade-v2-{FAITS4[k]}', f'pierre-v3-{FAITS4[k]}') if k in FAITS4 else (f'facade-e-{k}', f'pierre-f-{k}')):
+        for m in ((f'facade-v2-{FAITS4[k]}', f'pierre-v3-{FAITS4[k]}') if k in FAITS4 else (f'facade-g-{k}', f'pierre-f-{k}')):
             if not all(os.path.exists(f'{ICI}/simulateur/{m}{x}') for x in ('.webp', '.avif', '-960.avif')): E.append(f'coloris « {k} » : image {m} absente (outils/coloris-maisons.py)')
         for m in (f'appart-b-{k}', f'appart-vr-b-{k}', f'appart-v-b-{k}'):
             if not all(os.path.exists(f'{ICI}/simulateur/{m}{x}') for x in ('.webp', '.avif', '-960.avif')): E.append(f'coloris « {k} » : image {m} absente (outils/coloris-appart.py)')

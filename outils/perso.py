@@ -11,7 +11,7 @@ Les produits, coloris et prix se modifient ensuite à la main dans <dossier>/ind
 et <dossier>/tableau-de-bord/index.html (tableau P)."""
 import html as _h,sys,os,re,shutil,argparse
 ap=argparse.ArgumentParser();ap.add_argument('slug');ap.add_argument('nom');ap.add_argument('acc')
-ap.add_argument('--couleur');ap.add_argument('--produits',default='fenêtres, volets et portails',help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--logo');ap.add_argument('--forme',choices=['carre','rond'],help='forme des boutons, si l\'artisan le demande');ap.add_argument('--api',help='adresse du serveur : la page devient la version en service (vraie photo, vraie demande). Sans --api : démo.')
+ap.add_argument('--couleur');ap.add_argument('--produits',required=True,help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--logo');ap.add_argument('--forme',choices=['carre','rond'],help='forme des boutons, si l\'artisan le demande');ap.add_argument('--api',help='adresse du serveur : la page devient la version en service (vraie photo, vraie demande). Sans --api : démo.')
 A=ap.parse_args();slug,nom,acc=A.slug,' '.join(A.nom.split()),A.acc  # nom gardé tel que l'artisan l'écrit
 if A.couleur and not re.fullmatch(r'#[0-9a-fA-F]{6}',A.couleur):sys.exit('couleur au format #rrggbb')
 def style(logo_url,pol=None):
@@ -54,6 +54,7 @@ if A.api:
 def mots(x):
     for o,n in (('Dans cet exemple','Dans cette démo'),('Cet exemple commence','Cette démo commence'),('C’est un exemple :','C’est une démo :'),('C’est un exemple\u00a0:','C’est une démo\u00a0:'),('>Exemple<','>Démo<'),('>Exemple.','>Démo.'),('>Exemple ·','>Démo ·'),('>Exemple :','>Démo :'),('>Exemple\u00a0:','>Démo\u00a0:'),('(Exemple','(Démo'),("'Exemple, client","'Démo, client"),('· Exemple<','· Démo<'),('(exemple)','(démo)')):x=x.replace(o,n)
     return x
+c=c.replace('href="maison-','href="/simulateur/maison-')  # icônes : une seule copie
 c=mots(c)
 open(f'{root}/{slug}/index.html','w',encoding='utf-8').write(c)
 d=open(f'{root}/simulateur/tableau-de-bord/index.html',encoding='utf-8').read()

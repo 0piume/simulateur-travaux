@@ -251,7 +251,7 @@ const marque=k=>vues.forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
 let voulu=0;vues.forEach((v,k)=>v.addEventListener('click',()=>{const j=++voulu;marque(k);Promise.all([charge(0).then(()=>charge(k)),bouge]).then(([ok])=>{if(j!==voulu)return;if(!ok)return marque(n);if(k===n)balaye();else montre(k)})}));
 const set=e=>{const r=ba.getBoundingClientRect();put((e.clientX-r.left)/r.width*100)};let d=false,sx=0,sy=0,t=false;
 ba.addEventListener('keydown',e=>{const p={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,Home:-100,End:100}[e.key];if(p){fige();put(cx+p);e.preventDefault()}});
-ba.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){fige();d=true;set(e)}else{t=true;d=false;sx=e.clientX;sy=e.clientY}});
+ba.addEventListener('pointerdown',e=>{if(e.button)return;if(e.pointerType==='mouse'){fige();d=true;set(e)}else{t=true;d=false;sx=e.clientX;sy=e.clientY}});
 addEventListener('pointermove',e=>{if(t&&!d){const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dy>8&&dy>dx){t=false;return}if(dx>8&&dx>dy){fige();d=true}}if(d)set(e)});
 addEventListener('pointerup',e=>{if(t&&!d&&Math.abs(e.clientX-sx)<8&&Math.abs(e.clientY-sy)<8){fige();set(e)}d=false;t=false});addEventListener('pointercancel',()=>{d=false;t=false});
 couleurs();if(calme)return put(50);etiq();document.documentElement.classList.add('js-anim');
