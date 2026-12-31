@@ -85,6 +85,7 @@ h2{font:700 26px/1.15 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spa
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 @media (min-width:540px) and (max-width:639px) and (max-height:480px){h1{font-size:23px!important}.lead{font-size:15px}.hero .btn.dark{padding:0 8px;font-size:16px}}
 @media (min-width:540px) and (max-width:859px) and (max-height:480px){.hero{grid-template-columns:1fr 1fr;gap:20px;align-items:start}.ba{margin:0;border-radius:12px}h1{margin-top:0;font-size:27px}}
+@media (max-width:374px){.lead{font-size:16px;line-height:1.4}h1{margin:10px 0 8px}.btns{margin-top:14px}}
 /* petits téléphones : le bouton avant le SMS, pour qu'il se voie sans défiler */
 @media (max-width:859px) and (max-height:663px) and (orientation:portrait){.vis{display:contents}.sms{order:3;margin-top:16px}h1{font-size:27px;margin:4px 0 8px}.lead{font-size:16px;line-height:1.4}.btns{margin-top:12px}}
 @media (min-width:860px){
@@ -233,10 +234,12 @@ const etiq=()=>{ba.classList.toggle('plein',cx<14);ba.classList.toggle('vide',cx
 const put=x=>{cx=Math.min(100,Math.max(0,x));D[n].style.setProperty('--x',cx+'%');ba.setAttribute('aria-valuenow',Math.round(cx));etiq()};
 const libre=()=>{if(g)g.cancel();g=null};
 const fige=()=>{const c=g?g.ou():cx;libre();put(c)};
+// retour doux au milieu, sans saut
+const milieu=()=>{const de=cx,t0=performance.now();if(calme||Math.abs(de-50)<1)return put(50);let id=0,stop=false;const f=t=>{if(stop)return;const p=Math.min(1,(t-t0)/450);if(p>=1){g=null;return put(50)}put(de+(50-de)*(1-(1-p)**3));id=requestAnimationFrame(f)};g={ou:()=>cx,cancel:()=>{stop=true;cancelAnimationFrame(id)}};id=requestAnimationFrame(f)};
 const balaye=()=>{libre();if(calme)return put(50);put(100);g=glissade(ba,['.after','.in','.mv'].map(c=>D[n].querySelector(c)),()=>{g=null;put(50)})};
 const arrive=d=>{if(!calme)sms.animate([{opacity:0,transform:'translate3d(0,-14px,0) scale(.97)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1.1)',delay:d,fill:'backwards'})};
 const couleurs=()=>{const k=n;chips.replaceChildren(...V[k].c.map(([fond,nom],i)=>{const c=document.createElement('button');c.type='button';c.className='chip';c.style.background=fond;c.setAttribute('aria-label',nom);c.setAttribute('aria-pressed',(D[k].dataset.c||0)==i);
- c.onclick=()=>{fige();put(50);const s=new Image();D[k].dataset.c=i;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===c));s.src='simulateur/'+V[k].b(i)+fin();pret(s).then(()=>{if(+D[k].dataset.c===i)poseB(k,i)})};return c}))};
+ c.onclick=()=>{fige();milieu();const s=new Image();D[k].dataset.c=i;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===c));s.src='simulateur/'+V[k].b(i)+fin();pret(s).then(()=>{if(+D[k].dataset.c===i)poseB(k,i)})};return c}))};
 let bouge=Promise.resolve();
 // la photo suivante pousse la précédente, comme une page
 const montre=k=>{fige();const av=D[n],ap=D[k],sens=(k-n+V.length)%V.length===V.length-1?-1:1;n=k;ap.classList.add('on');put(100);
@@ -244,9 +247,10 @@ const montre=k=>{fige();const av=D[n],ap=D[k],sens=(k-n+V.length)%V.length===V.l
  if(calme){av.classList.remove('on');put(50);return}const o={duration:620,easing:'cubic-bezier(.45,0,.15,1)',fill:'both'},x=av.animate([{transform:'none'},{transform:`translateX(${-100*sens}%)`}],o),y=ap.animate([{transform:`translateX(${100*sens}%)`},{transform:'none'}],o);
  arrive(300);balaye();ba.classList.remove('vide');setTimeout(()=>{if(n===k&&(g?g.ou():cx)>86)ba.classList.add('vide')},330);bouge=x.finished.then(()=>{av.classList.remove('on');x.cancel();y.cancel()})};
 // Le visiteur choisit l'exemple : rien ne change tout seul (Baymard et Nielsen Norman déconseillent le défilement automatique sur téléphone).
-let voulu=0;vues.forEach((v,k)=>v.addEventListener('click',()=>{const j=++voulu;Promise.all([charge(k),bouge]).then(()=>{if(j!==voulu)return;if(k===n)balaye();else montre(k)})}));
+const marque=k=>vues.forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
+let voulu=0;vues.forEach((v,k)=>v.addEventListener('click',()=>{const j=++voulu;marque(k);Promise.all([charge(0).then(()=>charge(k)),bouge]).then(([ok])=>{if(j!==voulu)return;if(!ok)return marque(n);if(k===n)balaye();else montre(k)})}));
 const set=e=>{const r=ba.getBoundingClientRect();put((e.clientX-r.left)/r.width*100)};let d=false,sx=0,sy=0,t=false;
-ba.addEventListener('keydown',e=>{const p={ArrowLeft:-5,ArrowRight:5}[e.key];if(p){fige();put(cx+p);e.preventDefault()}});
+ba.addEventListener('keydown',e=>{const p={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,Home:-100,End:100}[e.key];if(p){fige();put(cx+p);e.preventDefault()}});
 ba.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){fige();d=true;set(e)}else{t=true;d=false;sx=e.clientX;sy=e.clientY}});
 addEventListener('pointermove',e=>{if(t&&!d){const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dy>8&&dy>dx){t=false;return}if(dx>8&&dx>dy){fige();d=true}}if(d)set(e)});
 addEventListener('pointerup',e=>{if(t&&!d&&Math.abs(e.clientX-sx)<8&&Math.abs(e.clientY-sy)<8){fige();set(e)}d=false;t=false});addEventListener('pointercancel',()=>{d=false;t=false});
