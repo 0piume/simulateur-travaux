@@ -305,6 +305,16 @@ button,a,label,summary,input,select{touch-action:manipulation}
  .cta:hover,.cbar button:hover{background:#20406f}.ghost:hover,.pill:hover,.pour button:hover{border-color:var(--ink)}.ex button{cursor:pointer}.ex button:hover{border-color:var(--ink)}.sw:hover i{transform:scale(1.06)}.stage.on{cursor:ew-resize}
 }
 /* FIN ORDI */
+/* téléphone couché, après l'essai : la photo reste à gauche, les choix défilent à droite */
+@media(min-width:640px) and (max-width:979px) and (max-height:480px) and (orientation:landscape){
+ .app.started:not(.exemple-cache){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .app.started:not(.exemple-cache) .left.left{position:sticky;top:0;transform:none!important;display:flex;flex-direction:column;height:100vh;height:100svh}
+ .app.started:not(.exemple-cache) .top{padding-top:10px;padding-bottom:8px}.app.started:not(.exemple-cache) #bm{display:none}
+ .app.started:not(.exemple-cache) .stage{--w:min(100%,calc((100vh - 76px)*var(--ar,1.5)));width:var(--w);margin:0 auto}
+ .app.started:not(.exemple-cache) .panel{padding-left:20px}.app.started:not(.exemple-cache) #ask{scroll-margin-top:12px}
+ .app.started:not(.exemple-cache) .cbar{left:50%}
+ .ex button{align-content:center}
+}
 </style>
 <link rel="preconnect" href="https://api.pratikia.fr" crossorigin><style>.demo1,.demo2,#openPro,#seePro,#ex{display:none!important}</style></head>
 <body>
