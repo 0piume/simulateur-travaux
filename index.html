@@ -140,12 +140,14 @@ h1,h2,h3,summary{text-wrap:balance}
  h2{margin-bottom:28px}
  .route li{grid-template-columns:330px minmax(0,72ch);gap:24px}
  .cas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;margin-top:20px}
- .cas li{display:block;padding:0;border:0}.cas b{margin-bottom:6px}.duo{max-width:none}
+ .cas li{display:block;padding:0;border:0}.cas li:first-child:nth-last-child(3){grid-row:1/span 2}.cas b{margin-bottom:6px}.ou{max-width:80ch}.duo{max-width:none}
  .perdu{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 72px}.perdu h2{grid-column:1/-1}.perdu .note{grid-column:1;margin:0 0 16px!important}.perdu .notif{grid-column:2;grid-row:2/span 3;align-self:start;max-width:none;padding:22px 24px}.perdu .notif p{font-size:17px}.perdu .nh{font-size:15px;margin-bottom:10px}
  .faq{max-width:none;display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 24px;align-items:start}.faq h2{grid-row:1/span 8}.faq>details,.faq>.ou{grid-column:2}
  .next{padding-bottom:40px}
 }
 @media (min-width:1500px){h1{font-size:60px}.lead{font-size:22px}.hero{gap:20px 72px}}
+@media(hover:hover) and (pointer:fine){.btn.dark:hover{background:#20406f}.btn:not(.dark):hover{background:var(--card)}.veux:hover{text-decoration-thickness:2px}.vue:hover,.faq summary:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}.chip:hover{transform:scale(1.08)}}
+.ba:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* FIN ORDI */
 </style>
 </head>
