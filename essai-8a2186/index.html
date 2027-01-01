@@ -313,8 +313,9 @@ button,a,label,summary,input,select{touch-action:manipulation}
  .app.started:not(.exemple-cache) .stage{--w:min(100%,calc((100vh - 76px)*var(--ar,1.5)));width:var(--w);margin:0 auto}
  .app.started:not(.exemple-cache) .panel{padding-left:20px}.app.started:not(.exemple-cache) #ask{scroll-margin-top:12px}
  .app.started:not(.exemple-cache) .cbar{left:50%}
- .ex button{align-content:center}
+ .app:not(.started) .stage.stage{--w:min(100%,calc((100vh - 76px)*var(--ar,1.5)));width:var(--w);margin:0 auto}.demob+.app:not(.started) .stage.stage{--w:min(100%,calc((100vh - 113px)*var(--ar,1.5)))}
 }
+.ex button{align-content:center}@media(max-width:979px){.ex button{min-height:44px}}
 </style>
 <link rel="preconnect" href="https://api.pratikia.fr" crossorigin><style>.demo1,.demo2,#openPro,#seePro,#ex{display:none!important}</style></head>
 <body>
