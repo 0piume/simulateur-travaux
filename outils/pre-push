@@ -9,8 +9,17 @@ python3 outils/coherence.py > "$D/coherence" 2>&1 & P+=($!)
 for w in 360 390 1366; do LARGEURS=$w node outils/verifier.js http://localhost:8811/ > "$D/verif-$w" 2>&1 & P+=($!); done
 node outils/dates.js http://localhost:8811/ > "$D/dates" 2>&1 & P+=($!)
 node outils/combinaisons.js http://localhost:8811/ > "$D/combinaisons" 2>&1 & P+=($!)
+node outils/regard.js http://localhost:8811/ > "$D/regard" 2>&1 & P+=($!)
+python3 outils/registre.py > "$D/registre" 2>&1 & P+=($!)
 r=0; for p in "${P[@]}"; do wait "$p" || r=1; done; P=() # seconde vague : ce contrôle a des minuteries, il lui faut une machine libre
 node outils/service.js "$S" > "$D/service" 2>&1 & P+=($!)
 node outils/espace.js > "$D/espace" 2>&1 & P+=($!)
 for p in "${P[@]}"; do wait "$p" || r=1; done
-grep -hv '^OK' "$D"/*; exit $r
+node outils/mouvement.js http://localhost:8811/ > "$D/mouvement" 2>&1 || r=1 # seul, à la fin : il chronomètre
+grep -hv '^OK' "$D"/*; # trace : une version en ligne qui n'est pas dans cette liste a été publiée sans contrôle
+J=/mnt/project-files/produit/publications.csv
+if [ -d "$(dirname "$J")" ]; then
+  O=$(git ls-remote origin refs/heads/main 2>/dev/null | cut -f1); [ -f "$J" ] && [ -n "$O" ] && ! grep -q "$O" "$J" && echo "ATTENTION la version en ligne ($O) n'est pas passée par ce contrôle : rejouer outils/pre-push dessus."
+  [ "$r" = 0 ] && echo "$(date -u +%FT%TZ);$(git rev-parse HEAD)" >> "$J"
+fi
+exit $r
