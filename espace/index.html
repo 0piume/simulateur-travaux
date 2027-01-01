@@ -328,7 +328,7 @@ let brouillons={},ouverte='';try{brouillons=JSON.parse(localStorage.getItem('br-
 const garde=()=>{try{Object.keys(brouillons).length?localStorage.setItem('br-'+A,JSON.stringify(brouillons)):localStorage.removeItem('br-'+A)}catch(e){}};
 // note gardée hors ligne ; si la note a changé ailleurs entre-temps, on garde les deux
 /* notes écrites sans réseau : toutes partent à son retour, même si leur fiche est fermée */
-let montants={},refait=null,jourVu='';try{montants=JSON.parse(localStorage.getItem('bm-'+A)||'{}')}catch(e){}
+let montants={},refait=null,recale=null,jourVu='';try{montants=JSON.parse(localStorage.getItem('bm-'+A)||'{}')}catch(e){}
 const gardeMt=(id,n)=>{if(n==null)delete montants[id];else montants[id]=n;try{Object.keys(montants).length?localStorage.setItem('bm-'+A,JSON.stringify(montants)):localStorage.removeItem('bm-'+A)}catch(e){}};
 /* page laissée ouverte la nuit : « demain » devient « aujourd’hui », sans toucher à ce qui est écrit */
 /* aussi quand une heure passe : visite faite, rappel en retard */
@@ -376,6 +376,7 @@ function open(id){const L=D.demandes.find(x=>x.id===id);if(!L){toast('Cette dema
  let fermer=0;/* la réponse vient du formulaire ouvert : il se ferme. Sinon, il reste, avec ce qui est écrit */
  const resuite=avant=>{const f=fermer;fermer=0;if(f)return suite();const o=['plus','rv'].find(k=>$(k)?.getAttribute('aria-expanded')==='true'),V=[...$('suite').querySelectorAll('input')].filter(i=>i.id&&(o||i.value!==i.defaultValue)).map(i=>[i.id,i.value]);suite(o&&$(o)&&!(o==='rv'&&L.statut!=='visite'&&L.statut!==avant)?o:'');V.forEach(([i,v])=>{if($(i))$(i).value=v})};
  refait=()=>{if(L.mort)return;const f=document.activeElement,k=$('suite').contains(f)&&f.textContent;resuite(L.statut);if(k)[...$('suite').querySelectorAll('button,a')].find(x=>x.textContent===k)?.focus({preventScroll:true})};
+ recale=x=>{if(!L.mort&&x.id===L.id)maj({L:x})};
  const maj=(r,t,annuler,envoyee)=>{const av=envoyee??L.note,etatAv=L.statut;fondre(L,r);if(r.L)recue(av,r.L.note,r.L.nt); // la liste a pu être relue depuis (« Annuler » après « Retour ») : la fiche affichée change aussi
   if($('faux')&&ouverte===L.id)$('faux').textContent=FAUX(L);if($('seg').isConnected&&ouverte===L.id){[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===L.statut));const f=document.activeElement,dans=$('suite').contains(f),k=f&&f.textContent,fi=f&&f.id;resuite(etatAv);/* même bouton qu’avant, s’il est encore là */if(dans)([...$('suite').querySelectorAll('button,a')].find(x=>x.textContent===k&&!fi)||(fi&&$(fi))||$('suite').querySelector('button,a,input'))?.focus({preventScroll:true})}list();chiffres();if(t)toast(t,annuler)};
  const prevenu=()=>!!(D.prevenus||{}).tel&&!D.off.jour&&!D.pause,annule=r=>async()=>{try{maj(await ecrit({op:'annuler',id:L.id,g:r.L?.geste}),'Annulé.');if(document.activeElement===document.body&&ouverte===L.id)$('seg').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}catch(e){panne(e);if(/a changé/.test(e.message))call({op:'liste'}).then(z=>{const x=z.demandes.find(x=>x.id===L.id);if(x)maj({L:x})}).catch(()=>{})}};
@@ -460,6 +461,9 @@ async function lire(){
  if($('vieux').hidden)reste();
  setInterval(()=>{if(document.visibilityState==='visible'&&!$('sheet').classList.contains('open'))file.then(relire)},600000)}
 load();
+/* fiche ouverte : ce qu’un autre appareil y a noté arrive aussi, sans toucher à ce qui est en train d’être écrit */
+const relireFiche=()=>{const id=ouverte,occupe=()=>document.activeElement.matches('#suite input');if(!id||occupe())return;lu=Date.now();return call({op:'liste'}).then(r=>{if(occupe())return;const x=r.demandes.find(y=>y.id===id);D=r;garder();if(ouverte===id&&x)recale?.(x);else{list();chiffres()}}).catch(()=>{})};
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&Date.now()-lu>=6e4&&$('sheet').classList.contains('open'))file.then(relireFiche)});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&Date.now()-lu>=6e4&&!$('sheet').classList.contains('open'))file.then(relire)}); // de retour sur l'onglet : tout de suite, une fois par minute au plus
 }
 </script>
