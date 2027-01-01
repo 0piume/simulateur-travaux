@@ -20,6 +20,8 @@ const S=[
  ['simulateur, Essayer',tel,ouvre('simulateur/',5900),clic('#go'),{curseur:lame}],
  ['simulateur, Essayer, ordinateur',pc,ouvre('simulateur/',5900),clic('#go'),{curseur:lame}],
  ['simulateur, couleur',tel,simu,clic('#rals .sw:nth-child(3)'),{message:1}],
+ // appartement : la couleur touchée doit se voir, donc le mouvement se rejoue (01/01, relecteurs neufs)
+ ['simulateur, appartement, couleur',tel,async p=>{await ouvre('simulateur/',300)(p);await clic('.ex button:nth-of-type(3)')(p);await p.waitForTimeout(700);await clic('#go')(p);await p.waitForTimeout(6500)},clic('#rals .sw:nth-child(3)'),{curseur:lame,message:1}],
  ['simulateur, quantité',tel,simu,clic('#prods button[data-d="1"]'),{message:1}],
  ...['auto','chiffres','perso','install','questions'].map(t=>['tableau de bord, onglet '+t,tel,ouvre(TDB,900),clic(`.tabs button[data-t=${t}]`),{message:1}]),
  ['tableau de bord, fiche',tel,ouvre(TDB,900),p=>p.getByText('Claire Martin').first().evaluate(x=>x.click()),{message:1}],
