@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname==="0piume.github.io")location.replace("https://pratikia.fr"+location.pathname.replace(/^\/simulateur-travaux/,"")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Votre tableau de bord · Pratikia · Exemple</title>
@@ -553,7 +554,7 @@ const lireMontant=v=>{const t=v.replace(/[\s€]|ttc|euros?/gi,'');if(!t)return 
 $('suite').addEventListener('change',e=>{if(e.target.id!=='mt')return;const n=lireMontant(e.target.value);if(n===null||n>1e7){toast(n?'Montant trop élevé.':'Écrivez un nombre, par exemple 4200.');return}cur.eur=n;leads();toast(n?'Montant noté.':'Montant retiré.')});
 $('note').addEventListener('change',e=>{cur.note=e.target.value;toast('Avec votre simulateur, cette note est gardée.')});
 function open(i){if(history.state!=='fiche')history.pushState('fiche','');const l=L[i];cur=l;finToast();$('sN').textContent=l.nom;$('sS').textContent=`${l.cp}, ${l.when.toLowerCase()}`;
-  $('sD').innerHTML=[...(l.log?[['Logement',l.log+(l.occ==='proprio'?', propriétaire':l.occ==='locataire'?', locataire':'')]]:[]),['Téléphone',l.tel],['Mail',l.mail||'Non donné'],...(l.besoin?[['Précision',l.besoin]]:[]),['Rappel souhaité',l.cr.replace(/^./,c=>c.toUpperCase())],['Arrivé par',l.s||'Fiche Google']].map(([k,v])=>`<dt>${k}</dt><dd>${k==='Mail'?esc(v).replace('@','<wbr>@'):esc(v)}</dd>`).join('');
+  $('sD').innerHTML=[...(l.log?[['Logement',l.log+(/propri|locat/.test(l.log)?'':l.occ==='proprio'?', propriétaire':l.occ==='locataire'?', locataire':'')]]:[]),['Téléphone',l.tel],['Mail',l.mail||'Non donné'],...(l.besoin?[['Précision',l.besoin]]:[]),['Rappel souhaité',l.cr.replace(/^./,c=>c.toUpperCase())],['Arrivé par',l.s||'Fiche Google']].map(([k,v])=>`<dt>${k}</dt><dd>${k==='Mail'?esc(v).replace('@','<wbr>@'):esc(v)}</dd>`).join('');
   const cpt={ia:'Quantités comptées sur la photo, à vérifier.',client:'Quantités réglées par le client.','':'Quantités non vérifiées.'}[l.items.some(([id])=>pr(id).u)?l.compte:null]||'';$('qia').hidden=!!cpt;$('cop0').hidden=!!l.occ;
   $('res').innerHTML=`${morceaux(l).map(([t,c])=>`<p><b>${esc(maj1(t))}</b>${c?', '+esc(c):''}</p>`).join('')}<p class="est">${rng(l)}<small>TTC, estimation donnée au client</small></p>${DELAI[l.delai]?`<small id="dl">${DELAI[l.delai]}</small>`:''}${cpt?`<small>${cpt}</small>`:''}${l.occ==='locataire'?'<p class="sig">Locataire : accord du propriétaire à demander.</p>':''}`;$('vig').firstChild.removeAttribute('src');
   const lh=(id,q)=>Math.round(mid(id,q)/1.1/10)*10;const ht=l.items.reduce((a,[id,q])=>a+lh(id,q),0),tv=Math.round(ht*.1);
