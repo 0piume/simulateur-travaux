@@ -135,15 +135,19 @@ if PROJET:
         if not m: E.append(f'{s} : « {nom} » introuvable dans le code, contrôle à revoir')
         return m and m[1]
     img = nombre('serveur', r'ARTISAN_CAP \|\| (\d+)', 'images par jour'); dem = nombre('serveur', r"'leads-calme:' \+ body\.a, (\d+)", 'demandes par jour')  # au-delà, elles arrivent encore, par mail
-    j1 = nombre('messages serveur', r"t \+ (\d+) \* DAY\), slug, id, 'j10'", '1re relance'); j2 = nombre('messages serveur', r"t \+ (\d+) \* DAY\), slug, id, 'j17'", '2e relance'); cap = nombre('suivi', r'CAP = (\d+)', 'jours avant le début')
+    j1 = nombre('messages serveur', r"quand\('j10', base \+ (\d+) \* DAY\)", '1re relance'); cap = nombre('suivi', r'CAP = (\d+)', 'jours avant le début')
     toml = open(f'{P}/produit/worker/wrangler.toml', encoding='utf-8').read()
     if f'ARTISAN_CAP = "{img}"' not in toml: E.append('wrangler.toml : limite d’images différente du serveur')
     for s, m, nom in [('CGV', rf'{img} images', 'images par jour'), ('CGV', rf'{dem} demandes', 'demandes par jour'), ('CGV', rf'{cap} jours après la mise en service', 'début du 1er mois'),
-                      ('tableau démo', rf'{j1} jours après', '1re relance'), ('tableau démo', rf'{j2} jours après', '2e relance'), ('messages', rf'(?i){j1} jours', '1re relance'), ('messages', rf'(?i){j2} jours', '2e relance')]:
+                      ('tableau démo', rf'{j1} jours après', '1re relance'), ('messages', rf'(?i){j1} jours', '1re relance')]:
         if not re.search(m, S[s]): E.append(f'{s} : ne correspond pas au code ({nom} : {m})')
+    # Textes d'avant le 01/01/2027 : aucun ne doit revenir (SMS plus prudents, décision de Gabriel « Oui, les six »).
+    for s in S:
+        for m in re.finditer(r"(?i)montrez-moi votre projet|17[ \u00a0]jours|portail seul|avez-vous pu regarder le devis|prendre une décision pour le devis|avis (?:sur )?Google nous aide|envoie (?:aussi )?la demande d.avis|part sans demande", S[s]):
+            if not (s == 'messages serveur' and 'supprimé le 01/01/2027' in S[s][m.start()-60:m.end()+60]): E.append(f'{s} : ancien texte de SMS ou de suivi « {S[s][max(0,m.start()-30):m.end()+30]} »')
     # Les phrases clés des SMS sont mot pour mot les mêmes dans le serveur, la démo et le document à relire.
-    for ph in ["Montrez-moi votre projet en photo", "vous avez demandé ce message pour votre projet avec ", " demande un rappel", "Me recontacter par SMS dans 10 jours", 'avez-vous pris une décision pour le devis de ', "Bonjour, vous avez appelé ", "Un changement ?", "Pas disponible ?", "Votre avis Google nous aide", 'Le lien de votre simulateur lui a été envoyé.', "Vous ne voulez plus recevoir de message au sujet de ce projet ?"]:
-        for s in ['tableau démo', 'messages', 'messages serveur'] + (['accueil'] if ph.startswith(('Montrez-moi', 'Bonjour, vous')) else []):
+    for ph in ["Pour préciser votre demande", "message demandé.", "chantier fini.", "Avis libre : ", " demande un rappel", "Me recontacter par SMS dans 10 jours", "vous avez appelé", "je vous rappelle vite", "Un changement ?", "Pas disponible ?", 'Le lien de votre simulateur lui a été envoyé.']:
+        for s in ['tableau démo', 'messages', 'messages serveur'] + (['accueil'] if ph.startswith(('Pour préciser', 'je vous rappelle')) else []):
             if ph not in S[s] and not (s == 'messages serveur' and ph in S['serveur']): E.append(f'{s} : le SMS a changé ailleurs, pas ici « {ph[:60]}… »')
 
 # 5. Images et vidéos : un programme ne lit pas leur texte. On note l'offre qu'elles montrent ; un changement d'offre les signale.
