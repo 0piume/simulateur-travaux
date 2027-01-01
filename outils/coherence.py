@@ -142,7 +142,7 @@ if PROJET:
                       ('tableau démo', rf'{j1} jours après', '1re relance'), ('tableau démo', rf'{j2} jours après', '2e relance'), ('messages', rf'(?i){j1} jours', '1re relance'), ('messages', rf'(?i){j2} jours', '2e relance')]:
         if not re.search(m, S[s]): E.append(f'{s} : ne correspond pas au code ({nom} : {m})')
     # Les phrases clés des SMS sont mot pour mot les mêmes dans le serveur, la démo et le document à relire.
-    for ph in ["Montrez-moi votre projet en photo", "vous avez demandé ce message pour votre projet avec ", " demande un rappel", "Me recontacter par SMS dans 10 jours", 'Une question, un coloris à changer ?', "Bonjour, vous avez appelé ", "Un changement ?", "Pas disponible ?", "Votre avis Google nous aide", 'Le lien de votre simulateur lui a été envoyé.', "Vous ne voulez plus recevoir de message au sujet de ce projet ?"]:
+    for ph in ["Montrez-moi votre projet en photo", "vous avez demandé ce message pour votre projet avec ", " demande un rappel", "Me recontacter par SMS dans 10 jours", 'avez-vous pris une décision pour le devis de ', "Bonjour, vous avez appelé ", "Un changement ?", "Pas disponible ?", "Votre avis Google nous aide", 'Le lien de votre simulateur lui a été envoyé.', "Vous ne voulez plus recevoir de message au sujet de ce projet ?"]:
         for s in ['tableau démo', 'messages', 'messages serveur'] + (['accueil'] if ph.startswith(('Montrez-moi', 'Bonjour, vous')) else []):
             if ph not in S[s] and not (s == 'messages serveur' and ph in S['serveur']): E.append(f'{s} : le SMS a changé ailleurs, pas ici « {ph[:60]}… »')
 
