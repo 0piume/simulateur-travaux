@@ -226,7 +226,7 @@ h1,h2,h3,summary{text-wrap:balance}
   <a href="mentions/">Mentions légales et crédits photos</a>
 </footer>
 </div>
-<script src="/glissade.js?v=1"></script>
+<script src="/glissade.js?v=2"></script>
 <script>
 (()=>{
 const ba=document.getElementById('ba'),sms=document.getElementById('sms'),smsp=document.getElementById('smsp'),chips=ba.parentNode.querySelector('.chips'),vues=[...document.querySelectorAll('.vue')],calme=!window.glissade||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -241,18 +241,21 @@ const D=[ba.querySelector('.dia')];
 const pret=im=>im.decode?im.decode().then(()=>1,()=>im.naturalWidth>0):Promise.resolve(1);
 // même format que la première photo, déjà choisi par le navigateur (léger sur téléphone)
 const fin=()=>(D[0].querySelector('img').currentSrc.match(/((?:-960)?\.(?:avif|webp))$/)||[,'.webp'])[1];
-const poseB=(k,i)=>{const im=D[k].querySelector('.in img');if(im.parentNode.tagName==='PICTURE')im.parentNode.replaceWith(im);im.src='simulateur/'+V[k].b(i)+fin()};
+// la nouvelle photo est chargée et décodée à part, puis prend la place de l'ancienne : rien à préparer pendant le mouvement
+const poseB=(k,i)=>{const s=D[k].querySelector('.in img').cloneNode();s.removeAttribute('srcset');s.src='simulateur/'+V[k].b(i)+fin();return pret(s).then(bon=>{if(!bon||+D[k].dataset.c!==i)return false;const im=D[k].querySelector('.in img');(im.parentNode.tagName==='PICTURE'?im.parentNode:im).replaceWith(s);return true})};
 const charge=k=>{if(!D[k]){const f=fin(),x=D[k]=D[0].cloneNode(true);x.classList.remove('on');x.style.cssText='';x.querySelectorAll('picture').forEach(p=>p.replaceWith(p.querySelector('img')));const[a,b]=x.querySelectorAll('img');a.removeAttribute('fetchpriority');a.src='simulateur/'+V[k].a+f;b.src='simulateur/'+V[k].b(0)+f;D[0].after(x)}return Promise.all([...D[k].querySelectorAll('img')].map(pret)).then(x=>x.every(Boolean))};
 const etiq=()=>{ba.classList.toggle('plein',cx<14);ba.classList.toggle('vide',cx>86)};
 const put=x=>{cx=Math.min(100,Math.max(0,x));D[n].style.setProperty('--x',cx+'%');{const v=Math.round(cx);ba.setAttribute('aria-valuenow',v);ba.setAttribute('aria-valuetext',v>99?'Photo d’aujourd’hui seule':v<1?'Simulation seule':v+' % photo d’aujourd’hui, '+(100-v)+' % simulation')}etiq()};
-const libre=()=>{if(g)g.cancel();g=null};
+let tour=0;const libre=()=>{tour++;if(g)g.cancel();g=null};
 const fige=()=>{const c=g?g.ou():cx;libre();put(c)};
-// retour doux au milieu, sans saut
-const milieu=()=>{const de=cx,t0=performance.now();if(calme||Math.abs(de-50)<1)return put(50);let id=0,stop=false;const f=t=>{if(stop)return;const p=Math.min(1,(t-t0)/450);if(p>=1){g=null;return put(50)}put(de+(50-de)*(1-(1-p)**3));id=requestAnimationFrame(f)};g={ou:()=>cx,cancel:()=>{stop=true;cancelAnimationFrame(id)}};id=requestAnimationFrame(f)};
-const balaye=()=>{libre();if(calme)return put(50);put(100);g=glissade(ba,['.after','.in','.mv'].map(c=>D[n].querySelector(c)),()=>{g=null;put(50)})};
+// retour doux au milieu, par la carte graphique : l'arrivée est posée tout de suite, seul le trajet est animé
+const pieces=()=>['.after','.in','.mv'].map(c=>D[n].querySelector(c));
+const milieu=()=>{const de=cx;libre();put(50);if(calme||!window.trajet||Math.abs(de-50)<1)return;const m=g=trajet(pieces(),de,50,()=>{if(g===m)g=null})};
+const balaye=()=>{libre();if(calme)return put(50);put(100);g=glissade(ba,pieces(),()=>{g=null;put(50)})};
 const arrive=d=>{if(!calme)sms.animate([{opacity:0,transform:'translate3d(0,-14px,0) scale(.97)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1.1)',delay:d,fill:'backwards'})};
 const couleurs=()=>{const k=n;chips.textContent='';chips.append(...V[k].c.map(([fond,nom],i)=>{const c=document.createElement('button');c.type='button';c.className='chip';c.style.background=fond;c.setAttribute('aria-label',nom);c.setAttribute('aria-pressed',(D[k].dataset.c||0)==i);
- c.onclick=()=>{fige();milieu();const s=new Image();D[k].dataset.c=i;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===c));s.src='simulateur/'+V[k].b(i)+fin();pret(s).then(()=>{if(+D[k].dataset.c===i)poseB(k,i)})};return c}))};
+ // une glissade en cours continue, la couleur change dessous ; sinon retour au milieu, une fois la photo posée et sauf geste entre-temps
+ c.onclick=()=>{D[k].dataset.c=i;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===c));const t=tour;poseB(k,i).then(ok=>{if(ok)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(t===tour&&!g&&n===k)milieu()}))})};return c}))};
 let bouge=Promise.resolve();
 // la photo suivante pousse la précédente, comme une page
 const montre=k=>{fige();const av=D[n],ap=D[k],sens=(k-n+V.length)%V.length===V.length-1?-1:1;n=k;ap.classList.add('on');put(100);
