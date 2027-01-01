@@ -26,7 +26,8 @@ body{background:#ffffff;font:400 16px/1.45 "Instrument Sans","Texte Secours","Te
 .ph span{position:absolute;top:3mm;background:rgba(19,41,75,.72);color:#fff;border-radius:99px;padding:1mm 3mm;font-weight:600;font-size:10pt}
 .in{padding:6mm 9mm 7mm;display:flex;flex-direction:column;flex:1}
 h1{font:800 23pt/1.02 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:80%;margin:0 0 4mm}
-ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;counter-reset:n}
+h1.long{font-size:18pt}
+ol{list-style:none;margin:0 0 4mm;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;counter-reset:n}
 ol li{counter-increment:n;font-size:11pt;line-height:1.3}
 ol li::before{content:counter(n);display:grid;place-items:center;width:7mm;height:7mm;border-radius:50%;background:#13294b;color:#fff;font:700 11pt/1 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;margin-bottom:1.5mm}
 .qr{display:flex;gap:5mm;align-items:center;margin-top:auto;background:#e8e2d6;border-radius:5mm;padding:4mm}
@@ -45,7 +46,7 @@ ol li::before{content:counter(n);display:grid;place-items:center;width:7mm;heigh
   <div class="top">Menuiserie</div>
   <div class="ph"><img src="../../simulateur/facade.jpg" alt=""><img class="ap" src="../../simulateur/facade-v2-r0.jpg" alt="Maison d’exemple, à gauche aujourd’hui, à droite après travaux, image simulée par IA"><i></i><span style="left:3mm">Aujourd’hui</span><span style="right:3mm">Simulation IA</span></div>
   <div class="in">
-    <h1>Volets battants aluminium, Volets roulants, Fenêtres PVC, Porte d’entrée : voyez-les chez vous avant les travaux.</h1>
+    <h1 class="long">Volets battants aluminium, Volets roulants, Fenêtres PVC, Porte d’entrée : voyez-les chez vous avant les travaux.</h1>
     <ol><li>Prenez en photo votre façade, ou votre fenêtre en appartement</li><li>Choisissez nos produits et nos couleurs, voyez le résultat et le prix</li><li>Demandez un rappel quand ça vous arrange</li></ol>
     <div class="qr"><img src="../qr.png" alt="QR code du simulateur"><div><b>Scannez avec l’appareil photo de votre téléphone</b><p>Gratuit, en 2 minutes, sans inscription.</p><p>Ou tapez <strong>pratikia.fr/essai-8a2186</strong></p></div></div>
     <p class="ft">Image d’exemple créée par intelligence artificielle. Estimation indicative, confirmée à la visite.</p>
