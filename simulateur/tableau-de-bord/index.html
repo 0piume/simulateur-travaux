@@ -425,7 +425,7 @@ html{scroll-padding:140px 0 100px}details{scroll-margin-top:10px}.sheet{scroll-p
 <script>
 /* double appui : le 2e ne compte jamais pour un autre bouton apparu dessous */
 {let t=-1e9,x=0,y=0,k=null,m='';const qui=e=>{const b=e.target.closest&&e.target.closest('button,a,summary,select,input,textarea,label');return b&&(b.control||b)};
- addEventListener('click',e=>{if(!e.isTrusted||!e.detail)return;const c=qui(e),n=performance.now(),vif=n-t<450&&Math.hypot(e.clientX-x,e.clientY-y)<40;if(vif&&k&&c&&(c!==k||(c.tagName==='BUTTON'&&c.textContent!==m))){t=n;e.preventDefault();e.stopImmediatePropagation();return}t=n;x=e.clientX;y=e.clientY;k=c;m=c?c.textContent:''},true)}
+ addEventListener('click',e=>{if(!e.isTrusted||!e.detail)return;const c=qui(e),n=performance.now(),vif=n-t<450&&Math.hypot(e.clientX-x,e.clientY-y)<40;if(vif&&k&&c&&!(c.closest('.tabs')&&k.closest('.tabs'))/* les onglets ont leur propre règle */&&(c!==k||(c.tagName==='BUTTON'&&c.textContent!==m))){t=n;e.preventDefault();e.stopImmediatePropagation();return}t=n;x=e.clientX;y=e.clientY;k=c;m=c?c.textContent:''},true)}
 let glisse=x=>document.getElementById('ba').style.setProperty('--cut',x+'%'); // remplacé par le curseur, plus bas
 {
 const $=i=>document.getElementById(i);
