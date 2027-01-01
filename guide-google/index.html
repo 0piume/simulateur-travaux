@@ -44,6 +44,10 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font
 footer a{display:inline-flex;align-items:center;min-height:32px}
 
 h1,h2,h3,summary{text-wrap:balance}
+/* ORDI */
+.pc{display:none}@media (hover:hover) and (pointer:fine){.mob{display:none}.pc{display:inline}li.pc{display:list-item}}
+@media (min-width:980px){.wrap{max-width:860px}.lead{max-width:none}}
+/* FIN ORDI */
 </style>
 </head>
 <body><!--email_off-->
@@ -52,20 +56,20 @@ h1,h2,h3,summary{text-wrap:balance}
 <main>
 <h1>Mettre votre simulateur sur Google</h1>
 <p class="lead">Votre simulateur est prêt, à votre nom, avec vos produits et vos prix. Il reste à le montrer à vos clients : sur votre fiche Google, et par SMS quand vous ne décrochez pas. Comptez 10 minutes, appel de vérification compris.</p>
-<p class="safe"><b>Vous ne donnez d’accès à personne.</b> Tout se fait depuis votre téléphone, sur votre propre compte. Nous ne vous demanderons jamais de mot de passe.</p>
+<p class="safe"><b>Vous ne donnez d’accès à personne.</b> <span class="mob">Tout se fait depuis votre téléphone, sur votre propre compte.</span><span class="pc">Le lien se colle ici, sur votre ordinateur, avec votre propre compte Google. Le code se tape sur votre portable.</span> Nous ne vous demanderons jamais de mot de passe.</p>
 <ol class="steps">
 <li><h2>Copiez votre lien</h2><p class="dur">10 secondes</p>
-<p>C’est l’adresse de votre simulateur. Elle est dans notre mail. Gardez le doigt dessus, puis touchez <b>Copier</b>. Elle ressemble à ceci :</p>
+<p>C’est l’adresse de votre simulateur. Elle est dans notre mail. <span class="mob">Gardez le doigt dessus, puis touchez <b>Copier</b>.</span><span class="pc">Faites un clic droit dessus, puis choisissez <b>Copier le lien</b> ou <b>Copier l’adresse du lien</b>, selon votre navigateur.</span> Elle ressemble à ceci :</p>
 <div class="copy"><code>https://<wbr>pratikia.fr/<wbr><i>votre-entreprise</i>/<wbr>?s=google</code></div></li>
 <li><h2>Collez-le sur votre fiche Google</h2><p class="dur">1 minute</p>
-<ol><li>Ouvrez l’application Google Maps. Touchez <b>Établissement</b> (ou <b>Entreprise</b>), en bas à droite. Si vous ne voyez pas ce bouton, touchez votre photo, en haut à droite, puis <b>Votre fiche d’établissement</b>.</li>
-<li>Touchez <b>Modifier le profil</b>.</li>
-<li>Touchez <b>Ajouter un lien</b> s’il s’affiche, puis collez le lien dans le champ <b>Réservations</b>, <b>Liens de réservation</b> ou <b>Prise de rendez-vous</b>, selon votre fiche. Si vous n’avez pas de site internet, vous pouvez aussi le mettre dans <b>Site Web</b>.</li>
-<li>Touchez <b>Enregistrer</b>. Google vérifie le lien, ce qui peut prendre quelques jours.</li></ol>
-<p><b>Pour voir votre simulateur, touchez votre lien d’essai</b>, lui aussi dans notre mail. Avec ce lien, vous faites tous vos essais sans que votre 1er mois commence.</p></li>
+<ol><li class="pc">Ouvrez <a href="https://business.google.com/" target="_blank" rel="noopener">business.google.com</a> et connectez-vous avec le compte Google de votre fiche.</li><li class="mob">Ouvrez l’application Google Maps. Touchez <b>Établissement</b> (ou <b>Entreprise</b>), en bas à droite. Si vous ne voyez pas ce bouton, touchez votre photo, en haut à droite, puis <b>Votre fiche d’établissement</b>.</li>
+<li><span class="mob">Touchez</span><span class="pc">Cliquez sur</span> <b>Modifier le profil</b>.</li>
+<li><span class="mob">Touchez</span><span class="pc">Cliquez sur</span> <b>Ajouter un lien</b> s’il s’affiche, puis collez le lien dans le champ <b>Réservations</b>, <b>Liens de réservation</b> ou <b>Prise de rendez-vous</b>, selon votre fiche. Si vous n’avez pas de site internet, vous pouvez aussi le mettre dans <b>Site Web</b>.</li>
+<li><span class="mob">Touchez</span><span class="pc">Cliquez sur</span> <b>Enregistrer</b>. Google vérifie le lien, ce qui peut prendre quelques jours.</li></ol>
+<p><b>Pour voir votre simulateur, <span class="mob">touchez</span><span class="pc">ouvrez</span> votre lien d’essai</b>, lui aussi dans notre mail. Avec ce lien, vous faites tous vos essais sans que votre 1er mois commence.</p></li>
 <li><h2 id="appels">Tapez le code sur le portable que vos clients appellent</h2><p class="dur">30 secondes</p>
 <p><b>Chez Free Mobile,</b> activez d’abord l’option « Renvoi d’appels » dans votre Espace Abonné. Le forfait à 2 € ne la propose pas. <b>Chez Orange,</b> le renvoi n’existe pas avec une carte prépayée ou un forfait bloqué.</p>
-<ol><li>Copiez votre code dans notre mail. Il ressemble à ceci :
+<ol><li><span class="mob">Copiez votre code dans notre mail.</span><span class="pc">Ouvrez notre mail sur votre portable et copiez votre code.</span> Il ressemble à ceci :
 <div class="copy"><code class="code" id="code">*004*<i>votre numéro Pratikia</i>#</code></div></li>
 <li>Ouvrez le clavier de votre téléphone, comme pour faire un numéro. Tapez le code, ou collez-le en gardant le doigt appuyé en haut de l’écran. Puis touchez le bouton d’appel.</li><li>Un message s’affiche pour confirmer. Fermez-le.</li></ol>
 <p>Votre portable sonne comme d’habitude. Si vous ne décrochez pas, votre client reçoit votre lien par SMS, s’il appelle d’un portable, et il peut laisser un message.</p>

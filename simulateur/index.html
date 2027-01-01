@@ -284,6 +284,21 @@ h1,h2,h3,summary{text-wrap:balance}
 button,a,label,summary,input,select{touch-action:manipulation}
 @media print{.stage::after,.cbar{display:none!important}.box,.sw i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(forced-colors:active){.sw i,.box,.chip{forced-color-adjust:none}.cta{border:1px solid ButtonText}.seg button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}}
+/* ORDI */
+/* la photo et les choix se touchent, l'ensemble est centré : --xl place de la photo, --pw largeur des choix, --mg marge de chaque côté */
+@media(min-width:980px){
+ .app{--hb:150px;--xl:calc(24px + (100vh - var(--hb))*1.5);--pw:clamp(440px,calc(100vw - var(--xl)),620px);--mg:max(0px,calc((100vw - var(--xl) - var(--pw))/2));grid-template-columns:minmax(0,calc(var(--xl) + var(--mg))) minmax(calc(var(--pw) + var(--mg)),1fr)}
+ .demob+.app{--hb:187px}
+ .left{padding-left:calc(24px + var(--mg))}
+ .top{margin-right:calc(44px - var(--pw))}
+ .panel{padding-left:36px;padding-right:calc(44px + var(--mg));container:choix/inline-size}
+ .cta,.ghost{max-width:none}.done p{max-width:34em}.sub,.price p{text-wrap:pretty}
+ .cbar{width:calc(var(--pw) + var(--mg));padding-left:36px;padding-right:calc(44px + var(--mg))}
+}
+@container choix (min-width:500px){
+ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-items:start}form>*{grid-column:1/-1}form>label[for=nom],form>label[for=mail]{grid-column:1}form>label[for=tel],form>label[for=cp]{grid-column:2}form>label[for=cp]{align-self:end}
+}
+/* FIN ORDI */
 </style>
 </head>
 <body>
