@@ -25,6 +25,11 @@
    "id": "G099",
    "date": "24/12",
    "mot": "(?:cinq|5) premiers (?:menuisiers|clients|artisans)"
+  },
+  {
+   "id": "G127",
+   "date": "01/01",
+   "mot": "si votre client habite en appartement"
   }
  ],
  "affichage": [
@@ -82,11 +87,5 @@
    "nombre": 4
   }
  ],
- "a_activer": [
-  {
-   "id": "G127",
-   "date": "01/01",
-   "mot": "si votre client habite en appartement"
-  }
- ]
+ "a_activer": []
 }
