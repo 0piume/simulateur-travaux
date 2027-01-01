@@ -310,9 +310,9 @@ button,a,label,summary,input,select{touch-action:manipulation}
       <h1>Voyez votre maison après les travaux</h1>
       <p class="lead">Une photo, vos choix, et vous voyez le résultat avec une fourchette de prix.</p>
       <div class="ex" id="ex" role="group" aria-label="Exemple à essayer">
-        <button type="button" data-i="0" aria-pressed="true"><img src="facade-vignette.webp" alt=""><span>Volets et fenêtres</span></button>
-        <button type="button" data-i="1" aria-pressed="false"><img src="pierre-vignette-v2.webp" alt="" style="object-position:88% 70%"><span>Volets et portail</span></button>
-        <button type="button" data-i="2" aria-pressed="false"><img src="appart-vignette-c.webp" alt=""><span>Fenêtres en appartement</span></button>
+        <button type="button" data-i="0" aria-pressed="true"><img src="facade-vignette.webp" alt=""><span>Maison</span></button>
+        <button type="button" data-i="1" aria-pressed="false"><img src="pierre-vignette-v2.webp" alt="" style="object-position:88% 70%"><span>Portail</span></button>
+        <button type="button" data-i="2" aria-pressed="false"><img src="appart-vignette-c.webp" alt=""><span>Appartement</span></button>
       </div>
       <div class="seg log" id="log" role="group" aria-label="Votre logement" hidden><button type="button" data-ap="0" aria-pressed="true">Maison</button><button type="button" data-ap="1" aria-pressed="false">Appartement</button></div>
       <div class="acts">
@@ -822,7 +822,8 @@ if(LIVE){
     {const y=+sessionStorage.getItem('pratikia-y')||0;history.scrollRestoration='manual';[0,60,400].forEach(t=>setTimeout(()=>{if(!t||Math.abs(scrollY-y)>2&&!window.GLISSE)scrollTo(0,y)},t));addEventListener('touchstart',()=>window.GLISSE=1,{once:true,passive:true});addEventListener('wheel',()=>window.GLISSE=1,{once:true,passive:true})}/* page rouverte : au même endroit qu’avant ; le navigateur seul la faisait descendre */
     if(o.renderOut&&o.userImg){finApercu();({userImg,renderOut}=o);serie=o.serie?.length?o.serie:[renderOut];renderOut=serie[o.vue]||renderOut;pose(['iB','pB'],jpg(userImg));pose(['iA','pA'],jpg(renderOut.data));stage.style.setProperty('--focus','50%');cadrer($('iB'));app.classList.add('started');shown=true;$('st1').hidden=true;$('st2').hidden=false;document.querySelector('.price .pxl').textContent='Votre estimation';window.VRAIE=true;calc();$('mamaison').textContent='Changer de photo';stage.classList.add('on');stage.tabIndex=0;setCut(50);changed()}
     else if(o.seule){finApercu();seule=o.seule;avantImage=!!o.avantImage;if(o.pm)pasMaison=seule;ecranSeul()}
-    else if(cur.L.some(x=>x.on&&x.id==='autre')&&(o.ouvert||autreSeul()))depannage(true)}
+    else if(cur.L.some(x=>x.on&&x.id==='autre')&&(o.ouvert||autreSeul()))depannage(true);
+    else if(o.ouvert){finApercu();app.classList.add('started');stage.classList.add('on');stage.tabIndex=0;shown=true;$('st1').hidden=true;$('st2').hidden=false;calc();setCut(50);changed()}}/* maison d’exemple : le formulaire commencé, ou l’envoi coupé, se revoit tout de suite */
   addEventListener('pagehide',memoriser);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')memoriser()});
   const fichier=()=>{const b=atob(renderOut.data);return new File([Uint8Array.from(b,c=>c.charCodeAt(0))],'mes-travaux.jpg',{type:'image/jpeg'})},partageable=()=>{try{return !!renderOut&&!!navigator.canShare&&navigator.canShare({files:[fichier()]})}catch(e){return false}};
   function partage(){$('share').lastChild.textContent=partageable()?'Montrer l’image à mes proches':'Partager le simulateur'}
