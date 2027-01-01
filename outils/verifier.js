@@ -14,7 +14,7 @@ let ko=0;const ok=(c,m)=>{console.log((c?'OK   ':'ÉCHEC ')+m);if(!c)ko++};
 // Voile sombre : un élément positionné, semi-transparent, qui couvre une grande partie de l'écran (bug de l'étiquette étirée du 21/12).
 const voiles=async p=>p.evaluate(()=>{const o=[],vw=innerWidth,vh=innerHeight;for(const e of document.querySelectorAll('body *')){const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0)continue;if(c.position!=='absolute'&&c.position!=='fixed')continue;const m=c.backgroundColor.match(/rgba\(([^)]+)\)/);if(!m)continue;const a=+m[1].split(',')[3];const r=e.getBoundingClientRect();const ar=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));if(a>.04&&a<.97&&ar>vw*vh*.08)o.push(e.tagName+'.'+e.className)}return o});
 async function page(b,w,url,fn,nomAttendu=true){
-  const pc=w>=1000;const c=await b.newContext({viewport:{width:w,height:pc?768:800},hasTouch:!pc,permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();
+  const pc=w>=1000;const c=await b.newContext({viewport:{width:w,height:pc?768:800},hasTouch:!pc,permissions:['clipboard-read','clipboard-write']});await c.addInitScript(require('./volet.js'));const p=await c.newPage();
   const err=[];p.on('pageerror',e=>err.push('JS: '+e.message));p.on('dialog',d=>{err.push('fenêtre: '+d.message());d.dismiss()});
   p.on('request',r=>{const u=new URL(r.url());if(/^https?:/.test(u.protocol)&&u.host!==host)err.push('appel extérieur: '+u.host)});
   p.on('response',r=>{if(r.status()>=400)err.push(r.status()+' '+r.url())});

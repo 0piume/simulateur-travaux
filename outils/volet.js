@@ -1,0 +1,2 @@
+// les contrôles touchent les étapes directement : le volet « Changer l’étape » s’ouvre tout seul (son propre contrôle est dans espace.js)
+module.exports=()=>{const f=()=>{const e=document.getElementById('etape');if(e&&!e.open)e.open=true};addEventListener('DOMContentLoaded',()=>{f();new MutationObserver(f).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['open','class']})})};
