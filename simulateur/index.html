@@ -625,8 +625,8 @@ $('tryit').addEventListener('click',()=>{$('pro').classList.remove('open');reset
 build();perso();montrerApercu();
 // page rechargée, ou retour depuis le tableau de bord : la maison, les choix, le formulaire et « C’est noté » sont toujours là
 {let E0=0;const nav=(performance.getEntriesByType('navigation')[0]||{}).type;if(!window.SIMU&&(nav==='back_forward'||nav==='reload'||/tableau-de-bord/.test(document.referrer)))try{const E=JSON.parse(sessionStorage.getItem('simu-etat')||'null');if(E){E0=1;maison=E.maison;Object.assign(A[0],MAISONS[maison]);cur=A[0];APT=+(maison===2);mots();[...$('ex').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===maison));if(E.avant){build();perso();montrerApercu();throw 0}E.L.forEach(([id,on,q])=>{const o=cur.L.find(x=>x.id===id);if(o){o.on=on;o.q=q}});ral=E.ral;teintes=E.teintes||{};build();perso();mots();shown=true;app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;(E.f||[]).forEach((v,i)=>{$(CH[i]).value=v});direOcc();direDelai();$('asc').closest('label').hidden=$('etage').value==='0';$('rg').checked=!!E.rg;window.CRGARDE=E.cr;if(E.lead){lead=E.lead;envoye=E.env;$('okt').textContent=E.ok;$('ask').classList.add('sent');{const v=lead.veut;suivi(suivable());if(v)$('dix').click()}art();requestAnimationFrame(()=>$('ask').scrollIntoView({block:'start'}))}montrerApercu()}}catch(e){}
-/* lien direct vers l'exemple en appartement, sauf si des choix viennent d'être repris */
-if(!window.SIMU&&/[?&]appartement\b/.test(location.search)&&!E0)changer(2)}
+/* lien direct vers l'exemple avec portail ou en appartement, sauf si des choix viennent d'être repris */
+{const d=/[?&](portail|appartement)\b/.exec(location.search);if(!window.SIMU&&d&&!E0)changer(d[1]==='portail'?1:2)}}
 
 /* ===== Version en service (window.SIMU posé par perso.py --api) : vraie photo, vraie demande, compteurs. Sans SIMU, la page reste une démo. ===== */
 const LIVE=window.SIMU&&window.SIMU.api&&window.SIMU.a?window.SIMU:null;

@@ -262,7 +262,8 @@ const montre=k=>{fige();const av=D[n],ap=D[k],sens=(k-n+V.length)%V.length===V.l
  if(calme){av.classList.remove('on');put(50);return}const o={duration:620,easing:'cubic-bezier(.45,0,.15,1)',fill:'both'},x=av.animate([{transform:'none'},{transform:`translateX(${-100*sens}%)`}],o),y=ap.animate([{transform:`translateX(${100*sens}%)`},{transform:'none'}],o);
  arrive(300);balaye();ba.classList.remove('vide');setTimeout(()=>{if(n===k&&(g?g.ou():cx)>86)ba.classList.add('vide')},330);bouge=x.finished.then(()=>{av.classList.remove('on');x.cancel();y.cancel()})};
 // Le visiteur choisit l'exemple : rien ne change tout seul (Baymard et Nielsen Norman déconseillent le défilement automatique sur téléphone).
-const marque=k=>vues.forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
+// « Essayer un exemple » ouvre le simulateur sur l'exemple choisi ici
+const essais=document.querySelectorAll('.btns a[href="simulateur/"]'),marque=k=>{vues.forEach((x,i)=>x.setAttribute('aria-pressed',i===k));essais.forEach(a=>a.setAttribute('href','simulateur/'+['','?portail','?appartement'][k]))};
 let voulu=0;vues.forEach((v,k)=>v.addEventListener('click',()=>{const j=++voulu;marque(k);Promise.all([charge(0).then(()=>charge(k)),bouge]).then(([ok])=>{if(j!==voulu)return;if(!ok)return marque(n);if(k===n)balaye();else montre(k)})}));
 const set=e=>{const r=ba.getBoundingClientRect();put((e.clientX-r.left)/r.width*100)};let d=false,sx=0,sy=0,t=false;
 ba.addEventListener('keydown',e=>{const p={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,Home:-100,End:100}[e.key];if(p){fige();put(cx+p);e.preventDefault()}});
