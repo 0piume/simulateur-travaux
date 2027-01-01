@@ -36,6 +36,7 @@ ol li::before{content:counter(n);display:grid;place-items:center;width:7mm;heigh
 .qr b,ol li{text-wrap:balance}.qr p{margin:0 0 1mm;font-size:11pt}.qr strong{white-space:nowrap}
 .ft{margin:3mm 0 0;font-size:8.5pt;color:#4a5a70}
 @media print{body{background:#f4f1ec;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.sheet{margin:0;box-shadow:none}}
+@media screen{.sheet{height:auto;min-height:210mm}.ph{flex:none}} /* texte agrandi : la feuille s’allonge, la photo garde sa taille */
 @media screen and (max-width:600px){.sheet{zoom:.62}}
 @media screen and (max-width:359px){.sheet{zoom:.54}}
 </style>
