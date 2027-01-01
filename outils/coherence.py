@@ -93,7 +93,7 @@ for f in glob.glob(f'{ICI}/*/tableau-de-bord/index.html') + ([f'{P}/{x}' for x i
 for s in PARTOUT:
     for m in re.finditer(RETIRE, PARTOUT[s], re.I): E.append(f'{s} : offre retirée le 24/12 « {m[0].strip()} »')
 for s in VISIBLES:
-    for m in re.finditer(ANCIEN, S[s], re.I):
+    for m in re.finditer(ANCIEN, S[s].replace('0piume.github.io', ''), re.I):  # l'accueil renvoie l'ancienne copie vers pratikia.fr
         if s == 'CGV' and m[0].lower().startswith(('parrain', 'appel test')): continue  # mot des CGV, à changer seulement avec l'accord de Gabriel
         E.append(f'{s} : ancien texte « {m[0].strip()} »')
 
@@ -134,7 +134,7 @@ if PROJET:
         m = re.search(motif, S[s]); 
         if not m: E.append(f'{s} : « {nom} » introuvable dans le code, contrôle à revoir')
         return m and m[1]
-    img = nombre('serveur', r'ARTISAN_CAP \|\| (\d+)', 'images par jour'); dem = nombre('serveur', r"'leads:' \+ body\.a, (\d+)", 'demandes par jour')
+    img = nombre('serveur', r'ARTISAN_CAP \|\| (\d+)', 'images par jour'); dem = nombre('serveur', r"'leads-calme:' \+ body\.a, (\d+)", 'demandes par jour')  # au-delà, elles arrivent encore, par mail
     j1 = nombre('messages serveur', r"t \+ (\d+) \* DAY\), slug, id, 'j10'", '1re relance'); j2 = nombre('messages serveur', r"t \+ (\d+) \* DAY\), slug, id, 'j17'", '2e relance'); cap = nombre('suivi', r'CAP = (\d+)', 'jours avant le début')
     toml = open(f'{P}/produit/worker/wrangler.toml', encoding='utf-8').read()
     if f'ARTISAN_CAP = "{img}"' not in toml: E.append('wrangler.toml : limite d’images différente du serveur')

@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="preload" href="../polices/archivo-titres-v3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../polices/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../polices/polices-v3.css">
+<link rel="stylesheet" href="../polices/polices-v4.css">
 <link rel="icon" href="../favicon-32-v3.png" sizes="32x32" type="image/png"><link rel="icon" href="../favicon-v3.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-v3.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.fr/guide-google/">
 <meta property="og:title" content="Mettre votre simulateur sur Google, en 10 minutes">
@@ -18,27 +18,27 @@
 <style>
 :root{--stone:#ffffff;--ink:#13294b;--ink2:#4a5468;--white:#f4f1ec;--green:#2f6b4f;--line:rgba(19,41,75,.12)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
+body{margin:0;overflow-wrap:break-word;background:var(--stone);color:var(--ink);font:400 17px/1.55 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.logo{display:inline-flex;align-items:center;gap:9px;font:700 22px/1 "Archivo",system-ui,sans-serif;font-stretch:85%;letter-spacing:-.015em;text-decoration:none;color:var(--ink)}.logo .mk{width:28px;height:28px;flex:none}
-.dm{font-size:13px;font-weight:600;background:var(--white);border-radius:99px;padding:5px 11px}
-h1{font:700 clamp(32px,7vw,48px)/1.08 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.02em;margin:14px 0 12px}
+.logo{display:inline-flex;align-items:center;gap:9px;font:700 22px/1 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:85%;letter-spacing:-.015em;text-decoration:none;color:var(--ink)}.logo .mk{width:28px;height:28px;flex:none}
+.dm{font-size:13px;font-weight:600;background:var(--white);border-radius:6px;padding:4px 8px}
+h1{font:700 clamp(32px,7vw,48px)/1.08 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.02em;margin:14px 0 12px}
 .lead{font-size:19px;color:var(--ink2);margin:0 0 8px;max-width:46ch}
 .safe{background:var(--white);border-radius:16px;padding:14px 16px;margin:22px 0 30px;font-size:16px;color:var(--ink2)}.safe b{color:var(--ink)}
-ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);counter-reset:s}
 ol.steps>li{background:var(--white);border-radius:20px;padding:22px;counter-increment:s;position:relative}
-ol.steps>li h2{font:700 23px/1.15 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:0 0 4px;display:flex;gap:12px;align-items:baseline}
-ol.steps>li h2::before{content:counter(s);flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/1 "Instrument Sans"}
-.dur{font-size:14px;color:var(--ink2);font-weight:600;margin:0 0 10px}
+ol.steps>li h2{font:700 23px/1.15 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:82%;margin:0 0 4px;display:flex;gap:12px;align-items:baseline}
+ol.steps>li h2::before{content:counter(s);flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/1 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif}
+.dur{font-size:14px;color:var(--ink2);font-weight:600;margin:0 0 10px 42px}
 li p{margin:8px 0 0;color:var(--ink2)}li ol{margin:8px 0 0;padding-left:22px;color:var(--ink2)}li ol li{margin:4px 0}
 .copy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--stone);border-radius:14px;padding:10px;margin-top:12px}
-.copy code{flex:1;min-width:0;overflow-wrap:break-word;font:600 16px/1.3 "Instrument Sans";padding:4px 6px}
-button{font:600 16px "Instrument Sans";background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
-.code{font:700 22px/1 "Archivo",sans-serif;letter-spacing:.02em}
-details{background:var(--white);border-radius:16px;padding:14px 18px;margin-top:10px}summary{font-weight:600;cursor:pointer;min-height:44px;align-content:center}details p{color:var(--ink2);margin:10px 0 2px}
-h3{font:700 24px/1.1 "Archivo",system-ui,sans-serif;font-stretch:82%;margin:34px 0 8px}
+.copy code{flex:1;min-width:0;overflow-wrap:break-word;font:600 16px/1.3 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;padding:4px 6px}
+button{font:600 16px "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.code{font:700 22px/1 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;letter-spacing:.02em}
+details{background:var(--white);border-radius:16px;padding:14px 18px;margin-top:10px}summary{font-weight:600;cursor:pointer;min-height:44px;align-content:center}details p,details ul{color:var(--ink2);margin:10px 0 2px}details ul{padding-left:22px}li details{border-radius:0;border-top:1px solid var(--line);padding:10px 0 0;margin-top:14px}
+h3{font:700 24px/1.1 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:82%;margin:34px 0 8px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font-size:14px;color:var(--ink2)}
 footer a{display:inline-flex;align-items:center;min-height:32px}
 
@@ -57,34 +57,35 @@ h1,h2,h3,summary{text-wrap:balance}
 <p>C’est l’adresse de votre simulateur. Elle est dans notre mail. Gardez le doigt dessus, puis touchez <b>Copier</b>. Elle ressemble à ceci :</p>
 <div class="copy"><code>https://<wbr>pratikia.fr/<wbr><i>votre-entreprise</i>/<wbr>?s=google</code></div></li>
 <li><h2>Collez-le sur votre fiche Google</h2><p class="dur">1 minute</p>
-<ol><li>Ouvrez l’application Google Maps. Touchez <b>Entreprise</b>, en bas à droite. Si vous ne voyez pas ce bouton, touchez votre photo, en haut à droite, puis <b>Votre fiche d’établissement</b>.</li>
+<ol><li>Ouvrez l’application Google Maps. Touchez <b>Établissement</b> (ou <b>Entreprise</b>), en bas à droite. Si vous ne voyez pas ce bouton, touchez votre photo, en haut à droite, puis <b>Votre fiche d’établissement</b>.</li>
 <li>Touchez <b>Modifier le profil</b>.</li>
-<li>Collez le lien dans le champ <b>Réservations</b>, <b>Liens de réservation</b> ou <b>Prise de rendez-vous</b>, selon votre fiche. Si vous n’avez pas de site internet, vous pouvez aussi le mettre dans <b>Site Web</b>.</li>
+<li>Touchez <b>Ajouter un lien</b> s’il s’affiche, puis collez le lien dans le champ <b>Réservations</b>, <b>Liens de réservation</b> ou <b>Prise de rendez-vous</b>, selon votre fiche. Si vous n’avez pas de site internet, vous pouvez aussi le mettre dans <b>Site Web</b>.</li>
 <li>Touchez <b>Enregistrer</b>. Google vérifie le lien, ce qui peut prendre quelques jours.</li></ol>
 <p><b>Pour voir votre simulateur, touchez votre lien d’essai</b>, lui aussi dans notre mail. Avec ce lien, vous faites tous vos essais sans que votre 1er mois commence.</p></li>
 <li><h2 id="appels">Tapez le code sur le portable que vos clients appellent</h2><p class="dur">30 secondes</p>
-<p><b>Chez Free Mobile,</b> activez d’abord l’option « Renvoi d’appels » dans votre Espace Abonné. Le forfait à 2 € ne la propose pas.</p>
+<p><b>Chez Free Mobile,</b> activez d’abord l’option « Renvoi d’appels » dans votre Espace Abonné. Le forfait à 2 € ne la propose pas. <b>Chez Orange,</b> le renvoi n’existe pas avec une carte prépayée ou un forfait bloqué.</p>
 <ol><li>Copiez votre code dans notre mail. Il ressemble à ceci :
 <div class="copy"><code class="code" id="code">*004*<i>votre numéro Pratikia</i>#</code></div></li>
 <li>Ouvrez le clavier de votre téléphone, comme pour faire un numéro. Tapez le code, ou collez-le en gardant le doigt appuyé en haut de l’écran. Puis touchez le bouton d’appel.</li><li>Un message s’affiche pour confirmer. Fermez-le.</li></ol>
-<p><b>C’est tout.</b> Votre portable sonne comme d’habitude. Si vous ne décrochez pas, votre client reçoit votre lien par SMS, s’il appelle d’un portable, et il peut laisser un message.</p>
+<p>Votre portable sonne comme d’habitude. Si vous ne décrochez pas, votre client reçoit votre lien par SMS, s’il appelle d’un portable, et il peut laisser un message.</p>
 <details><summary>Ce qui change quand vous manquez un appel</summary><p>Le client entend votre annonce à la place de votre répondeur. Cela marche aussi si vous téléphonez déjà, ou si votre portable est éteint ou sans réseau.</p><p>Vous recevez un SMS pour écouter son message. S’il n’en laisse pas, vous recevez son numéro, sauf s’il est masqué. S’il appelle d’un téléphone fixe, il ne reçoit pas de SMS.</p></details>
-<details><summary>Le code ne marche pas ?</summary><p><b>Vérifiez d’abord.</b> Tapez <b>*#61#</b> et appelez, puis faites pareil avec <b>*#67#</b> et <b>*#62#</b>. À chaque fois, votre portable doit afficher le numéro que nous vous avons donné.</p><p><b>S’il ne l’affiche pas,</b> tapez trois codes, l’un après l’autre. Chacun est suivi du même numéro, puis de <b>#</b> :</p><ul><li><b>*61*</b> pour les appels sans réponse ;</li><li><b>*67*</b> pour les appels qui arrivent quand vous téléphonez déjà ;</li><li><b>*62*</b> pour les appels quand votre portable est éteint.</li></ul><p>Toujours rien ? Répondez à notre mail avec une capture d’écran.</p></details></li>
+<details><summary>Le code ne marche pas ?</summary><p><b>Vérifiez d’abord.</b> Tapez <b>*#61#</b> et appelez, puis faites pareil avec <b>*#67#</b> et <b>*#62#</b>. À chaque fois, votre portable doit afficher le numéro que nous vous avons donné.</p><p><b>S’il ne l’affiche pas,</b> tapez trois codes, l’un après l’autre. Chacun est suivi du même numéro, puis de <b>#</b> :</p><ul><li><b>*61*</b> pour les appels sans réponse ;</li><li><b>*67*</b> pour les appels qui arrivent quand vous téléphonez déjà ;</li><li><b>*62*</b> pour les appels qui arrivent quand votre portable est éteint.</li></ul><p>Toujours rien ? Répondez à notre mail et dites-nous ce qui est écrit à l’écran.</p></details></li>
 <li><h2>Faites l’appel de vérification</h2><p class="dur">5 minutes</p>
 <ol><li>Demandez à quelqu’un de vous appeler depuis un portable, mais pas à un proche dont vous nous avez donné le numéro : il ne reçoit pas le SMS. Ne décrochez pas.</li>
 <li>Cette personne laisse un message. Elle reçoit votre lien par SMS, et vous recevez son message.</li></ol>
-<p>Un souci ? Répondez à notre mail, nous vous répondons sous 24 heures ouvrées. Pour refaire l’essai, prenez un autre portable.</p>
+<p><b>Si votre téléphone ne sonne pas,</b> regardez si le mode « Ne pas déranger » est activé, et coupez-le. Sur iPhone, regardez aussi le filtrage des appels d’inconnus. Si rien n’est activé, tous vos appels sont peut-être renvoyés sans sonner : tapez <b>##21#</b>, puis appelez. Vos appels manqués arrivent toujours chez nous. Refaites ensuite l’essai.</p>
+<p>Un souci ? Répondez à notre mail, nous vous répondons sous 24 heures ouvrées. Pour refaire l’essai, appelez depuis un autre portable.</p>
 <details><summary>À savoir avant l’essai</summary><p>Un même numéro reçoit au plus un SMS par semaine. Si la même personne rappelle, elle n’en reçoit pas un 2e, c’est normal.</p><p>Votre 1er mois ne démarre pas le jour de cet essai, même si la personne ouvre le lien reçu. Demandez-lui de ne pas l’ouvrir plus tard : ce serait compté comme une première visite.</p></details></li>
 </ol>
 <h3>Vos questions</h3>
-<details id="enlever"><summary>Comment tout enlever ?</summary><p>Sur votre portable, tapez <b>##004#</b> puis appelez : vos appels manqués retournent sur votre répondeur. Sur un fixe, nous vous donnons le code de votre opérateur. Si votre répondeur ne revient pas, répondez à notre mail, nous vous donnons le réglage de votre opérateur. Pour Google, touchez de nouveau <b>Modifier le profil</b>, effacez le lien dans le champ où vous l’aviez collé, puis touchez <b>Enregistrer</b>.</p></details>
-<details><summary>Et si un 2e client appelle pendant que je téléphone ?</summary><p>Avec le double appel, vous entendez un signal et vous choisissez de répondre ou non. Si vous ne répondez pas, ce 2e client arrive chez nous à la fin de la sonnerie, au bout de 20 à 30 secondes en général. Sans le double appel, il arrive chez nous tout de suite. Dans les deux cas, il entend votre annonce et reçoit votre lien par SMS, s’il appelle d’un portable.</p></details>
-<details><summary>Et mes proches, qui m’appellent sur le même portable ?</summary><p>Donnez-nous les numéros de votre famille et de vos fournisseurs. Ils ne recevront pas de SMS, et pourront quand même laisser un message. S’ils n’en laissent pas, vous n’êtes pas prévenu par SMS de leur appel.</p></details>
+<details id="enlever"><summary>Comment tout enlever ?</summary><p>Sur votre portable, tapez <b>##004#</b> puis appelez : vos appels manqués retournent sur votre répondeur. Sur un fixe, nous vous donnons le code de votre opérateur. Chez Orange, si votre répondeur ne revient pas, tapez <b>##002#</b> puis appelez. Chez un autre opérateur, répondez à notre mail, nous vous donnons le réglage de votre opérateur. Pour Google, touchez de nouveau <b>Modifier le profil</b>, effacez le lien dans le champ où vous l’aviez collé, puis touchez <b>Enregistrer</b>.</p></details>
+<details><summary>Et si un 2e client appelle pendant que je téléphone ?</summary><p>Avec le double appel, vous entendez un signal et vous choisissez de répondre ou non. Si vous ne répondez pas, ce 2e client arrive chez nous à la fin de la sonnerie, au bout de 20 à 30 secondes en général. Sans le double appel, il arrive chez nous tout de suite. C’est aussi le cas chez Orange, où le code coupe le double appel. Dans les deux cas, il entend votre annonce et reçoit votre lien par SMS, s’il appelle d’un portable.</p></details>
+<details><summary>Et mes proches, qui m’appellent sur le même portable ?</summary><p>Donnez-nous les numéros de votre famille et de vos fournisseurs. Ils ne recevront pas de SMS, et pourront quand même laisser un message. S’ils n’en laissent pas, vous ne recevez pas de SMS pour leur appel.</p></details>
 <details><summary>Et si votre service tombe en panne ?</summary><p>Votre portable sonne toujours normalement. Seuls les appels que vous ne prenez pas arrivent chez nous. Pendant une panne, ces clients peuvent ne pas entendre votre annonce. Enlevez alors le renvoi, comme expliqué dans « Comment tout enlever ? ». Quand la panne est finie, tapez de nouveau le code de l’étape 3.</p></details>
 <details><summary>Ça me coûte quelque chose ?</summary><p>Rien chez Orange, SFR, RED et Bouygues avec un forfait illimité. Free Mobile vous facture 0,05 € par minute renvoyée : par exemple, 1 € pour 20 appels manqués d’une minute. Si votre forfait n’est pas illimité, demandez-nous avant de taper le code. Les SMS envoyés à vos clients sont compris dans votre abonnement.</p></details>
 <details><summary>Et si le numéro de ma fiche Google est un fixe ?</summary><p>Le code de ce guide est fait pour un portable. Sur une box, le renvoi se règle autrement. Chez Free, vous tapez sur le téléphone fixe <b>*61*</b>, puis le numéro que nous vous avons donné, puis <b>*20#</b>, sans espace, ou vous le réglez dans l’espace abonné (Téléphonie, Gestion de mes services téléphoniques, puis Transfert sur non réponse). Free facture 0,05 € la minute renvoyée. Pour les autres opérateurs, répondez à notre mail avec le nom de votre box et nous vous envoyons la marche à suivre.</p></details>
 <details><summary>Je n’ai pas le champ « Liens de réservation »</summary><p>Certaines fiches ne l’ont pas. Répondez à notre mail, nous vous montrons où mettre le lien.</p></details>
-<details><summary>Je bloque à une étape</summary><p>Envoyez-nous une capture de l’écran où vous bloquez. Nous vous répondons avec les étapes exactes pour votre téléphone.</p></details>
+<details><summary>Je bloque à une étape</summary><p>Répondez à notre mail et dites-nous ce qui est écrit à l’écran : cela suffit. Nous vous répondons avec les étapes exactes pour votre téléphone.</p><p><b>Votre fiche Google existe, mais vous ne pouvez pas la modifier ?</b> Dans Google Maps, cherchez le nom de votre entreprise et ouvrez sa fiche. Touchez <b>À propos</b>, puis <b>Revendiquer cet établissement</b>. Google vous demande ensuite une vérification, souvent une courte vidéo. Si une autre personne gère déjà la fiche, allez sur business.google.com/add, choisissez votre entreprise, puis touchez <b>Demander l’accès</b>. Cette personne a 3 jours pour répondre.</p><p><b>Vous avez oublié votre mot de passe Google ?</b> Sur la page de connexion, tapez votre adresse mail, puis touchez <b>Mot de passe oublié ?</b> et répondez aux questions. Faites-le chez vous ou à l’atelier, sur un appareil que vous utilisez souvent : Google vous reconnaît plus facilement. Ne nous envoyez ni le mot de passe, ni les codes reçus.</p></details>
 </main>
 <footer>Pratikia, nom commercial de Gabriel Roskis, entrepreneur individuel<br><a href="mailto:contact@pratikia.fr">contact@pratikia.fr</a><br><a href="../mentions/">Mentions légales</a></footer>
 </div>

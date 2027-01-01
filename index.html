@@ -2,14 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname==="0piume.github.io")location.replace("https://pratikia.fr"+location.pathname.replace(/^\/simulateur-travaux/,"")+location.search+location.hash)</script>
 <link rel="canonical" href="https://pratikia.fr/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pratikia · Vos menuiseries, chez votre client</title>
-<meta name="description" content="Vos clients voient vos produits posés chez eux, en maison ou en appartement, puis vous demandent de les rappeler. Ne perdez plus une demande. Simulateur avant/après à votre nom, préparé pour vous. 1er mois à 49 € HT.">
+<title>Pratikia · Simulateur avant/après pour menuisiers</title>
+<meta name="description" content="Vos clients voient vos fenêtres, volets et portes chez eux, puis demandent à être rappelés. Simulateur à votre nom, sans engagement. 1er mois à 49 € HT.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://pratikia.fr/#site", "url": "https://pratikia.fr/", "name": "Pratikia", "alternateName": "pratikia.fr", "inLanguage": "fr-FR", "publisher": {"@id": "https://pratikia.fr/#organisation"}}, {"@type": "Organization", "@id": "https://pratikia.fr/#organisation", "name": "Pratikia", "url": "https://pratikia.fr/", "logo": "https://pratikia.fr/apple-touch-icon-v3.png", "description": "Simulateur avant/après au nom du menuisier : ses clients voient ses fenêtres, volets, portes et portails chez eux, puis demandent à être rappelés.", "email": "contact@pratikia.fr"}]}</script>
 <link rel="preload" href="simulateur/facade-960.avif" as="image" type="image/avif" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" href="polices/archivo-titres-v3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="polices/polices-v3.css">
+<link rel="stylesheet" href="polices/polices-v4.css">
 <link rel="icon" href="favicon-32-v3.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon-v3.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v3.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://pratikia.fr/">
 <meta property="og:title" content="Pratikia · Vos menuiseries, chez votre client">
@@ -19,14 +21,14 @@
 :root{--bg:#ffffff;--card:#f4f1ec;--stone:#b9b0a0;--ink:#13294b;--ink2:#4a5468;--line:#e6e3dc}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 header{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:inline-flex;align-items:center;gap:9px;font:700 22px/1 "Archivo",system-ui,sans-serif;font-stretch:85%;letter-spacing:-.015em;text-decoration:none;color:var(--ink)}.logo .mk{width:28px;height:28px;flex:none}
+.logo{display:inline-flex;align-items:center;gap:9px;font:700 22px/1 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:85%;letter-spacing:-.015em;text-decoration:none;color:var(--ink)}.logo .mk{width:28px;height:28px;flex:none}
 .aud{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
-.hero{display:grid;padding:0 0 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);padding:0 0 64px}
 .ba{position:relative;overflow:hidden;aspect-ratio:3/2;margin:0 -20px;background:#cfd6da;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
 .dia{--x:100%;position:absolute;inset:0;overflow:hidden;visibility:hidden}.dia.on{visibility:visible}@media(prefers-reduced-motion:reduce){.dia{--x:50%}}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -41,39 +43,39 @@ header{display:flex;align-items:center;justify-content:space-between;height:64px
 .vis{position:relative}
 .sms{display:flex;gap:10px;margin:0;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 16px rgba(19,41,75,.12);will-change:transform,opacity}
 .sms i{flex:none;width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center;margin-top:1px}
-.sms p{margin:0;font-size:14px;line-height:1.35}.sms small{display:block;font-size:14px;color:var(--ink2)}.sms b{display:block;font-size:14px}
-.sous{display:flex;align-items:center;justify-content:center;gap:16px}
-.vues{display:flex}
-.vue{min-height:44px;padding:0 12px;border:0;background:none;cursor:pointer;position:relative;font:500 15px/1 "Instrument Sans",system-ui,sans-serif;color:var(--ink2)}.vue::before{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transition:transform .3s}.vue[aria-pressed=true]{color:var(--ink);font-weight:600}.vue[aria-pressed=true]::before{transform:none}
-.chips{display:none;justify-content:center;gap:16px;padding:14px 0 0}
-.chip{position:relative;width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);cursor:pointer;padding:0}.chip::after{content:"";position:absolute;inset:-6px}
+.sms p{min-width:0;margin:0;font-size:14px;line-height:1.35}.sms small{display:block;font-size:14px;color:var(--ink2)}.sms b{display:block;font-size:14px}.px{display:inline-block;overflow-wrap:anywhere}
+.sous{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px}
+.vues{display:flex;flex-wrap:wrap}
+.vue{min-height:44px;padding:0 12px;border:0;background:none;cursor:pointer;position:relative;font:500 15px/1 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;color:var(--ink2)}.vue::before{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transition:transform .3s}.vue[aria-pressed=true]{color:var(--ink);font-weight:600}.vue[aria-pressed=true]::before{transform:none}
+.chips{display:flex;gap:8px}
+.chip{position:relative;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);cursor:pointer;padding:0}.chip::after{content:"";position:absolute;inset:-12px -6px}
 .chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
-h1{font:700 31px/1.12 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.02em;margin:16px 0 10px;max-width:17ch}
+h1{font:700 31px/1.12 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.02em;margin:10px 0 8px;max-width:17ch}
 .lead{font-size:17px;line-height:1.45;color:var(--ink2);margin:0;max-width:40ch}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:600;font-size:17px;padding:0 22px;border-radius:12px;border:1.5px solid var(--ink)}
 .btn.dark{background:var(--ink);color:#fff}
-.hero .btn.dark{width:100%}
-.trust{margin:12px 0 0;font-size:15px;color:var(--ink2)}.trust b{color:var(--ink)}
+.hero .btn.dark{width:100%}.hero .btns{gap:0 20px}.veux{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 auto;padding:0 8px;font-weight:600;text-underline-offset:3px}
+.trust{margin:4px 0 0;font-size:15px;color:var(--ink2)}.trust b{color:var(--ink)}
 .notif{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:28px;max-width:480px}
 .nh{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);margin-bottom:6px}
 .nh i{flex:none;width:18px;height:18px;border-radius:5px;background:var(--ink);display:grid;place-items:center}.nh em{margin-left:auto;white-space:nowrap;font-style:normal}
 .notif p{margin:0;font-size:15px;line-height:1.45}
-h2{font:700 26px/1.15 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.015em;margin:0 0 16px}
+h2{font:700 26px/1.15 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:90%;letter-spacing:-.015em;margin:0 0 16px}
 .steps,.offer,.faq{padding:0 0 64px}
 .route{list-style:none;margin:0;padding:0}
 .route li{position:relative;padding:0 0 18px 30px}.route li:last-child{padding-bottom:0}
 .route li::before{content:"";position:absolute;left:4px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
 .route li:not(:last-child)::after{content:"";position:absolute;left:9px;top:22px;bottom:-2px;width:2px;background:var(--stone)}
-.sel{margin:36px 0 4px;font:700 20px/1.3 "Archivo",system-ui,sans-serif;font-stretch:90%}.cas{list-style:none;margin:0;padding:0}.cas li{padding:14px 0;border-bottom:1px solid var(--line)}.cas li:last-child{border:0;padding-bottom:0}.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;max-width:520px}.duo>span{position:relative}.duo img{display:block;width:100%;height:auto;border-radius:10px}.duo small{position:absolute;left:6px;top:6px;padding:3px 8px;border-radius:6px;background:rgba(19,41,75,.78);color:#fff;font-size:12px;line-height:1.35}
-.route b,.cas b{display:block;font:700 18px/1.3 "Archivo",system-ui,sans-serif;font-stretch:90%}.route span,.cas span{color:var(--ink2)}
+.sel{margin:36px 0 4px;font:700 20px/1.3 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:90%}.cas{list-style:none;margin:0;padding:0}.cas li{padding:14px 0;border-bottom:1px solid var(--line)}.cas li:last-child{border:0;padding-bottom:0}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:520px}.duo>span{position:relative}.duo img{display:block;width:100%;height:auto;border-radius:10px}.duo small{position:absolute;left:6px;top:6px;padding:3px 8px;border-radius:6px;background:rgba(19,41,75,.78);color:#fff;font-size:12px;line-height:1.35}
+.route b,.cas b{display:block;font:700 18px/1.3 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:90%}.route span,.cas span{color:var(--ink2)}
 .steps .note{margin:16px 0 0;color:var(--ink2);max-width:62ch}.steps .note b{color:var(--ink)}.steps .notif{margin-top:0}
 .offer dl{margin:0;background:var(--card);border-radius:16px;padding:4px 20px}
 .offer dl div{padding:16px 0;border-top:1px solid var(--line)}.offer dl div:first-child{border-top:0}
 .offer dt{font-size:14px;color:var(--ink2);margin-bottom:2px}
 .offer dd{margin:0;color:var(--ink2)}.offer dd b{color:var(--ink);font-size:19px}.offer dd .pt{font-size:inherit}
 .sur{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}.sur li{padding-left:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313294b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") 0 3px/20px no-repeat}
-.roi{margin:22px 0 0;color:var(--ink2);max-width:62ch}.roi b{display:block;color:var(--ink);font:700 22px/1.2 "Archivo",system-ui,sans-serif;font-stretch:82%;margin-bottom:6px}
+.roi{margin:22px 0 0;color:var(--ink2);max-width:62ch}.roi b{display:block;color:var(--ink);font:700 22px/1.2 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:82%;margin-bottom:6px}
 .offer .btn{width:100%}.ou{margin:14px 0 0;font-size:15px;color:var(--ink2)}
 .faq details{border-top:1px solid var(--line)}.faq details:last-of-type{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;font-weight:600;list-style:none}
@@ -84,26 +86,32 @@ h2{font:700 26px/1.15 "Archivo",system-ui,sans-serif;font-stretch:90%;letter-spa
 .next{padding:0 0 48px}.next p{margin:0;color:var(--ink2);max-width:62ch}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 @media (min-width:540px) and (max-width:639px) and (max-height:480px){h1{font-size:23px!important}.lead{font-size:15px}.hero .btn.dark{padding:0 8px;font-size:16px}}
-@media (min-width:540px) and (max-width:859px) and (max-height:480px){.hero{grid-template-columns:1fr 1fr;gap:20px;align-items:start}.ba{margin:0;border-radius:12px}h1{margin-top:0;font-size:27px}}
-@media (max-width:374px){.lead{font-size:16px;line-height:1.4}h1{margin:10px 0 8px}.btns{margin-top:14px}}
+@media (min-width:540px) and (max-width:859px) and (max-height:480px){.hero{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.ba{margin:0;border-radius:12px}h1{margin-top:0;font-size:27px}}
+@media (max-width:374px){.lead{font-size:16px;line-height:1.4}h1{margin:4px 0 6px}.btns{margin-top:10px}}
+/* téléphones : exemples et couleurs sur une ligne ; le lien vers le prix se voit sans défiler */
+@media (max-width:539px){.sous{justify-content:space-between}.vues{margin:0 -8px}.vue{padding:0 8px}.vue::before{left:8px;right:8px}}
+@media (max-width:409px){.vue{font-size:14px}.chips{gap:6px}}
+@media (max-width:374px){.sous{justify-content:center}.chips{margin:2px 0 10px}}
+@media (max-width:859px) and (min-height:664px) and (max-height:739px) and (orientation:portrait){header{height:56px}h1{font-size:28px;margin:10px 0 6px}.lead{font-size:16px;line-height:1.4}.btns{margin-top:12px}}
+@media (max-width:374px) and (min-height:664px) and (max-height:739px),(max-width:859px) and (max-height:610px) and (orientation:portrait){.chips{display:none}}
 /* petits téléphones : le bouton avant le SMS, pour qu'il se voie sans défiler */
 @media (max-width:859px) and (max-height:663px) and (orientation:portrait){.vis{display:contents}.sms{order:3;margin-top:16px}h1{font-size:27px;margin:4px 0 8px}.lead{font-size:16px;line-height:1.4}.btns{margin-top:12px}}
 @media (min-width:860px){
  body{font-size:17px}
  header{height:72px}
- .hero{grid-template-columns:1fr 1.1fr;gap:20px 56px;align-items:center;padding:32px 0 112px}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 56px;align-items:center;padding:32px 0 112px}
  .hero .txt{order:-1}
  .sms{margin-top:12px}
- .chips{display:flex;padding:0}.sous{margin-top:14px;justify-content:space-between}.vues{margin-left:-12px}
+ .chips{gap:16px}.chip{width:36px;height:36px}.chip::after{inset:-6px}.sous{margin-top:14px;gap:16px;justify-content:space-between}.vues{margin-left:-12px}
  .ba{margin:0;border-radius:16px}
  h1{font-size:48px;line-height:1.08;margin-top:0}
  .lead{font-size:20px}
- .hero .btn.dark,.offer .btn{width:auto}
- .offer dl{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;padding:4px 32px}.offer dl div{border-top:0}
+ .hero .btn.dark,.offer .btn{width:auto}.veux{margin:0;padding:0}.trust{margin-top:12px}
+ .offer dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;padding:4px 32px}.offer dl div{border-top:0}
  .faq{max-width:760px}
  h2{font-size:40px;margin-bottom:24px}
  .steps,.offer,.faq{padding-bottom:112px}
- .cas{max-width:860px}.cas li{display:grid;grid-template-columns:290px 1fr;gap:24px}.route{max-width:860px}.route li{display:grid;grid-template-columns:260px 1fr;gap:24px;padding-bottom:22px}
+ .cas li,.route li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px}.route li{padding-bottom:22px}.cas li{grid-template-columns:calc((100% - 62px)*.4 + 30px) minmax(0,1fr)}
 }
 .route a{display:flex;width:fit-content;align-items:center;min-height:44px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
@@ -124,10 +132,11 @@ h1,h2,h3,summary{text-wrap:balance}
   <a class="logo" href="./" aria-label="Pratikia, accueil"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#13294b"/><path d="M20 0h10a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H20z" fill="#b9b0a0"/><rect x="17.9" y="0" width="4.2" height="40" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#fff"/><path d="M18.2 17.6v4.8l-3.4-2.4zM21.8 17.6v4.8l3.4-2.4z" fill="#13294b" stroke="#13294b" stroke-width=".8" stroke-linejoin="round"/></svg><span>Pratikia</span></a>
   <a class="aud" href="#prix">Le prix</a>
 </header>
+<main>
 
 <section class="hero">
   <div class="vis">
-  <div class="ba" id="ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Comparer avant et après : la même maison avec des volets et des fenêtres neufs, image simulée par IA. Flèches gauche et droite pour déplacer.">
+  <div class="ba" id="ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Photo d’aujourd’hui seule" aria-label="Comparer avant et après : la même maison avec des volets et des fenêtres neufs, image simulée par IA. Flèches gauche et droite pour déplacer.">
     <div class="dia on"><picture><source srcset="simulateur/facade-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="simulateur/facade.avif" type="image/avif"><img src="simulateur/facade.webp" alt="" fetchpriority="high" width="1248" height="832"></picture>
     <div class="after"><div class="in"><picture><source srcset="simulateur/facade-v2-r0-960.avif" type="image/avif" media="(max-width:600px)"><source srcset="simulateur/facade-v2-r0.avif" type="image/avif"><img src="simulateur/facade-v2-r0.webp" alt="" width="1248" height="832"></picture></div></div>
     <div class="mv"><div class="bar"></div><div class="hd" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#13294b"><path d="M10 7v10l-6-5zM14 7v10l6-5z"/></svg></div></div></div>
@@ -141,13 +150,13 @@ h1,h2,h3,summary{text-wrap:balance}
     </div>
     <div class="chips" role="group" aria-label="Choisir la couleur"></div>
     </div>
-  <div class="sms" id="sms"><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></i><p><small>S’il veut être rappelé, vous recevez ce SMS</small><b>Nouvelle demande : Claire Martin, 78660</b><span id="smsp">Volets et fenêtres. <span style="white-space:nowrap">4 800 –⁠ 7 600 € TTC</span></span></p></div>
+  <div class="sms" id="sms"><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></i><p><small>Exemple de SMS reçu, s’il veut être rappelé</small><b>Nouvelle demande : Claire Martin, 78660</b><span id="smsp">Volets et fenêtres. <span class="px">4 800 –⁠ 7 600 € TTC</span></span></p></div>
   </div>
   <div class="txt">
     <h1>Vos clients voient vos menuiseries chez eux.</h1>
     <p class="lead">Un simulateur à votre nom : fenêtres, volets, portes ou portails. Une photo suffit.</p>
-    <div class="btns"><a class="btn dark" href="simulateur/">Essayer un exemple (2 min)</a></div>
-    <p class="trust"><b>1er mois à 49 € HT, puis 99 € HT par mois, sans engagement.</b> <br>Aucune demande de rappel le 1er mois ? Vous êtes remboursé, ou le mois suivant est offert, si votre lien est sur votre fiche Google.</p>
+    <div class="btns"><a class="btn dark" href="simulateur/">Essayer un exemple (2 min)</a><a class="veux" href="#prix">Je veux mon simulateur</a></div>
+    <p class="trust"><b>1er mois à 49 € HT, puis 99 € HT par mois, sans engagement.</b> <br>Aucune demande de rappel le 1er mois ? Nous vous remboursons, ou le mois suivant est offert, si votre lien est sur votre fiche Google.</p>
   </div>
 </section>
 
@@ -171,17 +180,17 @@ h1,h2,h3,summary{text-wrap:balance}
 <section class="steps" aria-labelledby="s2">
   <h2 id="s2">Ne perdez plus une demande</h2>
   <p class="note" style="margin:0 0 16px"><b>Si vous ne décrochez pas,</b> votre client reçoit aussitôt ce SMS, s’il appelle d’un portable. Cela marche aussi si vous téléphonez déjà, ou si votre portable est éteint. Il voit vos produits chez lui et peut vous laisser son projet, au lieu d’appeler un autre menuisier.</p>
-  <div class="notif"><div class="nh"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></i>SMS reçu par votre client<em>tout de suite</em></div>
+  <div class="notif"><div class="nh"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></i>Exemple de SMS reçu par votre client<em>tout de suite</em></div>
   <p>Bonjour, vous avez appelé Menuiserie Lambert. Je vous rappelle vite. Montrez-moi votre projet en photo : <u>lien</u></p></div>
   <p class="note"><b>Il peut aussi laisser un message vocal,</b> que vous écoutez depuis un SMS. Votre annonce remplace alors votre répondeur.</p>
-  <p class="note"><b>Un seul réglage, si vous le voulez :</b> un code à taper une fois sur votre portable. Nous vous envoyons le vôtre, prêt à taper. Votre téléphone sonne comme avant, et vous pouvez tout annuler. C’est gratuit avec un forfait illimité Orange, SFR, RED ou Bouygues, payant chez Free Mobile, et impossible avec son forfait à 2 €. <a href="guide-google/#appels">Voir comment faire</a></p>
+  <p class="note"><b>Un seul réglage, si vous le voulez :</b> un code à taper une fois sur votre portable. Nous vous envoyons le vôtre, prêt à taper. Votre téléphone sonne comme avant, et vous pouvez tout annuler. C’est gratuit avec un forfait illimité Orange, SFR, RED ou Bouygues, payant chez Free Mobile, et impossible avec son forfait à 2 €. Sur un numéro fixe, le réglage est différent. <a href="guide-google/#appels">Voir comment faire</a></p>
 </section>
 
 <section class="offer" id="prix" aria-labelledby="s3">
   <h2 id="s3">Le prix</h2>
   <dl>
     <div><dt>Mise en place</dt><dd><b>Offerte.</b> <b class="pt">Nous créons votre simulateur à votre image : votre nom, votre logo, vos couleurs, vos produits et vos prix.</b> Il est prêt en 48 heures ouvrées, après votre accord et la réception de vos prix. Si nous sommes en retard, votre 2e mois est offert, ou un mois est ajouté à votre année. Vous n’avez besoin ni d’un site ni d’un catalogue.</dd></div>
-    <div><dt>1er mois</dt><dd><b>49 € HT.</b> Si aucun client ne demande à être rappelé, vous choisissez : être remboursé, ou avoir le mois suivant offert. Il faut que votre lien soit sur votre fiche Google. <a href="simulateur/tableau-de-bord/#garantie">Voir ce qui compte comme une demande</a></dd></div>
+    <div><dt>1er mois</dt><dd><b>49 € HT.</b> Si aucun client ne demande à être rappelé, vous choisissez : le remboursement, ou le mois suivant offert. Il faut que votre lien soit sur votre fiche Google. <a href="simulateur/tableau-de-bord/#garantie">Voir ce qui compte comme une demande</a></dd></div>
     <div><dt>Ensuite</dt><dd><b>99 € HT par mois</b>, sans engagement, SMS compris. Ou 990 € HT par an, payés en une fois, soit 2 mois gagnés. Pratikia ne facture pas la TVA : vous payez exactement ces montants.</dd></div>
   </dl>
   <ul class="sur"><li>Vous essayez votre simulateur avant de payer. S’il ne vous plaît pas, vous arrêtez sans rien payer.</li><li>À la fin du 1er mois, nous vous demandons si vous continuez. Si vous ne répondez pas, le simulateur se met en pause et rien n’est prélevé.</li><li>Les demandes de vos clients sont à vous. Aucun autre menuisier ne les reçoit, et nous ne les revendons jamais.</li></ul>
@@ -199,8 +208,8 @@ h1,h2,h3,summary{text-wrap:balance}
   <details><summary>Comment calculez-vous le prix sans mesures ?</summary><div class="md"><p>Pour chaque produit, vous nous donnez un prix bas et un prix haut, pose comprise. Le simulateur fait le total selon les quantités. Par exemple, avec une fenêtre entre 600 € et 900 €, votre client voit 2 400 € à 3 600 € pour 4 fenêtres. Le vrai prix reste celui de votre devis, après vos mesures.</p></div></details>
   <details><summary>Comment se passe la mise en place ?</summary><div class="md"><p>Vous recevez d’abord une démo gratuite, à votre nom. Si elle vous plaît, nous préparons votre simulateur. <a href="simulateur/tableau-de-bord/#install">Voir les 6 étapes</a></p></div></details>
   <details><summary>Je n’ai pas de fiche Google. Comment faire ?</summary><div class="md"><p>Nous vous aidons à la créer par mail, en 10 minutes environ. Google vous demande ensuite une vérification, souvent une courte vidéo de votre camion ou de votre local. Votre 1er mois attend que votre fiche soit prête.</p></div></details>
-  <details><summary>Qui est derrière Pratikia ?</summary><div class="md"><p>Gabriel Roskis, entrepreneur individuel. Nous vous envoyons nos conditions par mail, et vous les lisez avant de donner votre accord. Si Pratikia s’arrête un jour, nous vous prévenons un mois avant. Sur une année déjà payée, les mois restants vous sont remboursés.</p></div></details>
-  <details><summary>Et si je veux arrêter ?</summary><div class="md"><p>Un mail suffit, et le mois déjà payé va jusqu’au bout. Une année payée n’est pas remboursée, mais elle ne se renouvelle jamais toute seule.</p></div></details>
+  <details><summary>Qui est derrière Pratikia ?</summary><div class="md"><p>Gabriel Roskis, entrepreneur individuel. <a href="a-propos/">Voir ce que vous pouvez vérifier</a></p><p>Nous vous envoyons nos conditions par mail, et vous les lisez avant de donner votre accord. Si Pratikia s’arrête un jour, nous vous prévenons un mois avant. Sur une année déjà payée, les mois restants vous sont remboursés.</p></div></details>
+  <details><summary>Et si je veux arrêter ?</summary><div class="md"><p>Un mail suffit, et le mois déjà payé va jusqu’au bout. Une année payée n’est pas remboursée, sauf manquement grave de notre part, mais elle ne se renouvelle jamais toute seule.</p></div></details>
   <p class="ou"><a href="simulateur/tableau-de-bord/#questions">Voir toutes les questions</a></p>
 </section>
 
@@ -208,8 +217,10 @@ h1,h2,h3,summary{text-wrap:balance}
   <p>Une question ? Écrivez-nous à <a href="mailto:contact@pratikia.fr">contact@pratikia.fr</a>.</p>
 </section>
 
+</main>
 <footer>
   <span>Pratikia, Gabriel Roskis, entrepreneur individuel</span>
+  <a href="a-propos/">Qui est derrière Pratikia ?</a>
   <a href="mentions/">Mentions légales et crédits photos</a>
 </footer>
 </div>
@@ -220,8 +231,8 @@ const ba=document.getElementById('ba'),sms=document.getElementById('sms'),smsp=d
 const G=['#383e42','Gris anthracite'],R=[G,['#6c6960','Gris quartz'],['#587f4b','Vert réséda'],['#637d96','Bleu pigeon']];
 const V=[
  {a:'facade',b:i=>'facade-v2-r'+i,c:R,t:'la même maison avec des volets et des fenêtres neufs',s:smsp.innerHTML},
- {a:'pierre',b:i=>'pierre-v3-r'+i,c:R,t:'la même maison avec des volets et un portail neufs',s:'Volets et portail. <span style="white-space:nowrap">8 600 –⁠ 13 000 € TTC</span>'},
- {a:'appart',b:i=>'appart-b-'+['9016','7016','6011','chene-dore'][i],c:[['#f1f0ea','Blanc'],G,['#587f4b','Vert réséda'],['#a5682a','Chêne doré']],t:'la même pièce d’appartement avec des fenêtres neuves',s:'Fenêtres. <span style="white-space:nowrap">2 100 –⁠ 3 300 € TTC</span>'}];
+ {a:'pierre',b:i=>'pierre-v3-r'+i,c:R,t:'la même maison avec des volets et un portail neufs',s:'Volets et portail. <span class="px">8 600 –⁠ 13 000 € TTC</span>'},
+ {a:'appart',b:i=>'appart-b-'+['9016','7016','6011','chene-dore'][i],c:[['#f1f0ea','Blanc'],G,['#587f4b','Vert réséda'],['#a5682a','Chêne doré']],t:'la même pièce d’appartement avec des fenêtres neuves',s:'Fenêtres. <span class="px">2 700 –⁠ 4 200 € TTC</span>'}];
 let n=0,g=null,cx=calme?50:100;
 // une diapositive par exemple : photo d'aujourd'hui, photo simulée et curseur avancent ensemble
 const D=[ba.querySelector('.dia')];
@@ -231,14 +242,14 @@ const fin=()=>(D[0].querySelector('img').currentSrc.match(/((?:-960)?\.(?:avif|w
 const poseB=(k,i)=>{const im=D[k].querySelector('.in img');if(im.parentNode.tagName==='PICTURE')im.parentNode.replaceWith(im);im.src='simulateur/'+V[k].b(i)+fin()};
 const charge=k=>{if(!D[k]){const f=fin(),x=D[k]=D[0].cloneNode(true);x.classList.remove('on');x.style.cssText='';x.querySelectorAll('picture').forEach(p=>p.replaceWith(p.querySelector('img')));const[a,b]=x.querySelectorAll('img');a.removeAttribute('fetchpriority');a.src='simulateur/'+V[k].a+f;b.src='simulateur/'+V[k].b(0)+f;D[0].after(x)}return Promise.all([...D[k].querySelectorAll('img')].map(pret)).then(x=>x.every(Boolean))};
 const etiq=()=>{ba.classList.toggle('plein',cx<14);ba.classList.toggle('vide',cx>86)};
-const put=x=>{cx=Math.min(100,Math.max(0,x));D[n].style.setProperty('--x',cx+'%');ba.setAttribute('aria-valuenow',Math.round(cx));etiq()};
+const put=x=>{cx=Math.min(100,Math.max(0,x));D[n].style.setProperty('--x',cx+'%');{const v=Math.round(cx);ba.setAttribute('aria-valuenow',v);ba.setAttribute('aria-valuetext',v>99?'Photo d’aujourd’hui seule':v<1?'Simulation seule':v+' % photo d’aujourd’hui, '+(100-v)+' % simulation')}etiq()};
 const libre=()=>{if(g)g.cancel();g=null};
 const fige=()=>{const c=g?g.ou():cx;libre();put(c)};
 // retour doux au milieu, sans saut
 const milieu=()=>{const de=cx,t0=performance.now();if(calme||Math.abs(de-50)<1)return put(50);let id=0,stop=false;const f=t=>{if(stop)return;const p=Math.min(1,(t-t0)/450);if(p>=1){g=null;return put(50)}put(de+(50-de)*(1-(1-p)**3));id=requestAnimationFrame(f)};g={ou:()=>cx,cancel:()=>{stop=true;cancelAnimationFrame(id)}};id=requestAnimationFrame(f)};
 const balaye=()=>{libre();if(calme)return put(50);put(100);g=glissade(ba,['.after','.in','.mv'].map(c=>D[n].querySelector(c)),()=>{g=null;put(50)})};
 const arrive=d=>{if(!calme)sms.animate([{opacity:0,transform:'translate3d(0,-14px,0) scale(.97)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1.1)',delay:d,fill:'backwards'})};
-const couleurs=()=>{const k=n;chips.replaceChildren(...V[k].c.map(([fond,nom],i)=>{const c=document.createElement('button');c.type='button';c.className='chip';c.style.background=fond;c.setAttribute('aria-label',nom);c.setAttribute('aria-pressed',(D[k].dataset.c||0)==i);
+const couleurs=()=>{const k=n;chips.textContent='';chips.append(...V[k].c.map(([fond,nom],i)=>{const c=document.createElement('button');c.type='button';c.className='chip';c.style.background=fond;c.setAttribute('aria-label',nom);c.setAttribute('aria-pressed',(D[k].dataset.c||0)==i);
  c.onclick=()=>{fige();milieu();const s=new Image();D[k].dataset.c=i;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===c));s.src='simulateur/'+V[k].b(i)+fin();pret(s).then(()=>{if(+D[k].dataset.c===i)poseB(k,i)})};return c}))};
 let bouge=Promise.resolve();
 // la photo suivante pousse la précédente, comme une page

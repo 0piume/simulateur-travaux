@@ -3,17 +3,21 @@
 python3 outils/perso.py <dossier> "NOM ENTREPRISE" "Accroche" [--couleur #23483d] [--police "Playfair Display"] [--logo chemin/logo.png]
 --couleur : couleur de marque (boutons principaux et pastille du logo).
 --police  : police Google Fonts des titres (nom exact, comme sur fonts.google.com).
+--tel     : téléphone public, écrit dans la page avec le nom : il reste affiché et appelable si le serveur ne répond pas. À donner avec --api.
 --logo    : image du logo, copiée dans le dossier et affichée à la place de l'initiale.
 --api     : adresse du serveur (ex. https://api.pratikia.fr). La page devient la version en service : vraie photo, vraie demande,
             bandeau et espace de démo retirés. Les produits viennent alors du serveur (artisans.js).
 Copie la démo client et le tableau de bord dans /<dossier>/, chemins d'images corrigés.
 Les produits, coloris et prix se modifient ensuite à la main dans <dossier>/index.html (tableau A)
 et <dossier>/tableau-de-bord/index.html (tableau P)."""
-import html as _h,sys,os,re,shutil,argparse
+import html as _h,sys,os,re,shutil,argparse,json
 ap=argparse.ArgumentParser();ap.add_argument('slug');ap.add_argument('nom');ap.add_argument('acc')
-ap.add_argument('--couleur');ap.add_argument('--produits',required=True,help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--logo');ap.add_argument('--forme',choices=['carre','rond'],help='forme des boutons, si l\'artisan le demande');ap.add_argument('--api',help='adresse du serveur : la page devient la version en service (vraie photo, vraie demande). Sans --api : démo.')
+ap.add_argument('--couleur');ap.add_argument('--produits',required=True,help='ce qu\'il pose, au pluriel, pour le guide et l\'affiche');ap.add_argument('--police');ap.add_argument('--tel',default='',help='téléphone public, ex. "01 30 00 00 00"');ap.add_argument('--logo');ap.add_argument('--forme',choices=['carre','rond'],help='forme des boutons, si l\'artisan le demande');ap.add_argument('--api',help='adresse du serveur : la page devient la version en service (vraie photo, vraie demande). Sans --api : démo.')
 A=ap.parse_args();slug,nom,acc=A.slug,' '.join(A.nom.split()),A.acc  # nom gardé tel que l'artisan l'écrit
 if A.couleur and not re.fullmatch(r'#[0-9a-fA-F]{6}',A.couleur):sys.exit('couleur au format #rrggbb')
+tel=' '.join(A.tel.split())
+if tel and not re.fullmatch(r'(?:0\d(?: ?\d\d){4}|\+\d[\d ]{7,18})',tel):sys.exit('--tel au format "01 30 00 00 00"')
+if re.fullmatch(r'0\d{9}',tel):tel=' '.join(re.findall('..',tel))
 def style(logo_url,pol=None):
     css=[];head=''
     if A.couleur:css.append(f'.mono,.cta:not(.ral),.btn.dark{{background:{A.couleur}!important;border-color:{A.couleur}!important;color:#fff!important}}')
@@ -48,8 +52,27 @@ c=c.replace('</head>',style(logo,'polices/police.css')+'</head>',1)
 c=c.replace('<head>','<head>'+'<meta name="robots" content="noindex">',1)
 if A.api:
     if not re.fullmatch(r'https://[a-z0-9.-]+',A.api):sys.exit('--api au format https://serveur')
-    c=c.replace('<script>\n{\nconst $=i=>',f'<script>window.SIMU={{api:{A.api!r},a:{slug!r}}}</script>\n<script>\n{{\nconst $=i=>',1)
+    js=lambda x:json.dumps(x,ensure_ascii=False).replace('<','\\u003c')
+    c=c.replace('<script>\n{\nconst $=i=>',f'<script>window.SIMU={{api:{A.api!r},a:{slug!r},n:{js(nom)},tel:{js(tel)}}}</script>\n<script>\n{{\nconst $=i=>',1)
     if 'window.SIMU=' not in c:sys.exit('injection de window.SIMU impossible : la page a changé')
+    # ce qui n'existe que dans l'exemple ne s'affiche jamais, même un instant : la page sautait quand le script le retirait (31/12)
+    for motif in (r'<p class="demob">.*?</p>\n',r'\s*<button class="pill" id="openPro".*?</button>'):
+        c,n=re.subn(motif,'',c,count=1,flags=re.S)
+        if n!=1:sys.exit('retrait du bandeau d\'exemple impossible : la page a changé')
+    if '<div id="st1">' not in c:sys.exit('place réservée impossible : la page a changé')
+    c=c.replace('<div id="st1">','<div id="st1" class="attente">',1)
+    # le nom et le numéro ne dépendent ni du serveur ni du script
+    if tel:
+        motif='      <p class="tips" id="conseil"'
+        if motif not in c:sys.exit('place du téléphone introuvable : la page a changé')
+        c=c.replace(motif,f'      <p class="tips" id="secours">Une question\u00a0? {_h.escape(nom)}\u00a0: <a href="tel:{re.sub(chr(32),"",tel)}" style="color:inherit;white-space:nowrap;display:inline-block;padding:12px 0">{tel.replace(" ",chr(160))}</a></p>\n'+motif,1)
+    else:print('ATTENTION : sans --tel, aucun numéro ne reste affiché si le serveur ne répond pas.',file=sys.stderr)
+    # page sans script (bloqué ou en panne) : le nom et le numéro, et aucun bouton mort
+    motif='      <div class="acts">\n        <button class="cta" id="go"'
+    if c.count(motif)!=1:sys.exit('place du message sans script introuvable : la page a changé')
+    ou=f'appelez {_h.escape(nom)} au\u00a0<a href="tel:{re.sub(chr(32),"",tel)}" style="color:inherit;white-space:nowrap;display:inline-block;padding:12px 0">{tel.replace(" ",chr(160))}</a>' if tel else f'contactez {_h.escape(nom)} directement'
+    c=c.replace(motif,f'      <noscript><style>#st1 .lead,#secours,#st1 .acts{{display:none}}</style><p>Le simulateur ne peut pas s’ouvrir sur ce navigateur. Pour votre projet, {ou}.</p></noscript>\n'+motif,1)
+    c=c.replace('</head>',f'<link rel="preconnect" href="{A.api}" crossorigin><style>.demo1,.demo2,#openPro,#seePro,#ex{{display:none!important}}</style></head>',1)
 # un mot par chose : « exemple » = page publique, « démo » = la sienne, gratuite, « simulateur » = celle en service
 def mots(x):
     for o,n in (('Dans cet exemple','Dans cette démo'),('Cet exemple commence','Cette démo commence'),('C’est un exemple :','C’est une démo :'),('C’est un exemple\u00a0:','C’est une démo\u00a0:'),('>Exemple<','>Démo<'),('>Exemple.','>Démo.'),('>Exemple ·','>Démo ·'),('>Exemple :','>Démo :'),('>Exemple\u00a0:','>Démo\u00a0:'),('(Exemple','(Démo'),("'Exemple, client","'Démo, client"),('· Exemple<','· Démo<'),('(exemple)','(démo)')):x=x.replace(o,n)
