@@ -1,0 +1,92 @@
+{
+ "lisez": "Un mot ou un bloc abandonné, un affichage décidé par Gabriel : une ligne ici, le jour même. id = ligne du registre (produit/registre.csv). « a_activer » : pas encore en ligne, à déplacer dans « abandonnes » par le fil qui publie le changement.",
+ "abandonnes": [
+  {
+   "id": "G027",
+   "date": "21/12",
+   "mot": "simulateur-travaux|pages\\.dev|github\\.io|simulator\\.dev"
+  },
+  {
+   "id": "G030",
+   "date": "23/12",
+   "mot": "immatriculation en cours"
+  },
+  {
+   "id": "G091",
+   "date": "22/12",
+   "mot": "bouton « ?sur place"
+  },
+  {
+   "id": "G090",
+   "date": "22/12",
+   "mot": "vos anciens devis|bilan mensuel"
+  },
+  {
+   "id": "G099",
+   "date": "24/12",
+   "mot": "(?:cinq|5) premiers (?:menuisiers|clients|artisans)"
+  }
+ ],
+ "affichage": [
+  {
+   "id": "G131",
+   "quoi": "prix centré",
+   "page": "simulateur/",
+   "etat": " après Essayer",
+   "sel": "#tot",
+   "centre": ".price"
+  },
+  {
+   "id": "G130",
+   "quoi": "prix dans la police du texte",
+   "page": "simulateur/",
+   "etat": " après Essayer",
+   "sel": "#tot",
+   "style": {
+    "fontFamily": "^\"?Instrument Sans"
+   }
+  },
+  {
+   "id": "G130",
+   "quoi": "prix de la barre du bas dans la police du texte",
+   "page": "simulateur/",
+   "etat": " après Essayer",
+   "sel": ".cbar b",
+   "style": {
+    "fontFamily": "^\"?Instrument Sans"
+   },
+   "facultatif": true
+  },
+  {
+   "id": "G108",
+   "quoi": "trois exemples",
+   "page": "simulateur/",
+   "sel": ".ex button",
+   "nombre": 3,
+   "etat": ""
+  },
+  {
+   "id": "G108",
+   "quoi": "trois exemples",
+   "page": "",
+   "sel": ".vue",
+   "nombre": 3,
+   "etat": ""
+  },
+  {
+   "id": "G112",
+   "quoi": "filtre des messages",
+   "page": "simulateur/tableau-de-bord/",
+   "etat": " onglet auto",
+   "sel": "#fil [data-f]",
+   "nombre": 4
+  }
+ ],
+ "a_activer": [
+  {
+   "id": "G127",
+   "date": "01/01",
+   "mot": "si votre client habite en appartement"
+  }
+ ]
+}
