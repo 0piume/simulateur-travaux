@@ -318,6 +318,12 @@ button,a,label,summary,input,select{touch-action:manipulation}
  .app:not(.started) .stage.stage{--w:min(100%,calc((100vh - 76px)*var(--ar,1.5)));width:var(--w);margin:0 auto}.demob+.app:not(.started) .stage.stage{--w:min(100%,calc((100vh - 113px)*var(--ar,1.5)))}
  .ralrow{gap:10px 6px}.ralrow .sw{flex-basis:60px}
 }
+/* compteurs de même largeur : « porte-fenêtre » passe à la ligne à son trait d’union */
+.qty output{min-width:52px;width:min-content;padding:3px 0}.sw i{margin-bottom:10px}
+/* « C’est noté » arrive en haut de l’écran, même si la suite est courte */
+@media(min-width:980px){#ask.sent{scroll-margin-top:84px;min-height:calc(100vh - 84px)}.demob+.app #ask.sent{min-height:calc(100vh - 121px)}}
+@container choix (max-width:499px){.ralrow{gap:10px 0}.ralrow .sw{font-size:13px;letter-spacing:-.02em}.qty button{width:40px}.pour{gap:4px}.pour button{padding:0 10px}.pour>span:first-child{flex:1 0 100%}}
+@media(max-width:979px){.pour{gap:4px}.pour button{padding:0 10px}.pour>span:first-child{flex:1 0 100%}}
 .ex button{align-content:center}@media(max-width:979px){.ex button{min-height:44px}}
 </style>
 </head>
