@@ -116,7 +116,7 @@ form input,form select,form textarea{scroll-margin:120px 0 140px}
 @media(max-width:979px){body.saisie .left,.app.envoyee .left{position:relative} /* classes posées en JS : avec :has(), Safari d’avant 15.4 jetait toute la règle */
  .cbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}
  .cbar.on{transform:none;visibility:visible;transition:transform .3s var(--ease)}
- .cbar.mot span{flex:1 1 5em}.cbar.mot b{display:block;white-space:normal;font-size:16px}
+ .cbar.mot span{flex:1 1 5em}.cbar.mot small[style*="hidden"]{display:none}.cbar.mot b{display:block;white-space:normal;font-size:16px}
  .cbar small{display:block;font-size:14px;color:var(--ink2)}
  .left{transition:transform .3s var(--ease)}body.plus-bas:not(.saisie) .app:not(.envoyee) .left{transform:translateY(-104%)}
  .cbar{flex-wrap:wrap}.cbar span{min-width:0} /* texte agrandi : le bouton passe dessous au lieu de sortir de l’écran */
