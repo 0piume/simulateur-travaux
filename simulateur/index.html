@@ -98,11 +98,11 @@ h3{font-size:17px;font-weight:600;margin:0}
 .sw[aria-pressed=true] i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 3px var(--stone),0 0 0 5px var(--ink);transform:scale(1.06)}
 .sw[aria-pressed=true]{color:var(--ink)}
 .price{margin-top:28px;padding:20px;border-radius:16px;background:color-mix(in srgb,var(--ral) 4%,#f4f1ec)}
-.price .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.price{display:flex;flex-direction:column}.price .row{display:contents}.price .pxl{text-align:center}.price .chip{order:1;align-self:center;margin-top:10px}.price small{order:2;text-align:center}.price p{order:3}
 .chip{font:700 14px/1 "Archivo","Titres Secours","Titres Secours Android",sans-serif;font-stretch:82%;letter-spacing:.06em;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:6px;background:var(--ral);color:var(--ral-ink);white-space:nowrap}
 .price span{font-size:14px;color:var(--ink2)}
-.price strong{display:block;font-family:"Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-weight:700;font-stretch:82%;font-size:min(40px,10.4vw);line-height:1.05;margin-top:2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.price p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.price strong{display:block;font-family:"Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;font-weight:600;font-size:min(34px,8.6vw);line-height:1.15;margin:4px 0 0;letter-spacing:-.02em;text-align:center}
+.price p{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(19,41,75,.12);font-size:14px;color:var(--ink2)}
 form label{display:block;margin-top:16px;font-size:15px;font-weight:500;color:var(--ink)}
 form input::placeholder,form textarea::placeholder{color:#666c7a}
 form input,form select,form textarea{scroll-margin:120px 0 140px}
@@ -112,16 +112,17 @@ form input,form select,form textarea{scroll-margin:120px 0 140px}
 .app.rapide .left{position:relative;transform:none!important}.app.rapide #st2>:not(#ask):not(.rgd),.app.rapide #f label[for=mail],.app.rapide #delaib,.app.rapide #acces,.app.rapide #occb{display:none}.app.rapide #ask{border-top:0;margin-top:0;padding-top:0}#enphoto{margin-top:12px;width:100%}.app:not(.rapide) #enphoto{display:none}
 @media(min-width:980px){#ask{scroll-margin-top:112px}.app.exemple-cache .stage{display:block}}
 .cbar{display:none}
-@media(min-width:980px){.cbar{position:fixed;right:0;bottom:0;width:440px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 44px;background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}.cbar.on{transform:none;visibility:visible;transition:transform .3s var(--ease)}.cbar small{display:block;font-size:14px;color:var(--ink2)}.cbar b{font:700 20px/1.1 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:82%;font-variant-numeric:tabular-nums}.cbar button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;cursor:pointer}}
+@media(min-width:980px){.cbar{position:fixed;right:0;bottom:0;width:440px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 44px;background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}.cbar.on{transform:none;visibility:visible;transition:transform .3s var(--ease)}.cbar small{display:block;font-size:14px;color:var(--ink2)}.cbar b{font:600 19px/1.2 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;letter-spacing:-.015em;white-space:nowrap}.cbar button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;cursor:pointer}}
 @media(max-width:979px){body.saisie .left,.app.envoyee .left{position:relative} /* classes posées en JS : avec :has(), Safari d’avant 15.4 jetait toute la règle */
  .cbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}
  .cbar.on{transform:none;visibility:visible;transition:transform .3s var(--ease)}
  .cbar small{display:block;font-size:14px;color:var(--ink2)}
  .left{transition:transform .3s var(--ease)}body.plus-bas:not(.saisie) .app:not(.envoyee) .left{transform:translateY(-104%)}
  .cbar{flex-wrap:wrap}.cbar span{min-width:0} /* texte agrandi : le bouton passe dessous au lieu de sortir de l’écran */
- .cbar b{font:700 20px/1.1 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:82%;font-variant-numeric:tabular-nums}
+ .cbar b{font:600 19px/1.2 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;letter-spacing:-.015em;white-space:nowrap}
  .cbar button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-family:inherit;font-weight:600;font-size:15px}
- @media(max-width:350px){.cbar{gap:6px}.cbar small{font-size:13px}.cbar b{font-size:18px;white-space:nowrap}.cbar button{padding:0 8px;font-size:14px}}
+ @media(max-width:389px){.cbar{gap:8px}.cbar b{font-size:17px}.cbar button{padding:0 12px;font-size:14px}}
+ @media(max-width:350px){.cbar{gap:6px}.cbar small{font-size:13px}.cbar b{font-size:16px}.cbar button{padding:0 8px;font-size:14px}}
  .started #st2{padding-bottom:84px}}
 @media(max-width:359px){form select{padding-left:9px!important;padding-right:4px!important;letter-spacing:-.02em}}form textarea{resize:vertical;font-family:inherit;line-height:1.4}form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;min-height:50px;border:1px solid #7b8494;border-radius:12px;background:#fff;padding:10px 14px;font-size:16px;color:var(--ink)}
 .seg.log{display:flex;flex-wrap:wrap;margin:16px 0 0}.seg.log[hidden]{display:none}.log button{flex:1 1 6em;min-width:min-content;min-height:44px;padding:8px}.seg.log button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink)}.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}form .deux select{padding:10px 6px 10px 12px}.ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}.ex button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:6px;border:1.5px solid var(--line,#d9d5cc);border-radius:12px;background:transparent;font:600 14px/1.25 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;color:var(--ink)}.ex button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.ex img{width:52px;height:44px;object-fit:cover;object-position:35% 65%;border-radius:7px}
@@ -133,7 +134,7 @@ form input,form select,form textarea{scroll-margin:120px 0 140px}
 .sent .ck{animation:pop .55s var(--spring) both}.sent .ck path{stroke-dasharray:24;stroke-dashoffset:24;animation:drawck .45s .25s ease-out forwards}
 .sent .done h2,.sent .done p{animation:rise .5s .3s var(--ease) both}
 @keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes drawck{to{stroke-dashoffset:0}}@keyframes rise{from{transform:translateY(12px);opacity:0}}
-#tot.bump{animation:bump .4s var(--ease);transform-origin:left center}@keyframes bump{40%{transform:scale(1.04)}}
+#tot.bump{animation:bump .4s var(--ease);transform-origin:center}@keyframes bump{40%{transform:scale(1.04)}}
 .done .ck{width:64px;height:64px;border-radius:50%;background:var(--ral);color:var(--ral-ink);display:grid;place-items:center;margin:0 0 12px;width:40px;height:40px}
 .done p{color:var(--ink2);margin:8px 0 0;max-width:22em}
 @media(min-width:980px){
@@ -367,7 +368,7 @@ button,a,label,summary,input,select{touch-action:manipulation}
             <label for="cp">Code postal du chantier<input id="cp" inputmode="numeric" autocomplete="postal-code" required pattern="(0[1-9]|[1-8]\d|9[0-578])\d{3}" title="5 chiffres, par exemple 78660" maxlength="6" placeholder="Ex. 78660"><small class="pq" id="loin" role="status" hidden></small></label></div>
             <div class="deux" id="acces" hidden><label for="etage">Étage (facultatif)<select id="etage"><option value="">Choisir</option><option value="0">Rez-de-chaussée</option></select></label><label for="asc">Ascenseur (facultatif)<select id="asc"><option value="">Choisir</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>
             <div id="occb" hidden><label for="occ">Vous êtes (facultatif)<select id="occ"><option value="">Choisir</option><option value="proprio">Propriétaire</option><option value="locataire">Locataire</option></select></label><p class="pq" id="occn" role="status" style="color:var(--ink)"></p></div>
-            <label for="besoin"><span id="besoinl">Une précision ? (facultatif)</span><textarea id="besoin" rows="2" maxlength="300" placeholder="Ex. j’ai aussi 5 fenêtres à changer"></textarea></label>
+            <label for="besoin"><span id="besoinl">Une précision ? (facultatif)</span><textarea id="besoin" rows="2" maxlength="300" placeholder="Ex. fenêtres d’environ 120 sur 135 cm"></textarea></label>
             <label for="cr">Quand vous rappeler ?<select id="cr"><option>Demain entre 8 h et 10 h</option></select></label>
             <div class="delai" id="delaib"><span id="delail">Vos travaux, c’est pour quand ? (facultatif)</span><div class="seg log" role="group" aria-labelledby="delail"><button type="button" data-v="vite" aria-pressed="false">Dès que possible</button><button type="button" data-v="6mois" aria-pressed="false">Dans les 6 mois</button><button type="button" data-v="info" aria-pressed="false">Je me renseigne</button></div><input type="hidden" id="delai" value=""></div>
             <label class="consent"><input type="checkbox" id="rg" required><span id="rgt"></span></label>
@@ -418,7 +419,7 @@ button,a,label,summary,input,select{touch-action:manipulation}
 </section>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="/glissade.js?v=2"></script>
+<script src="/glissade.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -472,10 +473,10 @@ function glisser(v,ms,fin){const de=position();setCut(v);if(reduce||!lame.animat
  gl=[[lame,1],[fenetre,1],[$('iA'),-1]].map(([e,k])=>e.animate([{transform:`translate3d(${k*de}%,0,0)`},{transform:`translate3d(${k*v}%,0,0)`}],{duration:ms,easing:'cubic-bezier(.45,.05,.25,1)'}));const g=gl;g[0].onfinish=()=>{if(gl===g)gl=[];if(fin)fin()}}
 // l'image doit être décodée et l'écran déjà mis en place avant que ça bouge ; tout geste entre-temps annule l'animation prévue
 // jusqu'au bout à gauche : on voit la photo entière après travaux ; un arrêt, puis retour au milieu
-function devoiler(de=100){if(reduce||!window.glissade)return setCut(50);setCut(de);gl=[glissade(stage,[fenetre,$('iA'),lame],()=>{gl=[];setCut(50)},de)]}
-function reveler(pause){const im=$('iA'),g=geste,go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(g===geste&&(apercu||shown)&&!drag)devoiler()}));pret.then(()=>im.decode?im.decode().catch(()=>{}):0).then(()=>pause?setTimeout(go,pause):go())}
+function devoiler(de=100,attente){if(reduce||!window.glissade)return setCut(50);setCut(de);gl=[glissade(stage,[fenetre,$('iA'),lame],()=>{gl=[];setCut(50)},de,attente)]}
+function reveler(pause,attente){const im=$('iA'),g=geste,go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(g===geste&&(apercu||shown)&&!drag)devoiler(100,attente)}));pret.then(()=>im.decode?im.decode().catch(()=>{}):0).then(()=>pause?setTimeout(go,pause):go())}
 // avant/après visible dès l’ouverture, avant même de toucher un bouton
-let apercu=false;function montrerApercu(){apercu=true;setCut(100);stage.classList.add('on');stage.tabIndex=0;reveler(400)}
+let apercu=false;function montrerApercu(vite){apercu=true;setCut(100);stage.classList.add('on');stage.tabIndex=0;vite?reveler(0,350):reveler(300)}
 function finApercu(){apercu=false;drag=false;stage.classList.remove('on');glisser(100,450)}
 function unit(o){return o.u?(o.q>1?o.u[1]:o.u[0]):''}
 // une couleur pour tout (ral), ou une par produit (teintes) dès que le client vise un seul produit ; ral est alors celle du premier produit choisi
@@ -562,12 +563,12 @@ stage.addEventListener('pointermove',e=>{if(att&&!drag){const dx=Math.abs(e.clie
 stage.addEventListener('pointerup',e=>{if(att&&!drag&&Math.abs(e.clientX-px)<8&&Math.abs(e.clientY-py)<8){const r=stage.getBoundingClientRect();glisser(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),280)}drag=att=false});stage.addEventListener('pointercancel',()=>{drag=att=false});
 stage.addEventListener('keydown',e=>{if(!(shown||apercu))return;const c=parseFloat(stage.style.getPropertyValue('--cut')),v=isNaN(c)?50:c;if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();setCut(Math.max(0,v-5))}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();setCut(Math.min(100,v+5))}if(e.key==='Home'||e.key==='End'){e.preventDefault();setCut(e.key==='Home'?0:100)}});
 $('go').addEventListener('click',()=>{if(enCours){enCours.then(()=>$('go').click());return}
-  finApercu();stage.classList.add('busy');scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('go').disabled=true;let k=0;$('bt').textContent=cur.msg[0];$('pg').style.setProperty('--p','0%');requestAnimationFrame(()=>$('pg').style.setProperty('--p','33%'));
-  clearInterval(ivGo);clearTimeout(finGo);ivGo=setInterval(()=>{if(++k<cur.msg.length){$('bt').textContent=cur.msg[k];$('pg').style.setProperty('--p',(k+1)*33.4+'%')}},850);
-  finGo=setTimeout(()=>{clearInterval(ivGo);app.classList.add('started');/* seulement au résultat : la mise en page ne bouge pas pendant l’attente */stage.classList.remove('busy');stage.classList.add('on');stage.tabIndex=0;shown=true;$('go').disabled=false;if(window.SIMU)toast('Dans cet exemple');/* version réelle : la maison d’exemple ne montre pas le 1er coloris de ce menuisier */
+  // l'exemple est déjà dessiné : pas d'attente imitée, le curseur revient à droite et repart aussitôt
+  finApercu();scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('go').disabled=true;clearInterval(ivGo);clearTimeout(finGo);
+  finGo=setTimeout(()=>{clearInterval(ivGo);app.classList.add('started');stage.classList.remove('busy');stage.classList.add('on');stage.tabIndex=0;shown=true;$('go').disabled=false;if(window.SIMU)toast('Dans cet exemple');/* version réelle : la maison d’exemple ne montre pas le 1er coloris de ce menuisier */
     {const a=document.activeElement===$('go');$('st1').hidden=true;$('st2').hidden=false;if(a||document.activeElement===document.body)$('vc').focus({preventScroll:true})}
-    reveler();
-  },2550);
+    reveler(0,250);
+  },reduce?0:450);
 });
 $('file').addEventListener('change',e=>{if(!e.target.files[0])return;toast("Dans cet exemple, nous gardons la photo d’exemple. Votre simulateur transformera la vraie photo.");setTimeout(()=>$('go').click(),1600);e.target.value=''});
 $('tel').addEventListener('change',e=>{const v=e.target.value.replace(/\(0\)/,'').replace(/[\s.\/()\-]/g,'').replace(/^(?:\+|00)?33(?=0[1-9]\d{8}$)/,'').replace(/^(?:\+|00)?33(?=[1-9]\d{8}$)/,'0');if(/^0[1-9]\d{8}$/.test(v))e.target.value=fmt(v).replace(/\u00a0/g,' ');else if(/^(\+|00(?=[1-9]))(?!33)/.test(v)&&!/^00\d{8}$/.test(v))e.target.value=v.replace(/^00/,'+')});
@@ -627,7 +628,7 @@ const PHOTO_DEMO=!!window.PHOTO_DEMO;
 if(PHOTO_DEMO&&!window.SIMU){if(/[?&]photo\b/.test(location.search))window.SIMU={api:'https://api.pratikia.fr',a:'demo',demo:1};
   else{const l=Object.assign(document.createElement('a'),{className:'ghost',href:'?photo',textContent:'Essayer avec une photo de ma maison'});$('go').after(l);[...document.querySelectorAll('#st1 .tips')].filter(e=>/maison déjà photographiée/.test(e.textContent)).forEach(e=>e.remove())}}
 ['mamaison','maphoto','conseil','file'].forEach(i=>$(i).hidden=!window.SIMU);$('cp').addEventListener('input',e=>{const v=e.target.value.replace(/\s/g,'').slice(0,5);if(v!==e.target.value)e.target.value=v});$('autre').hidden=!!window.SIMU;$('autre').addEventListener('click',()=>changer((maison+1)%3,maison===0?ral:0));
-function reset(){clearInterval(ivGo);clearTimeout(finGo);stage.classList.remove('busy');$('go').disabled=false;ral=APT||window.SIMU?0:window.RAL0||0;teintes={};cible='';shown=false;stage.classList.remove('on');setCut(100);$('st1').hidden=false;$('st2').hidden=true;$('ask').classList.remove('sent');app.classList.remove('started');build();montrerApercu();scrollTo(0,0)}
+function reset(){clearInterval(ivGo);clearTimeout(finGo);stage.classList.remove('busy');$('go').disabled=false;ral=APT||window.SIMU?0:window.RAL0||0;teintes={};cible='';shown=false;stage.classList.remove('on');setCut(100);$('st1').hidden=false;$('st2').hidden=true;$('ask').classList.remove('sent');app.classList.remove('started');build();montrerApercu(1);scrollTo(0,0)}
 function perso(){$('pn').value=cur.n===DEF?'':cur.n;$('pn').placeholder='Nom de votre entreprise';$('pm').value=cur.m;$('prices').innerHTML=cur.L.map(o=>`<div class="pr"><span style="text-align:left;color:var(--ink)">${esc(o.t)}${o.u?` <small style="color:var(--ink2)">(par ${esc(o.u[0])})</small>`:''}</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="lo" value="${o.lo}" aria-label="${esc(o.t)}, prix bas"><span>à</span><input type="number" inputmode="numeric" min="0" step="10" data-k="${o.id}" data-f="hi" value="${o.hi}" aria-label="${esc(o.t)}, prix haut"></div>`).join('')}
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x===b));cur=A[+b.dataset.i];reset();perso();toast('Métier : '+b.textContent.toLowerCase())});
 // la photo suivante est chargée avant de quitter celle‑ci : sans réseau, rien ne disparaît
@@ -713,7 +714,7 @@ if(LIVE){
   enphoto.addEventListener('click',()=>{const parti=$('ask').classList.contains('sent');petit(false);try{sessionStorage.setItem(CP0,1);if(!parti&&!history.state?.photo)history.pushState({photo:1},'')}catch(e){}COCHES.forEach(([id,on])=>{const o=cur.L.find(x=>x.id===id);if(o)o.on=on});reset();besoinObligatoire();barre();if(parti&&!$('envoyee'))dejaEnvoyee();dejaFaite();clearTimeout(tDit);$('dit').textContent='';phrases();memoriser();$('st1').querySelector('h1').tabIndex=-1;$('st1').querySelector('h1').focus({preventScroll:true})});
   // réparation ou travail hors liste : droit au formulaire, sans photo, sans image et sans prix
   function depannage(garde){if(occupe)return;clearInterval(ivGo);clearTimeout(finGo);stage.classList.remove('busy');$('go').disabled=false;finApercu();if(garde!==true)cur.L.forEach(o=>o.on=o.id==='autre'?1:0);build();$('aide').hidden=true;$('mamaison').textContent='Ajouter une photo';document.querySelector('.price .pxl').textContent='Votre estimation';calc();app.classList.add('started');$('st1').hidden=true;$('st2').hidden=false;besoinObligatoire();barre();if(garde===true)return;memoriser();if(garde==='appel')return;$('besoin').focus({preventScroll:true});$('ask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
-  function besoinObligatoire(){erreur($('besoin'),'');const o=cur.L.find(x=>x.id==='autre'),r=!!(o&&o.on);$('besoin').required=r;$('besoinl').textContent=r?'Décrivez votre demande':'Une précision ? (facultatif)';$('besoin').placeholder=r?LIVE.s==='appel'?'Ex. changer 3 fenêtres, ou un volet qui ne ferme plus':'Ex. un volet ne ferme plus':lg(cur.L.some(o=>/fen/i.test(o.t))?'Ex. j’ai aussi 5 fenêtres à changer':'Ex. il y a une marche devant l’entrée','Ex. il y a aussi la fenêtre de la cuisine');if(r&&APT)$('besoin').placeholder='Ex. changer la porte palière';{const x=autreSeul()||(APT&&cur.L.some(o=>o.on)&&!visible());$('rals').hidden=$('tri').hidden=x;$('cote').hidden=!APT||x}
+  function besoinObligatoire(){erreur($('besoin'),'');const o=cur.L.find(x=>x.id==='autre'),r=!!(o&&o.on);$('besoin').required=r;$('besoinl').textContent=r?'Décrivez votre demande':'Une précision ? (facultatif)';$('besoin').placeholder=r?LIVE.s==='appel'?'Ex. changer 3 fenêtres, ou un volet qui ne ferme plus':'Ex. un volet ne ferme plus':lg(cur.L.some(o=>/fen/i.test(o.t))?'Ex. fenêtres d’environ 120 sur 135 cm':'Ex. il y a une marche devant l’entrée','Ex. fenêtres d’environ 120 sur 135 cm');if(r&&APT)$('besoin').placeholder='Ex. changer la porte palière';{const x=autreSeul()||(APT&&cur.L.some(o=>o.on)&&!visible());$('rals').hidden=$('tri').hidden=x;$('cote').hidden=!APT||x}
     /* réparation : le problème d'abord, et pas la maison d'un inconnu en haut du téléphone */
     {const s=autreSeul(),b=$('besoin').closest('label'),l=$(s?'nom':'cr').closest('label');if(b.nextElementSibling!==l)l.before(b);app.classList.toggle('exemple-cache',s&&!seule&&!renderOut);
      /* un produit ajouté à sa réparation : la maison d'exemple apparaît, peinte ; il n'y a plus que la réparation : plus d'aide sur une image cachée */
