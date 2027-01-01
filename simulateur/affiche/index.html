@@ -16,14 +16,14 @@ html,body{margin:0}
 body{background:#ffffff;font:400 16px/1.45 "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;color:#13294b}
 .bar{max-width:560px;margin:0 auto;padding:16px 16px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar p{margin:0;font-size:15px}
-.bar button{font:600 16px "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;border:0;border-radius:99px;background:#13294b;color:#fff;padding:12px 20px;cursor:pointer;min-height:44px}
+.bar button{font:600 16px "Instrument Sans","Texte Secours","Texte Secours Android",system-ui,sans-serif;border:0;border-radius:12px;background:#13294b;color:#fff;padding:12px 20px;cursor:pointer;min-height:44px}
 .bt{display:flex;gap:10px;flex-wrap:wrap}.bar .b2{background:#fff;color:#13294b;box-shadow:inset 0 0 0 1.5px #13294b}
 .sheet{width:148mm;height:210mm;margin:16px auto 40px;background:#f4f1ec;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(10,30,60,.18)}
 .top{background:#13294b;color:#fff;padding:5mm 9mm;font:800 13pt/1 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:82%;letter-spacing:.02em}
 .ph{position:relative;height:74mm;margin:6mm 9mm 0;border-radius:5mm;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.ph .ap{clip-path:inset(0 0 0 50%)}
 .ph i{position:absolute;top:0;bottom:0;left:50%;width:.7mm;background:#fff}
-.ph span{position:absolute;top:3mm;background:rgba(19,41,75,.72);color:#fff;border-radius:99px;padding:1mm 3mm;font-weight:600;font-size:10pt}
+.ph span{position:absolute;top:3mm;background:rgba(19,41,75,.72);color:#fff;border-radius:1.6mm;padding:1mm 3mm;font-weight:600;font-size:10pt}
 .in{padding:6mm 9mm 7mm;display:flex;flex-direction:column;flex:1}
 h1{font:800 23pt/1.02 "Archivo","Titres Secours","Titres Secours Android",system-ui,sans-serif;font-stretch:80%;margin:0 0 4mm}
 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;counter-reset:n}
@@ -35,6 +35,7 @@ ol li::before{content:counter(n);display:grid;place-items:center;width:7mm;heigh
 .qr b,ol li{text-wrap:balance}.qr p{margin:0 0 1mm;font-size:11pt}.qr strong{white-space:nowrap}
 .ft{margin:3mm 0 0;font-size:8.5pt;color:#4a5a70}
 @media print{body{background:#f4f1ec;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.sheet{margin:0;box-shadow:none}}
+@media screen and (min-width:601px){.bar{padding-left:0;padding-right:0}}
 @media screen{.sheet{height:auto;min-height:210mm}.ph{flex:none}} /* texte agrandi : la feuille s’allonge, la photo garde sa taille */
 @media screen and (max-width:600px){.sheet{zoom:.62}}
 @media screen and (max-width:359px){.sheet{zoom:.54}}

@@ -296,7 +296,7 @@ addEventListener('pointermove',e=>{if(t&&!d){const dx=Math.abs(e.clientX-sx),dy=
 addEventListener('pointerup',e=>{if(t&&!d&&Math.abs(e.clientX-sx)<8&&Math.abs(e.clientY-sy)<8){fige();set(e)}d=false;t=false});addEventListener('pointercancel',()=>{d=false;t=false});
 couleurs();if(calme)return put(50);etiq();document.documentElement.classList.add('js-anim');
 // le premier mouvement attend que la photo soit vraiment à l'écran : sinon il se joue sans témoin (page ouverte plus bas)
-const premier=()=>{if(!n&&!d&&!g&&cx===100){balaye();arrive(300)}};
+const premier=()=>{if(!n&&!d&&!g&&cx===100){balaye()}};/* la carte de demande est déjà là : elle ne disparaît pas pour revenir */
 charge(0).then(()=>setTimeout(()=>{if(window.IntersectionObserver){const o=new IntersectionObserver(E=>{if(E.some(e=>e.intersectionRatio>=.55)){o.disconnect();premier()}},{threshold:[.55]});o.observe(ba)}else premier();charge(1).then(()=>charge(2))},300));
 })();
 </script>
